@@ -1,6 +1,6 @@
 # Zones & tables — UI / UX
 
-Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24.
+Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24 (the app was not re-read for the 2026-12-02 API fixes).
 
 ## 1. Zone Management (app)
 
@@ -16,7 +16,7 @@ Owner only: on a phone, menu → `Zone Management`; on a tablet, Setup.
 | Edit sheet | `Edit Zone` · same field · button `Save Changes` |
 | Switch dialog | `Deactivate zone?` / `Are you sure you want to deactivate "<name>"?` · `Deactivate` (red); or `Activate zone?` · `Activate` |
 | Switch result | Toast `Zone "<name>" deactivated` / `… activated`; on failure the server message or `Failed to update status` |
-| Add / rename failure | Today nothing shown (the sheet has closed). *Target (TBL-D5):* the sheet stays open; red text under the field with the server message (e.g. `Zone name already exists.`) or `Something went wrong. Please try again.` |
+| Add / rename failure | Today nothing shown (the sheet has closed), even though the server now answers with a message (e.g. `Zone name already exists.`). *Target (TBL-D5):* the sheet stays open; red text under the field with the server message (e.g. `Zone name already exists.`) or `Something went wrong. Please try again.` |
 
 ## 2. Table Management (app)
 
@@ -34,7 +34,7 @@ Owner only: on a phone, menu → `Table Management`; on a tablet, Setup.
 | Add sheet | `Add Table` · `Table Name` · `Capacity` (number pad) · button `Save Table` (`Saving...` while saving) |
 | Edit sheet | `Edit Table` · same fields · `Update Table` (`Updating...`) |
 | Field errors | `Table name is required` · `Capacity is required` · `Must be a number` · `Capacity must be at least 1` |
-| Server error | Red text under Table Name, e.g. `Table name already exists.` (target also `Invalid zone`, and on rename — TBL-D2), or `Something went wrong. Please try again.`; values kept; editing either field clears it |
+| Server error | Red text under Table Name, e.g. `Table name already exists.` (also `Invalid zone`, and on rename — TBL-D2, since 2026-12-02), or `Something went wrong. Please try again.`; values kept; editing either field clears it |
 | Saved | Sheet closes; toast `Table created` / `Table updated` |
 
 ## 3. Panel pages
@@ -42,6 +42,6 @@ Owner only: on a phone, menu → `Table Management`; on a tablet, Setup.
 | Page | Titles | Columns | Buttons and dialogs | Feedback |
 |---|---|---|---|---|
 | Zones `/admin/zones-management/<id>` | Tab `Analytics`; `Category Overview` / `Category management` | `SL No` · `Zone Name` · `Visible` · `Actions` | `+ Add Zone` → `Add Zone` (`Zone Name`, `Status` Active/Inactive, `Cancel`, `Save`); edit → `Edit Zone` (`Update`); Visible switch saves | Page reload after Save / Update; switch silent; errors silent |
-| Tables `/admin/table-management/<id>` | Tab `Analytics`; `Tables Overview` / `Tables management` | `SL No` · `Zone Name` · `Table Name` · `Capacity` · `Visible` · `Actions` | `+ Add Table` → `Add Table` (`Zone`, `Table Name`, `Capacity`, `Status`, `Cancel`, `Save`); edit → `Edit Table` (`Update`); Visible switch does **nothing** | Alerts `Table Added Successfully` / `Updated Successfully` then reload; server errors silent (also the target TBL-D2 refusals) |
+| Tables `/admin/table-management/<id>` | Tab `Analytics`; `Tables Overview` / `Tables management` | `SL No` · `Zone Name` · `Table Name` · `Capacity` · `Visible` · `Actions` | `+ Add Table` → `Add Table` (`Zone`, `Table Name`, `Capacity`, `Status`, `Cancel`, `Save`); edit → `Edit Table` (`Update`); Visible switch does **nothing** | Alerts `Table Added Successfully` / `Updated Successfully` then reload; server errors silent (also the TBL-D2 refusals) |
 
 10 rows per page. `SL No` restarts at 1 on every page.

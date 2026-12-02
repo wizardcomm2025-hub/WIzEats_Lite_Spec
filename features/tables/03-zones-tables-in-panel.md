@@ -2,7 +2,7 @@
 
 ## Summary
 
-A super admin manages a restaurant's zones and tables on two panel pages. On both pages they can add rows and edit name, capacity, zone and status through dialogs. Only the zone page's on/off switch saves; the table page's switch does nothing. Nothing is validated (TBL-D2).
+A super admin manages a restaurant's zones and tables on two panel pages. On both pages they can add rows and edit name, capacity, zone and status through dialogs. Only the zone page's on/off switch saves; the table page's switch does nothing. Since 2026-12-02 the routes validate (TBL-D2): empty or duplicate names, bad capacity and foreign zones are refused, and unknown ids give 404; the pages still show nothing on a refusal.
 
 ## Prerequisites
 
@@ -38,9 +38,9 @@ A super admin manages a restaurant's zones and tables on two panel pages. On bot
 
 ## Alternative flows
 
-- **Empty name or capacity.** The database refuses it (500; target 422). The page shows no alert and doesn't reload; nothing is saved.
-- **Duplicate table or zone name.** Today saved. *Target (TBL-D2):* refused (422); no alert, nothing saved.
-- **Capacity `0`, `-3` or text.** Today `0` and `-3` are saved; text gives a 500 and nothing is saved. *Target:* all refused (422), no alert.
+- **Empty name or capacity.** Refused (422; before 2026-12-02, a database 500). The page shows no alert and doesn't reload; nothing is saved.
+- **Duplicate table or zone name.** Refused (422; TBL-D2, since 2026-12-02); no alert, nothing saved.
+- **Capacity `0`, `-3` or text.** All refused (422), no alert (since 2026-12-02; before, `0` and `-3` were saved and text gave a 500).
 - **Session or CSRF expired.** Nothing happens.
 
 ## Acceptance criteria
@@ -57,7 +57,7 @@ A super admin manages a restaurant's zones and tables on two panel pages. On bot
 
 ### POS API
 
-- Web routes behind `web` (CSRF) and `auth:admin`. `AdminController` has no validation today; target TBL-D2 rules (422 / 404).
+- Web routes behind `web` (CSRF) and `auth:admin`. `AdminController` validates (TBL-D2 rules, 422 / 404, since 2026-12-02); `tables/update` writes only `zoneId`, `tableName`, `capacity`, `isActive`.
 - `updateTable` writes **every** field it is sent except `id`, `tableId`, `zoneId` and `restaurantId` (`zoneId` is converted to binary). So it can also set `status`, `isDelete` or any other column.
 
 ### Data — MySQL
@@ -87,4 +87,4 @@ Page size 10 (hard-coded).
 
 ## Open questions
 
-- None open. Related decision: TBL-D2.
+- None open. Related decision: TBL-D2 (fixed).

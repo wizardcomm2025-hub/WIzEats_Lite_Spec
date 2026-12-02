@@ -13,7 +13,7 @@ Signed in as OWN-A; Table Management open (phone: menu → `Table Management`; t
 | TBL-02-T05 | AC4 | `+`; save empty. Then capacity `abc` (if the keypad allows), `0`. | `Table name is required`, `Capacity is required`; `Must be a number`; `Capacity must be at least 1`. Nothing created. |
 | TBL-02-T06 | Alt: no zones | Signed in as an owner whose zones were all deleted (developer). | No picker, no `+`; `No Zones Found`. |
 | TBL-02-T07 | AC5 | Tap `Table 2`'s switch; read the dialog; `Deactivate`. Open Home. Back on the screen, switch it on again. | Dialog `Deactivate table?` / `Are you sure you want to deactivate "Table 2"?`; toast `Table "Table 2" deactivated`; card faded. Home doesn't show `Table 2`. Switching on: `Table "Table 2" activated`; Home shows it again. |
-| TBL-02-T08 | AC6 — *Fails until TBL-D2 is fixed* | Edit `Table 2`; name `Table 1`; `Update Table`. | Red `Table name already exists.` under the name; the sheet stays open; `Table 2` unchanged. (Today: saved, and Home shows two `Table 1`.) |
+| TBL-02-T08 | AC6 | Edit `Table 2`; name `Table 1`; `Update Table`. | Red `Table name already exists.` under the name; the sheet stays open; `Table 2` unchanged. |
 | TBL-02-T09 | Alt: inactive zone | Choose `Patio`; `+`; `P2`, capacity `2`; save. Open Home. | Toast `Table created`; Home shows nothing of Patio. |
-| TBL-02-T10 | AC7 — *Fails until TBL-D4 is fixed* | A developer adds a second running order on `Table 1`. Reopen Table Management. | `Table 1` is listed once. (Today: twice.) |
+| TBL-02-T10 | AC7 | A developer adds a second running order on `Table 1`. Reopen Table Management. | `Table 1` is listed once. |
 | TBL-02-T11 | Main flow: edit | Edit `Table 3`; capacity `6`; `Update Table`. Go Home. | `Updating...`; sheet closes; toast `Table updated`; the card shows `Capacity: 6`. |

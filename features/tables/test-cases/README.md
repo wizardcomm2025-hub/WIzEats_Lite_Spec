@@ -5,7 +5,8 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - TBL-D1 is *fixed in the app*: Table Management cases assert the working list and pass today.
-- *To fix* decisions (TBL-D2 to TBL-D5): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- TBL-D2, TBL-D3 and TBL-D4 are *fixed in code* (2026-12-02): their cases assert the new behaviour and carry no tag.
+- TBL-D5 (the app's Zone sheet) is still *To fix*: 01-T07, 01-T09 and 01-T10 are tagged `Fails until TBL-D5 is fixed`; today's result is in brackets.
 
 No case is blocked.
 
@@ -36,22 +37,22 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 01 | AC3 rename | T03 | D03 |
 | 01 | AC4–AC5 switch off / on cascades | T04, T05 | D04, D05 |
 | 01 | AC6 empty name | T06 | D06 |
-| 01 | AC7 owner only (target TBL-D3) | — | D09 |
-| 01 | AC8 duplicate zone name refused and shown (target TBL-D2, TBL-D5) | T09, T10 | D17 |
-| 01 | Alt: add failure shown (target TBL-D5), count after switch, delete, not found | T07, T08 | D07, D08, D10–D16 |
+| 01 | AC7 owner only (TBL-D3, fixed) | — | D09 |
+| 01 | AC8 duplicate zone name refused and shown (TBL-D2 fixed; TBL-D5 app target) | T09, T10 | D17 |
+| 01 | Alt: add failure shown (TBL-D5 app target), count after switch, delete, not found | T07, T08 | D07, D08, D10–D16 |
 | 02 | AC1 list shows the zone's tables (TBL-D1 fixed) | T01, T02 | D01 |
 | 02 | AC2 add shows on Home | T03 | D02 |
 | 02 | AC3 duplicate on create | T04 | D03 |
 | 02 | AC4 field checks | T05 | D04 |
 | 02 | AC5 switch in the app hides on Home | T07 | D05 |
 | 02 | Main flow: edit | T11 | — |
-| 02 | AC6 rename to a duplicate refused (target TBL-D2) | T08 | D06 |
-| 02 | AC7 one row per table (target TBL-D4) | T10 | D20 |
+| 02 | AC6 rename to a duplicate refused (TBL-D2, fixed) | T08 | D06 |
+| 02 | AC7 one row per table (TBL-D4, fixed) | T10 | D20 |
 | 02 | Alt: no zones, inactive zone, server error, cross-zone, filters | T06, T09 | D07–D19 |
 | 03 | AC1–AC3 zones page | T01, T02, T03 | D01, D02, D03 |
 | 03 | AC4–AC6 tables page | T04, T05, T06 | D04, D05 |
 | 03 | AC7 table switch not saved | T07 | — |
-| 03 | Alt: empty values, duplicates (target TBL-D2), session | T08, T09 | D06–D12 |
+| 03 | Alt: empty values, duplicates (TBL-D2, fixed), session | T08, T09 | D06–D12 |
 
 ## Developer endpoint checklist
 
