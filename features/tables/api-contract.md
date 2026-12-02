@@ -20,7 +20,7 @@ Today there is no role check on any endpoint (TBL-D3). **Target (X-D1):** all fo
 | User has no `restaurantId` | 403 | `Restaurant context missing` |
 | `GET` | 405 | Method Not Allowed |
 
-Today a switched-off user, or a Pending / Rejected restaurant, still gets through (AUTH-D2). **Target (X-D2):** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 ---
 

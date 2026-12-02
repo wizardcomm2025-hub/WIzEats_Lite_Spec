@@ -21,7 +21,7 @@ Today there is no role check on any endpoint (STAFF-D3). **Target (X-D1):** `cre
 | `GET` instead of `POST` | 405 | Method Not Allowed |
 | Validation | 422 | `{ "status": false, "message": "<first error>", "errors": { … } }` |
 
-Today a switched-off user, or a Pending / Rejected restaurant, still gets through (AUTH-D2). **Target (X-D2):** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 ---
 

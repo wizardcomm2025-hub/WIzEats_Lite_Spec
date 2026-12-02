@@ -28,7 +28,7 @@ See the [glossary](../../project-overview.md#glossary) (Restaurant, Restaurant c
 
 ## Depends on
 
-- **AUTH** — a signed-in token; AUTH-D2 (target X-D2: switched-off users and restaurants, and unapproved restaurants, are refused with 403; `showDetails` is exempt from the approval check only) applies here too.
+- **AUTH** — a signed-in token; AUTH-D2 (fixed in code 2026-12-02, X-D2: switched-off users and restaurants, and unapproved restaurants, are refused with 403; `showDetails` is exempt from the approval check only) applies here too.
 - **ONB** — creates the restaurant, the config row and the four order channels this feature edits (channel `isActive` set from the registration switches since 2026-11-16).
 - **TBL / ROOM** — zones and tables in the details response; the Room Service switch shows the Floor / Room menus.
 - **ORD / BILL** — tax rate, takeaway, discount, KOT-on-bill, KOT name and UPI ID take effect there.
@@ -46,7 +46,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | RST-D4 | **To fix** | Loose validation in the API and the panel; 500s instead of 422 / 404 | 02-D08–D11, 02-D16, 02-D25, 03-D03–D08, 03-D10, 03-D15; 02-T07, 02-T16, 03-T03, 03-T07 |
 | RST-D5 | **To fix** (new 2026-11-24) | Panel configuration save doesn't switch the order channels | 03-D13; 03-T08, 03-T09 |
 | RST-D6 | **To fix** (new 2026-11-24) | Restaurants created before 2026-11-16 have all channels on whatever their settings | 02-D28; 02-T22 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D06, 01-D07, 02-D19 |
+| AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D06, 01-D07, 02-D19 |
 
 - **RST-D1 — Fixed in code 2026-11-16.** `updateDetails` now switches the channel by `channelCode` (`TAKEAWAY`, `DELIVERY`, `ROOM_SERVICE`) whenever the matching flag is sent, and `orders/getOrderChannels` returns only active channels, so Home offers exactly the switched-on channels. Dine In is never switched by RST.
 - **RST-D2 — To fix (2026-11-24, was accepted 2026-11-06).** *Target:* API — `enableKOT` (`sometimes|boolean`) and `invoicePrefix` (`nullable|string|max:255`) are validated and saved; `enableKot` stays accepted as an alias of `enableKOT` (if both are sent, `enableKOT` wins); `invocePrefix` is no longer a rule (dropped like any unknown field). App — the Profile save **leaves out** `serviceChargePercent` and `companyAddress`, so values set in the panel survive an app save. A field left out is unchanged (as today); a field sent as `null` is still cleared.
@@ -54,7 +54,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 - **RST-D4 — To fix (2026-11-24, was accepted 2026-11-06).** *Target, API* (`RestaurantProfileRequest`, 422 with Laravel's default messages, never 500): `restaurantName`, `restaurantOwnerName` `sometimes|filled|string|max:255`; other text fields `nullable|string|max:255` (`restaurantAddress` `max:65535`, `restaurantGstId` `max:15`, `kotDisplayName` `max:100`); switches `sometimes|boolean` (`null` refused); `taxPercent`, `serviceChargePercent` `nullable|numeric|min:0|max:100`, any number of decimals (stored rounded to 2). *Target, panel* (JSON 422 `{ message, errors }`; the page still shows nothing on failure): details — `restaurantId` required, `restaurantName` and `restaurantOwnerName` required, the same max lengths; configuration — the four switches `required|boolean`, tax and service charge as the API; an unknown `restaurantId` → 404 on all three panel routes (X-D4); a restaurant with no config row gets one created instead of a 500.
 - **RST-D5 — To fix (new 2026-11-24).** *Today:* the panel's `Save Configuration` stores `enableDelivery` / `enableRoomService` but leaves `order_channels` alone. Since restaurants now register with Delivery and Room Service channels off and the app has no switch for them, ticking them in the panel shows the Floor / Room menus but Home never offers Room Service or Delivery. *Target:* `updateConfig` also sets `isActive` of the `DELIVERY` and `ROOM_SERVICE` channels, by `channelCode`, in the same way as `updateDetails`, in one transaction with the config write.
 - **RST-D6 — To fix (new 2026-11-24).** *Today:* restaurants created before 2026-11-16 have all four channels `isActive = 1` (the old code never switched them), even where the settings say Takeaway / Delivery / Room Service off; each one corrects itself only at the owner's next Profile save. *Target:* a one-off script `db_script/sync_order_channels.sql` sets, for every restaurant, `TAKEAWAY` = `enableTakeAway`, `DELIVERY` = `enableDelivery`, `ROOM_SERVICE` = `enableRoomService`, `DINE_IN` = 1. Safe to run more than once.
-- **Inherited:** AUTH-D2 (To fix, X-D2); AUTH-D5 / X-D5 (To fix — here only the details controller's outer catch, which the service never reaches, so no test can trigger it).
+- **Inherited:** AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5 (To fix — here only the details controller's outer catch, which the service never reaches, so no test can trigger it).
 
 Original decision texts (history):
 

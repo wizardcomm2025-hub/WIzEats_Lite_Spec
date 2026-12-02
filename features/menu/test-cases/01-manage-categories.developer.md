@@ -16,7 +16,7 @@ JSON with OWN-A's bearer token unless stated. "Failed" = 500 `{ status: false, m
 | MENU-01-D08 | Role — *Fails until MENU-D4 is fixed* | (a) WTR-A creates `Waiter Cat` (b) WTR-A lists (c) CHF-A lists | (a)(c) 403 `{ status: false, message: "You do not have permission to perform this action", data: null }` (b) 200 (today: all 200, row created) | no row |
 | MENU-01-D09 | Restaurant isolation — (b) *Fails until MENU-D4 is fixed* | (a) `getItemsCategory {}` (b) `categorySave` update with CAT-B's hex | (a) no CAT-B (b) Not found (today: Failed 500) | CAT-B unchanged |
 | MENU-01-D10 | Authentication | both endpoints: no token / `Bearer garbage` → 401; `GET` → 405 | as listed | — |
-| MENU-01-D11 | Account state — OWN-P part *Fails until AUTH-D2 is fixed* | OWN-P creates a category; NOREST lists | OWN-P: 403 `Your restaurant is not approved.` (today 200, row in REST-P); NOREST: 403 `Restaurant context missing` | no row |
+| MENU-01-D11 | Account state | OWN-P creates a category; NOREST lists | OWN-P: 403 `Your restaurant is not approved.`; NOREST: 403 `Restaurant context missing` | no row |
 | MENU-01-D12 | Input validation / Injection — *Fails until MENU-D4 is fixed* | `getItemsCategory` `itemCategoryId` = (a) CAT-S hex (b) CAT-S dashed (c) `' OR 1=1 --` (d) `[1]` | (a)(b) 200, [Starters] with `items` ITEM-1, ITEM-2, ITEM-3 — **not** ITEM-DEL (c)(d) 422 `Validation error` (today: (a)–(c) 200 `data: []`; (d) 422; ITEM-DEL included in `{}`) | — |
 | MENU-01-D13 | Super-admin boundary | panel cookie only | 401 | — |
 | MENU-01-D14 | Rate limiting | 60 calls in a minute | no 429 | — |

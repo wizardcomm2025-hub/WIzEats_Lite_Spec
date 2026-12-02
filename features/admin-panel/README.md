@@ -61,7 +61,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | ADM-D2 | **To fix** (aligned with RPT) | Mixed paid / all figures; UTC and N + 1-day periods; static subtitles; today-only, unpaged history pages | 03-T01–T05, 03-T08, 03-D01, 03-D02, 03-D04, 03-D06, 04-T01–T05, 04-T07, 04-D01–D03, 04-D05 |
 | ADM-D3 | Accepted (confirmed 2026-11-24) | Placeholder `/dashboard`, dead buttons, page-only search, zeros for unknown IDs, English-only tables | 02-T05, 02-T06, 03-T06, 03-D03, 04-T06 |
 
-- **ADM-D1 — Accepted (confirmed 2026-11-24).** Unchanged from 2026-11-12 (below). Note: the app-side checks targeted by X-D2 / AUTH-D2 don't cover panel sessions.
+- **ADM-D1 — Accepted (confirmed 2026-11-24).** Unchanged from 2026-11-12 (below). Note: the X-D2 / AUTH-D2 checks on app calls don't cover panel sessions.
 - **ADM-D2 — To fix (2026-11-24, was accepted 2026-11-12); same rules as RPT-D1 / RPT-D2 targets.** *Target:*
   - **Paid only:** `Total Revenue` (Σ `grandTotal`), `Total Orders`, `Total Items Sold`, `Avg Order Value` (revenue ÷ paid orders), the revenue chart, `Order Channel` and `Popular Items` count only paid orders (`orderStatus` 2) and their lines. `Recent Orders` and Order History still list every order with `Paid` / `Unpaid`.
   - **Periods in IST:** day boundaries at 00:00 Asia/Kolkata (`created_at` stays UTC in the database). `Today`, `Yesterday`; `Last 7 / 15 / 30 Days` = today and the 6 / 14 / 29 days before it. A missing, empty or unknown `filter` means `Today`, as the dropdown shows.
@@ -70,7 +70,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
   - **Order History / Item History:** follow the header's period (the dropdown stays on the page, `?filter=`); 25 rows a page with `Showing <a> to <b> of <n> results`; times in IST; Order History adds `Order No.` (`orders.orderNumber`) before `Order ID`; Item History sums paid lines only and sorts by quantity, highest first, by default; a `sort_by` or `sort_order` outside the allowed values → 422 page (`The selected sort order is invalid.`), not a 500.
   - *Still accepted:* items with the same name are one row in Item History; order IDs upper-case hex.
 - **ADM-D3 — Accepted (confirmed 2026-11-24).** Unchanged from 2026-11-12 (below). With ADM-D2 fixed, the history pages keep the `Dashboard Overview` title and English headings, but new texts (`Order No.`, the 422 page) follow the same rule.
-- **Inherited (2026-11-24):** ONB-D2; X-D2 / AUTH-D2 (target: app calls check the restaurant's and account's state, so a panel approval change or switch-off takes effect at once in the app); RPT-D1 / RPT-D2 targets — the panel and the app dashboard now count the same orders, though the app's revenue is money collected (received − change) and the panel's is Σ `grandTotal`.
+- **Inherited (2026-11-24):** ONB-D2; X-D2 / AUTH-D2 (server fixed 2026-12-02: app calls check the restaurant's and account's state, so a panel approval change or switch-off takes effect at once in the app); RPT-D1 / RPT-D2 targets — the panel and the app dashboard now count the same orders, though the app's revenue is money collected (received − change) and the panel's is Σ `grandTotal`.
 
 Original decision texts (history):
 

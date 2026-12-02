@@ -14,7 +14,7 @@ The app reads the restaurant's details, settings, and zones with their tables fr
 
 - **Actor:** a signed-in user of the restaurant. In the UI, the tablet shows Profile to the owner only; a phone shows it to every role today (target RST-D3: owner only). Every role may call `showDetails` (Home needs it).
 - **Trigger:** the app starts or resumes, opens Home / Orders, or the user opens Profile.
-- **Preconditions:** the restaurant is approved (today the app's own gate; target X-D2 also the API's, except that `showDetails` is exempt from the approval check) and the user has changed the onboarding PIN.
+- **Preconditions:** the restaurant is approved (the app's gate, and since 2026-12-02 the API's too — X-D2 — except that `showDetails` is exempt from the approval check) and the user has changed the onboarding PIN.
 
 ## Main flow
 

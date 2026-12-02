@@ -22,7 +22,7 @@ Use case: [02-send-first-kot.md](../02-send-first-kot.md). Contract: [api-contra
 | ORD-02-D14 | Over-posting | basic + `orderStatus: 2`, `restaurantId: "<REST-B>"`, `grandTotal: 1`, `orderNumber: "X"`, `taxPercent: 0` | Created | status 0, REST-A, own number, tax 5.00, grandTotal 0.00 |
 | ORD-02-D15 | Concurrency — *Fails until ORD-D3 is fixed* | 10 parallel basic orders | all Created; 10 **different** `orderNumber`s and `kotNumber`s (today: duplicates possible) | 10 orders |
 | ORD-02-D16 | Authentication / Super-admin | no token → 401; panel cookie only → 401; `GET` → 405 | as listed | none |
-| ORD-02-D17 | Account state — *Fails until AUTH-D2 is fixed* | OWN-P; WTR-A-OFF's old token; NOREST | OWN-P → 403 `Your restaurant is not approved.`; WTR-A-OFF → 403 `Your account is inactive.` (today: Created both); NOREST → 403 | none |
+| ORD-02-D17 | Account state | OWN-P; WTR-A-OFF's old token; NOREST | OWN-P → 403 `Your restaurant is not approved.`; WTR-A-OFF → 403 `Your account is inactive.`; NOREST → 403 | none |
 | ORD-02-D18 | Concurrency — *Fails until ORD-D4 is fixed* | (a) basic twice with the same `Idempotency-Key` (b) then the same key with `quantity: 3` | (a) both 201 with the **same** body (b) 422 `{ status: false, message: "Idempotency-Key reused with a different request", data: null }` (today: (a)(b) a new order each time) | one order |
 | ORD-02-D19 | Rate limiting | 30 orders in a minute | all Created; no 429 | 30 orders |
 | ORD-02-D20 | Injection | `kotNote` = `'); DROP TABLE orders; --` and `<script>alert(1)</script>` | Created | stored exactly; tables intact |

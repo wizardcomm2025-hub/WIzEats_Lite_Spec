@@ -2,18 +2,18 @@
 
 ## Summary
 
-When the app starts, it resumes the stored session without asking for the PIN again, even offline. Sessions never expire on the server (AUTH-D3). If the server refuses the session on a normal call — 401 because the token was logged out or removed, or (target, AUTH-D2) 403 because the user or restaurant was switched off or the restaurant is no longer approved — the app reacts: it signs out on the device and tells the user why, or shows the Pending-approval screen. This keeps a POS tablet ready all day while still recovering cleanly from a dead or blocked session.
+When the app starts, it resumes the stored session without asking for the PIN again, even offline. Sessions never expire on the server (AUTH-D3). If the server refuses the session on a normal call — 401 because the token was logged out or removed, or 403 because the user or restaurant was switched off or the restaurant is no longer approved (server since 2026-12-02; the app's reaction to the 403s is the AUTH-D2 target) — the app reacts: it signs out on the device and tells the user why, or shows the Pending-approval screen. This keeps a POS tablet ready all day while still recovering cleanly from a dead or blocked session.
 
 ## Prerequisites
 
-- **Backend:** every protected endpoint behind `auth:sanctum` + `restaurant.tenant`; shared 401 / 403 shapes in [project-overview.md](../../project-overview.md#response-shapes); the X-D2 status checks in [project-overview.md → Known gaps and targets](../../project-overview.md#known-gaps-and-targets) (target)
+- **Backend:** every protected endpoint behind `auth:sanctum` + `restaurant.tenant`; shared 401 / 403 shapes in [project-overview.md](../../project-overview.md#response-shapes); the X-D2 status checks in [project-overview.md → Known gaps and targets](../../project-overview.md#known-gaps-and-targets) (server side built 2026-12-02)
 - **Data:** `personal_access_tokens`, `users.status`, `restaurants.isApproved`, `restaurants.status` — [data-model.md](./data-model.md)
 - **Depends on:** [02](./02-sign-in-with-pin.md), [05](./05-log-out.md); ONB for the approval refresh and the Pending-approval / Rejected screens
 
 ## Actors & preconditions
 
 - **Actor:** system.
-- **Trigger:** the app starts or comes back to the foreground; or any protected call returns 401, or (target) one of the three X-D2 403 messages.
+- **Trigger:** the app starts or comes back to the foreground; or any protected call returns 401, or one of the three X-D2 403 messages (the app's reaction to them is the AUTH-D2 target).
 - **Preconditions:** a token and user summary are stored on the device.
 
 ## Main flow
@@ -30,9 +30,9 @@ When the app starts, it resumes the stored session without asking for the PIN ag
 ## Alternative flows
 
 - **Nothing stored.** The Login screen shows.
-- **User switched off while signed in.** *Today:* the session keeps working on the server; the user keeps using the app until logout. *Target (AUTH-D2):* the next protected call → 403 `Your account is inactive.` → signed out (step 7).
-- **Restaurant switched off while signed in.** *Today:* keeps working. *Target (AUTH-D2):* 403 `Your restaurant is inactive.` → signed out (step 7).
-- **Restaurant rejected while signed in.** *Today:* calls keep working; the approval refresh on start / foreground shows the Rejected screen (ONB). *Target (AUTH-D2):* any protected call other than `restaurants/showDetails` → 403 `Your restaurant is not approved.` → Pending-approval screen (step 8), which then shows Rejected once the refresh reads `isApproved` (ONB).
+- **User switched off while signed in.** *Today:* since 2026-12-02 the server refuses the next protected call with 403 `Your account is inactive.`, but the app only shows the screen's error and stays signed in. *Target (AUTH-D2):* the next protected call → 403 `Your account is inactive.` → signed out (step 7).
+- **Restaurant switched off while signed in.** *Today:* the server answers 403 `Your restaurant is inactive.`; the app shows the screen's error and stays signed in. *Target (AUTH-D2):* 403 `Your restaurant is inactive.` → signed out (step 7).
+- **Restaurant rejected while signed in.** *Today:* calls other than `showDetails` get 403 `Your restaurant is not approved.` and the screens show their error; the approval refresh on start / foreground shows the Rejected screen (ONB). *Target (AUTH-D2):* any protected call other than `restaurants/showDetails` → 403 `Your restaurant is not approved.` → Pending-approval screen (step 8), which then shows Rejected once the refresh reads `isApproved` (ONB).
 - **401 from an `/auth/` call.** Treated as that call's own error (for example `Current PIN is incorrect`), not as a dead session.
 - **403 `Restaurant context missing`.** Shown as the calling screen's error; the session is not ended.
 - **Token of a user row that was removed.** Every protected call returns 403 `Restaurant context missing` (see [data-model.md → Rules](./data-model.md#rules)).
@@ -54,11 +54,11 @@ When the app starts, it resumes the stored session without asking for the PIN ag
 
 ### POS API
 
-No endpoint of its own. 401 body `{ "message": "Unauthenticated." }` from `bootstrap/app.php`; tenant 403 from `RestaurantTenantMiddleware`. No expiry (AUTH-D3). *Today:* no status or approval check on protected calls. *Target (AUTH-D2 / X-D2):* the middleware checks `users.status`, `restaurants.isApproved`, `restaurants.status` in that order on every protected call; `auth/logout` is exempt from all three, `restaurants/showDetails` from the approval check.
+No endpoint of its own. 401 body `{ "message": "Unauthenticated." }` from `bootstrap/app.php`; tenant 403 from `RestaurantTenantMiddleware`. No expiry (AUTH-D3). Since 2026-12-02 (AUTH-D2 / X-D2) the middleware checks `users.status`, `restaurants.isApproved`, `restaurants.status` in that order on every protected call, after the `Restaurant context missing` check (a missing restaurant row counts as not approved); `auth/logout` is exempt from all three, `restaurants/showDetails` from the approval check.
 
 ### Data — MySQL
 
-Reads `personal_access_tokens` (Sanctum updates `last_used_at`); in the target also `users.status` and the restaurant row. Writes nothing else.
+Reads `personal_access_tokens` (Sanctum updates `last_used_at`); since 2026-12-02 also `users.status` and the restaurant row. Writes nothing else.
 
 ### POS app
 

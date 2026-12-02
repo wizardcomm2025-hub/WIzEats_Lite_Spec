@@ -36,7 +36,7 @@ Before PIN sign-in, the app signed users in with a phone OTP and created new res
 - **Validation.** `sendOtp` / `verifyOtp` accept any 10 digits (no 6–9 rule) and answer `Validation failed`; `register` uses the 6–9 rule and its messages.
 - **No rate limit** on any of the three.
 - **Register floods.** Each new phone creates a restaurant and an owner; nothing limits it.
-- **Same new phone twice at once.** Exactly one restaurant and one owner are created; the other call returns 200 `type: "verify"` with that same user. No restaurant is left without an owner and no 500 is returned (AUTH-D11 — a change from today, where the losing call can fail and leave an empty restaurant).
+- **Same new phone twice at once.** Exactly one restaurant and one owner are created; the other call returns 200 `type: "verify"` with that same user. No restaurant is left without an owner and no 500 is returned (AUTH-D11, fixed 2026-12-02; before that the losing call failed with 500 and left an empty restaurant).
 
 ## Acceptance criteria
 

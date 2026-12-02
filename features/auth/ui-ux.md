@@ -96,13 +96,13 @@ Inline messages (checked as the user types):
 | PIN step | Loading | `Login` shows a spinner |
 | PIN step | Wrong PIN | *(server)* `Invalid PIN` |
 | PIN step | Switched-off user | *(server)* `Your account is inactive.` |
-| PIN step | *(target, AUTH-D2)* Switched-off restaurant | *(server)* `Your restaurant is inactive.` — today the sign-in succeeds |
+| PIN step | Switched-off restaurant | *(server)* `Your restaurant is inactive.` |
 | PIN step | Too many tries | *(server)* `Too Many Attempts.` |
 | PIN step | Other failure / no network | *(server message)*, else `Login failed` |
 | PIN step | Reset sent | Green text: *(server)* `A new PIN has been sent to <masked e-mail>` |
 | PIN step | Reset failed | *(server)* `No email is registered for this account. Please contact support.` / `Could not send the PIN email. Please try again later.` / `Too Many Attempts.`, else `Could not send a new PIN` |
 | Change PIN | Wrong current PIN | *(server)* `Current PIN is incorrect` |
-| Change PIN | *(target, AUTH-D7)* 6th try within a minute | *(server)* `Too Many Attempts.`; stays on the screen, still signed in |
+| Change PIN | 6th try within a minute | *(server)* `Too Many Attempts.`; stays on the screen, still signed in |
 | Change PIN | Other failure / no network | *(server message)*, else `Could not change PIN` |
 | Change PIN | Success | No message; the app opens (Home, or KOT for chefs) |
 | Error text | Cleared | When the user edits the phone, edits the PIN, or taps `Change Phone Number` |

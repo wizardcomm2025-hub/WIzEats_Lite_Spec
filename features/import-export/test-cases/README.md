@@ -2,7 +2,7 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/import-export/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)): accepted IMPEX-D1 means there are **no tester cases** (no UI); *To fix* decisions (IMPEX-D2, IMPEX-D3, AUTH-D2) are asserted as **targets** and tagged `Fails until <ID> is fixed`, with today's result in brackets. No case is blocked.
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)): accepted IMPEX-D1 means there are **no tester cases** (no UI); *To fix* decisions (IMPEX-D2, IMPEX-D3) are asserted as **targets** and tagged `Fails until <ID> is fixed`, with today's result in brackets. No case is blocked.
 
 ## Fixtures
 

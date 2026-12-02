@@ -8,7 +8,7 @@ Shared shapes: [project-overview.md → API conventions](../../project-overview.
 | `POST /api/chef/update-status/{kotId}` | same | none | chef | [02](./02-move-kot-through-stages.md) |
 | `POST /api/chef/dashboard` | same | none | chef | [03](./03-chef-dashboard.md) |
 
-Today there is no role check (KITCH-D2). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Today AUTH-D2 applies; **target (X-D2)** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Today there is no role check (KITCH-D2). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 Validation failures (both `pending-kots` and `update-status` use `updateKOTStatusRequest`): 422 `{ "status": false, "message": "<first error>", "errors": { … } }`, e.g. `The status field is required.`, `The status field must be an integer.` **Target:** also `The selected status is invalid.` outside 0–4.
 

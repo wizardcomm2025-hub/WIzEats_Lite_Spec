@@ -11,7 +11,7 @@ Shared shapes: [project-overview.md → API conventions](../../project-overview.
 | `POST /api/reports/get-all-items` | same | none | owner | [03](./03-export-report.md) |
 | `POST /api/reports/get-all-orders` | same | none | owner | [03](./03-export-report.md) |
 
-Today no role check (RPT-D3). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Today AUTH-D2 applies; **target (X-D2)** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.` Validation failures: 422 `{ "status": false, "message": "<first error>", "errors": { … } }`. Figures: [data-model.md](./data-model.md).
+Today no role check (RPT-D3). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.` Validation failures: 422 `{ "status": false, "message": "<first error>", "errors": { … } }`. Figures: [data-model.md](./data-model.md).
 
 ---
 

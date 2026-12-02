@@ -18,7 +18,7 @@ The owner adds waiters and chefs to the restaurant from the app's **User Managem
 See the [glossary](../../project-overview.md#glossary) (User, Role). Specific to this feature:
 
 - **Staff member** — a `users` row with role waiter or chef in the restaurant. The owner is a user too, but is not listed in the app.
-- **Active / Inactive** — `users.status` 1 / 0. Today Inactive blocks the **next** sign-in only; target (AUTH-D2 / X-D2) every call is refused too.
+- **Active / Inactive** — `users.status` 1 / 0. Inactive blocks the next sign-in and, since 2026-12-02 (AUTH-D2 / X-D2), every call of the existing tokens (403).
 - **First PIN** — `123456` for every staff member created in the app. `mustChangePin = 1` forces a change at first sign-in (AUTH 04).
 - **Staff limit** — at most one active chef and one active waiter. Today only the app's Add Staff sheet checks it; target the server checks it on create and on switching on, and the app's switch too (STAFF-D5). The super-admin panel is not limited.
 
@@ -29,7 +29,7 @@ See the [glossary](../../project-overview.md#glossary) (User, Role). Specific to
 
 ## Depends on
 
-- **AUTH** — sign-in with the first PIN, the forced PIN change, AUTH-D2 (today switching off only blocks the next sign-in; target X-D2 blocks every call).
+- **AUTH** — sign-in with the first PIN, the forced PIN change, AUTH-D2 (since 2026-12-02 switching off blocks every call, X-D2; the app's sign-out on that 403 is still to fix).
 - **ONB** — the owner account exists.
 - **ADM** — panel sign-in and navigation.
 - **WAIT / KITCH** — what waiters and chefs do once signed in (their dashboards and KOT endpoints live under `/api/waiter` and `/api/chef`, specified there).
@@ -47,7 +47,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | STAFF-D5 | **To fix** (new 2026-11-24) | One-chef / one-waiter limit not enforced on the server or by the app's switch | 02-D08, 02-D15, 03-D17; 03-T06 |
 | STAFF-D6 | **To fix** (new 2026-11-24, with X-D4) | Panel user edit stores anything; unknown id looks like success | 04-D02, 04-D04–D06, 04-D10; 04-T07 |
 | X-D1 (list) | **To fix** | A waiter / chef gets the whole staff list from the API | 01-D03 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D08, 02-D11, 03-D01, 03-D11; 03-T05 |
+| AUTH-D2 (inherited) | **Partly fixed** — server 2026-12-02; app part **To fix** (X-D2) | Switched-off callers are refused (403); the app doesn't sign them out yet | server: 01-D08, 02-D11, 03-D01, 03-D11 · app: 03-T05 |
 
 - **STAFF-D1 — Fixed in code 2026-11-17.** `UpdateStaffRequest` now requires `isActive` (boolean), which the service writes to `users.status`, and the response carries the updated user. The app's switch works.
 - **STAFF-D2 — To fix (2026-11-24, was accepted 2026-11-10).** *Target:* `staff/update` is owner-only (X-D1: 403 `You do not have permission to perform this action`). The user must be a waiter or chef (any case) of the caller's restaurant; otherwise — another restaurant's user, an owner (including the caller), unknown or malformed ID — 404 `Staff member not found`, nothing written.
@@ -56,7 +56,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 - **STAFF-D5 — To fix (new 2026-11-24).** *Today:* the limit is checked only by the Add Staff sheet. The switch deliberately allows activating (`userManagement.tsx`: "Enabling and disabling are always allowed"), and the server checks nothing, so a restaurant can end up with two active chefs or waiters. *Target:* the server refuses, with 422 `You can have 1 active chef and 1 active waiter.`, a `create`, or an `update` with `isActive: true`, when another active user of the restaurant has the same role (any case). The app's switch shows that text as a toast instead of the Activate dialog when the role is already full. The super-admin panel is exempt.
 - **STAFF-D6 — To fix (new 2026-11-24).** *Today:* see [04](./04-edit-users-in-panel.md) — the panel writes `name`, `role`, `status` exactly as sent; empty or non-numeric status → 500; `status` 5 stored; any role text; unknown id answers success. *Target:* `name` required; `role` in `owner`, `waiter`, `chef` (any case); `status` in `0`, `1` → 422 JSON (Laravel messages); unknown or missing `id` → 404 / 422 (X-D4). The page's script is unchanged, so failures still show nothing.
 - **X-D1 on the list.** *Target:* `getStaffDetails` for a waiter or chef returns only the caller's own row, whatever `userId` is sent (the app already asks only for that).
-- **Inherited:** AUTH-D2 (To fix, X-D2).
+- **Inherited:** AUTH-D2 (server fixed in code 2026-12-02; app part To fix, X-D2).
 
 Original decision texts (history):
 

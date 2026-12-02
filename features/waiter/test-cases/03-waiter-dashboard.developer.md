@@ -11,6 +11,6 @@ Use case: [03-waiter-dashboard.md](../03-waiter-dashboard.md). Contract: [api-co
 | WAIT-03-D03 | Restaurant isolation | Call as a REST-B waiter | their own counts; nothing from REST-A |
 | WAIT-03-D04 | Role — *Fails until WAIT-D2 is fixed* | Call as CHF-A; as OWN-A | 403 `{ status: false, message: "You do not have permission to perform this action", data: null }` both (today: CHF-A all zeros; OWN-A `totalOrders` 1) |
 | WAIT-03-D05 | Business rule | WTR-A creates and pays today an order with ITEM-1 sent as `Paneer Tikka` × 1 and as `PT` × 1 | Today two rows `Paneer Tikka` (`"3"` with ORD-T1) and `PT` (`"1"`) (ORD-D1); after ORD-D1 is fixed one row `Paneer Tikka` `"4"` |
-| WAIT-03-D06 | Authentication / Account state / Super-admin / Error hygiene — switched-off part *Fails until AUTH-D2 is fixed* | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; WTR-A-OFF old token → 403 `Your account is inactive.` (today 200) | as listed; no exception text in any body |
+| WAIT-03-D06 | Authentication / Account state / Super-admin / Error hygiene | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; WTR-A-OFF old token → 403 `Your account is inactive.` | as listed; no exception text in any body |
 | WAIT-03-D07 | Over-posting / Injection | body `{ "userId": "<OWN-A hex>", "date": "2020-01-01", "restaurantId": "' OR 1=1 --" }` | same as D01 (body ignored) |
 | WAIT-03-D08 | Rate limiting | 60 calls in a minute | all 200; no 429 |

@@ -40,13 +40,13 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | RPT-D1 | **To fix** (revenue and Top Selling fixed in code 2026-11-18) | Items export counts unpaid orders | 03-D01, 03-D08; 03-T01 |
 | RPT-D2 | **To fix** | UTC days; `30 Days` = calendar month; daily trend Sunday-first | 01-D05, 01-D06, 02-D01, 03-D09 |
 | RPT-D3 | **To fix** (orders export fixed in code 2026-11-18/19; with X-D1, X-D5) | Unsafe CSV; formatted total breaks the orders CSV; any role; exception text | 01-D09, 01-D13, 02-D07, 03-D02, 03-D05, 03-D07; 01-T04, 03-T03, 03-T04 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D10, 02-D07, 03-D05 |
+| AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D10, 02-D07, 03-D05 |
 
 - **Fixed in code 2026-11-18 / 19** (part of RPT-D1 and RPT-D3): `total_revenue` is the money collected — Σ(received − change) of completed payments of the period's paid orders — and `avg_order_value` divides that by the paid orders; `top-selling-items` counts only lines of paid orders whose completed payments cover the grand total, and now has the message `Top selling items fetched successfully`; `get-all-orders` returns hex IDs (no more 500), takes `startDate` / `endDate` as IST days, returns `created_at` in IST and `grandTotal` formatted `en_IN` (e.g. `1,050.00`). With the ORD-D2 fix, app orders carry their table, so table turnover is no longer 0.
 - **RPT-D1 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* `get-all-items` counts only lines of paid orders whose payments cover the grand total, like Top Selling. Still accepted: an order paid for less than its total (possible until BILL-D1 is fixed) counts in `Total Orders` but not in Top Selling or the items export; the trends sum `grandTotal` of paid orders.
 - **RPT-D2 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* every period, both trends and both exports use IST calendar days (converted to UTC for the query); `last_30_days` = today and the 29 days before; the daily trend lists Monday first. Still accepted: the weekly trend's `Week 1`–`Week 5` by `CEIL(day / 7)`; `top-selling-items` returns every item (the app shows up to 100).
 - **RPT-D3 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* `get-all-orders` returns `grandTotal` as a plain decimal string (`"1050.00"`); the app quotes every CSV field (RFC 4180: in double quotes, inner quotes doubled) and prefixes a cell starting with `=`, `+`, `-` or `@` with an apostrophe; all six endpoints owner only (X-D1: 403 `You do not have permission to perform this action`); 500s carry no `error` key or exception text (X-D5).
-- **Inherited:** BILL-D1 (To fix — once fixed only CASH / UPI exist and payments add up); BILL-D2 and ORD-D2 fixed; AUTH-D2 (To fix, X-D2); AUTH-D5 / X-D5.
+- **Inherited:** BILL-D1 (To fix — once fixed only CASH / UPI exist and payments add up); BILL-D2 and ORD-D2 fixed; AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
 
 Original decision texts (history):
 

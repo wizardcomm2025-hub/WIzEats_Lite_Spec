@@ -8,7 +8,7 @@ Shared shapes: [project-overview.md → API conventions](../../project-overview.
 | `POST /api/waiter/updatePickedUpStatus/{kotId}` | same | none | waiter | [02](./02-mark-kot-delivered.md) |
 | `POST /api/waiter/dashboard` | same | none | waiter | [03](./03-waiter-dashboard.md) |
 
-Today there is no role check and no request body is read (WAIT-D2). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Today AUTH-D2 applies; **target (X-D2)** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Today there is no role check and no request body is read (WAIT-D2). **Target:** others → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 ---
 

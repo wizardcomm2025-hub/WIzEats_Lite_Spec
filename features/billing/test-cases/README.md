@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - BILL-D2 is *fixed in the app*: the app paths into the bill pages and the freeing of the table are asserted as working and pass today.
-- *To fix* decisions (BILL-D1, BILL-D3, AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- *To fix* decisions (BILL-D1, BILL-D3): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
 
 No case is blocked.
 

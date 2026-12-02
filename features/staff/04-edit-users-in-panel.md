@@ -38,7 +38,7 @@ A super admin opens a restaurant's user management page in the web panel. It lis
   - a role in another case (`WAITER`) works as before;
   - anything else (`manager`, empty) leaves the user with no menus, and drops them from the app's staff list.
 - **Name emptied.** Today saved as empty; target refused (STAFF-D6), no alert.
-- **Status Inactive.** The user's next sign-in is refused; today their existing tokens still work (AUTH-D2; target: refused). Since 2026-11-17 the owner can also do this in the app (STAFF-D1 fixed). The panel is not held to the one-chef / one-waiter limit.
+- **Status Inactive.** The user's next sign-in is refused; since 2026-12-02 their existing tokens are refused too (AUTH-D2). Since 2026-11-17 the owner can also do this in the app (STAFF-D1 fixed). The panel is not held to the one-chef / one-waiter limit.
 - **Server error, session expired, or CSRF expired.** No alert and no reload; nothing is saved.
 - **Unknown user ID** (crafted). Today answers success; nothing changes. Target 404 (STAFF-D6 / X-D4).
 

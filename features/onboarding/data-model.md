@@ -40,7 +40,7 @@ Source: `db_script/pos_stage.sql` (re-checked 2026-11-24: no ONB table changed),
 - E-mails go out **after** the commit; a mail failure never undoes onboarding.
 - No `restaurantEmail` uniqueness: two restaurants may share an e-mail.
 - `restaurants.restaurantName` is `varchar(255)`: a longer name fails the whole transaction (500).
-- Approve / reject (03) writes `isApproved` exactly as posted (ONB-D2). A non-numeric or missing value fails in the database (strict mode) and nothing changes. **Target:** only 0, 1 or 2 is ever written.
+- Approve / reject (03) writes only 0, 1 or 2 (validated since 2026-12-02, ONB-D2); anything else, or an unknown restaurant, changes nothing.
 - `isApproved` is never reset by onboarding, legacy setup or profile edits.
 
 ## Status values

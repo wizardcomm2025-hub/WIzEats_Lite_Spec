@@ -2,7 +2,7 @@
 
 ## Summary
 
-The owner taps a staff member's Active/Inactive switch and confirms. The app sends the change, and the server saves the new status (working since 2026-11-17 — STAFF-D1 fixed). A switched-off user is refused at their next sign-in; today their existing tokens keep working, and in the target they are refused on every call (AUTH-D2 / X-D2). Today the endpoint also changes any user of any restaurant (STAFF-D2) and does not check the one-chef / one-waiter limit (STAFF-D5); both are *To fix*.
+The owner taps a staff member's Active/Inactive switch and confirms. The app sends the change, and the server saves the new status (working since 2026-11-17 — STAFF-D1 fixed). A switched-off user is refused at their next sign-in and, since 2026-12-02, on every call of their existing tokens (AUTH-D2 / X-D2); signing their device out on that refusal is still to fix in the app. Today the endpoint also changes any user of any restaurant (STAFF-D2) and does not check the one-chef / one-waiter limit (STAFF-D5); both are *To fix*.
 
 ## Prerequisites
 
@@ -41,7 +41,7 @@ The owner taps a staff member's Active/Inactive switch and confirms. The app sen
 ## Acceptance criteria
 
 1. Given OWN-A taps WTR-A's switch and confirms, then the toast `Staff member "<WTR-A name>" deactivated` shows, the row shows `Inactive` (faded), and after reopening the screen WTR-A is still `Inactive`.
-2. Given WTR-A is switched off, then WTR-A's next sign-in is refused. Today an existing token still works; *(target, AUTH-D2)* it gets 403 `Your account is inactive.`
+2. Given WTR-A is switched off, then WTR-A's next sign-in is refused. An existing token gets 403 `Your account is inactive.` (since 2026-12-02); *(target, AUTH-D2 app part)* the device then shows Login with that message.
 3. *(Target, STAFF-D2)* Given the API is called with OWN-B's user ID (another restaurant), OWN-A's own ID, or by WTR-A, then nothing changes (404 / 404 / 403).
 4. Given cancel in the dialog, then nothing is sent.
 5. *(Target, STAFF-D5)* Given CHF-A is active and CHF-A2 is inactive, when the owner taps CHF-A2's switch, then the toast `You can have 1 active chef and 1 active waiter.` shows and CHF-A2 stays `Inactive`.
@@ -80,7 +80,7 @@ None.
 
 ## Out of scope
 
-- Signing a user out remotely — not offered; the X-D2 target refuses their next call instead.
+- Signing a user out remotely — not offered; X-D2 refuses their next call instead (since 2026-12-02).
 
 ## Open questions
 

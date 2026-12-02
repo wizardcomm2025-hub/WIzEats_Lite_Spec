@@ -42,12 +42,12 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | KITCH-D1 | **To fix** (with X-D4, X-D5) | KOT list 500s; status updates never match; card shows the KOT ID | 01-D02, 01-D03, 01-D12, 01-D13, 02-D01, 02-D07, 02-D14; 01-T03–T05, 01-T07, 02-T01–T03, 03-T03–T05 |
 | KITCH-D2 | **To fix** (with X-D1) | No role, restaurant, value or stage rules on status changes | 01-D05–D07, 02-D02–D06, 02-D09, 02-D13, 03-D06 |
 | KITCH-D3 | **To fix** | Dashboard counts only KOTs the chef last changed; case-sensitive chef check | 03-D01–D03, 03-D05; 03-T02–T06 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D08, 02-D10, 03-D07 |
+| AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D08, 02-D10, 03-D07 |
 
 - **KITCH-D1 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* `pending-kots` returns every ID as 32-char hex (no raw bytes) and adds `kotNumber` and `orderNumber` to each KOT; `update-status/{kotId}` finds the KOT by hex ID (dashes allowed) among the KOTs of the caller's restaurant (through `order_items`) → an unknown, other restaurant's or malformed ID → 404 `{ "status": false, "message": "KOT not found", "data": null }`; 500s carry no `error` key (X-D5). The app's card title shows `KOT #<kotNumber>`.
 - **KITCH-D2 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* all three `/api/chef/*` endpoints are chef only (X-D1: 403 `You do not have permission to perform this action`). `status` must be 0–4 → else 422 `The selected status is invalid.` (on both `pending-kots` and `update-status`). Only these changes are allowed: Pending → Preparing, Pending → Rejected, Preparing → Completed, Completed → Ready; any other → 409 `{ "status": false, "message": "Invalid status change", "data": null }`, nothing written. The new stage's time is set and earlier ones are kept; `chefId` is set on accept or reject only.
 - **KITCH-D3 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* the dashboard counts the restaurant's KOTs created today (server date): `total_received` all of them, `total_accepted` those in Preparing, Completed or Ready, `total_rejected` those Rejected. The app shows the chef cards for role `chef` in any letter case.
-- **Inherited:** AUTH-D2 (To fix, X-D2); STAFF-D3 (role text — To fix); ORD-D2 fixed (app orders now carry their table or room, so the card shows the place); AUTH-D5 / X-D5.
+- **Inherited:** AUTH-D2 (fixed in code 2026-12-02, X-D2); STAFF-D3 (role text — To fix); ORD-D2 fixed (app orders now carry their table or room, so the card shows the place); AUTH-D5 / X-D5.
 
 Original decision texts (history):
 

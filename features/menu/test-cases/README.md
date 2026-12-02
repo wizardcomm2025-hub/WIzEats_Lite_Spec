@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - MENU-D1 (fixed in the app) and MENU-D2 (fixed in code and the app), and the item rules added 2026-11-18: their cases assert the working behaviour and pass today.
-- *To fix* decisions (MENU-D3 to MENU-D6, AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- *To fix* decisions (MENU-D3 to MENU-D6): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
 
 No case is blocked.
 

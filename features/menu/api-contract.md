@@ -14,7 +14,7 @@ Shared shapes: [project-overview.md → API conventions](../../project-overview.
 | `POST /api/image/upload` | same | none | — | owner | [04](./04-upload-image.md) |
 | Panel routes | `web`, `auth:admin` | none | Panel | super admin | [03](./03-menu-in-panel.md) |
 
-Today no role check anywhere (MENU-D4). **Target:** roles as above, otherwise 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common API failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Today a switched-off user and a Pending restaurant still get through (AUTH-D2); **target (X-D2)** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Today no role check anywhere (MENU-D4). **Target:** roles as above, otherwise 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common API failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 Service refusals (the 422s and 404s below that are not Laravel validation) use `{ "status": false, "message": "<text>", "data": null }`. Laravel validation uses `{ "status": false, "message": "<first error>", "errors": {…} }`.
 

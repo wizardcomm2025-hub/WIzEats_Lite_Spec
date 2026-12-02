@@ -30,10 +30,10 @@ A super admin reviews newly onboarded restaurants in the web panel and accepts o
 ## Alternative flows
 
 - **No confirmation.** One click decides.
-- **Changing a decision.** Not offered in the panel. A direct request can set 0, 1 or 2, including back to Pending — kept on purpose (ONB-D2); with the X-D2 target the restaurant's users are then held back again at their next call.
-- **Any value.** Today a crafted request with `isApproved = 7` is saved; the panel then shows no badge and no buttons; the app treats it as Rejected at sign-in. *Target (ONB-D2):* refused with validation errors; nothing changes.
-- **Missing or non-numeric value.** Today: server error page; nothing changes. *Target (ONB-D2):* validation errors, no 500.
-- **Unknown restaurant.** Today nothing changes but the server answers as if it worked (redirect back). *Target (ONB-D2 / X-D4):* 404.
+- **Changing a decision.** Not offered in the panel. A direct request can set 0, 1 or 2, including back to Pending — kept on purpose (ONB-D2); since 2026-12-02 (X-D2) the restaurant's users are then held back again at their next call.
+- **Any value.** A crafted request with `isApproved = 7` is refused with validation errors; nothing changes (since 2026-12-02, ONB-D2; before, it was saved).
+- **Missing or non-numeric value.** Validation errors, no 500 (since 2026-12-02, ONB-D2).
+- **Unknown restaurant.** 404, nothing changes (since 2026-12-02, ONB-D2 / X-D4; before, it answered as if it worked).
 - **E-mail fails.** The decision is saved; the failure is only logged.
 - **Same decision posted twice.** Saved again; no second e-mail.
 - **Session expired.** Redirect to the panel login; nothing changes.
@@ -49,14 +49,14 @@ A super admin reviews newly onboarded restaurants in the web panel and accepts o
 6. Given a restaurant whose onboarding isn't done, then it is not listed.
 7. Given the mail server is down, when `Accept` is clicked, then the decision is still saved.
 8. Given no panel session, when the endpoint is called, then nothing changes.
-9. *(Target, ONB-D2)* Given `isApproved` other than 0, 1 or 2 (or missing), then nothing changes, no e-mail is sent and no 500 occurs.
-10. *(Target, ONB-D2)* Given an unknown restaurant id, then 404 and nothing changes.
+9. Given `isApproved` other than 0, 1 or 2 (or missing), then nothing changes, no e-mail is sent and no 500 occurs.
+10. Given an unknown restaurant id, then 404 and nothing changes.
 
 ## Platform notes
 
 ### POS API
 
-Not an `/api` endpoint — a web route in `routes/web.php` behind the `web` group and `auth:admin`. Today no validation of `isApproved`; target `required|in:0,1,2` and 404 for an unknown id (ONB-D2). See [api-contract.md](./api-contract.md#post-adminupdate-statusrestaurantid-web).
+Not an `/api` endpoint — a web route in `routes/web.php` behind the `web` group and `auth:admin`. `isApproved` is validated `required|in:0,1,2`, then an unknown id → 404 (ONB-D2, since 2026-12-02). See [api-contract.md](./api-contract.md#post-adminupdate-statusrestaurantid-web).
 
 ### Data — MySQL
 
@@ -85,4 +85,4 @@ Mail transport in `.env`. Page size (10) is hard-coded.
 
 ## Open questions
 
-- None open. Related decision: ONB-D2 (To fix).
+- None open. Related decision: ONB-D2 (fixed in code 2026-12-02).

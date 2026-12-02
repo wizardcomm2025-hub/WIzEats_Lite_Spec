@@ -15,7 +15,7 @@ Use case: [02-mark-kot-delivered.md](../02-mark-kot-delivered.md). Contract: [ap
 | WAIT-02-D07 | Input validation / Injection — *Fails until WAIT-D1 is fixed* | `<id>` = `xyz`; `' OR 1=1 --` (URL-encoded); `00000000000000000000000000000000` | 404 `{ status: false, message: "KOT not found", data: null }` each (today: OK-empty each) | no row changed |
 | WAIT-02-D08 | Over-posting | KOT-R with body `{ "isPickedUp": 0, "status": 1, "restaurantId": "<REST-B hex>", "pickedUp_at": "2020-01-01 00:00:00" }` | Picked | only `isPickedUp` (1) and `pickedUp_at` (now) change |
 | WAIT-02-D09 | Concurrency — *Fails until WAIT-D2 is fixed* | Two parallel calls for KOT-R | one Picked, the other 409 `KOT already picked up` (today: both answered; `pickedUp_at` from the later call) | `isPickedUp` 1, one `pickedUp_at` |
-| WAIT-02-D10 | Authentication / Account state / Super-admin — switched-off part *Fails until AUTH-D2 is fixed* | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; WTR-A-OFF old token → 403 `Your account is inactive.` (today OK-empty) | as listed | — |
+| WAIT-02-D10 | Authentication / Account state / Super-admin | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; WTR-A-OFF old token → 403 `Your account is inactive.` | as listed | — |
 | WAIT-02-D11 | Rate limiting | 60 calls in a minute on an unknown hex ID | all answered (404 target); no 429 | — |
 | WAIT-02-D12 | Error hygiene | Inspect the bodies of D03, D05, D07 | fixed messages only; no exception text, no `error` field, no other restaurant's data | — |
 | WAIT-02-D13 | Input validation — *Fails until WAIT-D1 is fixed* | KOT-R's ID with dashes | Picked | KOT-R picked up |

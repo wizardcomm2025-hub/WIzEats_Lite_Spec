@@ -1,10 +1,10 @@
 # Sign-in & PIN — API contract
 
-Shared shapes (401 `Unauthenticated.`, 403 `Restaurant context missing`, 429 `Too Many Attempts.`) are in [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts below are from the code on 2026-11-05, re-checked unchanged 2026-11-24. Rows marked **Target** are the agreed fix for a "To fix" decision ([README → Decisions](./README.md#decisions)); until it is built the server answers as in the matching **Today** row.
+Shared shapes (401 `Unauthenticated.`, 403 `Restaurant context missing`, 429 `Too Many Attempts.`) are in [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts below are from the code on 2026-11-05, re-checked unchanged 2026-11-24, and re-checked 2026-12-02 (API commit `ee7813b`: AUTH-D5, D7, D10, D11 and the server part of AUTH-D2 fixed). Rows marked **Target** are the agreed fix for a "To fix" decision ([README → Decisions](./README.md#decisions)); until it is built the server answers as in the matching **Today** row.
 
-**Envelope note.** Today PIN and OTP endpoints answer with `success`; `register` and `logout` answer with `status`. **Target (AUTH-D10 / X-D9):** `checkPhone`, `loginPin`, `forgotPin`, `changePin` use `status` instead of `success`, same values; the legacy `sendOtp` / `verifyOtp` keep `success`. Bodies below show the **today** key. Every validation failure is HTTP 422 with `errors` holding all field errors.
+**Envelope note.** Since 2026-12-02 (AUTH-D10 / X-D9) `checkPhone`, `loginPin`, `forgotPin`, `changePin`, `register` and `logout` answer with `status`; only the legacy `sendOtp` / `verifyOtp` keep `success`. Every validation failure is HTTP 422 with `errors` holding all field errors.
 
-**500 note.** Today every AUTH 500 carries `"error": "<exception text>"`. **Target (AUTH-D5 / X-D5):** the same body without the `error` key.
+**500 note.** Since 2026-12-02 (AUTH-D5) no AUTH 500 has an `error` key; the exception is only logged.
 
 **Role.** Every role (owner, waiter, chef) may use every AUTH endpoint; X-D1 adds no check here.
 
@@ -15,8 +15,8 @@ Shared shapes (401 `Unauthenticated.`, 403 `Restaurant context missing`, 429 `To
 | `POST /api/auth/checkPhone` | public | 20 / min per IP | App | [01](./01-check-phone.md) |
 | `POST /api/auth/loginPin` | public | 5 / min per phone + 30 / min per IP | App | [02](./02-sign-in-with-pin.md) |
 | `POST /api/auth/forgotPin` | public | 3 / 10 min per phone + 10 / min per IP | App | [03](./03-reset-forgotten-pin.md) |
-| `POST /api/auth/changePin` | `auth:sanctum`, `restaurant.tenant` | Today none. **Target (AUTH-D7):** 5 / min per user | App | [04](./04-change-pin.md) |
-| `POST /api/auth/logout` | `auth:sanctum`, `restaurant.tenant` (**Target:** exempt from the X-D2 status checks) | none | App | [05](./05-log-out.md) |
+| `POST /api/auth/changePin` | `auth:sanctum`, `restaurant.tenant` | `changePin`: 5 / min per user (since 2026-12-02, AUTH-D7) | App | [04](./04-change-pin.md) |
+| `POST /api/auth/logout` | `auth:sanctum`, `restaurant.tenant:skip-status` (exempt from the X-D2 status checks) | none | App | [05](./05-log-out.md) |
 | `POST /api/auth/sendOtp` | public | none | Old app versions | [07](./07-legacy-otp-and-register.md) |
 | `POST /api/auth/verifyOtp` | public | none | Old app versions | [07](./07-legacy-otp-and-register.md) |
 | `POST /api/auth/register` | public | none | Old app versions | [07](./07-legacy-otp-and-register.md) |
@@ -35,12 +35,12 @@ No AUTH endpoint checks the role, today or in the target.
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Number has an account (any status) | 200 | `{ "success": true, "message": "Phone checked", "data": { "exists": true } }` |
-| No account | 200 | `{ "success": true, "message": "Phone checked", "data": { "exists": false } }` |
-| `phone` missing / empty | 422 | `{ "success": false, "message": "Phone number is required", "errors": {…} }` |
-| `phone` not matching the rule | 422 | `{ "success": false, "message": "Please enter a valid mobile number", "errors": {…} }` |
+| Number has an account (any status) | 200 | `{ "status": true, "message": "Phone checked", "data": { "exists": true } }` |
+| No account | 200 | `{ "status": true, "message": "Phone checked", "data": { "exists": false } }` |
+| `phone` missing / empty | 422 | `{ "status": false, "message": "Phone number is required", "errors": {…} }` |
+| `phone` not matching the rule | 422 | `{ "status": false, "message": "Please enter a valid mobile number", "errors": {…} }` |
 | Over the limit | 429 | `{ "message": "Too Many Attempts." }` |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong", "error": "<exception text>" }` (AUTH-D5) |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 Writes nothing.
 
@@ -55,21 +55,21 @@ Writes nothing.
 | `phone` | string | yes | as `checkPhone` |
 | `pin` | string or number | yes | exactly 6 digits |
 
-Checks, in this order: validation → phone exists → `users.status = 1` → PIN matches. Today restaurant approval and status are **not** checked; the response reports approval. **Target (AUTH-D2):** after the PIN matches, a restaurant with `status = 0` is refused (403 below). Approval is still not checked at sign-in — pending and rejected owners sign in and see their ONB screen.
+Checks, in this order: validation → phone exists → `users.status = 1` → PIN matches → restaurant not switched off (since 2026-12-02, AUTH-D2; 403 below). Approval is not checked at sign-in, only reported — pending and rejected owners sign in and see their ONB screen.
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Success | 200 | `{ "success": true, "message": "Login successful", "data": { …payload } }` |
-| `phone` missing | 422 | `success: false`, `message: "Phone number is required"` |
+| Success | 200 | `{ "status": true, "message": "Login successful", "data": { …payload } }` |
+| `phone` missing | 422 | `status: false`, `message: "Phone number is required"` |
 | `phone` invalid | 422 | `message: "Please enter a valid mobile number"` |
 | `pin` missing | 422 | `message: "PIN is required"` |
 | `pin` not 6 digits | 422 | `message: "PIN must be 6 digits"` |
-| Phone not registered | 404 | `{ "success": false, "message": "Phone number not found in our records", "data": null }` |
-| User switched off | 403 | `{ "success": false, "message": "Your account is inactive.", "data": null }` |
-| Wrong PIN, or user has no PIN | 401 | `{ "success": false, "message": "Invalid PIN", "data": null }` |
-| **Target (AUTH-D2):** correct PIN, restaurant switched off (`restaurants.status = 0`) | 403 | `{ "status": false, "message": "Your restaurant is inactive.", "data": null }` — no token. Today: 200 with a token. |
+| Phone not registered | 404 | `{ "status": false, "message": "Phone number not found in our records", "data": null }` |
+| User switched off | 403 | `{ "status": false, "message": "Your account is inactive.", "data": null }` |
+| Wrong PIN, or user has no PIN | 401 | `{ "status": false, "message": "Invalid PIN", "data": null }` |
+| Correct PIN, restaurant switched off (`restaurants.status = 0`) | 403 | `{ "status": false, "message": "Your restaurant is inactive.", "data": null }` — no token |
 | Over the limit | 429 | `{ "message": "Too Many Attempts." }` |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong", "error": "<exception text>" }` (AUTH-D5) |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 When both fields fail validation, `message` is the `phone` error.
 
@@ -103,13 +103,13 @@ Never contains `pin`.
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Sent | 200 | `{ "success": true, "message": "A new PIN has been sent to <masked e-mail>", "data": null }` |
+| Sent | 200 | `{ "status": true, "message": "A new PIN has been sent to <masked e-mail>", "data": null }` |
 | `phone` missing / invalid | 422 | as `checkPhone` |
-| Phone not registered | 404 | `{ "success": false, "message": "Phone number not found in our records", "data": null }` |
-| Restaurant missing or has no e-mail | 422 | `{ "success": false, "message": "No email is registered for this account. Please contact support.", "data": null }` |
-| Mail could not be sent | 500 | `{ "success": false, "message": "Could not send the PIN email. Please try again later.", "data": null }` |
+| Phone not registered | 404 | `{ "status": false, "message": "Phone number not found in our records", "data": null }` |
+| Restaurant missing or has no e-mail | 422 | `{ "status": false, "message": "No email is registered for this account. Please contact support.", "data": null }` |
+| Mail could not be sent | 500 | `{ "status": false, "message": "Could not send the PIN email. Please try again later.", "data": null }` |
 | Over the limit | 429 | `{ "message": "Too Many Attempts." }` |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong", "error": "<exception text>" }` (AUTH-D5) |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 Works for switched-off users too (AUTH-D6). Masking: see [README → Key concepts](./README.md#key-concepts).
 
@@ -129,19 +129,19 @@ Works for switched-off users too (AUTH-D6). Masking: see [README → Key concept
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Changed | 200 | `{ "success": true, "message": "PIN changed successfully", "data": null }` |
+| Changed | 200 | `{ "status": true, "message": "PIN changed successfully", "data": null }` |
 | `currentPin` missing | 422 | `message: "Current PIN is required"` |
 | `currentPin` not 6 digits | 422 | `message: "Current PIN must be 6 digits"` |
 | `newPin` missing | 422 | `message: "New PIN is required"` |
 | `newPin` not 6 digits | 422 | `message: "New PIN must be 6 digits"` |
 | Confirmation missing or different | 422 | `message: "New PIN and confirmation do not match"` |
 | `newPin` = `currentPin` | 422 | `message: "New PIN must be different from the current PIN"` |
-| Current PIN wrong | 401 | `{ "success": false, "message": "Current PIN is incorrect", "data": null }` |
+| Current PIN wrong | 401 | `{ "status": false, "message": "Current PIN is incorrect", "data": null }` |
 | No / invalid token | 401 | `{ "message": "Unauthenticated." }` |
 | Token's user has no restaurant | 403 | `{ "status": false, "message": "Restaurant context missing" }` |
-| **Target (AUTH-D2 / X-D2):** token's user switched off; restaurant not approved; restaurant switched off | 403 | `{ "status": false, "message": "Your account is inactive." }` / `"Your restaurant is not approved."` / `"Your restaurant is inactive."` — nothing written. Today: the change goes through. |
-| **Target (AUTH-D7):** 6th call within a minute by the same user | 429 | `{ "message": "Too Many Attempts." }` — nothing written, even with the right current PIN. Today: no limit. |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong", "error": "<exception text>" }` (AUTH-D5) |
+| Token's user switched off; restaurant not approved (or missing); restaurant switched off — X-D2, checked in this order | 403 | `{ "status": false, "message": "Your account is inactive." }` / `"Your restaurant is not approved."` / `"Your restaurant is inactive."` — nothing written |
+| 6th call within a minute by the same user | 429 | `{ "message": "Too Many Attempts." }` — nothing written, even with the right current PIN. A caller refused by X-D2 gets that 403 first. |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 Allowed whether or not `mustChangePin` is set. The user is always the token's user; any `phone`, `userId` or `restaurantId` in the body is ignored.
 
@@ -160,8 +160,8 @@ No body.
 | Logged out | 200 | `{ "status": true, "message": "Logged out successfully" }` |
 | No / invalid / already logged-out token | 401 | `{ "message": "Unauthenticated." }` |
 | Token's user has no restaurant | 403 | `{ "status": false, "message": "Restaurant context missing" }` |
-| Token's user switched off, or restaurant not approved / switched off | 200 | As "Logged out" — today because nothing is checked; in the **target** because `logout` is exempt from X-D2. Signing out always works. |
-| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "error": "<exception text>" }` (AUTH-D5) |
+| Token's user switched off, or restaurant not approved / switched off | 200 | As "Logged out" — `logout` is exempt from the X-D2 checks. Signing out always works. |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 **Writes:** deletes the `personal_access_tokens` row of the token sent. The user's other tokens stay.
 
@@ -178,7 +178,7 @@ No body.
 | Known phone | 200 | `{ "success": true, "message": "OTP sent successfully", "data": { "otp": 123456 } }` |
 | `phone` missing / not 10 digits | 422 | `{ "success": false, "message": "Validation failed", "errors": {…} }` |
 | Unknown phone | 404 | `{ "success": false, "message": "Phone number not found in our records", "data": null }` |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong!", "error": "<exception text>" }` |
+| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong!" }` |
 
 No SMS is sent. Writes nothing. (AUTH-D1)
 
@@ -195,7 +195,7 @@ No SMS is sent. Writes nothing. (AUTH-D1)
 | Validation failure | 422 | `{ "success": false, "message": "Validation failed", "errors": {…} }` |
 | Any other OTP | 400 | `{ "success": false, "message": "Invalid OTP", "data": null }` |
 | OTP `123456`, phone unknown | 404 | `{ "success": false, "message": "User not found", "data": null }` |
-| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong", "error": "<exception text>" }` |
+| Unexpected error | 500 | `{ "success": false, "message": "Something went wrong" }` |
 
 User status is **not** checked. **Writes:** `users.phone_verified_at = now`, one token. (AUTH-D1)
 
@@ -211,8 +211,8 @@ User status is **not** checked. **Writes:** `users.phone_verified_at = now`, one
 | Phone exists, not verified | 200 | `{ "status": true, "message": "Phone registered but not verified. Please verify OTP.", "type": "verify", "data": { user } }` |
 | New phone | 200 | `{ "status": true, "message": "Registered successfully", "type": "register", "data": { user } }` |
 | Validation failure | 422 | `{ "status": false, "message": "<Phone number is required / Please enter a valid mobile number>", "errors": {…} }` |
-| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "error": "<exception text>" }` |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong" }` |
 
 `data` is the user row (IDs as hex, no `pin`). **No token is issued.** **Writes on a new phone:** a `restaurants` row (`isOnboardingDone = 0`) and an owner `users` row (`status = 1`, PIN `123456` hashed, `mustChangePin = 1`). (AUTH-D1)
 
-**Parallel calls with the same new phone (AUTH-D11 — To fix; not built as of 2026-11-24):** both rows are written together or not at all. One call answers `type: "register"`; the other answers 200 `type: "verify"` with the same user. Never a 500, never a restaurant without a user.
+**Parallel calls with the same new phone (AUTH-D11 — fixed 2026-12-02):** both rows are written in one transaction. One call answers `type: "register"`; the other is refused by the unique phone index, rolled back, and answers 200 as the existing user — `type: "verify"` (or `"login"` if the phone was verified in between). Never a 500, never a restaurant without a user.

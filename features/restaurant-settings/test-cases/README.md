@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - RST-D1 is *fixed in code* (2026-11-16): its cases assert the new behaviour and pass today.
-- *To fix* decisions (RST-D2 to RST-D6, AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; the brackets give today's result.
+- *To fix* decisions (RST-D2 to RST-D6): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; the brackets give today's result.
 - Finding F2 cases record a known quirk. Finding F1 is resolved; `RST-01-T01` still covers it.
 
 No case is blocked.
@@ -45,7 +45,7 @@ Same as ONB ([ONB test README → Panel requests](../../onboarding/test-cases/RE
 | 01 | AC6 Room Service menus | T08 | — |
 | 01 | AC7 own restaurant only | — | D04 |
 | 01 | Alt: hex quirk, no network, no token, no restaurant, unsaved edits | T07, T09, T10 | D05, D08–D12 |
-| 01 | Account state (target AUTH-D2; `showDetails` approval exemption) | — | D06, D07 |
+| 01 | Account state (AUTH-D2, fixed; `showDetails` approval exemption) | — | D06, D07 |
 | 02 | AC1 save name | T01 | D01 |
 | 02 | Alt: change and change back | T02 | — |
 | 02 | AC2 blank name / owner | T03, T04 | D09 |
@@ -61,7 +61,7 @@ Same as ONB ([ONB test README → Panel requests](../../onboarding/test-cases/RE
 | 02 | AC12 no network | T14 | — |
 | 02 | Alt: double tap, long text, hex round-trip, Unicode, layout | T15, T16, T18, T19, T20, T21 | D16, D20, D21, D24 |
 | 02 | Old restaurants' channels synced (target RST-D6) | T22 | D28 |
-| 02 | Account state (target AUTH-D2) | — | D19 |
+| 02 | Account state (AUTH-D2, fixed) | — | D19 |
 | 03 | AC1 page shows values | T01 | D10 |
 | 03 | AC2 save details | T02 | D01 |
 | 03 | AC3 save configuration | T05 | D02 |

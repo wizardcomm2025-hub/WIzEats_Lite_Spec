@@ -1,6 +1,6 @@
 # Onboarding & approval — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-06, re-checked 2026-11-24 (API commit d54d6c8). Rows marked **Target** describe the agreed fix (ONB-D1, ONB-D2, AUTH-D2) and are not in the code yet.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-06, re-checked 2026-11-24 (API commit d54d6c8) and 2026-12-02 (API commits `ee7813b`, `eef528c`: ONB-D1, ONB-D2 and the server part of AUTH-D2 fixed).
 
 ## Endpoints
 
@@ -44,14 +44,14 @@ Any other field (`restaurantId`, `isApproved`, `status`, `role`, `pin`…) is ig
 | `phone` invalid (no token) | 422 | `message: "Please enter a valid mobile number"` |
 | `phone` already registered (no token) | 422 | `message: "This phone number is already registered. Please log in."` |
 | Token user's restaurant not found | 404 | `{ "status": false, "message": "Restaurant not found", "data": null, "token": null, "mustChangePin": null }` |
-| **Target (ONB-D1)** token user switched off | 403 | same shape, `message: "Your account is inactive."` (today: 200) |
-| **Target (ONB-D1)** token user's restaurant switched off | 403 | same shape, `message: "Your restaurant is inactive."` (today: 200) |
-| **Target (ONB-D1)** token user not an owner | 403 | same shape, `message: "You do not have permission to perform this action"` (today: 200) |
-| **Target (ONB-D1)** restaurant already onboarded | 409 | same shape, `message: "Restaurant is already onboarded"` (today: 200 and everything is overwritten) |
+| Token user switched off (checked first) | 403 | same shape, `message: "Your account is inactive."` |
+| Token user's restaurant switched off | 403 | same shape, `message: "Your restaurant is inactive."` |
+| Token user not an owner | 403 | same shape, `message: "You do not have permission to perform this action"` |
+| Restaurant already onboarded (also the loser of two parallel calls) | 409 | same shape, `message: "Restaurant is already onboarded"` |
 | Database refuses a value / unexpected error | 500 | `{ "status": false, "message": "Failed to onboard restaurant", "data": null, "token": null, "mustChangePin": null }` — no exception text |
 | Over the limit | 429 | `{ "message": "Too Many Attempts." }` |
 
-Token checks run **after** validation, in the order of the rows above (account, restaurant found, restaurant switched off, role, onboarding done). Approval is not checked.
+Token checks (ONB-D1, since 2026-12-02) run **after** validation, in this order: account, restaurant found, restaurant switched off, role, onboarding done. Approval is not checked.
 
 When several fields fail, `message` is the first failing field in this order: `restaurantName`, `restaurantAddress`, `restaurantOwnerName`, `enableRestaurant`, `enableDelivery`, `enableKot`, `enableRoomService`, `enableTakeAway`, `restaurantEmail`, `phone`. `errors` lists all.
 
@@ -80,17 +80,17 @@ When several fields fail, `message` is the first failing field in this order: `r
 | Input | Rule |
 |---|---|
 | `{restaurantId}` (path) | 32-char hex or dashed UUID; anything else is used as is (matches nothing) |
-| `isApproved` (form field) | Today: no validation (ONB-D2), stored as posted. **Target:** `required\|in:0,1,2`. |
+| `isApproved` (form field) | `required\|in:0,1,2` (since 2026-12-02, ONB-D2), checked before the restaurant is looked up. |
 | `_token` (form field) | CSRF token of the panel session |
 
 | Situation | Result |
 |---|---|
-| Signed-in super admin, valid CSRF, any numeric `isApproved` | `isApproved` set to the value; 302 redirect back, session flash `success = Status updated successfully` (not displayed by the panel) |
-| Unknown `restaurantId` | Nothing changes; same 302 redirect and flash. **Target (ONB-D2 / X-D4):** 404, nothing changes, no e-mail. |
-| `isApproved` missing or non-numeric | Database error (strict mode): HTTP 500 error page; nothing changes. **Target:** 302 back with validation errors (JSON: 422 `The is approved field is required.`); nothing changes. |
-| **Target (ONB-D2)** `isApproved` numeric but not 0, 1 or 2 | 302 back with validation errors (JSON: 422 `The selected is approved is invalid.`); nothing changes, no e-mail (today: stored as posted) |
+| Signed-in super admin, valid CSRF, `isApproved` 0, 1 or 2 | `isApproved` set to the value; 302 redirect back, session flash `success = Status updated successfully` (not displayed by the panel) |
+| Unknown or malformed `restaurantId` (valid `isApproved`) | 404 (JSON: `{ "message": "Restaurant not found" }`); nothing changes, no e-mail |
+| `isApproved` missing or non-numeric | 302 back with validation errors (JSON: 422 `The is approved field is required.` / `The selected is approved is invalid.`); nothing changes |
+| `isApproved` numeric but not 0, 1 or 2 | 302 back with validation errors (JSON: 422 `The selected is approved is invalid.`); nothing changes, no e-mail |
 | Value changed **and** new value is 1 or 2 **and** restaurant has an e-mail | `RestaurantStatusMail` to `restaurantEmail` — subject `Your restaurant has been approved` (1) or `Your restaurant registration was not approved` (2). Mail failure is logged only. |
-| Same value posted again, or new value 0 / other | No e-mail |
+| Same value posted again, or new value 0 | No e-mail |
 | No CSRF token / wrong token | 419 (`Page Expired`; JSON `{ "message": "CSRF token mismatch." }` with `Accept: application/json`) — nothing changes |
 | Not signed in to the panel (valid CSRF) | Redirect to `/` (panel login); with `Accept: application/json`: 401 `{ "message": "Unauthenticated." }` — nothing changes |
 | A POS app bearer token instead of a panel session | Same as not signed in |

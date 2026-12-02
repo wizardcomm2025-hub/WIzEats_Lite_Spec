@@ -50,7 +50,7 @@ Anyone opening the app enters a mobile number. The app asks the server whether t
 
 ### POS API
 
-`POST /api/auth/checkPhone`, public, throttle `checkPhone` (20 / min per IP). FormRequest `PhoneRequest`. Envelope `success`. Messages in [api-contract.md](./api-contract.md#post-apiauthcheckphone).
+`POST /api/auth/checkPhone`, public, throttle `checkPhone` (20 / min per IP). FormRequest `PhoneRequest`. Envelope `status` (since 2026-12-02, AUTH-D10). Messages in [api-contract.md](./api-contract.md#post-apiauthcheckphone).
 
 ### Data — MySQL
 

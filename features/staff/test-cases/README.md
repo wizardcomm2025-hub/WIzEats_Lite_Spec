@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - STAFF-D1 is *fixed in code* (2026-11-17): its cases assert the working switch and pass today.
 - *Accepted* STAFF-D4: cases assert today's behaviour and cite it.
-- *To fix* decisions (STAFF-D2, D3, D5, D6, X-D1 on the list, AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- *To fix* decisions (STAFF-D2, D3, D5, D6, X-D1 on the list, the app part of AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
 
 No case is blocked.
 
@@ -49,7 +49,7 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 02 | AC8 staff limit on the server (target STAFF-D5) | — | D08, D15 |
 | 02 | Alt: no network, double tap, close, Unicode | T08, T09, T10, T12 | D09–D11, D13, D15, D16 |
 | 03 | AC1, AC6 app switch works (STAFF-D1 fixed) | T01, T02 | D01, D02 |
-| 03 | AC2 switch-off and its effect (target AUTH-D2) | T05 | D01, D11 |
+| 03 | AC2 switch-off and its effect (server fixed; app target AUTH-D2) | T05 | D01, D11 |
 | 03 | AC3 own staff only (target STAFF-D2) | — | D03, D04, D05, D07 |
 | 03 | AC5 staff limit on switch-on (target STAFF-D5) | T06 | D17 |
 | 03 | AC4 cancel | T03 | — |

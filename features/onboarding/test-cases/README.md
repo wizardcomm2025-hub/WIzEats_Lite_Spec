@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - *Accepted* decisions (ONB-D3, ONB-D4): the case asserts today's behaviour and cites the decision.
-- *To fix* decisions (ONB-D1, ONB-D2, AUTH-D2): the case asserts the **target** and is tagged `Fails until <ID> is fixed`. A red result on a tagged case is expected until the fix ships.
+- *To fix* decisions (only the app part of AUTH-D2 is left): the case asserts the **target** and is tagged `Fails until AUTH-D2 is fixed` — 02-T13. ONB-D1, ONB-D2 and the server part of AUTH-D2 were fixed in code 2026-12-02; their cases carry no tag.
 
 No case is blocked.
 
@@ -53,8 +53,8 @@ The approve / reject endpoint is a web form. To call it directly: keep a cookie 
 | 02 | AC7 staff see the same | T10 | — |
 | 02 | AC8 no Contact Support | T11 | — |
 | 02 | Alt: legacy owner stuck; odd value | T12 | D04, D05 |
-| 02 | AC9 API refuses unapproved restaurant; `showDetails` exempt (target AUTH-D2) | — | D01, D02, D03 |
-| 02 | AC10 switched off while waiting (target AUTH-D2) | T13 | D06 |
+| 02 | AC9 API refuses unapproved restaurant; `showDetails` exempt (AUTH-D2, server fixed) | — | D01, D02, D03 |
+| 02 | AC10 switched off while waiting (server fixed; app target AUTH-D2) | T13 | D06 |
 | 03 | AC1–AC2 accept / reject + mails | T01, T02 | D01, D02 |
 | 03 | AC3 no buttons once decided | T03 | D04, D05, D06 |
 | 03 | AC4–AC5 app reacts | 02-T04, 02-T07 | — |
@@ -62,10 +62,10 @@ The approve / reject endpoint is a web form. To call it directly: keep a cookie 
 | 03 | AC7 mail down | T06 | D13 |
 | 03 | AC8 no session | T07, T08 | D10, D11, D12 |
 | 03 | Alt: repeat, no e-mail, reversal | T09 | D03, D04, D05, D15, D16 |
-| 03 | AC9 bad / missing value (target ONB-D2) | — | D06, D07 |
-| 03 | AC10 unknown id → 404 (target ONB-D2) | — | D09, D18 |
+| 03 | AC9 bad / missing value (ONB-D2, fixed) | — | D06, D07 |
+| 03 | AC10 unknown id → 404 (ONB-D2, fixed) | — | D09, D18 |
 | 04 | AC1, AC3–AC5 | n/a — no UI | D01, D03–D06, D08, D09, D11 |
-| 04 | AC2, AC6, AC7 (target ONB-D1) | n/a — no UI | D02, D07, D10, D12, D13 |
+| 04 | AC2, AC6, AC7 (ONB-D1, fixed) | n/a — no UI | D02, D07, D10, D12, D13 |
 
 ## Developer endpoint checklist
 
@@ -77,7 +77,7 @@ The approve / reject endpoint is a web form. To call it directly: keep a cookie 
 | `update-status` (03) | D10, D11 | D16 | D18 | n/a⁵ | D12 | D06, D07, D09 | D04, D05 | D08 | D17 | D14 (no limiter; none asked for) | D18 | D07 |
 
 1. No account exists yet.
-2. No account or role yet (01), or the check belongs to another feature (02). The token path (04) has a role rule only in the target: owner only (ONB-D1, X-D1).
+2. No account or role yet (01), or the check belongs to another feature (02). The token path (04) is owner only (ONB-D1, since 2026-12-02).
 3. Not a panel endpoint.
 4. Uses other features' endpoints only to show that approval isn't enforced; their own categories belong to those features.
 5. One super-admin role only.

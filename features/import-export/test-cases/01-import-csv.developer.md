@@ -19,7 +19,7 @@ Use case: [01-import-csv.md](../01-import-csv.md). Contract: [api-contract.md](.
 | IMPEX-01-D11 | Role — *Fails until IMPEX-D3 is fixed* | WTR-A and CHF-A each import ZONE-OK | 403 `{ status: false, message: "You do not have permission to perform this action", data: null }` each (today: Done, rows created in REST-A) | none |
 | IMPEX-01-D12 | Restaurant isolation | OWN-B imports ZONE-OK | Done | rows only in REST-B; REST-A's `Main Hall` untouched |
 | IMPEX-01-D13 | Authentication / Super-admin boundary | no token / `Bearer garbage` / panel cookie only → 401; `GET` → 405 | as listed | none |
-| IMPEX-01-D14 | Account state — OWN-P part *Fails until AUTH-D2 is fixed* | OWN-P imports; NOREST imports | OWN-P: 403 `Your restaurant is not approved.` (today: Done, rows in REST-P); NOREST: 403 `Restaurant context missing` | none |
+| IMPEX-01-D14 | Account state | OWN-P imports; NOREST imports | OWN-P: 403 `Your restaurant is not approved.`; NOREST: 403 `Restaurant context missing` | none |
 | IMPEX-01-D15 | Over-posting | add text fields `restaurantId=<REST-B>`, `createdBy=admin` with ZONE-OK | Done | rows in REST-A; `createdBy` not set from the field |
 | IMPEX-01-D16 | Concurrency | two parallel imports of FLOOR-OK | both Done | `Ground Floor` once or twice and rooms 2–4 (no lock; target duplicate check may race) — record |
 | IMPEX-01-D17 | Rate limiting | 20 imports of HEADER-ONLY in a minute | all Done; no 429 | none |

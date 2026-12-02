@@ -78,7 +78,6 @@
       <li>ORD-D3: numbers under a lock, unique per day; customer block by channel code (Takeaway optional, Delivery required), saved by the server. Tests: 02-D04, D15, 03-D09, 02-T05.</li>
       <li>ORD-D4: honour <code>Idempotency-Key</code>; 409 for a second running order on a table / room; chef 403; 404 <code>Order not found</code> and no exception text. Tests: 01-D08, 02-D07, D09, D12, D13, D18, 03-D03–D05, D08, D11, 04-D04, D05, 02-T07, T08.</li>
       <li>ORD-D5: <code>orders/{orderId}</code> also returns <code>roomName</code> / <code>floorName</code> (it has <code>tableName</code>, <code>zoneName</code>, <code>orderChannelName</code> since 2026-12-01). Tests: 04-D07.</li>
-      <li>AUTH-D2 (X-D2). Tests: 01-D06, 02-D17, 03-D08.</li>
     </ul></div>
 
     <div class="meta">

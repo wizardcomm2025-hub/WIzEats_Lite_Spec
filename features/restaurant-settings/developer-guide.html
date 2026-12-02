@@ -84,7 +84,6 @@
       <li>RST-D4: full validation in <code>RestaurantProfileRequest</code> and the two panel POSTs; 404 for unknown restaurants; create a missing config row. Tests: 02-D08–D11, D16, D25; 03-D03–D08, D10, D15.</li>
       <li>RST-D5: panel <code>updateConfig</code> switches the <code>DELIVERY</code> / <code>ROOM_SERVICE</code> channels in one transaction. Tests: 03-D13, 03-T08, T09.</li>
       <li>RST-D6: <code>db_script/sync_order_channels.sql</code> — one-off, re-runnable channel sync. Tests: 02-D28, 02-T22.</li>
-      <li>AUTH-D2 (X-D2): 403 for switched-off and unapproved callers (<code>showDetails</code> exempt from approval only). Tests: 01-D06, D07, 02-D19.</li>
     </ul></div>
 
     <div class="card warn"><h3>Known quirk (finding, not a decision)</h3><p>F2: <code>HasBinaryUuids</code> hex-encodes 16-byte non-ASCII strings in responses; an app save then writes the hex back.</p></div>

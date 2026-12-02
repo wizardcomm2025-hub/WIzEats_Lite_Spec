@@ -9,7 +9,7 @@ Shared shapes: [project-overview.md → API conventions](../../project-overview.
 | `POST /api/orders/kots/{orderId}` | same | none | owner, waiter | [03](./03-add-kot.md) |
 | `POST /api/orders/{orderId}` | same | none | owner, waiter | [04](./04-view-running-order.md) |
 
-Today there is no role check, and `Idempotency-Key` is ignored (ORD-D4). **Target:** chefs get 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`; `Idempotency-Key` honoured (below). The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Today AUTH-D2 applies; **target (X-D2)** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Today there is no role check, and `Idempotency-Key` is ignored (ORD-D4). **Target:** chefs get 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`; `Idempotency-Key` honoured (below). The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 Route order matters: `/orders/orderHistory`, `/orderHistoryLive`, `/getOrderChannels`, `/createOrder`, `/kots/{id}`, `/generateBill/{id}` and `/update-status/{id}` are matched before `/orders/{orderId}`.
 

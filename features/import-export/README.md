@@ -39,12 +39,12 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | IMPEX-D1 | Accepted (corrected 2026-11-24) | Import / Export hidden in the app | — |
 | IMPEX-D2 | **To fix** | No report of skipped rows; re-import duplicates | 01-D05–D07, 01-D19, 01-D20 |
 | IMPEX-D3 | **To fix** (with X-D1, X-D5) | No data rules, any role, raw exception text | 01-D05, 01-D06, 01-D10, 01-D11, 01-D21; 02-D04, 02-D06 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D14, 02-D03 |
+| AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D14, 02-D03 |
 
 - **IMPEX-D1 — Accepted** (re-confirmed 2026-11-24, with a correction). The section stays hidden; no tester cases. Correction: the hidden section's export calls `export/zones`, `export/menu`, `export/floors`, which **do** match the server; only its import is wrong (it sends the field `file`, so the server answers 422 `At least one CSV file is required.`).
 - **IMPEX-D2 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* the 200 answer reports what happened — per file `created` and `skipped` counts and a list of skipped rows with the file, the line number (the header is line 1) and a fixed reason ([api-contract.md](./api-contract.md#post-apidataimport)). A row whose table / item / room name already exists in that zone / category / floor (not deleted, any case, trimmed) — or appeared earlier in the same file — is skipped as already existing, so importing a file again creates nothing new. A zone, category or floor is created only together with at least one valid row.
 - **IMPEX-D3 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* rows are checked with the same rules as the screens (TBL-D2, MENU-D4, ROOM-D3): capacity a whole number ≥ 1; price a number > 0 and ≤ 99 999 999.99; names ≤ 255 characters; `isVeg` one of `1`, `0`, `true`, `false`, `veg`, `non-veg` or empty (any case; empty = Non-Veg). A row that fails is skipped with its reason (IMPEX-D2). Import and export are owner only (X-D1: 403). An unexpected failure rolls everything back and answers 500 `{ "status": false, "message": "Import failed", "data": null }` — no exception text (X-D5); an export failure answers 500 `{ "status": false, "message": "Failed to export <zones|menu|floors>", "data": null }` (no `error` key). Still accepted: export returns empty templates, not the restaurant's data; rows may land in an existing **inactive** zone, category or floor; the `Image` column is ignored.
-- **Inherited:** AUTH-D2 (To fix, X-D2).
+- **Inherited:** AUTH-D2 (fixed in code 2026-12-02, X-D2).
 
 Original decision texts (history):
 

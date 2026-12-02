@@ -1,6 +1,6 @@
 # Restaurant profile & settings — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-06, re-checked 2026-11-24 (API commit d54d6c8). Rows marked **Target** describe agreed fixes (RST-D2 to RST-D6, X-D1, X-D2) and are not in the code yet.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-06, re-checked 2026-11-24 (API commit d54d6c8). Rows marked **Target** describe agreed fixes (RST-D2 to RST-D6, X-D1) and are not in the code yet.
 
 ## Endpoints
 
@@ -20,7 +20,7 @@ Roles: today none checked (RST-D3). **Target (X-D1):** `showDetails` — owner, 
 | User has no `restaurantId` | 403 | `Restaurant context missing` (tenant middleware shape — see project overview) |
 | `GET` instead of `POST` | 405 | Method Not Allowed |
 
-Today a switched-off user, or a Pending / Rejected / switched-off restaurant, still gets 200 (AUTH-D2). **Target (X-D2):** 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`; `showDetails` skips only the approval check.
+Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`; `showDetails` skips only the approval check.
 
 ---
 

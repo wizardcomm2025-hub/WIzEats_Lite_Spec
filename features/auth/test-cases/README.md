@@ -2,10 +2,10 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/auth/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, updated 2026-12-02; rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - *Accepted* decisions: the case asserts today's behaviour and cites the decision.
-- *To fix* decisions (AUTH-D2, D5, D7, D10, D11): the case asserts the **target** and is tagged `Fails until AUTH-Dn is fixed`. A red result on a tagged case is expected until the fix ships.
+- *To fix* decisions (only the app part of AUTH-D2 is left): the case asserts the **target** and is tagged `Fails until AUTH-D2 is fixed` — 06-T04, 06-T06, 06-T07. A red result on a tagged case is expected until the fix ships. AUTH-D5, D7, D10, D11 and the server part of AUTH-D2 were fixed in code 2026-12-02; their cases carry no tag.
 
 No case is blocked.
 
@@ -56,7 +56,7 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 02 | AC1–AC2 landing by role | T01, T02, T03 | D01 |
 | 02 | AC3 forced change | T04 | D01 |
 | 02 | AC4 pending / rejected restaurant | T05, T06 | D12 |
-| 02 | AC11 switched-off restaurant refused (target AUTH-D2) | T06 | D12 |
+| 02 | AC11 switched-off restaurant refused (AUTH-D2, fixed) | T06 | D12 |
 | 02 | AC5 wrong PIN; no PIN | T07 | D02, D03 |
 | 02 | AC6 switched-off user | T08 | D04 |
 | 02 | AC7 rate limit | T09 | D09, D10 |
@@ -64,7 +64,7 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 02 | AC9 PIN never shown / returned | T11 | D01, D17 |
 | 02 | AC10 multiple sessions | T12 | D13 |
 | 02 | Alt: change number; no network | T13, T14 | D05 |
-| 02 | Envelope key (target AUTH-D10) | — | D18 |
+| 02 | Envelope key (AUTH-D10, fixed) | — | D18 |
 | 03 | AC1 reset sent, masked e-mail | T01 | D01 |
 | 03 | AC2–AC3 old PIN dead, new PIN → Change PIN | T02 | D01 |
 | 03 | AC4 no e-mail | T03 | D03 |
@@ -73,7 +73,7 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 03 | AC7 masking | T01 | D01 |
 | 03 | AC8 PIN never in app / response | T01 | D01 |
 | 03 | Alt: switched-off user; other sessions; no network | T06, T07 | D08, D11 |
-| 03 | Envelope key (target AUTH-D10) | — | D15 |
+| 03 | Envelope key (AUTH-D10, fixed) | — | D15 |
 | 04 | AC1 forced screen only | T01 | — |
 | 04 | AC2–AC3 success | T02, T03 | D01 |
 | 04 | AC4 wrong current PIN | T04 | D04 |
@@ -81,9 +81,9 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 04 | AC7 logout from Change PIN | T07 | — |
 | 04 | AC8 app restart | T08 | — |
 | 04 | Alt: other sessions; no network | T09, T10 | D01 |
-| 04 | AC9 / Alt: too many tries (target AUTH-D7) | T11 | D08, D15 |
-| 04 | Alt: switched off while on the screen (target AUTH-D2) | — | D09 |
-| 04 | Envelope key (target AUTH-D10) | — | D14 |
+| 04 | AC9 / Alt: too many tries (AUTH-D7, fixed) | T11 | D08, D15 |
+| 04 | Alt: switched off while on the screen (AUTH-D2, server part) | — | D09 |
+| 04 | Envelope key (AUTH-D10, fixed) | — | D14 |
 | 05 | AC1–AC3 logout | T01, T02, T03 | D01 |
 | 05 | AC4 token dead | — | D01 |
 | 05 | AC5 other device stays | T04 | D02 |
@@ -93,10 +93,10 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 06 | AC1 resume offline | T01 | — |
 | 06 | AC2–AC3 session ended by server | T02 | D06 |
 | 06 | AC4 401 on `/auth/` doesn't end session | T03 | 04-D04 |
-| 06 | AC5 switched-off user signed out (target AUTH-D2) | T04 | D02, D10 |
+| 06 | AC5 switched-off user signed out (server done; app target AUTH-D2) | T04 | D02, D10 |
 | 06 | AC6 no expiry | — | D01 |
-| 06 | AC7 switched-off restaurant signed out (target AUTH-D2) | T06 | D04 |
-| 06 | AC8 approval withdrawn → Pending-approval (target AUTH-D2) | T05, T07 | D03 |
+| 06 | AC7 switched-off restaurant signed out (server done; app target AUTH-D2) | T06 | D04 |
+| 06 | AC8 approval withdrawn → Pending-approval (server done; app target AUTH-D2) | T05, T07 | D03 |
 | 06 | Alt: order of checks; removed user | — | D09, D05 |
 | 07 | AC1–AC7 | n/a — no UI | D01–D20 |
 
@@ -126,7 +126,7 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 8. No response of its own.
 9. Public endpoint; a token is not used.
 
-**Envelope key (AUTH-D10, target `status`):** 01-D17, 02-D18, 03-D15, 04-D14. All other cases show today's `success` key and do not check its name.
+**Envelope key (AUTH-D10, fixed 2026-12-02 — `status`):** 01-D17, 02-D18, 03-D15, 04-D14 check that no `success` key is left. The legacy `sendOtp` / `verifyOtp` cases keep `success`.
 
 **Role (X-D1):** n/a for every AUTH endpoint — every role may use them, today and in the target.
 

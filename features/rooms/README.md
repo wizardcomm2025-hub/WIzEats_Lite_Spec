@@ -42,7 +42,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | ROOM-D4 | **To fix** (new 2026-11-24) | Leftover list / ID faults | 01-D09, 02-D03, 02-D14, 02-D16 |
 | ROOM-D5 | **To fix** (new 2026-11-24) | Switched-off rooms vanish from Room Management | 02-D19; 02-T07 |
 | ROOM-D6 | **To fix** (new 2026-11-24) | Floor / Room sheet failures are silent | 01-T08, 01-T09, 02-T08 |
-| AUTH-D2 (inherited) | **To fix** (X-D2) | Switched-off / unapproved callers keep access | 01-D10, 02-D12 |
+| AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D10, 02-D12 |
 
 - **ROOM-D1 — Fixed in code 2026-11-16** (commit `0642e64`), and in the app. `RoomService` converts `floorId` / `roomId` from hex (dashes removed) on floor update, room create, room update lookup and the room list's filters; the app's Room Management compares IDs as strings and asks the server for the selected floor's rooms. Floor rename / switch (cascading to the floor's rooms), room add, edit and switch now work. The leftovers are ROOM-D4.
 - **ROOM-D2 — To fix (2026-11-24, was accepted 2026-11-10), via [X-D1](../../project-overview.md#known-gaps-and-targets).** *Target:* `getFloorDetails` and `getRoomsDetails` — owner and waiter (the Room Service order screen); `floorSave` — owner; `roomSave` — owner with any field, waiter **only** `{ roomId, status }` (any other field present → 403); chef — 403 on all four. 403 body `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. `includeInactive` (ROOM-D5) is owner-only. The Room Service setting is still **not** checked by the API (accepted).
@@ -50,7 +50,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 - **ROOM-D4 — To fix (new 2026-11-24).** *Today:* `getRoomsDetails` with `roomId` → 500 (the column is ambiguous with `orders.roomId`); `getFloorDetails` with `floorId` compares hex with binary → `[]`; moving a room (`roomSave` update with `floorId`) stores the hex unconverted → 500; a room with two running orders is listed twice. *Target:* both filters take 32-char hex (dashes allowed) and return the match, other values → 422 `Validation error`; `floorId` converted on update (and checked — ROOM-D3); one row per room, `orderId` = the highest running order.
 - **ROOM-D5 — To fix (new 2026-11-24).** *Today:* `getRoomsDetails` returns active rooms only, so a room switched off in Room Management disappears at the next load and can't be switched back on from the app. *Target:* `getRoomsDetails` accepts `includeInactive: true` (owner only; others → 403) and then also returns inactive, non-deleted rooms. Room Management sends it and shows inactive rooms faded with their switch off; the Room Service order screen does not send it, so its grid stays active-only.
 - **ROOM-D6 — To fix (new 2026-11-24), same as TBL-D5.** *Today:* the Add / Edit Floor and Add / Edit Room sheets close before the server answers, so a failed save shows nothing. *Target:* the sheet stays open while saving, closes only when the server accepts, and on failure shows the server message (e.g. `Floor name already exists.`, `Room name already exists.`) or `Something went wrong. Please try again.` in red under the name field, values kept.
-- **Inherited:** AUTH-D2 (To fix, X-D2).
+- **Inherited:** AUTH-D2 (fixed in code 2026-12-02, X-D2).
 
 Original decision texts (history):
 

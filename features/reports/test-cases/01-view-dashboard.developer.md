@@ -15,7 +15,7 @@ Use case: [01-view-dashboard.md](../01-view-dashboard.md). Contract: [api-contra
 | RPT-01-D07 | Restaurant isolation | ORDER-B-PAID only | REST-A: Summary all 0; Top `[]`; Channels `[]` |
 | RPT-01-D08 | Input validation / Error hygiene | (a) `{}` (b) `{ "filter_type": "last_year" }` on each endpoint | 422 (a) `The filter type field is required.` (b) `The selected filter type is invalid.` |
 | RPT-01-D09 | Role — *Fails until RPT-D3 is fixed* | D01 with WTR-A's token, then CHF-A's | 403 `{ status: false, message: "You do not have permission to perform this action", data: null }` each, on all three endpoints (today: same figures as D01) |
-| RPT-01-D10 | Authentication / Account state / Super-admin — switched-off part *Fails until AUTH-D2 is fixed* | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; an owner token taken before that owner was switched off → 403 `Your account is inactive.` (today 200) | as listed |
+| RPT-01-D10 | Authentication / Account state / Super-admin | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; an owner token taken before that owner was switched off → 403 `Your account is inactive.` | as listed |
 | RPT-01-D11 | Rate limiting | 60 calls a minute to each endpoint | all 200; no 429 |
 | RPT-01-D12 | Injection / Over-posting | `{ "filter_type": "today' OR 1=1 --" }`; `{ "filter_type": "today", "restaurantId": "<REST-B hex>" }` | 422 `The selected filter type is invalid.`; REST-A's figures (field ignored) |
 | RPT-01-D13 | Error hygiene — *Fails until RPT-D3 is fixed* | force a failure (e.g. drop DB read rights) on `dashboard-summary` and `top-selling-items` | 500 with the fixed message and no `error` key (today: `dashboard-summary` puts the exception text in `error`) |

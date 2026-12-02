@@ -12,6 +12,6 @@ Use case: [03-chef-dashboard.md](../03-chef-dashboard.md). Contract: [api-contra
 | KITCH-03-D04 | Business rule | KOT-X (Rejected) only; set its `created_at` to yesterday by SQL; call | Counts(0, 0, 0) |
 | KITCH-03-D05 | Restaurant isolation — *Fails until KITCH-D3 is fixed* | KOT-B (REST-B) set to 1 by SQL with `chefId` = CHF-A; no REST-A KOTs; call | Counts(0, 0, 0) — another restaurant's KOT is not counted (today: Counts(1, 1, 0)) |
 | KITCH-03-D06 | Role — *Fails until KITCH-D2 is fixed* | WTR-A calls; OWN-A calls | 403 `{ status: false, message: "You do not have permission to perform this action", data: null }` both (today: Counts(0, 0, 0)) |
-| KITCH-03-D07 | Authentication / Account state / Super-admin / Error hygiene — switched-off part *Fails until AUTH-D2 is fixed* | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; a switched-off chef's old token → 403 `Your account is inactive.` (today 200) | as listed; no exception text in any body |
+| KITCH-03-D07 | Authentication / Account state / Super-admin / Error hygiene | no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403; a switched-off chef's old token → 403 `Your account is inactive.` | as listed; no exception text in any body |
 | KITCH-03-D08 | Over-posting / Injection | KOT-P at status 1; body `{ "chefId": "<CHF-B hex>", "date": "2020-01-01", "status": "1 OR 1=1" }` | Counts(1, 1, 0) — body ignored (target; today the same only if CHF-A made the change) |
 | KITCH-03-D09 | Rate limiting | 60 calls in a minute | all 200; no 429 |

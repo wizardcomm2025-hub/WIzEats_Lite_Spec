@@ -65,7 +65,7 @@ Success: modal `Success!` / `Restaurant submitted for approval`, closes by itsel
 
 The app also re-checks approval when the screen opens, when the app starts and each time it comes back to the foreground. When the server says Accepted, the app moves on by itself: Change PIN if a PIN change is due, otherwise Home / KOT ([AUTH 02](../auth/02-sign-in-with-pin.md)). When it says Rejected, the screen switches to the Rejected version.
 
-*Target (AUTH-D2):* if the check is refused with `Your restaurant is inactive.` or `Your account is inactive.`, the app signs out and shows that text in red on Login ([AUTH ui-ux](../auth/ui-ux.md)). Approval itself never causes a sign-out — `showDetails` is exempt from the approval check.
+Since 2026-12-02 the server refuses the check with `Your restaurant is inactive.` or `Your account is inactive.` for a switched-off restaurant or user; today the screen then shows `Could not reach the server. Check the connection and try again.` *Target (AUTH-D2, app part):* the app signs out and shows that text in red on Login ([AUTH ui-ux](../auth/ui-ux.md)). Approval itself never causes a sign-out — `showDetails` is exempt from the approval check.
 
 ## 5. Panel — restaurant list (approval part)
 
