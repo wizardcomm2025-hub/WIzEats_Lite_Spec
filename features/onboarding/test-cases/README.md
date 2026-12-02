@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - *Accepted* decisions (ONB-D3, ONB-D4): the case asserts today's behaviour and cites the decision.
-- *To fix* decisions (only the app part of AUTH-D2 is left): the case asserts the **target** and is tagged `Fails until AUTH-D2 is fixed` — 02-T13. ONB-D1, ONB-D2 and the server part of AUTH-D2 were fixed in code 2026-12-02; their cases carry no tag.
+- *To fix* decisions: none left. ONB-D1, ONB-D2 and AUTH-D2 (server and app) were fixed in code 2026-12-02; their cases carry no tag (02-T13 lost its `Fails until AUTH-D2 is fixed` tag that day).
 
 No case is blocked.
 
@@ -54,7 +54,7 @@ The approve / reject endpoint is a web form. To call it directly: keep a cookie 
 | 02 | AC8 no Contact Support | T11 | — |
 | 02 | Alt: legacy owner stuck; odd value | T12 | D04, D05 |
 | 02 | AC9 API refuses unapproved restaurant; `showDetails` exempt (AUTH-D2, server fixed) | — | D01, D02, D03 |
-| 02 | AC10 switched off while waiting (server fixed; app target AUTH-D2) | T13 | D06 |
+| 02 | AC10 switched off while waiting (AUTH-D2, fixed) | T13 | D06 |
 | 03 | AC1–AC2 accept / reject + mails | T01, T02 | D01, D02 |
 | 03 | AC3 no buttons once decided | T03 | D04, D05, D06 |
 | 03 | AC4–AC5 app reacts | 02-T04, 02-T07 | — |

@@ -85,8 +85,9 @@
       <li>STAFF-D5: staff limit on the server (create, switch-on) and on the app's switch. Tests: 02-D08, D15, 03-D17, 03-T06.</li>
       <li>STAFF-D6: panel user edit validation and 404. Tests: 04-D02, D04–D06, D10, 04-T07.</li>
       <li>X-D1: waiter / chef get only their own row from <code>getStaffDetails</code>. Test: 01-D03.</li>
-      <li>AUTH-D2, app part: a switched-off user's device signs out on the 403 (the server refuses since 2026-12-02). Test: 03-T05.</li>
     </ul></div>
+
+    <div class="card"><h3>Fixed in code 2026-12-02</h3><p>AUTH-D2 (inherited; server and app): a switched-off user's device signs out on the 403 <code>Your account is inactive.</code>. Test: 03-T05.</p></div>
 
     <div class="meta">
       <p>Summary only — the formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a></p>

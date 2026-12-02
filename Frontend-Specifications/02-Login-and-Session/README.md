@@ -28,7 +28,7 @@ App start
 | [AUTH-03](../../features/auth/03-reset-forgotten-pin.md) | Reset a forgotten PIN | O, W, C | Login — PIN | `Forgot PIN?` e-mails a new PIN and forces a change. | 9 | 15 |
 | [AUTH-04](../../features/auth/04-change-pin.md) | Change PIN | signed in | Change PIN | Current PIN plus a new one twice. Forced after a reset. | 13 | 15 |
 | [AUTH-05](../../features/auth/05-log-out.md) | Log out | signed in | Drawer / rail | Logout after confirming; everything but the printer is cleared. | 9 | 9 |
-| [AUTH-06](../../features/auth/06-resume-or-end-session.md) | Resume or end a session | system | all | The stored session is resumed at start. A 401 (target: the X-D2 403s) ends it. | 7 | 10 |
+| [AUTH-06](../../features/auth/06-resume-or-end-session.md) | Resume or end a session | system | all | The stored session is resumed at start. A 401, or an X-D2 403 for a switched-off user or restaurant, ends it; "not approved" opens Pending approval. | 7 | 10 |
 
 ## 3. Functional requirements
 
@@ -40,7 +40,7 @@ App start
 | FR-AUTH-05 | Log out with confirmation from the drawer or rail. Clear every stored key except the printer, and reset all screens. | all | In app | [AUTH-05](../../features/auth/05-log-out.md) |
 | FR-AUTH-06 | Resume the stored session at start without asking for the PIN. | all | In app, **but blocked offline since 2026-12-01** by FR-AUTH-01 (FE-Q1) | [AUTH-06](../../features/auth/06-resume-or-end-session.md) |
 | FR-AUTH-07 | End the session on any 401 outside `/auth/` (or `SESSION_OUTDATED`). Show `Your session has ended. Please log in again.` Act once for several 401s. | all | In app (`SESSION_OUTDATED` never sent by the API: FE-Q3) | [AUTH-06](../../features/auth/06-resume-or-end-session.md), [FE-05](../04-App-Shell-Navigation-and-Errors/README.md#fe-05--show-server-and-network-errors) |
-| FR-AUTH-08 | When the user or restaurant is switched off, or approval is withdrawn, sign out with the server's message or show the Pending-approval screen. | all | Target AUTH-D2 / X-D2 (the app reacts only to 401 today) | [AUTH-06](../../features/auth/06-resume-or-end-session.md) |
+| FR-AUTH-08 | When the user or restaurant is switched off, or approval is withdrawn, sign out with the server's message or show the Pending-approval screen. | all | In app since 2026-12-02 (AUTH-D2 / X-D2 fixed) | [AUTH-06](../../features/auth/06-resume-or-end-session.md) |
 | FR-AUTH-09 | Token expiry: sessions don't expire. Switched-off users are stopped by FR-AUTH-08. | — | Accepted X-D3 | [project-overview.md](../../project-overview.md#known-gaps-and-targets) |
 | FR-AUTH-14 | User profile for staff (own name, phone, PIN change from settings) | — | Not in app (only the forced PIN change and the own-row view exist) | gap §4 |
 
@@ -82,7 +82,7 @@ Drawer / rail `Logout` → confirm → Login. All local data is cleared except t
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Sign out switched-off users | 403 states in the tenant middleware | X-D2 / AUTH-D2 | Not fixed |
+| Sign out switched-off users | 403 states in the tenant middleware | X-D2 / AUTH-D2 | Fixed 2026-12-02 (server and app) |
 
 ## 8. Open questions
 

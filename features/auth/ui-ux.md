@@ -90,9 +90,9 @@ Inline messages (checked as the user types):
 | Phone step | Loading | `Continue` shows a spinner and is disabled |
 | Phone step | Server / network error | Red text under the field: *(server message)*, else `Could not check this number` |
 | Phone step | Session ended by the server (401) | Red text: `Your session has ended. Please log in again.` |
-| Phone step | *(target, AUTH-D2)* Signed out because the user was switched off | Red text: *(server)* `Your account is inactive.` |
-| Phone step | *(target, AUTH-D2)* Signed out because the restaurant was switched off | Red text: *(server)* `Your restaurant is inactive.` |
-| Any screen | *(target, AUTH-D2)* Restaurant approval withdrawn while signed in | The Pending-approval / Rejected screen (ONB) replaces the app; still signed in |
+| Phone step | *(AUTH-D2)* Signed out because the user was switched off | Red text: *(server)* `Your account is inactive.` |
+| Phone step | *(AUTH-D2)* Signed out because the restaurant was switched off | Red text: *(server)* `Your restaurant is inactive.` |
+| Any screen | *(AUTH-D2)* Restaurant approval withdrawn while signed in | The Pending-approval / Rejected screen (ONB) replaces the app; still signed in |
 | PIN step | Loading | `Login` shows a spinner |
 | PIN step | Wrong PIN | *(server)* `Invalid PIN` |
 | PIN step | Switched-off user | *(server)* `Your account is inactive.` |

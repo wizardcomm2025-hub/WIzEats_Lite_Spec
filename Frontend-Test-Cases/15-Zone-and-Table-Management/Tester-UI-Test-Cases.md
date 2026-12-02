@@ -2,7 +2,7 @@
 
 **Screens:** Zone Management, Table Management. · **Spec:** [15-Zone-and-Table-Management](../../Frontend-Specifications/15-Zone-and-Table-Management/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **21 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `71a27a7` (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `4188505`, re-synced 2026-12-02 for the AUTH-D2 app fix (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## TBL-01 — Manage zones in the app
 

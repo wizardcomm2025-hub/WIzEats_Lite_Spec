@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, updated 2026-12-02; rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - *Accepted* decisions: the case asserts today's behaviour and cites the decision.
-- *To fix* decisions (only the app part of AUTH-D2 is left): the case asserts the **target** and is tagged `Fails until AUTH-D2 is fixed` — 06-T04, 06-T06, 06-T07. A red result on a tagged case is expected until the fix ships. AUTH-D5, D7, D10, D11 and the server part of AUTH-D2 were fixed in code 2026-12-02; their cases carry no tag.
+- *To fix* decisions: none left. AUTH-D2 (server and app), D5, D7, D10 and D11 were fixed in code 2026-12-02; their cases carry no tag (the app part of AUTH-D2 — 06-T04, 06-T06, 06-T07 — lost its `Fails until AUTH-D2 is fixed` tag that day).
 
 No case is blocked.
 
@@ -93,10 +93,10 @@ Tokens for developer cases: call `POST /api/auth/loginPin` as the fixture user a
 | 06 | AC1 resume offline | T01 | — |
 | 06 | AC2–AC3 session ended by server | T02 | D06 |
 | 06 | AC4 401 on `/auth/` doesn't end session | T03 | 04-D04 |
-| 06 | AC5 switched-off user signed out (server done; app target AUTH-D2) | T04 | D02, D10 |
+| 06 | AC5 switched-off user signed out (AUTH-D2, fixed) | T04 | D02, D10 |
 | 06 | AC6 no expiry | — | D01 |
-| 06 | AC7 switched-off restaurant signed out (server done; app target AUTH-D2) | T06 | D04 |
-| 06 | AC8 approval withdrawn → Pending-approval (server done; app target AUTH-D2) | T05, T07 | D03 |
+| 06 | AC7 switched-off restaurant signed out (AUTH-D2, fixed) | T06 | D04 |
+| 06 | AC8 approval withdrawn → Pending-approval (AUTH-D2, fixed) | T05, T07 | D03 |
 | 06 | Alt: order of checks; removed user | — | D09, D05 |
 | 07 | AC1–AC7 | n/a — no UI | D01–D20 |
 

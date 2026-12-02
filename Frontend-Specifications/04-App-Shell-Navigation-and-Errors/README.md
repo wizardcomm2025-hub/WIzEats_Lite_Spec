@@ -67,7 +67,7 @@ No input fields on these screens.
 | B9 | 401 on an `/auth/` call | That call's own error (e.g. `Invalid PIN`, `Current PIN is incorrect`). The session stays. | AUTH-06 |
 | B10 | 401 with code `SESSION_OUTDATED` (any URL) | Same as B8. The API never sends it today (FE-Q3). | `axiosInstance` |
 | B11 | 403 `Restaurant context missing` | The calling screen's error. The session stays. | AUTH-06 |
-| B12 | 403 account / restaurant states (target X-D2) | Sign out with the message, or open Pending approval. **Target**: today the app reacts only to 401. | AUTH-06 |
+| B12 | 403 account / restaurant states (X-D2) | `Your account is inactive.` / `Your restaurant is inactive.`: ends the session once, as B8, and Login shows that message in red. `Your restaurant is not approved.`: keeps the session and opens Pending approval. Matched by exact text on any URL. In app since 2026-12-02 (AUTH-D2). | AUTH-06 |
 | B13 | 426, or code `APP_UPDATE_REQUIRED` | Update Required screen at once. The API never sends it today (FE-Q3). | FE-01 |
 | B14 | 429 | Shows `Too Many Attempts.` | AUTH |
 | B15 | Request made during logout | Cancelled before it's sent. Home ignores it; other screens are unspecified (FE-Q16). | `axiosInstance` |
@@ -84,7 +84,7 @@ No input fields on these screens.
 | C3 | Printer port not checked | Silent fallback to 9100, or prints that always fail (PRN-D2) | Already a PRN decision. No new rule here |
 | C4 | `status: false` inside HTTP 200 is checked only in cart and table (B4) | A future server change could make a failed save look done | One rule for all modules. FE-Q15 |
 | C5 | The version check fails open on a non-JSON reply | A captive portal or proxy skips a forced update | FE-Q2 / FE-Q3 |
-| C6 | No messages for the X-D2 403s yet | Switched-off users keep working until the target is built | AUTH-D2 (existing) |
+| C6 | ~~No messages for the X-D2 403s yet~~ | Closed 2026-12-02: AUTH-D2 fixed in the app (B12) | AUTH-D2 (existing) |
 
 Proposals here are **not** requirements until the open question is answered and the owning feature spec is updated.
 

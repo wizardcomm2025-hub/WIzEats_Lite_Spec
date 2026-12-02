@@ -204,7 +204,7 @@ Record results as for the tester cases (see [README.md](./README.md#recording-re
 | 1 | OWN-A adds `Test Waiter` as `Waiter`. | Toast `Staff created successfully`. | STAFF-02-T01 |
 | 2 | DEV-2: sign in with the new phone and PIN `123456`. | `Set a new PIN`; after setting one, the waiter Home. | STAFF-02-T02 |
 | 3 | OWN-A: switch `Test Waiter` off → `Deactivate`. | Dialog `Deactivate staff member?`; the row shows inactive. | STAFF-03-T01 |
-| 4 | DEV-2: pull to refresh on any list. | Login phone step, red text `Your account is inactive.` *Fails until AUTH-D2 is fixed* (today: keeps working). | AUTH-06 AC5 |
+| 4 | DEV-2: pull to refresh on any list. | Login phone step, red text `Your account is inactive.` | AUTH-06 AC5 |
 | 5 | DEV-2: try to sign in again. | Refused with the inactive message. | STAFF-03-T01 |
 
 ## E2E-11 — Network trouble during service

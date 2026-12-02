@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Four use cases: register a new restaurant, wait for approval, approve or reject, and the legacy token path of the setup endpoint. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-02): ONB-D1 and ONB-D2 were fixed in code on 2026-12-02, ONB-D3 and ONB-D4 stay accepted, and the API now holds the approval gate (AUTH-D2 / X-D2, server part fixed).</p>
+    <p>Four use cases: register a new restaurant, wait for approval, approve or reject, and the legacy token path of the setup endpoint. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-02): ONB-D1 and ONB-D2 were fixed in code on 2026-12-02, ONB-D3 and ONB-D4 stay accepted, and the API now holds the approval gate (AUTH-D2 / X-D2, fixed on the server and in the app).</p>
 
     <h2>How it works end-to-end</h2>
     <p>Login's phone step sends a new number to <code>RestaurantProfileScreen</code>. It posts to <code>/api/restaurants/setup</code> without a token. <code>RestaurantService::onboard</code> creates the restaurant (Pending), the owner (random PIN, <code>mustChangePin</code>), the config with a unique <code>restaurantCode</code>, zone Main Hall with Table 1–4 and four order channels (Dine In on; Takeaway, Room Service, Delivery on or off from the request flags), all in one transaction; then mails the PIN and the admin notice. The super admin clicks Accept / Reject in <code>admin/index</code>, which posts to <code>/admin/update-status/{id}</code> and mails the owner. The app's <code>PendingApprovalScreen</code> re-reads approval via <code>showDetails</code> and moves on once Accepted.</p>
@@ -72,7 +72,7 @@
       <li>Only the Takeaway switch is visible; active and KOT are sent on, delivery and room service off.</li>
       <li>The token in the setup response is discarded; the owner signs in after approval.</li>
       <li>Approval refresh runs only when <code>isOnboardingDone</code> is true.</li>
-      <li><code>showDetails</code> stays open to Pending / Rejected restaurants. Target (AUTH-D2, app part): a 403 <code>Your restaurant is inactive.</code> or <code>Your account is inactive.</code> on the check signs the user out — today the screen says <code>Could not reach the server…</code>.</li>
+      <li><code>showDetails</code> stays open to Pending / Rejected restaurants. Since 2026-12-02 (AUTH-D2) a 403 <code>Your restaurant is inactive.</code> or <code>Your account is inactive.</code> on the check signs the user out to Login with that message.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>Accept / Reject buttons only while Pending; no confirmation; no message after the click. Only onboarded restaurants are listed.</p></div>
     <div class="card"><h3>Integrations</h3><p><code>PinMail</code> (onboarding), the plain admin notice to <code>ADMIN_EMAIL</code>, and <code>RestaurantStatusMail</code>. All failures are logged, never shown.</p></div>
@@ -83,9 +83,10 @@
       <li>ONB-D2 (part kept): a direct request may still change a decision, including back to Pending.</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>AUTH-D2, app part: on the Pending screen, a 403 <code>Your restaurant is inactive.</code> / <code>Your account is inactive.</code> signs out to Login with the message. Test: 02-T13.</li>
-      <li>Fixed in code 2026-12-02 (no work left): ONB-D1, ONB-D2, and the server part of AUTH-D2.</li>
+    <div class="card"><h3>To fix (work list)</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code 2026-12-02</h3><ul>
+      <li>ONB-D1, ONB-D2, and AUTH-D2 (server, and the app part: on the Pending screen, a 403 <code>Your restaurant is inactive.</code> / <code>Your account is inactive.</code> signs out to Login with the message; test 02-T13).</li>
     </ul></div>
 
     <div class="meta">

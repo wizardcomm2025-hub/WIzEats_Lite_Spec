@@ -32,7 +32,7 @@ Until a super admin accepts a restaurant, anyone from it who signs in sees a "Ve
 - **Onboarding not done (legacy account).** The check never runs; the button always shows `Could not reach the server. Check the connection and try again.` and the restaurant never appears in the panel (ONB-D4).
 - **Logout.** `LOGOUT FROM SYSTEM` logs out at once ([AUTH 05](../auth/05-log-out.md)).
 - **Direct API use.** Since 2026-12-02 (AUTH-D2) every protected call except `restaurants/showDetails` and `auth/logout` → 403 `Your restaurant is not approved.`; nothing is written.
-- **Restaurant or user switched off while waiting.** The check gets 403 `Your restaurant is inactive.` / `Your account is inactive.` (since 2026-12-02). *Today* the screen then shows `Could not reach the server. Check the connection and try again.`; *target (AUTH-D2, app part):* the app signs out to Login with that message in red ([AUTH 06](../auth/06-resume-or-end-session.md)).
+- **Restaurant or user switched off while waiting.** The check gets 403 `Your restaurant is inactive.` / `Your account is inactive.` (since 2026-12-02). The app then signs out to Login with that message in red (AUTH-D2; [AUTH 06](../auth/06-resume-or-end-session.md)).
 - **Accepted, then later rejected.** Only possible by a crafted panel request (ONB-D2); the next check shows the Rejected screen.
 
 ## Acceptance criteria
@@ -46,7 +46,7 @@ Until a super admin accepts a restaurant, anyone from it who signs in sees a "Ve
 7. Waiters and chefs of a Pending restaurant see the same screen as the owner.
 8. No support number configured → no `Contact Support` button.
 9. Given a Pending or Rejected restaurant, when its token calls any protected endpoint other than `showDetails` or `logout`, then 403 `Your restaurant is not approved.` and nothing is written; `showDetails` still answers 200 with the approval.
-10. *(Target, AUTH-D2 app part)* Given REST-P is switched off while its owner is on this screen, when the approval is checked, then the app shows Login with `Your restaurant is inactive.` in red.
+10. Given REST-P is switched off while its owner is on this screen, when the approval is checked, then the app shows Login with `Your restaurant is inactive.` in red.
 
 ## Platform notes
 
@@ -60,7 +60,7 @@ Reads `restaurants.isApproved`.
 
 ### POS app
 
-`PendingApprovalScreen`; thunk `refreshApprovalStatus` (runs only when signed in and `isOnboardingDone` is true); `RootNavigator` decides the screen. See [ui-ux.md §4](./ui-ux.md#4-pending-approval).
+`PendingApprovalScreen`; thunk `refreshApprovalStatus` (runs only when signed in and `isOnboardingDone` is true); `RootNavigator` decides the screen. A 403 `Your restaurant is inactive.` / `Your account is inactive.` on the check is caught by the axios interceptor, which signs out through `expireSession` with that message (AUTH-D2, since 2026-12-02). See [ui-ux.md §4](./ui-ux.md#4-pending-approval).
 
 ### Super-admin panel
 
@@ -80,4 +80,4 @@ Decision made there — [03](./03-approve-or-reject.md).
 
 ## Open questions
 
-- None open. Related decisions: ONB-D2, ONB-D4, AUTH-D2 (server fixed 2026-12-02; app part To fix).
+- None open. Related decisions: ONB-D2, ONB-D4, AUTH-D2 (fixed in code 2026-12-02, server and app).

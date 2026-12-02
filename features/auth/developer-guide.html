@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Seven use cases: check a phone, sign in with PIN, reset a forgotten PIN, change PIN, log out, resume or end a session, and the legacy OTP / register endpoints. See the <a href="./README.md">README</a>. This spec records <strong>today's behaviour plus the target for each known gap</strong> (re-synced 2026-11-24, updated 2026-12-02). AUTH-D5, D7, D10, D11 and the server part of AUTH-D2 were fixed in code on 2026-12-02; the app part of AUTH-D2 is the only work left.</p>
+    <p>Seven use cases: check a phone, sign in with PIN, reset a forgotten PIN, change PIN, log out, resume or end a session, and the legacy OTP / register endpoints. See the <a href="./README.md">README</a>. This spec records <strong>today's behaviour plus the target for each known gap</strong> (re-synced 2026-11-24, updated 2026-12-02). AUTH-D2 (server and app), D5, D7, D10 and D11 were fixed in code on 2026-12-02; no AUTH work is left.</p>
 
     <h2>How it works end-to-end</h2>
     <p>The app calls <code>checkPhone</code>; a known number moves to the PIN step, a new one goes to onboarding. <code>loginPin</code> checks status and PIN and creates a Sanctum token. The app stores it and routes by approval, <code>mustChangePin</code> and role. Every later call carries the token; <code>RestaurantTenantMiddleware</code> binds the user's restaurant. <code>logout</code> deletes that token; a 401 on any non-auth call makes the app sign out locally. <em>Target:</em> the middleware also refuses switched-off users, unapproved and switched-off restaurants with 403, and the app reacts (sign out, or Pending-approval).</p>
@@ -72,7 +72,7 @@
     <div class="card"><h3>POS app</h3><ul>
       <li><code>PhoneLoginScreen</code> (phone and PIN steps), <code>ChangePinScreen</code>, <code>LogoutDialogs</code>.</li>
       <li><code>RootNavigator</code> picks Auth / Pending / Change PIN / Main.</li>
-      <li>The axios interceptor ends the session on 401 except for <code>/auth/</code> URLs. <em>To fix</em> (AUTH-D2): handle the three 403 messages — inactive → sign out with the message; not approved → Pending-approval.</li>
+      <li>The axios interceptor ends the session on 401 except for <code>/auth/</code> URLs. Since 2026-12-02 (AUTH-D2) it also matches the three 403 messages by text: inactive → <code>expireSession</code> signs out with the message on Login; not approved → <code>withdrawApproval</code> sets approval to Pending, still signed in. Other 403s stay screen errors.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>Not touched. Approval and user on/off decided there change what AUTH shows (ONB, ADM).</p></div>
     <div class="card"><h3>Integrations</h3><p>E-mail <code>PinMail</code> to the restaurant's address for resets. Errors go to the Google Sheets error log.</p></div>
@@ -85,11 +85,9 @@
       <li>AUTH-D8: the API reveals whether a phone is registered.</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>AUTH-D2, app part: the axios interceptor handles the three X-D2 403 messages — <code>Your account is inactive.</code> / <code>Your restaurant is inactive.</code> → sign out with the message on Login; <code>Your restaurant is not approved.</code> → Pending-approval, still signed in. Tests: 06-T04, T06, T07.</li>
-    </ul></div>
+    <div class="card"><h3>To fix (work list)</h3><p>None.</p></div>
 
-    <div class="card"><h3>Fixed in code 2026-12-02</h3><p>AUTH-D2 (server part), AUTH-D5, AUTH-D7, AUTH-D10, and AUTH-D11 (legacy <code>register</code> writes the restaurant and its owner in one transaction; the losing parallel call answers as the existing user). Their tests carry no tag.</p></div>
+    <div class="card"><h3>Fixed in code 2026-12-02</h3><p>AUTH-D2 (server, and the app part: the axios interceptor handles the three X-D2 403 messages — <code>Your account is inactive.</code> / <code>Your restaurant is inactive.</code> → sign out with the message on Login; <code>Your restaurant is not approved.</code> → Pending-approval, still signed in; tests 06-T04, T06, T07), AUTH-D5, AUTH-D7, AUTH-D10, and AUTH-D11 (legacy <code>register</code> writes the restaurant and its owner in one transaction; the losing parallel call answers as the existing user). Their tests carry no tag.</p></div>
 
     <div class="meta">
       <p>Summary only — the formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a></p>

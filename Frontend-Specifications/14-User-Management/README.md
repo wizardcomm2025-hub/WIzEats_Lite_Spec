@@ -25,7 +25,7 @@
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
 | FR-AUTH-11 | User Management: the owner sees all staff and adds a waiter or chef (one active of each). Waiter and chef see their own row. | O (W, C own row) | In app; server role checks *To fix* STAFF-D2 / D3 | [STAFF-01](../../features/staff/01-see-staff-list.md), [STAFF-02](../../features/staff/02-add-staff.md) |
-| FR-AUTH-12 | Owner switches a staff member off or on, with confirmation. | O | In app; a switched-off user keeps working until AUTH-D2 is fixed | [STAFF-03](../../features/staff/03-switch-staff-on-off.md) |
+| FR-AUTH-12 | Owner switches a staff member off or on, with confirmation. | O | In app; since 2026-12-02 a switched-off user is signed out at their next call (AUTH-D2 fixed) | [STAFF-03](../../features/staff/03-switch-staff-on-off.md) |
 
 ## 4. Workflow
 

@@ -6,7 +6,24 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-02 (latest) — Specifications made folder-based
+## 2026-12-02 (latest) — AUTH-D2 fixed in the app
+
+**Why.** The frontend developer fixed the app part of AUTH-D2 / X-D2 in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff of `axiosInstance.ts`, `auth.thunks.ts`, `auth.slice.ts`, `store/index.ts` and the new `__tests__/authAccessRevoked.test.ts`). The axios interceptor now matches the three X-D2 403 messages by text. On `Your account is inactive.` and `Your restaurant is inactive.` it signs out and Login shows the message in red. On `Your restaurant is not approved.` it keeps the session and shows Pending-approval. Other 403s are still the screen's error. The server part was already fixed (spec commit `4188505`).
+
+**What changed.**
+
+- Feature specs: AUTH-D2 is *Fixed in code 2026-12-02 (server and app)* in the AUTH, ONB and STAFF READMEs, with *Was (app)* / *Now (app)* in the entries. *(Target, AUTH-D2)* markers and *Today / Target* flows were removed from AUTH 04 and 06, ONB 02 and STAFF 03, and from the AUTH / ONB `ui-ux.md`. The work item moved to the "Fixed" card in the AUTH, ONB and STAFF `developer-guide.html`. The "POS app" platform notes describe the interceptor, `expireSession(message)` and `withdrawApproval`.
+- `project-overview.md`: the X-D2 row, the bug-fix index (AUTH has no *To fix* left), the cross-cutting *To fix* sentence and the "Updated" line. `GETTING-STARTED.md`: item 12, struck through as done.
+- Frontend specs: FR-AUTH-08 is *In app since 2026-12-02*; FR-AUTH-12 and the AUTH-06 row were updated; "Waiting on the server" says *Fixed*; 04 App shell B12 describes the behaviour, and C6 is closed. [Gap analysis](./Frontend-Gap-Analysis.md) §3 and §5 rows are closed.
+- Copies in `Frontend-Test-Cases/` were re-synced with their source rows. This covers today's change and the server-side re-sync of spec commit `4188505`, which the copies (taken at `71a27a7`) had not picked up. The re-sync updated 71 developer / tester copy rows and 100 rows of the security index, plus the five table notes above the copied tables (AUTH-D10 `status` key, ONB-02 approval gate). The header markers now say spec commit `4188505`. E2E-10 step 4 lost its tag.
+
+**Breaking / additive.** Additive: status and wording only. Exact UI and API texts are unchanged.
+
+**Test cases.** No case added or removed. Tag `Fails until AUTH-D2 is fixed` removed, with its "(Today: …)" note, from AUTH-06-T04, T06, T07, ONB-02-T13, STAFF-03-T05 and their copies. Coverage-matrix labels now read "AUTH-D2, fixed". The re-sync also carried over to the copies the tags that `4188505` had already removed from the feature files (AUTH-D2 server part, AUTH-D5, D7, D10; the AUTH-D11, ONB-D1 and ONB-D2 cases are not copied). Tags of other decisions (ORD-D4, TBL-D3) are unchanged.
+
+---
+
+## 2026-12-02 (later still) — Specifications made folder-based
 
 **Why.** Requested: Frontend-Specifications to be folder-based, like Frontend-Test-Cases.
 

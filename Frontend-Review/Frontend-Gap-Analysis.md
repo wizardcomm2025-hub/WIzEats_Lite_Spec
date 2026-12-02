@@ -37,7 +37,7 @@ Checked and found **consistent** with the app: printer kinds (Wi-Fi, Sunmi, USB)
 |---|---|---|---|
 | Login / logout, session | Yes | AUTH-01 … 06, FE-01, FE-05 | FE-Q1 |
 | Token expiration | No: tokens never expire (X-D3, accepted) | AUTH-06 | §4 |
-| Unauthorized access | Yes, 401 handling. 403 states are target X-D2 | AUTH-06, FE-05 | Server X-D2 |
+| Unauthorized access | Yes: 401 handling, and the X-D2 403 states since 2026-12-02 (AUTH-D2 fixed) | AUTH-06, FE-05 | — |
 | Role-based screens | Yes, menus only | FE-03 | Server X-D1 |
 | User profile and settings | Restaurant profile yes; staff self-profile no | RST, STAFF, AUTH-04 | §4 |
 | Restaurant profile, details, business settings | Yes | RST-01, RST-02 | — |
@@ -97,7 +97,7 @@ The app hides screens, sends menu prices and computes totals, but anyone with a 
 | Gap | Decision | Frontend effect |
 |---|---|---|
 | No role checks: a waiter or chef token can call owner endpoints; role is editable on the device | X-D1 | Role menus are convenience only (FE-03-D02) |
-| Switched-off users and restaurants keep working | X-D2 / AUTH-D2 | The app can't sign them out until the 403s exist |
+| ~~Switched-off users and restaurants keep working~~ | X-D2 / AUTH-D2 | Closed 2026-12-02: fixed on the server and in the app, which signs them out (or shows Pending approval) |
 | Server trusts item names, prices and order totals | ORD-D1, BILL-D1 | A modified client or direct call can set any price or total |
 | Foreign keys of another restaurant accepted | X-D8 | Isolation cases fail |
 | `Idempotency-Key` ignored: duplicate KOTs and payments on retry | ORD-D4, BILL-D3 | The app reuses keys correctly; the server must honour them |
