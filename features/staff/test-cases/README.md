@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - STAFF-D1 is *fixed in code* (2026-11-17): its cases assert the working switch and pass today.
 - *Accepted* STAFF-D4: cases assert today's behaviour and cite it.
-- *To fix* decisions (STAFF-D2, D3, D5, D6, X-D1 on the list): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- STAFF-D2, D3, D6 and X-D1 on the list are *fixed in code* (2026-12-02): their cases assert the new behaviour and carry no tag. STAFF-D5 is fixed on the server (02-D08, 02-D15, 03-D17 carry no tag); its app part is still *To fix*: 03-T06 is tagged `Fails until STAFF-D5 is fixed`, with today's result in brackets.
 
 No case is blocked.
 
@@ -44,14 +44,14 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 02 | AC2 first sign-in with 123456 (STAFF-D4) | T02, T11 | D01 |
 | 02 | AC3–AC4 taken roles, button greyed | T03, T04 | — |
 | 02 | AC5 field checks | T05, T07 | D02–D04 |
-| 02 | AC6 phone in use (target STAFF-D3) | T06 | D05, D12, D14 |
-| 02 | AC7 owner only, role chef / waiter (target STAFF-D3, X-D1) | — | D06, D07 |
-| 02 | AC8 staff limit on the server (target STAFF-D5) | — | D08, D15 |
+| 02 | AC6 phone in use (STAFF-D3, fixed) | T06 | D05, D12, D14 |
+| 02 | AC7 owner only, role chef / waiter (STAFF-D3, X-D1, fixed) | — | D06, D07 |
+| 02 | AC8 staff limit on the server (STAFF-D5, fixed) | — | D08, D15 |
 | 02 | Alt: no network, double tap, close, Unicode | T08, T09, T10, T12 | D09–D11, D13, D15, D16 |
 | 03 | AC1, AC6 app switch works (STAFF-D1 fixed) | T01, T02 | D01, D02 |
 | 03 | AC2 switch-off and its effect (AUTH-D2, fixed) | T05 | D01, D11 |
-| 03 | AC3 own staff only (target STAFF-D2) | — | D03, D04, D05, D07 |
-| 03 | AC5 staff limit on switch-on (target STAFF-D5) | T06 | D17 |
+| 03 | AC3 own staff only (STAFF-D2, fixed) | — | D03, D04, D05, D07 |
+| 03 | AC5 staff limit on switch-on (STAFF-D5 — server fixed; app target) | T06 | D17 |
 | 03 | AC4 cancel | T03 | — |
 | 03 | Alt: waiter view, unknown ID, validation | T04 | D06, D08–D10, D12–D16 |
 | 04 | AC1 list | T01 | D10 |
@@ -60,7 +60,7 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 04 | AC4 `+ Add User` | T04 | — |
 | 04 | AC5 table switch not saved | T05 | — |
 | 04 | AC6 role `owner` | T06 | D03 |
-| 04 | AC8 bad role / name / status / id refused (target STAFF-D6) | T07 | D02, D04–D06, D10 |
+| 04 | AC8 bad role / name / status / id refused (STAFF-D6, fixed) | T07 | D02, D04–D06, D10 |
 | 04 | AC7 no session | T08 | D08 |
 | 04 | Alt: over-posting, other restaurant, HTML | T09 | D07, D09, D11, D12 |
 

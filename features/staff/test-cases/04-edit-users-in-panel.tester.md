@@ -12,6 +12,6 @@ Run in a desktop browser, signed in to the panel as ADMIN-1, on REST-A's user ma
 | STAFF-04-T04 | AC4 | Click `+ Add User`. | Nothing happens. |
 | STAFF-04-T05 | AC5 | Click CHF-A's Active switch so it turns off; reload the page. | After reload the switch is on again; the app still shows CHF-A `Active`. |
 | STAFF-04-T06 | AC6 | Edit WTR-A; Role `owner`; `Update`. WTR-A signs in on the app. | Alert; after sign-in WTR-A sees the owner's menus (Setup, Profile, Dashboard…). `owner` stays a valid panel role in the target. |
-| STAFF-04-T07 | AC8 — *Fails until STAFF-D6 is fixed* | Edit WTR-A; Role `manager`; `Update`. Reload the page. | No alert; after reload WTR-A's role is still `waiter`; OWN-A's app still lists WTR-A. (Today: alert; WTR-A gets no menus and drops out of OWN-A's staff list.) |
+| STAFF-04-T07 | AC8 | Edit WTR-A; Role `manager`; `Update`. Reload the page. | No alert; after reload WTR-A's role is still `waiter`; OWN-A's app still lists WTR-A. |
 | STAFF-04-T08 | AC7 | Open the dialog for WTR-A; in another tab log out of the panel; back in the first tab click `Update`. Sign in again and look. | No alert, no reload; WTR-A unchanged. |
 | STAFF-04-T09 | Encoding / HTML | Edit WTR-A; Name `<b>Bold</b> রাহুল`; `Update`. | The list shows the text literally, not bold; the app shows the same text. |

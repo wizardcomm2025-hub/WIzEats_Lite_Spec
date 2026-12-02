@@ -33,14 +33,14 @@ A super admin opens a restaurant's user management page in the web panel. It lis
 
 - **`+ Add User`.** Nothing happens (the script it calls doesn't exist).
 - **Active switch in the table.** It flips on screen only; nothing is saved, and a reload shows the stored value.
-- **Role changed.** Today any text is saved (target STAFF-D6: only `owner`, `waiter`, `chef`, any case; otherwise nothing saved, no alert):
+- **Role changed.** Only `owner`, `waiter`, `chef` (any case) are saved (STAFF-D6, since 2026-12-02); anything else is refused (422), nothing saved, no alert:
   - `owner` gives a waiter the owner UI at the next sign-in;
   - a role in another case (`WAITER`) works as before;
   - anything else (`manager`, empty) leaves the user with no menus, and drops them from the app's staff list.
-- **Name emptied.** Today saved as empty; target refused (STAFF-D6), no alert.
+- **Name emptied.** Refused (422, STAFF-D6, since 2026-12-02), no alert, nothing saved.
 - **Status Inactive.** The user's next sign-in is refused; since 2026-12-02 their existing tokens are refused too (AUTH-D2). Since 2026-11-17 the owner can also do this in the app (STAFF-D1 fixed). The panel is not held to the one-chef / one-waiter limit.
 - **Server error, session expired, or CSRF expired.** No alert and no reload; nothing is saved.
-- **Unknown user ID** (crafted). Today answers success; nothing changes. Target 404 (STAFF-D6 / X-D4).
+- **Unknown user ID** (crafted). 404; nothing changes (since 2026-12-02, STAFF-D6 / X-D4).
 
 ## Acceptance criteria
 
@@ -51,7 +51,7 @@ A super admin opens a restaurant's user management page in the web panel. It lis
 5. Given an Active switch in the table is clicked and the page reloaded, then the stored status shows again (nothing saved).
 6. Given WTR-A's role set to `owner`, then at the next sign-in WTR-A gets the owner's menus (allowed in the target too — `owner` is a valid role).
 7. Given no panel session, then nothing changes.
-8. *(Target, STAFF-D6)* Given Role `manager` or an empty Name, when `Update` is clicked, then no alert shows and nothing changes.
+8. Given Role `manager` or an empty Name, when `Update` is clicked, then no alert shows and nothing changes (STAFF-D6, since 2026-12-02).
 
 ## Platform notes
 
@@ -59,7 +59,7 @@ A super admin opens a restaurant's user management page in the web panel. It lis
 
 - Web routes behind `web` (session, CSRF) and `auth:admin`.
 - `AdminController::userManagement` paginates by 3.
-- `AdminController::updateUser` writes `name`, `role` and `status` exactly as sent, and always answers `{ "success": true }` unless an exception occurs. Target: validated (STAFF-D6).
+- `AdminController::updateUser` validates `id`, `name`, `role`, `status` (STAFF-D6, since 2026-12-02), answers 404 for an unknown id, then writes `name`, `role` and `status` and answers `{ "success": true }`. `userManagement` answers 404 for an unknown restaurant.
 
 ### Data — MySQL
 
@@ -90,4 +90,4 @@ Page size 3 (hard-coded).
 
 ## Open questions
 
-- None open. Related decisions: STAFF-D1, STAFF-D3.
+- None open. Related decisions: STAFF-D1, STAFF-D3, STAFF-D6 (fixed).

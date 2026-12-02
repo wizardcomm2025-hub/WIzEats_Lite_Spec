@@ -1,6 +1,6 @@
 # Staff management — UI / UX
 
-Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24.
+Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24 (the app was not re-read for the 2026-12-02 API fixes).
 
 ## 1. User Management screen
 
@@ -27,7 +27,7 @@ Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 20
 
 The confirm shows a spinner on the row, then the toast `Staff member "<name>" deactivated` / `Staff member "<name>" activated`, and the row updates (since 2026-11-17 — STAFF-D1 fixed). If the server refuses, the toast shows its message and the switch stays as it was.
 
-Today the switch can activate a member even when that role is already full (no limit check). *Target (STAFF-D5):* tapping the switch of an inactive member whose role is full shows the toast `You can have 1 active chef and 1 active waiter.` and no dialog.
+Today the switch can still activate a member even when that role is already full (the server refuses it since 2026-12-02 with the same message). *Target (STAFF-D5, app part):* tapping the switch of an inactive member whose role is full shows the toast `You can have 1 active chef and 1 active waiter.` and no dialog.
 
 ## 2. Add Staff sheet
 
@@ -44,7 +44,7 @@ Errors show in red under the field after tapping `Create Staff`.
 | Result | What the owner sees |
 |---|---|
 | Created | Toast `Staff created successfully`; sheet closes; list reloads |
-| Server error | Toast with the server message, e.g. `Failed to create staff member`, `The name field is required.` (target STAFF-D3: `This phone number is already registered.` for a used phone) |
+| Server error | Toast with the server message, e.g. `Failed to create staff member`, `The name field is required.` (`This phone number is already registered.` for a used phone, since 2026-12-02, STAFF-D3) |
 | No network | Toast `Failed to create staff` |
 
 ## 3. Panel — user management page
@@ -58,4 +58,4 @@ Errors show in red under the field after tapping `Create Staff`.
 | Edit dialog | `Edit User` · `Name` · `Role` (free text) · `Status` (`Active` / `Inactive`) · `Cancel` · `Update` |
 | Saved | Alert `User Updated Successfully`; page reloads |
 | Error / session gone | Nothing |
-| *Target (STAFF-D6)* refused (422 / 404) | Nothing — the script is unchanged |
+| Refused (422 / 404) — since 2026-12-02, STAFF-D6 | Nothing — the script is unchanged |
