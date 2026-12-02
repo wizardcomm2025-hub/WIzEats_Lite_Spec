@@ -2,7 +2,7 @@
 
 Sources:
 
-- `app/Services/Order/OrderService.php` (`getOrderHistory`, `getOrderHistoryLive` — changed 2026-11-18)
+- `app/Services/Order/OrderService.php` (`getOrderHistory`, `getOrderHistoryLive` — changed 2026-11-18; `getOrderHistory` joins `tables` and `zones` since 2026-12-01)
 - `app/Services/Bill/BillService.php` (`getBillByOrderId`), `app/Services/Order/KotService.php` (`getKotsByOrderId`)
 
 Read only. No table is written.
@@ -27,7 +27,7 @@ Read only. No table is written.
 2. Take page `page` of `perPage` order IDs, `created_at` DESC.
 3. Load those orders with lines, channel and a payment summary. Today: per order `GROUP_CONCAT(paymentType:receivedAmount:changeAmount SEPARATOR '|')` over COMPLETED payments (HIST-D3); target: the payment rows themselves.
 
-Each row has the Live fields plus: `orderDateTime` (`CONVERT_TZ(created_at, '+00:00', '+05:30')`), `paymentStatus` (`Paid` / `Partial` / `Unpaid` from Σ(received − change) against the grand total), `payments` `[ { paymentType, receivedAmount, changeAmount } ]` (strings), `bill` (bill object or null — [BILL](../billing/api-contract.md)), `kots` `[ { kotId, kotNumber, kotStatus, kotNote, items } ]`.
+Each row has the Live fields plus: `tableName`, `zoneName` (since 2026-12-01; `null` without a table — target also `roomName`, `floorName`, HIST-D4), `orderDateTime` (`CONVERT_TZ(created_at, '+00:00', '+05:30')`), `paymentStatus` (`Paid` / `Partial` / `Unpaid` from Σ(received − change) against the grand total), `payments` `[ { paymentType, receivedAmount, changeAmount } ]` (strings), `bill` (bill object or null — [BILL](../billing/api-contract.md)), `kots` `[ { kotId, kotNumber, kotStatus, kotNote, items } ]`.
 
 ## Filters
 

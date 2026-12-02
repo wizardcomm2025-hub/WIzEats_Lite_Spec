@@ -37,7 +37,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 
 ### POS API
 
-`OrderController::getBill` → `KotService::getMergedBill`. On any error it answers 404 with the exception message (target: `Order not found` only).
+`OrderController::getBill` → `KotService::getMergedBill`. On any error it answers 404 with the exception message (target: `Order not found` only). Since 2026-12-01 the reply also names the table, zone and channel (target: room and floor too — ORD-D5); see [api-contract.md](./api-contract.md#post-apiordersorderid).
 
 ### Data — MySQL
 

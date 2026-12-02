@@ -80,6 +80,7 @@ Feature list agreed 2026-11-05, in spec order. Each gets `features/<folder>/` wh
 | 16 | PUB | Public QR ordering (developer cases only — no UI in these repos) | [features/public-order/](./features/public-order/) |
 | 17 | PRN | Printer settings (tester cases only — device-local) | [features/printer/](./features/printer/) |
 | 18 | ADM | Super-admin panel: sign-in, restaurant list, Overview / Order / Item History, language (other panel pages live in ONB, RST, STAFF, TBL, MENU) | [features/admin-panel/](./features/admin-panel/) |
+| 19 | CFG | App configuration: public `GET /api/app-configuration` (added 2026-12-02; developer cases only — the app doesn't call it yet) | [features/app-configuration/](./features/app-configuration/) |
 
 ---
 
@@ -166,13 +167,15 @@ Cross-cutting decisions, `X-Dn`, decided 2026-11-24 (first listed 2026-11-05 as 
 | **X-D4** | To fix | **Not-found is a 500.** `firstOrFail()` inside a service `try` becomes `500 "Failed to …"`. | A missing, deleted or other-restaurant ID → 404 `{ "status": false, "message": "<Thing> not found", "data": null }`. The exact text per endpoint is in each `api-contract.md`. |
 | **X-D5** | To fix | **Error text leaks.** Some controllers and services return `"error": $e->getMessage()` on 500 (e.g. `reports/dashboard-summary`). | No response contains an `error` key, SQL, a stack trace or internal names. A 500 is `{ "status": false, "message": "Failed to <action>" }` only. |
 | **X-D6** | Accepted | **Legacy OTP and default PIN.** `OtpService` accepts `123456` for every phone and returns it in the `sendOtp` response. `/api/auth/register` creates owners with PIN `123456` (`mustChangePin = 1`). The current app does not call `sendOtp`, `verifyOtp` or `register`. | — Kept as is ([AUTH 07](./features/auth/07-legacy-otp-and-register.md)). |
-| **X-D7** | To fix | **Schema drift.** `bills`, `bill_items`, `customers`, `customer_addresses` exist in the schema dump but have no migration; `menu_item_variants` has a migration but is missing from the dump. | Migrations and `db_script` describe the same tables: add the four missing migrations, and add `menu_item_variants` to the dump. No column changes. |
+| **X-D7** | To fix | **Schema drift.** `bills`, `bill_items`, `customers`, `customer_addresses` exist in the schema dump but have no migration; `menu_item_variants` has a migration but is missing from the dump. | Migrations and `db_script` describe the same tables: add the four missing migrations, and add `menu_item_variants` to the dump. No column changes. *Exception (2026-12-02):* `app_configuration` (new in the dump, no migration, no primary key) stays as it is — accepted, [CFG-D2](./features/app-configuration/README.md#decisions). |
 | **X-D8** | To fix | **Cross-restaurant references.** Some saves accept a foreign key (for example `zoneId` on `tables/tableSave`) without checking it belongs to the caller's restaurant. | Every foreign key in a body is checked against the caller's restaurant (and must not be deleted). Failing → 422 with the field's message from the feature's `api-contract.md`; nothing written. |
 | **X-D9** | To fix | **Inconsistent envelope.** PIN endpoints (`checkPhone`, `loginPin`, `forgotPin`, `changePin`) return `success`; everything else returns `status`. The app never reads either flag (it uses the HTTP status and `data`). | PIN endpoints return `status` (same values) instead of `success`. Not breaking for the app (checked 2026-11-24); breaking only for external callers. |
 | **X-D10** | To fix (changed 2026-11-24, was Accepted) | **Public order trusts the client.** `/api/public/order` takes `restaurantId`, `items.*.price` and totals from the body, with no check against `menu_items`. No UI calls it. | The server takes names and prices from the menu and checks items, channel, table / room and the restaurant's state — see [PUB-D2](./features/public-order/README.md#decisions). |
 | **X-D11** | Accepted | **Unused handler.** `app/Exceptions/Handler.php` is not wired in Laravel 12; `bootstrap/app.php` decides the 401 body. | — Informational. |
 
 ### Bug-fix index (all features, 2026-11-24)
+
+Updated 2026-12-02 (API commit `815855e`, dump of 2026-12-02): ORD-D5, HIST-D4 and the CFG feature added.
 
 Every feature decision by status, so a developer can pick the work. The details — *Today*, *Target*, tests — are in each feature README's **Decisions**. Tests of a *To fix* item carry `Fails until <ID> is fixed`.
 
@@ -186,16 +189,17 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [ROOM](./features/rooms/README.md#decisions) | D2, D3, D4, D5, D6 | D1 | — |
 | [MENU](./features/menu/README.md#decisions) | D3, D4, D5, D6 | D1, D2 | — |
 | [IMPEX](./features/import-export/README.md#decisions) | D2, D3 | — | D1 |
-| [ORD](./features/orders/README.md#decisions) | D1, D3, D4 | D2 | — |
+| [ORD](./features/orders/README.md#decisions) | D1, D3, D4, D5 | D2 | — |
 | [KITCH](./features/kitchen/README.md#decisions) | D1, D2, D3 | — | — |
 | [WAIT](./features/waiter/README.md#decisions) | D1, D2, D3 | — | — |
 | [DLV](./features/delivery/README.md#decisions) | D1, D2, D3 | — | D4 |
 | [BILL](./features/billing/README.md#decisions) | D1, D3 | D2 | — |
-| [HIST](./features/order-history/README.md#decisions) | D2, D3 | D1 | — |
+| [HIST](./features/order-history/README.md#decisions) | D2, D3, D4 | D1 | — |
 | [RPT](./features/reports/README.md#decisions) | D1, D2, D3 (each partly fixed 2026-11-18 / 19) | — | — |
 | [PUB](./features/public-order/README.md#decisions) | D1, D2 (X-D10), D3 | — | — |
 | [PRN](./features/printer/README.md#decisions) | D1, D2, D4 | — | D3 |
 | [ADM](./features/admin-panel/README.md#decisions) | D2 | — | D1, D3 |
+| [CFG](./features/app-configuration/README.md#decisions) | — | — | D1, D2 (open question CFG-Q1) |
 
 Cross-cutting *To fix*: X-D1, X-D2, X-D4, X-D5, X-D7, X-D8, X-D9, X-D10 (table above). Suggested order: the shared layers first (X-D2 in the tenant middleware, X-D1 role checks, X-D4 / X-D5 error handling), because most feature decisions cite them. When a decision is fixed, update its status here and in the feature README in the same change ([conventions.md → Decision status](./conventions.md#decision-status)).
 

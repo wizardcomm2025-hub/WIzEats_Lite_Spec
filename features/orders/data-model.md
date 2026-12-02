@@ -3,7 +3,7 @@
 Sources:
 
 - `db_script/pos_stage.sql` (re-checked 2026-11-24: no ORD table changed)
-- `app/Services/Order/KotService.php` (`createOrderWithKot`, `addKotToOrder`, `getMergedBill`)
+- `app/Services/Order/KotService.php` (`createOrderWithKot`, `addKotToOrder`, `getMergedBill` — 2026-12-01: joins `tables`, `zones` and `order_channels` for the names)
 - `app/Models/Order.php`, `Kot.php`, `OrderItem.php`
 
 ## `orders` (columns ORD writes)

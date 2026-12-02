@@ -2,7 +2,7 @@
 
 Sources:
 
-- `db_script/pos_stage.sql` (`payments`, `orders`; re-checked 2026-11-24: unchanged — `bills` / `bill_items` are still missing from the dump, X-D7)
+- `db_script/pos_stage.sql` (`bills`, `bill_items`, `payments`, `orders`; re-checked 2026-12-02: unchanged). `bills` / `bill_items` have no migration (X-D7)
 - `app/Services/Bill/BillService.php`, `app/Services/Payment/PaymentService.php`
 - `app/Models/Bill.php`, `BillItem.php`, `Payment.php`
 
@@ -21,7 +21,7 @@ Sources:
 
 ## `bill_items`
 
-One row per distinct (`menuItemId`, `menuItemName`, `price`, `taxPercent`) of the order's lines: `quantity`, `total`, `taxAmount` summed. `menuItemName` NOT NULL (BILL-D1). No `restaurantId`.
+One row per distinct (`menuItemId`, `menuItemName`, `price`, `taxPercent`) of the order's lines: `quantity`, `total`, `taxAmount` summed. `menuItemName` NOT NULL (BILL-D1). No `restaurantId`. `created_at` = the time the bill was generated since 2026-12-01 (commit `815855e` made it fillable); rows from earlier bills have `created_at` NULL (the model has no timestamps, so it was silently dropped).
 
 ## `payments`
 

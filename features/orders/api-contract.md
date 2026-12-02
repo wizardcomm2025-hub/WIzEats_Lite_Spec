@@ -70,7 +70,9 @@ Route order matters: `/orders/orderHistory`, `/orderHistoryLive`, `/getOrderChan
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Status 0 | 200 | `{ "status": true, "data": { "source": "live", orderId, orderNumber, orderStatus: 0, subTotal, taxPercent, "kots": [ { kotId, kotNumber, items: [ { menuItemId, menuItemName (current menu name), totalQuantity, price, total, taxPercent, taxAmount } ] } ] } }` |
-| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` |
+| Status 0 | 200 | `{ "status": true, "data": { "source": "live", orderId, orderNumber, orderStatus: 0, subTotal, taxPercent, tableName, zoneName, orderChannelName, "kots": [ { kotId, kotNumber, items: [ { menuItemId, menuItemName (current menu name), totalQuantity, price, total, taxPercent, taxAmount } ] } ] } }` |
+| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, tableName, zoneName, orderChannelName, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` |
 | Not found / another restaurant | 404 | `{ "status": false, "message": "Order not found" }` |
+
+Since 2026-12-01 (commit `a002cfd`) both shapes carry `tableName` and `zoneName` (the order's table and its zone; `null` when the order has no table) and `orderChannelName` (the channel's `channelName`). A Room Service order gets `null` for both and no room information — **target (ORD-D5):** also `roomName` and `floorName` (`null` when the order has no room). The app doesn't read these fields yet (it looks the table up itself).
 | Bad hex | 404 | `message`: the PHP warning text. **Target (X-D5):** `Order not found` |

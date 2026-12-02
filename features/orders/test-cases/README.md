@@ -51,6 +51,7 @@ Body "**basic**" = `{ "orderChannelId": "<CH-TAKE>", "tableId": null, "roomId": 
 | 03 | Alt: bad IDs, note missing, tax snapshot, lock, idempotency | — | D04–D11 |
 | 04 | AC1–AC3 server | — | D01–D04 |
 | 04 | AC4 app shows the order's KOTs (ORD-D2 fixed) | T01, T02, T03 | D05, D06 |
+| 04 | Table / zone / channel names; room and floor (target ORD-D5) | — | D07 |
 
 ## Developer endpoint checklist
 
