@@ -39,6 +39,9 @@ App-Specs/
 │       ├── ui-ux.md           ← POS app screens (and super-admin pages if in scope)
 │       ├── test-cases/        ← tester (UI) and developer (API) test cases
 │       └── assets/            ← screenshots, diagrams, exported Figma frames
+├── Frontend-Specifications/   ← POS app spec, one folder per screen feature (01–19) + 00 architecture
+├── Frontend-Test-Cases/       ← one folder per screen feature (developer + tester cases), plus end-to-end and security
+├── Frontend-Review/           ← frontend gap analysis, existing-vs-required, open questions FE-Qn, change log
 ├── adr/                       ← architecture decision records (numbered, immutable once accepted)
 ├── api/
 │   └── openapi.yaml           ← placeholder; to be generated from the Laravel code (feature api-contract.md files are the contract)

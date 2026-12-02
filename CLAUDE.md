@@ -47,6 +47,9 @@ App-Specs/
 │       │   ├── NN-<use-case>.tester.md
 │       │   └── NN-<use-case>.developer.md
 │       └── assets/
+├── Frontend-Specifications/         ← one folder per POS app screen feature (01–19) + 00 architecture
+├── Frontend-Test-Cases/             ← one folder per screen feature (developer + tester); E2E and security shared
+├── Frontend-Review/                 ← gap analysis, open questions FE-Qn, change log
 ├── adr/
 ├── api/openapi.yaml                 ← placeholder; to be generated from code — never edit by hand
 ├── _for-implementation-repos/CLAUDE.md
