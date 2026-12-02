@@ -19,7 +19,7 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
 
 ## Actors & preconditions
 
-- **Actor:** the owner (tablet or phone). Today also a waiter or chef on a phone, or any user through the API; target owner only (RST-D3, X-D1).
+- **Actor:** the owner (tablet or phone). Waiters and chefs have no Profile in the menu (RST-D3, fixed 2026-12-02); the API refuses their save with 403 (X-D1).
 - **Trigger:** taps `Save Changes`.
 - **Preconditions:** Profile is filled (01) and at least one field has changed.
 
@@ -32,11 +32,11 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
    - Owner name not blank, else toast `Owner name is required`.
 3. The app sends the whole form, trimmed. Empty optional texts go as `""` (the server stores them as null). The payload also includes:
    - the hidden settings as they were;
-   - `serviceChargePercent: null` and `companyAddress: null` (RST-D2 — target: left out, so they stay as they are);
-   - `enableKot` (ignored by the server today; target: saved as the KOT switch — RST-D2);
+   - `serviceChargePercent` and `companyAddress` are **not** sent (RST-D2, fixed 2026-12-02), so they stay as they are;
+   - `enableKot` (saved as the KOT switch since 2026-12-02 — RST-D2; the alias of `enableKOT`);
    - `taxPercent`, which is `"0"` when empty;
    - `kotDisplayName`, which is `KOT` when blank.
-4. The server validates (a few rules today; the full RST-D4 rule set in the target) and, in the target, checks the caller is the owner (RST-D3). In one transaction it updates the restaurant fields that were sent, then the settings that were sent, then switches the `TAKEAWAY`, `DELIVERY` and `ROOM_SERVICE` channels to match the flags sent.
+4. The server checks the caller is the owner (403 otherwise, RST-D3) and validates the full rule set (RST-D4), both since 2026-12-02. In one transaction it updates the restaurant fields that were sent, then the settings that were sent, then switches the `TAKEAWAY`, `DELIVERY` and `ROOM_SERVICE` channels to match the flags sent.
 5. It answers 200 with the restaurant and settings. The app re-reads the full record if the reply isn't complete, stores it, refreshes the order channel list, and shows the toast `Profile updated successfully`. The form refills and the button greys out.
 
 ## Alternative flows
@@ -44,14 +44,14 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
 - **Change and change back.** The form is no longer different from the saved values, so the button greys again.
 - **E-mail invalid** (no format check in the app). Toast with the server message `The restaurant email field must be a valid email address.`. The typed values stay.
 - **Tax rate:**
-  - **Negative** (for example `-5`): today saved as `-5.00` and new orders get a negative tax. *Target (RST-D4):* toast `The tax percent field must be at least 0.`; nothing saved.
-  - **Text, or above 100:** today text and 1000+ give the toast `Failed to update restaurant details` and 100–999.99 is saved. *Target:* toast `The tax percent field must be a number.` / `The tax percent field must not be greater than 100.`; nothing saved.
+  - **Negative** (for example `-5`): toast `The tax percent field must be at least 0.`; nothing saved (since 2026-12-02, RST-D4; before, `-5.00` was saved).
+  - **Text, or above 100:** toast `The tax percent field must be a number.` / `The tax percent field must not be greater than 100.`; nothing saved (since 2026-12-02; before, text and 1000+ gave `Failed to update restaurant details` and 100–999.99 was saved).
   - **More than two decimals:** rounded to two by the database.
-- **Very long text** (over 255 characters in a text field, over 100 in the KOT name — the KOT name field allows 20). Today toast `Failed to update restaurant details`; *target* toast `The restaurant name field must not be greater than 255 characters.` (or the matching field); nothing is saved either way.
+- **Very long text** (over 255 characters in a text field, over 100 in the KOT name — the KOT name field allows 20). Toast `The restaurant name field must not be greater than 255 characters.` (or the matching field); nothing is saved (since 2026-12-02; before, `Failed to update restaurant details`).
 - **E-mail cleared.** Saved as empty. PIN e-mails (Forgot PIN) then have no address (see AUTH-D6 / ONB-D3).
 - **Takeaway switched off.** Saved; Home no longer offers Takeaway. Switched back on: Home offers it again.
-- **Service charge set in the panel.** Today cleared by this save; *target (RST-D2):* kept.
-- **Waiter or chef.** Today they can open Profile on a phone and save. *Target (RST-D3):* no Profile in their menu; the API refuses their save with 403.
+- **Service charge set in the panel.** Kept by an app save (RST-D2, fixed 2026-12-02; before, the app cleared it).
+- **Waiter or chef.** No Profile in their menu (RST-D3, fixed 2026-12-02); if one is sent anyway, the API refuses the save with 403.
 - **Name shown as hex** (F2). Any save writes the hex back as the name.
 - **No network.** Toast `Failed to update restaurant profile`; the typed values stay; saving again later works.
 - **Double tap.** The button is disabled while saving, so there is one request.
@@ -69,8 +69,8 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
 7. Given Show KOT Number on Bill on and KOT name `Token`, then a bill header shows `Token : <n>`. Blank shows `KOT : <n>`. Off: the name field hides and the bill header shows no KOT numbers.
 8. Given a QR ID (UPI ID), then the Bill Payment QR encodes that UPI ID.
 9. Given Enable Takeaway off, then it is saved and Home no longer shows Takeaway; switched on again, Home shows it (RST-D1 fixed 2026-11-16).
-10. *(Target, RST-D2)* Given the panel set a service charge, when the owner saves anything in the app, then the service charge is unchanged afterwards. (Today it is cleared.)
-11. *(Target, RST-D3)* Given WTR-A, then the phone menu has no Profile and an API save by WTR-A gets 403. (Today saves succeed.)
+10. Given the panel set a service charge, when the owner saves anything in the app, then the service charge is unchanged afterwards (RST-D2, fixed 2026-12-02).
+11. Given WTR-A, then the phone menu has no Profile and an API save by WTR-A gets 403 (RST-D3, fixed 2026-12-02).
 12. Given no network, then the error toast shows and the typed values stay.
 
 ## Platform notes
@@ -112,4 +112,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: RST-D1 (fixed), RST-D2, RST-D3, RST-D4, RST-D6.
+- None open. Related decisions: RST-D1 to RST-D5 (fixed), RST-D6 (accepted).

@@ -2,15 +2,16 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/restaurant-settings/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, updated 2026-12-02; rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - RST-D1 is *fixed in code* (2026-11-16): its cases assert the new behaviour and pass today.
-- *To fix* decisions (RST-D2 to RST-D6): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; the brackets give today's result.
+- RST-D2 to RST-D5 are *fixed in code* (2026-12-02; the API by the backend developer, the app by the frontend developer): their cases assert the new behaviour and carry no tag.
+- RST-D6 is *accepted* (2026-12-02): RST-02-D28 and RST-02-T22 assert today's behaviour — old restaurants keep all four channels until the owner's next Profile save. No case is tagged `Fails until`.
 - Finding F2 cases record a known quirk. Finding F1 is resolved; `RST-01-T01` still covers it.
 
 No case is blocked.
 
-**Channel data.** REST-A, if created before 2026-11-16, may show all four Home tiles until it is saved once in Profile or RST-D6's script runs. Save REST-A once in Profile after resetting it to REST-A-BASE so its channels match.
+**Channel data.** REST-A, if created before 2026-11-16, may show all four Home tiles until it is saved once in Profile (RST-D6, accepted). Save REST-A once in Profile after resetting it to REST-A-BASE so its channels match.
 
 ## Fixtures
 
@@ -40,7 +41,7 @@ Same as ONB ([ONB test README → Panel requests](../../onboarding/test-cases/RE
 | 01 | AC1 Profile shows current values | T01 | D01 |
 | 01 | AC2 fresh restaurant defaults | T02 | D02 |
 | 01 | AC3 read-only fields | T03 | — |
-| 01 | AC4 who sees Profile (target RST-D3) | T04, T05 | D03 |
+| 01 | AC4 who sees Profile (RST-D3, fixed) | T04, T05 | D03 |
 | 01 | AC5 panel change reaches the app | T06 | — |
 | 01 | AC6 Room Service menus | T08 | — |
 | 01 | AC7 own restaurant only | — | D04 |
@@ -51,23 +52,23 @@ Same as ONB ([ONB test README → Panel requests](../../onboarding/test-cases/RE
 | 02 | AC2 blank name / owner | T03, T04 | D09 |
 | 02 | AC3 GSTIN | T05 | D25 |
 | 02 | AC4 e-mail | T06, T17 | D12 |
-| 02 | AC5 tax rate; Alt: tax limits (target RST-D4) | T07 | D10, D11, D27 |
+| 02 | AC5 tax rate; Alt: tax limits (RST-D4, fixed) | T07 | D10, D11, D27 |
 | 02 | AC6 discount | T09 | D01 |
 | 02 | AC7 KOT on bill | T10 | D01 |
 | 02 | AC8 UPI QR | T11 | D18 |
 | 02 | AC9 Takeaway switches the channel (RST-D1 fixed) | T08 | D06 |
-| 02 | AC10 service charge kept; KOT switch and prefix saved (target RST-D2) | T12 | D04, D05, D07 |
-| 02 | AC11 owner only (target RST-D3) | T13 | D18 |
+| 02 | AC10 service charge kept; KOT switch and prefix saved (RST-D2, fixed) | T12 | D04, D05, D07 |
+| 02 | AC11 owner only (RST-D3, fixed) | T13 | D18 |
 | 02 | AC12 no network | T14 | — |
 | 02 | Alt: double tap, long text, hex round-trip, Unicode, layout | T15, T16, T18, T19, T20, T21 | D16, D20, D21, D24 |
-| 02 | Old restaurants' channels synced (target RST-D6) | T22 | D28 |
+| 02 | Old restaurants' channels follow the settings only after the next save (accepted RST-D6) | T22 | D28 |
 | 02 | Account state (AUTH-D2, fixed) | — | D19 |
 | 03 | AC1 page shows values | T01 | D10 |
 | 03 | AC2 save details | T02 | D01 |
 | 03 | AC3 save configuration | T05 | D02 |
 | 03 | AC4 bad tax | T06 | D05 |
-| 03 | AC5–AC6 Room Service / Delivery switch the channels (target RST-D5) | T08, T09 | D13 |
-| 03 | AC7 empty owner refused (target RST-D4) | T03 | D03 |
+| 03 | AC5–AC6 Room Service / Delivery switch the channels (RST-D5, fixed) | T08, T09 | D13 |
+| 03 | AC7 empty owner refused (RST-D4, fixed) | T03 | D03 |
 | 03 | AC8 no session | T10 | D09 |
 | 03 | Alt: contact number, negative tax, Unicode, wipe by app | T04, T07, T11, 02-T12 | D04, D06, D07, D08, D11, D12, D14, D15 |
 
