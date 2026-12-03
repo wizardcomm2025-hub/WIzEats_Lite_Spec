@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Four use cases: manage categories, manage menu items, the menu in the panel, and image upload. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24): MENU-D1 and MENU-D2 are fixed; MENU-D3 to MENU-D6 are <em>To fix</em>.</p>
+    <p>Four use cases: manage categories, manage menu items, the menu in the panel, and image upload. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-03): MENU-D1 to MENU-D5 are fixed; MENU-D6 (the app's Edit Category sheet) is <em>To fix</em>.</p>
 
     <h2>How it works end-to-end</h2>
     <p><code>MenuCategoryScreen</code> reads <code>getItemsCategory</code> (categories, each with all its items) and creates, edits and switches categories through <code>categorySave</code>. <code>MenuItemManagementScreen</code> pages one category's items through <code>showCategoryMenuItems</code> and saves through <code>menuItemSave</code>, which can carry a base64 image. The ordering screen loads the whole active menu through <code>getMenuItems</code> (100 per page). The panel's <code>categories</code> and <code>items</code> pages write with the query builder.</p>
@@ -57,26 +57,24 @@
     <div class="card"><h3>POS API</h3><ul>
       <li><code>ItemService</code> converts IDs with <code>hex2bin</code> (MENU-D2 fixed), except the <code>getItemsCategory</code> filter.</li>
       <li><code>saveMenuItem</code> (rewritten 2026-11-18) checks: <code>menuItemId</code> hex, price &gt; 0, own non-deleted category, non-blank name, unique name per category. <code>saveCategory</code> checks unique category names (deleted ones count today).</li>
-      <li>Still to fix (MENU-D4): owner-only writes, price / length limits as 422, 404 for unknown IDs, 422 for malformed list filters, deleted items in <code>items</code>.</li>
-      <li><code>/api/image/upload</code> catches its own failure and still answers 201; no content or size check (MENU-D5).</li>
+      <li>Since 2026-12-03 (MENU-D4): roles (<code>role:owner</code> / <code>role:owner,waiter</code>), price / length limits as 422, 404 for unknown IDs, 422 for malformed list filters, no deleted items in <code>items</code>. PHPUnit tests: <code>tests/Feature/Menu/MenuTest.php</code> (MySQL <code>pos_phpunit</code>).</li>
+      <li><code>/api/image/upload</code> validates the bytes (real PNG / JPEG, ≤ 2 MB) and answers 422 / 500 honestly (MENU-D5, since 2026-12-03).</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
       <li><code>price</code> is <code>decimal(10,2)</code>. <code>isVeg</code> defaults to false through the API, but to 1 in the column.</li>
-      <li>Image files are never cleaned up (target: a replaced image's file is deleted — MENU-D5).</li>
+      <li>A replaced image's file is deleted (MENU-D5, since 2026-12-03).</li>
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Add sends <code>menuItemId: ""</code> (MENU-D1 fixed); IDs are compared as strings (MENU-D2 fixed).</li>
       <li>Category and item sheets close only on success and toast the server message on failure. A category switch is optimistic, then reverted on failure.</li>
       <li>The Edit Category sheet starts with an empty description and clears it on save (MENU-D6).</li>
     </ul></div>
-    <div class="card"><h3>Super-admin panel</h3><p>The Categories page works, and its switch doesn't cascade. The Items page writes <code>menuItemName</code> (wrong column) and renders raw binary IDs (MENU-D3 — to fix, with the API's item rules and a cascading category switch).</p></div>
+    <div class="card"><h3>Super-admin panel</h3><p>Since 2026-12-03 (MENU-D3) both pages validate (422 JSON, because the fetch calls send <code>Accept: application/json</code>), give 404 for unknown IDs, the Items page writes <code>name</code> and renders hex IDs, and the category switch cascades to its items.</p></div>
     <div class="card"><h3>Integrations</h3><p>Local <code>public</code> disk for images; needs <code>storage:link</code>.</p></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>MENU-D3: panel Items page (column <code>name</code>, hex IDs, API rules, 404s); category switch cascades. Tests: 03-D03–D07, D11; 03-T03, T05, T06.</li>
-      <li>MENU-D4: X-D1 roles; price ≤ 99 999 999.99 and names ≤ 255 as 422; 404 <code>Menu item not found</code> / <code>Category not found</code>; deleted categories don't block names; working <code>itemCategoryId</code> filter; <code>items</code> without deleted ones; 422 for malformed filters. Tests: 01-D06, D08, D09, D12, D15; 02-D04, D11, D16, D21, D22; 04-D07; 01-T01.</li>
-      <li>MENU-D5: real PNG / JPEG, ≤ 2 MB, honest errors, old file deleted on replace. Tests: 02-D20, 04-D03–D05, D09.</li>
-      <li>MENU-D6: Edit Category keeps the description. Test: 01-T09.</li>
+    <div class="card"><h3>Work list</h3><ul>
+      <li>MENU-D6, app: Edit Category keeps the description. Test: 01-T09.</li>
+      <li>Fixed in code 2026-12-03 (no work left): MENU-D3, MENU-D4, MENU-D5.</li>
     </ul></div>
 
     <div class="meta">

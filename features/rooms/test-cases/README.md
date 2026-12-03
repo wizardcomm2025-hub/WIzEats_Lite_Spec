@@ -5,7 +5,8 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - ROOM-D1 is *fixed in code* (2026-11-16) and in the app: its cases assert the working add / rename / switch and pass today.
-- *To fix* decisions (ROOM-D2 to ROOM-D6): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- ROOM-D2 and ROOM-D4 are *fixed in code* (2026-12-03), and so are the API parts of ROOM-D3 and ROOM-D5: their developer cases assert the new behaviour and carry no tag.
+- Still tagged `Fails until <ID> is fixed` (app parts): ROOM-D6 (01-T08, 01-T09, 02-T08), ROOM-D3 (02-T04, the form's `Capacity must be at least 1`) and ROOM-D5 (02-T01 `103` part, 02-T07 reopen part — Room Management must send `includeInactive`); today's result is in brackets.
 
 No case is blocked.
 
@@ -35,15 +36,15 @@ Reset REST-A's floors and rooms to these fixtures before each case; delete rows 
 | 01 | AC5 rename (ROOM-D1 fixed) | T05 | D03 |
 | 01 | AC6 switch cascades to rooms (ROOM-D1 fixed) | T06 | D04 |
 | 01 | AC7 room count | T07 | D01 |
-| 01 | AC8 duplicate floor name (target ROOM-D3, ROOM-D6) | T09 | D14 |
-| 01 | Alt: add failure shown (target ROOM-D6), not found, delete, filter, role, isolation | T08 | D06–D12, D15, D16 |
-| 02 | AC1 floor's rooms listed (ROOM-D1 fixed; inactive target ROOM-D5) | T01, T05 | D01, D02, D19 |
+| 01 | AC8 duplicate floor name (ROOM-D3 fixed; ROOM-D6 app target) | T09 | D14 |
+| 01 | Alt: add failure shown (ROOM-D6 app target), not found, delete, filter, role, isolation | T08 | D06–D12, D15, D16 |
+| 02 | AC1 floor's rooms listed (ROOM-D1 fixed; inactive: API fixed, app target ROOM-D5) | T01, T05 | D01, D02, D19 |
 | 02 | AC2 add room | T03 | D04 |
-| 02 | AC3 field checks (capacity ≥ 1 target ROOM-D3) | T04 | D07, D08 |
+| 02 | AC3 field checks (capacity ≥ 1: API fixed, form target ROOM-D3) | T04 | D07, D08 |
 | 02 | AC4 no floors | T02 | — |
 | 02 | AC5 edit | T06 | D06 |
-| 02 | AC6 switch; switched-off room stays listed (target ROOM-D5) | T07 | D06, D19 |
-| 02 | AC7 duplicate room name (target ROOM-D3, ROOM-D6) | T08 | D17 |
+| 02 | AC6 switch; switched-off room stays listed (API fixed, app target ROOM-D5) | T07 | D06, D19 |
+| 02 | AC7 duplicate room name (ROOM-D3 fixed; ROOM-D6 app target) | T08 | D17 |
 | 02 | Alt: invalid floor, move, one row per room, roomId filter, role, isolation, order-screen status | — | D03, D05, D09–D16, D18 |
 
 ## Developer endpoint checklist

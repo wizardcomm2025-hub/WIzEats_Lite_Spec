@@ -1,6 +1,6 @@
 # Menu — UI / UX
 
-Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24.
+Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 2026-11-24 (the app was not re-read for the 2026-12-03 API fixes).
 
 ## 1. Category Management (app)
 
@@ -29,12 +29,12 @@ Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 20
 | Field errors | `Name is required` · `Price is required` |
 | Image | Chooser sheet (camera / gallery) → `Compressing image...` → preview + toast `Image updated successfully`; errors: `Camera permission is needed to take a photo.`, `No camera is available on this device.`, `Could not read the selected image.`; blocked: `Camera access is off` / `Photo access is off` with `Open Settings` |
 | Saved | Sheet closes; toast `Menu item added` / `Menu item updated` |
-| Save failure | Sheet stays open with the values; toast with the server message, e.g. `The price field must be greater than 0.`, `Menu item name already exists in this category` (target also `The image must be a PNG or JPEG of at most 2 MB.`) |
+| Save failure | Sheet stays open with the values; toast with the server message, e.g. `The price field must be greater than 0.`, `Menu item name already exists in this category` (also `The image must be a PNG or JPEG of at most 2 MB.`, since 2026-12-03) |
 | Switch | Dialog `Deactivate menu item?` / `Activate menu item?`; toast `Menu item "<name>" deactivated` / `… activated` |
 
 ## 3. Panel pages
 
 | Page | Titles | Columns | Actions | Feedback |
 |---|---|---|---|---|
-| Categories | Tab `Analytics`; `Category Overview` / `Category management` | `SL No` · `Category Name` · `Visible` · `Actions` | `+ Add Category` → `Add Category` (`Category Name`, `Status`); edit → `Edit Category`; switch saves | Reload on success; errors silent (also the target 422s) |
-| Items | Tab `Analytics`; `Items Overview` / `Items management` | `SL No` · `Category Name` · `Item Name` · `Price` · `Visible` · `Actions` | `+ Add Item` → `Add Item`; edit → `Edit Item`; switch | Today add / edit: alert `Something went wrong` (MENU-D3); switch: nothing. *Target:* saves work (success as the page shows today on reload); refusals still end in `Something went wrong` |
+| Categories | Tab `Analytics`; `Category Overview` / `Category management` | `SL No` · `Category Name` · `Visible` · `Actions` | `+ Add Category` → `Add Category` (`Category Name`, `Status`); edit → `Edit Category`; switch saves | Reload on success; errors silent (also the 422s) |
+| Items | Tab `Analytics`; `Items Overview` / `Items management` | `SL No` · `Category Name` · `Item Name` · `Price` · `Visible` · `Actions` | `+ Add Item` → `Add Item`; edit → `Edit Item`; switch | Add / edit / switch save (since 2026-12-03, MENU-D3); refusals still end in `Something went wrong` |

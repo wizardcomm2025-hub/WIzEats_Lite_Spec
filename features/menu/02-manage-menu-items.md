@@ -18,7 +18,7 @@ The owner opens Item Management, picks a category, and sees its items, a page at
 
 ## Actors & preconditions
 
-- **Actor:** owner. Today any signed-in user through the API; target per [api-contract.md](./api-contract.md#endpoints) (MENU-D4 / X-D1).
+- **Actor:** owner. The API: `menuItemSave` and `showCategoryMenuItems` owner only; `getMenuItems` owner and waiter; a chef gets 403 (MENU-D4 / X-D1, since 2026-12-03).
 - **Trigger:** menu → `Item Management` (phone), or Setup (tablet).
 - **Preconditions:** at least one category.
 
@@ -42,11 +42,11 @@ The ordering screen calls `getMenuItems` with `{ menuItemId: "", page, perPage: 
 - **No categories.** `No Categories Found`.
 - **Price `0` or negative.** 422 `The price field must be greater than 0.`; toast; the sheet stays open.
 - **Duplicate name in the category** (any case, trimmed, not deleted). 422 `Menu item name already exists in this category`; toast; the sheet stays open. The same name in another category is allowed.
-- **Name over 255 characters, or price 100 000 000 or more.** Today 500 `Failed to save menu item`. *Target (MENU-D4):* 422 with the field's message.
-- **Bad image** (not PNG / JPEG, or too large). Today 500 `Failed to save menu item` (or, for a non-image file with a png/jpg label, saved). *Target (MENU-D5):* 422 `The image must be a PNG or JPEG of at most 2 MB.`
+- **Name over 255 characters, or price 100 000 000 or more.** 422 with the field's message (since 2026-12-03, MENU-D4; before, 500 `Failed to save menu item`).
+- **Bad image** (not PNG / JPEG, or over 2 MB). 422 `The image must be a PNG or JPEG of at most 2 MB.`; nothing is saved (since 2026-12-03, MENU-D5; before, 500 or the file was saved).
 - **Camera access refused for good.** The dialog `Camera access is off` / `Allow Camera for this app in Settings to take photos.`, with the button `Open Settings`. For photos it reads `Photo access is off`.
 - **No camera.** Toast `No camera is available on this device.`
-- **Waiter or chef through the API.** Today allowed. *Target:* `menuItemSave` and `showCategoryMenuItems` 403; `getMenuItems` open to waiters, 403 for chefs.
+- **Waiter or chef through the API.** `menuItemSave` and `showCategoryMenuItems` → 403; `getMenuItems` open to waiters, 403 for chefs (since 2026-12-03, MENU-D4 / X-D1).
 
 ## Acceptance criteria
 
@@ -94,4 +94,4 @@ None. Images are stored on the API server's `public` disk.
 
 ## Open questions
 
-- None open. Related decisions: MENU-D1 (fixed), MENU-D2 (fixed), MENU-D4, MENU-D5.
+- None open. Related decisions: MENU-D1, MENU-D2, MENU-D4, MENU-D5 (all fixed).

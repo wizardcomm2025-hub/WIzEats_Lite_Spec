@@ -15,7 +15,7 @@ The owner opens Category Management and sees each category with its item count. 
 
 ## Actors & preconditions
 
-- **Actor:** owner. Today any signed-in user through the API; target owner only for `categorySave` (MENU-D4 / X-D1).
+- **Actor:** owner. The API refuses `categorySave` for other roles with 403; `getItemsCategory` is open to owner and waiter (MENU-D4 / X-D1, since 2026-12-03).
 - **Trigger:** menu → `Category Management` (phone), or Setup (tablet).
 
 ## Main flow
@@ -30,10 +30,10 @@ The owner opens Category Management and sees each category with its item count. 
 ## Alternative flows
 
 - **No categories.** `No Categories Found` / `Create menu categories to organize your food and beverage items.`
-- **Duplicate name** (add or rename, any case). 422 `Category name already exists`; the sheet stays open and the toast shows the message. Today a deleted category's name counts too; *target (MENU-D4)* it doesn't.
-- **Save fails otherwise** (no network, name over 255 characters). The sheet stays open; the toast shows the server message or `Failed to add category` / `Failed to update category`. *Target (MENU-D4):* a name over 255 characters gives `The item category name field must not be greater than 255 characters.`
+- **Duplicate name** (add or rename, any case). 422 `Category name already exists`; the sheet stays open and the toast shows the message. A deleted category's name doesn't count (since 2026-12-03, MENU-D4).
+- **Save fails otherwise** (no network, name over 255 characters). The sheet stays open; the toast shows the server message or `Failed to add category` / `Failed to update category`. A name over 255 characters gives `The item category name field must not be greater than 255 characters.` (since 2026-12-03, MENU-D4).
 - **Switch fails.** The card flips back; the toast shows the server message.
-- **Waiter or chef through the API.** Today allowed. *Target:* `categorySave` 403; `getItemsCategory` stays open to waiters (the ordering screen needs it) and 403 for chefs.
+- **Waiter or chef through the API.** `categorySave` → 403; `getItemsCategory` stays open to waiters (the ordering screen needs it) and is 403 for chefs (since 2026-12-03, MENU-D4 / X-D1).
 
 ## Acceptance criteria
 
@@ -80,4 +80,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: MENU-D2 (fixed), MENU-D4, MENU-D6.
+- None open. Related decisions: MENU-D2 (fixed), MENU-D4 (fixed), MENU-D6 (app, open).

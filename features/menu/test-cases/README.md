@@ -5,7 +5,8 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - MENU-D1 (fixed in the app) and MENU-D2 (fixed in code and the app), and the item rules added 2026-11-18: their cases assert the working behaviour and pass today.
-- *To fix* decisions (MENU-D3 to MENU-D6): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- MENU-D3, MENU-D4 and MENU-D5 are *fixed in code* (2026-12-03): their cases assert the new behaviour and carry no tag.
+- MENU-D6 (the app's Edit Category sheet) is still *To fix*: 01-T09 is tagged `Fails until MENU-D6 is fixed`; today's result is in brackets.
 
 No case is blocked.
 
@@ -30,7 +31,7 @@ Reset REST-A's menu to these fixtures before each case; delete rows and image fi
 
 ## Panel requests (use case 03)
 
-As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/README.md#panel-requests-use-case-03)): sign in as ADMIN-1, `GET` the page, take the CSRF token from the page script, and POST JSON with `X-CSRF-TOKEN` (and `Accept: application/json` for the target 422 / 404 bodies).
+As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/README.md#panel-requests-use-case-03)): sign in as ADMIN-1, `GET` the page, take the CSRF token from the page script, and POST JSON with `X-CSRF-TOKEN` (and `Accept: application/json` for the 422 / 404 bodies).
 
 ## Coverage matrix
 
@@ -41,7 +42,7 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 01 | AC4 empty name | T04 | D05 |
 | 01 | AC5 rename (MENU-D2 fixed) | T05 | D03 |
 | 01 | AC6 switch cascades (MENU-D2 fixed) | T06 | D04 |
-| 01 | AC7 duplicate name; deleted names, IDs (target MENU-D4) | T08 | D15 |
+| 01 | AC7 duplicate name; deleted names, IDs (MENU-D4, fixed) | T08 | D15 |
 | 01 | AC8 description kept (target MENU-D6) | T09 | D16 |
 | 01 | Alt: empty, save failure, long name, filter, role, isolation | T07, T08 | D06–D14 |
 | 02 | AC1 Item Management lists (MENU-D2 fixed) | T01, T02 | D03, D04, D22 |
@@ -52,11 +53,11 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 02 | AC6–AC7 edit and switch (MENU-D2 fixed) | T09, T10 | D08 |
 | 02 | AC8 duplicate name | T11 | D12, D19 |
 | 02 | AC9 price > 0 | T08 | D07 |
-| 02 | Alt: category checks, limits and 404s (target MENU-D4), image (target MENU-D5), role, paging | — | D09–D11, D13–D18, D20, D21 |
-| 03 | AC1–AC3 categories page (cascade target MENU-D3) | T01, T02, T03 | D01, D02, D03 |
-| 03 | AC4–AC6 items page (target MENU-D3) | T04, T05, T06 | D04, D05, D06, D11 |
+| 02 | Alt: category checks, limits and 404s (MENU-D4, fixed), image (MENU-D5, fixed), role, paging | — | D09–D11, D13–D18, D20, D21 |
+| 03 | AC1–AC3 categories page (cascade, MENU-D3 fixed) | T01, T02, T03 | D01, D02, D03 |
+| 03 | AC4–AC6 items page (MENU-D3, fixed) | T04, T05, T06 | D04, D05, D06, D11 |
 | 03 | Alt: empty name, unknown restaurant, session | T07 | D07–D10 |
-| 04 | AC1–AC4 (target MENU-D5) | n/a — no screen | D01–D09 |
+| 04 | AC1–AC4 (MENU-D5, fixed) | n/a — no screen | D01–D09 |
 
 ## Developer endpoint checklist
 

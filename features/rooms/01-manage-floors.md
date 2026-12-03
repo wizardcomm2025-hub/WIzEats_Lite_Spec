@@ -12,7 +12,7 @@ The owner opens Floor Management and sees the floors with their room counts. The
 
 ## Actors & preconditions
 
-- **Actor:** owner. Today any signed-in user through the API; target owner only for `floorSave`, owner and waiter for the list (ROOM-D2).
+- **Actor:** owner. The API: `floorSave` owner only; `getFloorDetails` owner and waiter; a chef gets 403 (ROOM-D2 / X-D1, since 2026-12-03).
 - **Trigger:** menu → `Floor Management` (shown only while Room Service is on).
 - **Preconditions:** signed in as the owner; Room Service on (set in the panel).
 
@@ -20,20 +20,20 @@ The owner opens Floor Management and sees the floors with their room counts. The
 
 1. The screen shows the header `FLOOR MANAGEMENT` / restaurant name / `Manage hotel floors` and a green `＋`. While loading, it shows the loading state.
 2. The app posts to `getFloorDetails`. Each card shows the floor name, `Rooms: <count>`, an edit button and a switch. Inactive floors are faded.
-3. **Add:** `＋` opens `Add Floor` with the field `Floor name (e.g. Ground Floor)` and the button `Add Floor`. An empty name shows `Floor name is required`. On submit the sheet closes (today at once; target only once saved — ROOM-D6). The server creates the floor (active, `createdBy` = the caller's role) and answers `floor created successfully`. The floor appears first, with `Rooms: 0`.
+3. **Add:** `＋` opens `Add Floor` with the field `Floor name (e.g. Ground Floor)` and the button `Add Floor`. An empty name shows `Floor name is required`. On submit the sheet closes (today at once; target only once saved — ROOM-D6, app part). The server creates the floor (active, `createdBy` = the caller's role) and answers `floor created successfully`. The floor appears first, with `Rooms: 0`.
 4. **Rename:** the edit button opens `Edit Floor` with the name filled in and a `Save Changes` button. The app sends `{ floorId, floorName }`; the server answers `floor updated successfully` and the list reloads with the new name.
 5. **Switch:** the dialog `Deactivate floor?` / `Are you sure you want to deactivate "<name>"?` (or `Activate floor?`). On confirm the app sends `{ floorId, isActive }`. The server sets the floor **and all its rooms** to that state; the toast reads `Floor "<name>" deactivated` / `Floor "<name>" activated`. The card shows `Rooms: 0` until the list reloads.
 
 ## Alternative flows
 
 - **No floors.** `No Floors Found` / `Start by adding your first floor to organize your restaurant layout.`
-- **Add or rename fails** (no network, name over 255 characters, duplicate in the target). Today the sheet has closed and there is no message. *Target (ROOM-D6):* the sheet stays open with the server message or `Something went wrong. Please try again.` in red.
-- **Duplicate name.** Today allowed. *Target (ROOM-D3):* 422 `Floor name already exists.` (any case), on add and rename.
+- **Add or rename fails** (no network, name over 255 characters, duplicate). Today the sheet has closed and there is no message, even though the server answers 422 / 404 with one (e.g. `Floor name already exists.`). *Target (ROOM-D6, app part):* the sheet stays open with the server message or `Something went wrong. Please try again.` in red.
+- **Duplicate name.** 422 `Floor name already exists.` (any case), on add and rename (since 2026-12-03, ROOM-D3). The app doesn't show it yet (ROOM-D6).
 - **Switch fails.** Toast with the server message or `Failed to toggle floor status`.
 - **Switched back on.** All the floor's rooms become active again, including ones switched off on their own.
-- **Delete** (API only, `isDelete: true`). The floor disappears from the lists. Today its rooms stay; *target (ROOM-D3)* they are deleted too.
+- **Delete** (API only, `isDelete: true`). The floor disappears from the lists, and its rooms are deleted too (since 2026-12-03, ROOM-D3).
 - **Room Service off.** The menu doesn't show Floor Management. The API still accepts floors (accepted — ROOM-D2).
-- **Waiter or chef through the API.** Today allowed. *Target:* `floorSave` 403 for both; `getFloorDetails` 403 for a chef.
+- **Waiter or chef through the API.** `floorSave` → 403 for both; `getFloorDetails` is open to a waiter, 403 for a chef (since 2026-12-03, ROOM-D2).
 
 ## Acceptance criteria
 
@@ -44,14 +44,14 @@ The owner opens Floor Management and sees the floors with their room counts. The
 5. Given `Ground Floor` is renamed to `Level 0`, then the list shows `Level 0` (ROOM-D1 fixed).
 6. Given `Ground Floor` is switched off and confirmed, then the toast `Floor "Ground Floor" deactivated` shows, the card fades, and all its rooms are inactive (ROOM-D1 fixed).
 7. Given a floor with rooms, then its card shows the number of all its rooms, including inactive ones.
-8. *(Target, ROOM-D3 / ROOM-D6)* Given `Ground Floor` exists, when `ground floor` is added, then `Floor name already exists.` shows under the field and nothing is added.
+8. Given `Ground Floor` exists, when `ground floor` is added, then nothing is added (server: 422 `Floor name already exists.`, ROOM-D3). *(Target, ROOM-D6, app part)* The message shows under the field and the sheet stays open.
 
 ## Platform notes
 
 ### POS API
 
 - `RoomController::floorSave` / `getRoomFloorDetails` → `RoomService::saveFloor` / `getRoomFloorDetails`.
-- An update finds the floor by hex ID (dashes removed) within the caller's restaurant (since 2026-11-16). A miss is a 500 today; target 404 `Floor not found`.
+- An update finds the floor by hex ID (dashes removed) within the caller's restaurant (since 2026-11-16). A miss (or a deleted floor, or an ID that isn't 32 hex) is 404 `Floor not found` (since 2026-12-03, ROOM-D3 / X-D4).
 
 ### Data — MySQL
 
@@ -81,4 +81,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: ROOM-D1 (fixed), ROOM-D2, ROOM-D3, ROOM-D4, ROOM-D6.
+- None open. Related decisions: ROOM-D1, ROOM-D2, ROOM-D3, ROOM-D4 (fixed), ROOM-D6 (app part open).
