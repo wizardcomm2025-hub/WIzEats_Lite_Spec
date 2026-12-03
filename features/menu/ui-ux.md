@@ -11,7 +11,7 @@ Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 20
 | Expanded | Each item: name, description (if any), `₹<price>`; or `No menu items` |
 | Empty | `No Categories Found` / `Create menu categories to organize your food and beverage items.` |
 | Add sheet | `Add Category` · `Category name` · `Description (optional)` · `Add Category`; empty name → `Category name is required` |
-| Edit sheet | `Edit Category` · same fields · `Update Category`. Today the description starts empty (and is cleared on save — MENU-D6); *target* it shows the stored description |
+| Edit sheet | `Edit Category` · same fields · `Update Category`. The description shows the stored value (MENU-D6) |
 | Saved | Sheet closes; toast `Category added` / `Category updated` |
 | Save failure | Sheet stays open; toast with the server message (e.g. `Category name already exists`) or `Failed to add category` / `Failed to update category` |
 | Switch dialog | `Deactivate category?` / `Are you sure you want to deactivate "<name>"?`; or `Activate category?` |

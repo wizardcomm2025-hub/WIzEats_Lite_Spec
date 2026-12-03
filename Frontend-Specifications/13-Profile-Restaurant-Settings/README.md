@@ -27,7 +27,7 @@
 | FR-RST-02 | Edit and save the profile. `Save Changes` turns active only after a change. GSTIN is optional but must be valid when filled in. | O | In app; server checks *To fix* RST-D3 … D6 | [RST-02](../../features/restaurant-settings/02-edit-profile-and-settings.md) |
 | FR-RST-03 | Business switches: Takeaway, Delivery and Room Service channels (Home tiles and the Hospitality menu follow them), KOT on/off and grouping, discount on/off. | O | In app (RST-D1 fixed) | [RST-02](../../features/restaurant-settings/02-edit-profile-and-settings.md) |
 | FR-RST-04 | Tax configuration: one Tax Rate (%) for the restaurant, copied onto each **new** order. No per-item tax, no CGST/SGST split. | O | In app. No range check in the app or the server (target `0–100`, RST); FE-Q8 | [Ordering and billing rules](../../project-overview.md#ordering-and-billing-rules-from-the-code-and-the-feature-specs-2026-11-13) |
-| FR-RST-05 | Service charge and invoice prefix: stored but unused, and an app save clears the service charge. | O | Target RST-D2 | [RST README](../../features/restaurant-settings/README.md#decisions) |
+| FR-RST-05 | Service charge and invoice prefix: stored but unused. An app save leaves both out, so it keeps the service charge. | O | In app since 2026-12-03 (RST-D2 fixed) | [RST README](../../features/restaurant-settings/README.md#decisions) |
 | FR-RST-06 | Currency and language: ₹ only, English only. | — | In app (fixed; no setting) | [project-overview.md](../../project-overview.md#resolved-platform-decisions) |
 | FR-RST-08 | Bulk import / export of floors, menu and zones from Profile. | O | Not in app: the card is commented out (IMPEX-D1, accepted). API only | [IMPEX](../../features/import-export/) |
 

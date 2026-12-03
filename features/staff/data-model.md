@@ -30,7 +30,7 @@ STAFF adds no tables or columns.
 - **Uniqueness:** a phone can belong to one user only, across every restaurant. A duplicate gets 422 `This phone number is already registered.` (STAFF-D3, since 2026-12-02); the unique key still guards a race, and a lost race answers the same 422.
 - **Roles:** the database stores any text (since 2026-12-02 the API accepts only `chef` / `waiter`, the panel only `owner` / `waiter` / `chef` — STAFF-D3, STAFF-D6). The app recognises `owner`, `waiter` and `chef` in any case. The staff list query matches `waiter` / `chef` regardless of case (`utf8mb4_unicode_ci`).
 - **Responses:** `pin`, `password` and `remember_token` are hidden from JSON. IDs are returned as 32-character hex.
-- **Limit:** at most one active chef and one active waiter — checked by the app's Add Staff sheet and, since 2026-12-02, by the server on create / switch-on, inside a transaction that locks the restaurant row (STAFF-D5); target: also by the app's switch. Panel exempt.
+- **Limit:** at most one active chef and one active waiter — checked by the app's Add Staff sheet and, since 2026-12-02, by the server on create / switch-on, inside a transaction that locks the restaurant row (STAFF-D5), and since 2026-12-03 by the app's switch too. Panel exempt.
 - **Isolation:**
   - the list is filtered by the caller's restaurant;
   - create always uses the caller's restaurant;

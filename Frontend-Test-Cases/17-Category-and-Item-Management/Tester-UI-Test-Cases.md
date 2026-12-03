@@ -2,7 +2,7 @@
 
 **Screens:** Category Management, Item Management. · **Spec:** [17-Category-and-Item-Management](../../Frontend-Specifications/17-Category-and-Item-Management/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **20 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `4188505`, re-synced 2026-12-02 for the AUTH-D2 app fix (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `9dd0122`, re-synced 2026-12-03 for the app fixes of STAFF, TBL, MENU, ROOM and RST (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## MENU-01 — Manage categories
 
@@ -23,7 +23,7 @@ Use case: [01-manage-categories.md](../../features/menu/01-manage-categories.md)
 | MENU-01-T06 | MENU-01 | Category & Item Management | AC6 (MENU-D2 fixed) | As in the shared setup above | `Starters`, `Deactivate` | Switch `Starters` off; `Deactivate`. Open the ordering screen. Then switch it on again. | Dialog `Deactivate category?` / `Are you sure you want to deactivate "Starters"?`; toast `Category "Starters" deactivated`; card faded; the ordering screen no longer offers `Paneer Tikka` / `Chicken 65`. On again: `Category "Starters" activated`; they are back. | High |
 | MENU-01-T07 | MENU-01 | Category & Item Management | Alt: empty | As in the shared setup above | Fixtures in the shared setup | An owner with no categories opens the screen. | `No Categories Found` / `Create menu categories to organize your food and beverage items.` | Medium |
 | MENU-01-T08 | MENU-01 | Category & Item Management | AC7; Alt: save failure | As in the shared setup above | `+`, `drinks`, `Add Category`, `Soups` | (a) `+`; `drinks`; `Add Category`. (b) Airplane on; `+`; `Soups`; `Add Category`. | (a) Toast `Category name already exists`; the sheet stays open; one `Drinks`. (b) Toast `Failed to add category`; the sheet stays open with `Soups`; nothing added. | High |
-| MENU-01-T09 | MENU-01 | Category & Item Management | AC8 | As in the shared setup above<br>**Fails until MENU-D6 is fixed** — expected result is the target | `Starters`, `Starters 2`, `Update Category` | Edit `Starters`. Look at the description field. Change only the name to `Starters 2`; `Update Category`. Edit it again. | The description field shows `Hot starters` both times; after saving, the description is still `Hot starters` (a developer can confirm in the database). (Today: the field is empty and the save clears the description.) | High |
+| MENU-01-T09 | MENU-01 | Category & Item Management | AC8 | As in the shared setup above | `Starters`, `Starters 2`, `Update Category` | Edit `Starters`. Look at the description field. Change only the name to `Starters 2`; `Update Category`. Edit it again. | The description field shows `Hot starters` both times; after saving, the description is still `Hot starters` (a developer can confirm in the database). | High |
 
 ## MENU-02 — Manage menu items
 

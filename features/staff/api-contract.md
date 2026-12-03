@@ -1,6 +1,6 @@
 # Staff management — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8) and 2026-12-02 (API commit `54aa1d8`: STAFF-D2, D3, D6, X-D1 on the list and the server part of STAFF-D5 fixed). Rows marked **Target** are still open (the app part of STAFF-D5).
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8) and 2026-12-02 (API commit `54aa1d8`: STAFF-D2, D3, D6, X-D1 on the list and the server part of STAFF-D5 fixed). No rows are open (the app part of STAFF-D5 was fixed 2026-12-03).
 
 ## Endpoints
 

@@ -1,6 +1,6 @@
 # Zones & tables — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8) and 2026-12-02 (API commit `5fa3207`: TBL-D2, D3 and D4 fixed). The app part of TBL-D5 is still open.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8) and 2026-12-02 (API commit `5fa3207`: TBL-D2, D3 and D4 fixed). TBL-D5 (app only) was fixed 2026-12-03.
 
 ## Endpoints
 

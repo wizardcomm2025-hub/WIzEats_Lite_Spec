@@ -175,7 +175,7 @@ Cross-cutting decisions, `X-Dn`, decided 2026-11-24 (first listed 2026-11-05 as 
 
 ### Bug-fix index (all features, 2026-11-24)
 
-Updated 2026-12-02 (API commit `815855e`, dump of 2026-12-02): ORD-D5, HIST-D4 and the CFG feature added. Updated again 2026-12-03 (API commit `e4aa9e2`): MENU-D3, D4, D5 and ROOM-D2, D4 fixed; ROOM-D3 and D5 fixed in the API (app parts open); MENU-D6 and ROOM-D6 (app) open. Updated again 2026-12-02 (API commit `5fa3207`): TBL-D2, D3, D4 fixed; TBL-D5 (the app's Zone sheet) still open. Updated again 2026-12-02 (API commit `54aa1d8`): STAFF-D2, D3, D6 and X-D1 on the list fixed; STAFF-D5 fixed on the server (app switch part open). Updated again 2026-12-02 (API commit `3912b78`): RST-D2 to RST-D5 fixed (RST-D2 and RST-D3 in the API and the app), RST-D6 accepted; first X-D1 piece built. Updated again 2026-12-02 (API commits `ee7813b`, `eef528c`): AUTH-D5, D7, D10, D11, ONB-D1, ONB-D2 and X-D9 fixed; AUTH-D2 / X-D2 fixed on the server, and the same day in the app (`POS_APP`).
+Updated 2026-12-02 (API commit `815855e`, dump of 2026-12-02): ORD-D5, HIST-D4 and the CFG feature added. Updated again 2026-12-03 (`POS_APP`, app fixes): the app parts of STAFF-D5, ROOM-D3 and ROOM-D5, and TBL-D5, MENU-D6 and ROOM-D6, fixed; RST-D2's app part re-checked and fixed only now. Updated again 2026-12-03 (API commit `e4aa9e2`): MENU-D3, D4, D5 and ROOM-D2, D4 fixed; ROOM-D3 and D5 fixed in the API (app parts open); MENU-D6 and ROOM-D6 (app) open. Updated again 2026-12-02 (API commit `5fa3207`): TBL-D2, D3, D4 fixed; TBL-D5 (the app's Zone sheet) still open. Updated again 2026-12-02 (API commit `54aa1d8`): STAFF-D2, D3, D6 and X-D1 on the list fixed; STAFF-D5 fixed on the server (app switch part open). Updated again 2026-12-02 (API commit `3912b78`): RST-D2 to RST-D5 fixed (RST-D2 and RST-D3 in the API and the app), RST-D6 accepted; first X-D1 piece built. Updated again 2026-12-02 (API commits `ee7813b`, `eef528c`): AUTH-D5, D7, D10, D11, ONB-D1, ONB-D2 and X-D9 fixed; AUTH-D2 / X-D2 fixed on the server, and the same day in the app (`POS_APP`).
 
 Every feature decision by status, so a developer can pick the work. The details — *Today*, *Target*, tests — are in each feature README's **Decisions**. Tests of a *To fix* item carry `Fails until <ID> is fixed`.
 
@@ -183,11 +183,11 @@ Every feature decision by status, so a developer can pick the work. The details 
 |---|---|---|---|
 | [AUTH](./features/auth/README.md#decisions) | — | D2 (server and app), D5, D7, D10, D11 (2026-12-02) | D1, D3, D4, D6, D8, D9 |
 | [ONB](./features/onboarding/README.md#decisions) | — | D1, D2 (2026-12-02) | D3, D4 |
-| [RST](./features/restaurant-settings/README.md#decisions) | — | D1, D2, D3, D4, D5 (2026-12-02) | D6 |
-| [STAFF](./features/staff/README.md#decisions) | D5 — app part only | D1, D2, D3, D6, X-D1 (list); D5 server part (2026-12-02) | D4 |
-| [TBL](./features/tables/README.md#decisions) | D5 — app part | D1 (app), D2, D3, D4 (2026-12-02) | — |
-| [ROOM](./features/rooms/README.md#decisions) | D6; D3 and D5 — app part | D1, D2, D4; D3 and D5 — API part (2026-12-03) | — |
-| [MENU](./features/menu/README.md#decisions) | D6 — app | D1 (app), D2, D3, D4, D5 (2026-12-03) | — |
+| [RST](./features/restaurant-settings/README.md#decisions) | — | D1, D2, D3, D4, D5 (2026-12-02; D2 app part 2026-12-03) | D6 |
+| [STAFF](./features/staff/README.md#decisions) | — | D1, D2, D3, D6, X-D1 (list); D5 (server 2026-12-02, app 2026-12-03) | D4 |
+| [TBL](./features/tables/README.md#decisions) | — | D1 (app), D2, D3, D4 (2026-12-02); D5 (app, 2026-12-03) | — |
+| [ROOM](./features/rooms/README.md#decisions) | — | D1, D2, D3, D4, D5 (API and app), D6 (app) (2026-12-03) | — |
+| [MENU](./features/menu/README.md#decisions) | — | D1 (app), D2, D3, D4, D5, D6 (app) (2026-12-03) | — |
 | [IMPEX](./features/import-export/README.md#decisions) | D2, D3 | — | D1 |
 | [ORD](./features/orders/README.md#decisions) | D1, D3, D4, D5 | D2 | — |
 | [KITCH](./features/kitchen/README.md#decisions) | D1, D2, D3 | — | — |
@@ -243,7 +243,7 @@ Cross-cutting *To fix*: X-D1 (role middleware built, one endpoint covered), X-D4
 | Tax | The restaurant's `taxPercent` (Settings → Tax Rate) is copied onto each **new** order (ORD). The bill uses the order's rate, or the restaurant's when the order has none, and 0 when neither is set. One rate covers the whole bill; there is no per-item tax or CGST / SGST split. |
 | Discount | Only when the restaurant's `enableDiscount` is on. It is entered on Bill Breakdown as a percent or a rupee amount, is always taken off the **subtotal** (before tax), and is capped at the subtotal. |
 | Bill arithmetic (app) | The sum of the line totals, minus the discount, gives the taxable amount. Tax = taxable × rate ÷ 100, rounded to paise. Grand total = taxable + tax, rounded to the nearest rupee (.50 rounds up), and `roundOff` is the signed difference. The server stores the figures as sent and does not recompute them (BILL-D1). The public order path computes its own totals (PUB, never reached). |
-| Service charge, invoice prefix | `serviceChargePercent` and `invoicePrefix` are stored in the settings but not used on bills or prints. Since 2026-12-02 an app save keeps the service charge and the API saves the invoice prefix (RST-D2). |
+| Service charge, invoice prefix | `serviceChargePercent` and `invoicePrefix` are stored in the settings but not used on bills or prints. Since 2026-12-02 the API saves the invoice prefix, and since 2026-12-03 an app save keeps the service charge (RST-D2). |
 | Order number | `<restaurantCode>/<n>`, with `n` restarting each (UTC) day. It may repeat or jump (ORD-D3). |
 | KOT number | A plain number per restaurant, with the same caveat (ORD-D3). The ticket's label is the restaurant's KOT display name (`kotDisplayName`, column default `kot`). |
 | Bill number | `max + 1` per restaurant per financial year (`financialYear` such as `2026-27`, April–March). It is a plain number with no prefix. There is no unique key; numbering relies on the lock on the config row (BILL-D3). It is assigned when the bill is generated, or when an unbilled order is paid. |

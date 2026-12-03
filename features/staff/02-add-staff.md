@@ -97,4 +97,4 @@ None — no SMS or e-mail tells the staff member they were added.
 
 ## Open questions
 
-- None open. Related decisions: STAFF-D3 (fixed), STAFF-D4, STAFF-D5 (server fixed).
+- None open. Related decisions: STAFF-D3 (fixed), STAFF-D4, STAFF-D5 (fixed).

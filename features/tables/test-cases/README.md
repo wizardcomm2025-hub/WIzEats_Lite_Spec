@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - TBL-D1 is *fixed in the app*: Table Management cases assert the working list and pass today.
 - TBL-D2, TBL-D3 and TBL-D4 are *fixed in code* (2026-12-02): their cases assert the new behaviour and carry no tag.
-- TBL-D5 (the app's Zone sheet) is still *To fix*: 01-T07, 01-T09 and 01-T10 are tagged `Fails until TBL-D5 is fixed`; today's result is in brackets.
+- TBL-D5 (the app's Zone sheet) is *fixed in code* (2026-12-03): 01-T07, 01-T09 and 01-T10 carry no tag.
 
 No case is blocked.
 
@@ -38,8 +38,8 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 01 | AC4–AC5 switch off / on cascades | T04, T05 | D04, D05 |
 | 01 | AC6 empty name | T06 | D06 |
 | 01 | AC7 owner only (TBL-D3, fixed) | — | D09 |
-| 01 | AC8 duplicate zone name refused and shown (TBL-D2 fixed; TBL-D5 app target) | T09, T10 | D17 |
-| 01 | Alt: add failure shown (TBL-D5 app target), count after switch, delete, not found | T07, T08 | D07, D08, D10–D16 |
+| 01 | AC8 duplicate zone name refused and shown (TBL-D2, TBL-D5 fixed) | T09, T10 | D17 |
+| 01 | Alt: add failure shown (TBL-D5, fixed), count after switch, delete, not found | T07, T08 | D07, D08, D10–D16 |
 | 02 | AC1 list shows the zone's tables (TBL-D1 fixed) | T01, T02 | D01 |
 | 02 | AC2 add shows on Home | T03 | D02 |
 | 02 | AC3 duplicate on create | T04 | D03 |

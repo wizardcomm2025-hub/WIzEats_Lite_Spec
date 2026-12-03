@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: manage zones in the app, manage tables in the app, and manage zones and tables in the panel. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-02): TBL-D1 is fixed in the app; TBL-D2, D3 and D4 are fixed in the API; TBL-D5 (the app's Zone sheet) is <em>To fix</em>.</p>
+    <p>Three use cases: manage zones in the app, manage tables in the app, and manage zones and tables in the panel. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-02): TBL-D1 is fixed in the app; TBL-D2, D3 and D4 are fixed in the API; TBL-D5 (the app's Zone sheet) is fixed in the app (2026-12-03).</p>
 
     <h2>How it works end-to-end</h2>
     <p><code>ZoneManagementScreen</code> lists zones from <code>getTablesZoneDetails</code> and saves through <code>ZoneSave</code>: with a <code>zoneId</code> it updates, without one it creates. <code>TableConfigScreen</code> loads every table from <code>getTablesDetails</code> and keeps the selected zone's tables (string comparison — fixed in the app); cards can be edited and switched. It saves through <code>tableSave</code>. Home uses <code>/api/restaurants/showDetails</code>, which returns the active zones with their active tables and each table's latest running order.</p>
@@ -68,15 +68,17 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>The zone filter now compares hex strings (TBL-D1 fixed; it used <code>Number(...)</code>).</li>
-      <li>The zone slice's <code>loading</code> covers saves, so the whole screen turns into a loader. Zone add and rename errors are never shown (target TBL-D5, app part: keep the sheet open and show the message, like the Table sheet).</li>
+      <li>Since 2026-12-03 (TBL-D5) zone add and rename set <code>saving</code>, not <code>loading</code>: the sheet stays open with <code>Saving...</code>, closes only when the server accepts, and shows the server message (or <code>Something went wrong. Please try again.</code>) under the field on failure.</li>
       <li>A zone toggle reply has no <code>tableCount</code>, so the card shows <code>Tables: 0</code>.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>Since 2026-12-02 (TBL-D2) the routes validate (422 JSON, because the pages' fetch calls send <code>Accept: application/json</code>), names are unique, unknown ids and restaurants give 404, and <code>updateTable</code> writes only <code>zoneId</code>, <code>tableName</code>, <code>capacity</code>, <code>isActive</code>. The zone switch saves without cascading to tables. The table switch has no listener. Deleted rows are listed.</p></div>
     <div class="card"><h3>Integrations</h3><p>None.</p></div>
 
-    <div class="card"><h3>Work list</h3><ul>
-      <li>TBL-D5, app part: the Zone sheet shows save errors and stays open. Tests: 01-T07, T09, T10.</li>
-      <li>Fixed in code 2026-12-02 (no work left): TBL-D2, TBL-D3, TBL-D4.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-02: TBL-D2, TBL-D3, TBL-D4.</li>
+      <li>2026-12-03: TBL-D5 (app): the Zone sheet shows save errors and stays open. Tests: 01-T07, T09, T10.</li>
     </ul></div>
 
     <div class="meta">

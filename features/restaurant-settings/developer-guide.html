@@ -71,7 +71,7 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Visible switches: Takeaway, Discount, Show KOT Number on Bill (and the KOT name). The others are commented out but still sent as held.</li>
-      <li>A save no longer sends <code>serviceChargePercent</code> and <code>companyAddress</code> (RST-D2, fixed 2026-12-02).</li>
+      <li>A save no longer sends <code>serviceChargePercent</code> and <code>companyAddress</code> (RST-D2, app fixed 2026-12-03 — re-checked: the app still sent both as <code>null</code> until then).</li>
       <li>Profile shows to the owner only, in the tablet rail and in the phone menu (RST-D3, fixed 2026-12-02).</li>
       <li>Restaurant IDs are compared as strings (finding F1 resolved 2026-11-24).</li>
     </ul></div>
@@ -79,7 +79,7 @@
     <div class="card"><h3>Integrations</h3><p>None. The QR ID is a UPI ID rendered as a QR on Bill Payment.</p></div>
 
     <div class="card"><h3>Work list</h3><ul>
-      <li>Nothing left to build. Fixed in code 2026-12-02: RST-D2 to RST-D5. RST-D6 is accepted: no sync script; old restaurants correct themselves at the owner's next Profile save (tests 02-D28, 02-T22 assert that).</li>
+      <li>Nothing left to build. Fixed in code 2026-12-02: RST-D2 (API), RST-D3 to RST-D5; 2026-12-03: RST-D2 (app). RST-D6 is accepted: no sync script; old restaurants correct themselves at the owner's next Profile save (tests 02-D28, 02-T22 assert that).</li>
     </ul></div>
 
     <div class="card warn"><h3>Known quirk (finding, not a decision)</h3><p>F2: <code>HasBinaryUuids</code> hex-encodes 16-byte non-ASCII strings in responses; an app save then writes the hex back.</p></div>

@@ -22,7 +22,7 @@ RST adds no tables or columns.
 | `restaurantGstId` | varchar(255) null | GSTIN Number | yes | yes (GST Number) |
 | `restaurantFssaiId` | varchar(255) null | FSSAI ID | yes | yes (FSSAI Number) |
 | `restaurantLogo` | varchar(255) null | — | yes (`url` rule) | — |
-| `companyAddress` | varchar(255) null | — (not sent by the app since 2026-12-02, RST-D2) | yes | — |
+| `companyAddress` | varchar(255) null | — (not sent by the app since 2026-12-03, RST-D2) | yes | — |
 
 Never changed by RST: `restaurantId`, `isOnboardingDone`, `status`, `isApproved`, `createdBy`.
 
@@ -40,7 +40,7 @@ Never changed by RST: `restaurantId`, `isOnboardingDone`, `status`, `isApproved`
 | `showKotInBill` | tinyint NOT NULL, 0 | Show KOT Number on Bill | yes | — | bill header |
 | `kotDisplayName` | varchar(100), `'kot'` | KOT Name on Bill (max 20 in the app) | yes | — | bill header label |
 | `taxPercent` | decimal(5,2) null | Tax Rate (%) | yes (numeric 0–100) | Tax % | copied onto new orders (ORD) |
-| `serviceChargePercent` | decimal(5,2) null | — (not sent by the app since 2026-12-02, RST-D2) | yes (numeric 0–100) | Service Charge % | — |
+| `serviceChargePercent` | decimal(5,2) null | — (not sent by the app since 2026-12-03, RST-D2) | yes (numeric 0–100) | Service Charge % | — |
 | `invoicePrefix` | varchar(255) null | — | yes (since 2026-12-02, RST-D2) | Invoice Prefix | — |
 | `qr` | varchar(255) null | QR ID | yes | — | Bill Payment UPI QR |
 | `restaurantCode` | varchar(6) | — | no | — | public QR ordering (PUB) |

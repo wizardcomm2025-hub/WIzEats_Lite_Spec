@@ -16,7 +16,7 @@ Owner only: on a phone, menu → `Zone Management`; on a tablet, Setup.
 | Edit sheet | `Edit Zone` · same field · button `Save Changes` |
 | Switch dialog | `Deactivate zone?` / `Are you sure you want to deactivate "<name>"?` · `Deactivate` (red); or `Activate zone?` · `Activate` |
 | Switch result | Toast `Zone "<name>" deactivated` / `… activated`; on failure the server message or `Failed to update status` |
-| Add / rename failure | Today nothing shown (the sheet has closed), even though the server now answers with a message (e.g. `Zone name already exists.`). *Target (TBL-D5):* the sheet stays open; red text under the field with the server message (e.g. `Zone name already exists.`) or `Something went wrong. Please try again.` |
+| Add / rename failure | The sheet stays open with the typed name; red text under the field with the server message (e.g. `Zone name already exists.`) or `Something went wrong. Please try again.` (TBL-D5) |
 
 ## 2. Table Management (app)
 

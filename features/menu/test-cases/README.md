@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - MENU-D1 (fixed in the app) and MENU-D2 (fixed in code and the app), and the item rules added 2026-11-18: their cases assert the working behaviour and pass today.
 - MENU-D3, MENU-D4 and MENU-D5 are *fixed in code* (2026-12-03): their cases assert the new behaviour and carry no tag.
-- MENU-D6 (the app's Edit Category sheet) is still *To fix*: 01-T09 is tagged `Fails until MENU-D6 is fixed`; today's result is in brackets.
+- MENU-D6 (the app's Edit Category sheet) is *fixed in code* (2026-12-03): 01-T09 carries no tag.
 
 No case is blocked.
 
@@ -43,7 +43,7 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 01 | AC5 rename (MENU-D2 fixed) | T05 | D03 |
 | 01 | AC6 switch cascades (MENU-D2 fixed) | T06 | D04 |
 | 01 | AC7 duplicate name; deleted names, IDs (MENU-D4, fixed) | T08 | D15 |
-| 01 | AC8 description kept (target MENU-D6) | T09 | D16 |
+| 01 | AC8 description kept (MENU-D6, fixed) | T09 | D16 |
 | 01 | Alt: empty, save failure, long name, filter, role, isolation | T07, T08 | D06–D14 |
 | 02 | AC1 Item Management lists (MENU-D2 fixed) | T01, T02 | D03, D04, D22 |
 | 02 | AC2 add (MENU-D1 fixed) | T03 | D05, D06 |

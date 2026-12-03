@@ -27,7 +27,7 @@ Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 20
 
 The confirm shows a spinner on the row, then the toast `Staff member "<name>" deactivated` / `Staff member "<name>" activated`, and the row updates (since 2026-11-17 — STAFF-D1 fixed). If the server refuses, the toast shows its message and the switch stays as it was.
 
-Today the switch can still activate a member even when that role is already full (the server refuses it since 2026-12-02 with the same message). *Target (STAFF-D5, app part):* tapping the switch of an inactive member whose role is full shows the toast `You can have 1 active chef and 1 active waiter.` and no dialog.
+Tapping the switch of an inactive member whose role is already full shows the toast `You can have 1 active chef and 1 active waiter.` and no dialog (STAFF-D5, since 2026-12-03; the server refuses it with the same message since 2026-12-02).
 
 ## 2. Add Staff sheet
 

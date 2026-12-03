@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, updated 2026-12-02; rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - RST-D1 is *fixed in code* (2026-11-16): its cases assert the new behaviour and pass today.
-- RST-D2 to RST-D5 are *fixed in code* (2026-12-02; the API by the backend developer, the app by the frontend developer): their cases assert the new behaviour and carry no tag.
+- RST-D2 to RST-D5 are *fixed in code* (2026-12-02; the API by the backend developer, the app by the frontend developer — RST-D2's app part only on 2026-12-03, so 02-T12 could fail on an app build from before then): their cases assert the new behaviour and carry no tag.
 - RST-D6 is *accepted* (2026-12-02): RST-02-D28 and RST-02-T22 assert today's behaviour — old restaurants keep all four channels until the owner's next Profile save. No case is tagged `Fails until`.
 - Finding F2 cases record a known quirk. Finding F1 is resolved; `RST-01-T01` still covers it.
 

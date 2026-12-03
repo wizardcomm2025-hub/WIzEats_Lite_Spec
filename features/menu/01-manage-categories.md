@@ -2,7 +2,7 @@
 
 ## Summary
 
-The owner opens Category Management and sees each category with its item count. Tapping a category shows its items. The owner can add a category, edit it, or switch it on or off; switching a category switches all its items. Edit and switch work since 2026-11-18 (MENU-D2 fixed). Today an edit from the app clears the category's description (MENU-D6).
+The owner opens Category Management and sees each category with its item count. Tapping a category shows its items. The owner can add a category, edit it, or switch it on or off; switching a category switches all its items. Edit and switch work since 2026-11-18 (MENU-D2 fixed). An edit from the app keeps the category's description (MENU-D6, fixed 2026-12-03).
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ The owner opens Category Management and sees each category with its item count. 
 2. The app posts `{}` to `getItemsCategory`. Each card shows the category name and `Items: <n>`, an edit button and a switch. Inactive categories are faded.
 3. Tapping a card expands it and lists each item with its name, description and `₹<price>`. With no items it shows `No menu items`.
 4. **Add:** `+` opens `Add Category` with the fields `Category name` and `Description (optional)`, and the button `Add Category`. An empty name shows `Category name is required`. The server checks the name is not already used in the restaurant (any case, trimmed) and answers `Item category created successfully`. The sheet closes, the toast says `Category added`, and the category appears with `Items: 0`.
-5. **Edit:** `Edit Category` shows the name filled in and, today, the description **empty** (*target, MENU-D6:* the stored description), with an `Update Category` button. The app sends `{ itemCategoryId, itemCategoryName, itemCategoryDescription }`; the server answers `Item category updated successfully`. The sheet closes and the toast says `Category updated`. Today the stored description is cleared by this save.
+5. **Edit:** `Edit Category` shows the name and the stored description filled in (MENU-D6), with an `Update Category` button. The app sends `{ itemCategoryId, itemCategoryName, itemCategoryDescription }`; the server answers `Item category updated successfully`. The sheet closes and the toast says `Category updated`. The description is saved as the user left it.
 6. **Switch:** the dialog `Deactivate category?` / `Are you sure you want to deactivate "<name>"?`. On confirm the card switches at once and the app sends `{ itemCategoryId, isActive }`. The server sets the category **and all its items**; the toast says `Category "<name>" deactivated` / `… activated`. The ordering screen stops (or starts) offering those items.
 
 ## Alternative flows
@@ -44,7 +44,7 @@ The owner opens Category Management and sees each category with its item count. 
 5. Given `Starters` is renamed to `Starters & Snacks`, then the toast `Category updated` shows and the card shows the new name (MENU-D2 fixed).
 6. Given `Starters` is switched off and confirmed, then the toast `Category "Starters" deactivated` shows, the card fades, and the ordering screen no longer offers its items (MENU-D2 fixed).
 7. Given `drinks` is added, then the toast `Category name already exists` shows and nothing is added.
-8. *(Target, MENU-D6)* Given `Starters` has the description `Hot starters`, when it is renamed, then the edit sheet shows `Hot starters` and the description is kept.
+8. Given `Starters` has the description `Hot starters`, when it is renamed, then the edit sheet shows `Hot starters` and the description is kept.
 
 ## Platform notes
 
@@ -80,4 +80,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: MENU-D2 (fixed), MENU-D4 (fixed), MENU-D6 (app, open).
+- None open. Related decisions: MENU-D2 (fixed), MENU-D4 (fixed), MENU-D6 (fixed 2026-12-03).

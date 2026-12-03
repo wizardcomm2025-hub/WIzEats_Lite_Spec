@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - STAFF-D1 is *fixed in code* (2026-11-17): its cases assert the working switch and pass today.
 - *Accepted* STAFF-D4: cases assert today's behaviour and cite it.
-- STAFF-D2, D3, D6 and X-D1 on the list are *fixed in code* (2026-12-02): their cases assert the new behaviour and carry no tag. STAFF-D5 is fixed on the server (02-D08, 02-D15, 03-D17 carry no tag); its app part is still *To fix*: 03-T06 is tagged `Fails until STAFF-D5 is fixed`, with today's result in brackets.
+- STAFF-D2, D3, D6 and X-D1 on the list are *fixed in code* (2026-12-02): their cases assert the new behaviour and carry no tag. STAFF-D5 is fixed on the server (2026-12-02: 02-D08, 02-D15, 03-D17) and in the app (2026-12-03: 03-T06); none of its cases carries a tag.
 
 No case is blocked.
 
@@ -51,7 +51,7 @@ As in ONB ([ONB test README → Panel requests](../../onboarding/test-cases/READ
 | 03 | AC1, AC6 app switch works (STAFF-D1 fixed) | T01, T02 | D01, D02 |
 | 03 | AC2 switch-off and its effect (AUTH-D2, fixed) | T05 | D01, D11 |
 | 03 | AC3 own staff only (STAFF-D2, fixed) | — | D03, D04, D05, D07 |
-| 03 | AC5 staff limit on switch-on (STAFF-D5 — server fixed; app target) | T06 | D17 |
+| 03 | AC5 staff limit on switch-on (STAFF-D5, fixed) | T06 | D17 |
 | 03 | AC4 cancel | T03 | — |
 | 03 | Alt: waiter view, unknown ID, validation | T04 | D06, D08–D10, D12–D16 |
 | 04 | AC1 list | T01 | D10 |

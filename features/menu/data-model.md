@@ -17,7 +17,7 @@ MENU adds no tables or columns.
 | `itemCategoryId` | binary(16) PK | new GUID on create |
 | `restaurantId` | binary(16) null | the caller's restaurant |
 | `itemCategoryName` | varchar(255) NOT NULL | stored trimmed; unique per restaurant, any case, through the API since 2026-11-18 (deleted categories don't count since 2026-12-03) |
-| `itemCategoryDescription` | varchar(255) null | cleared by every app edit today (MENU-D6) |
+| `itemCategoryDescription` | varchar(255) null | kept by an app edit since 2026-12-03 (MENU-D6); before that every app edit cleared it |
 | `isActive` | tinyint NOT NULL, 1 | |
 | `createdBy` | varchar null | never set |
 | `isDelete` | tinyint NOT NULL, 0 | API only |

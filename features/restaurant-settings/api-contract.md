@@ -113,7 +113,7 @@ When `enableTakeAway`, `enableDelivery` or `enableRoomService` is sent, the chan
 }
 ```
 
-The values are the form's. `enableKot` is the held KOT setting, or `false` when the record has none. Empty optional texts go as `""` or `null`. Since 2026-12-02 (RST-D2, app) the body has **no** `serviceChargePercent` and `companyAddress`.
+The values are the form's. `enableKot` is the held KOT setting, or `false` when the record has none. Empty optional texts go as `""` or `null`. Since 2026-12-03 (RST-D2, app) the body has **no** `serviceChargePercent` and `companyAddress`.
 
 ---
 

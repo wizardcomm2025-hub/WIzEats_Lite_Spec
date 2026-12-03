@@ -32,7 +32,7 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
    - Owner name not blank, else toast `Owner name is required`.
 3. The app sends the whole form, trimmed. Empty optional texts go as `""` (the server stores them as null). The payload also includes:
    - the hidden settings as they were;
-   - `serviceChargePercent` and `companyAddress` are **not** sent (RST-D2, fixed 2026-12-02), so they stay as they are;
+   - `serviceChargePercent` and `companyAddress` are **not** sent (RST-D2, app fixed 2026-12-03), so they stay as they are;
    - `enableKot` (saved as the KOT switch since 2026-12-02 — RST-D2; the alias of `enableKOT`);
    - `taxPercent`, which is `"0"` when empty;
    - `kotDisplayName`, which is `KOT` when blank.
@@ -50,7 +50,7 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
 - **Very long text** (over 255 characters in a text field, over 100 in the KOT name — the KOT name field allows 20). Toast `The restaurant name field must not be greater than 255 characters.` (or the matching field); nothing is saved (since 2026-12-02; before, `Failed to update restaurant details`).
 - **E-mail cleared.** Saved as empty. PIN e-mails (Forgot PIN) then have no address (see AUTH-D6 / ONB-D3).
 - **Takeaway switched off.** Saved; Home no longer offers Takeaway. Switched back on: Home offers it again.
-- **Service charge set in the panel.** Kept by an app save (RST-D2, fixed 2026-12-02; before, the app cleared it).
+- **Service charge set in the panel.** Kept by an app save (RST-D2, app fixed 2026-12-03; before, the app cleared it).
 - **Waiter or chef.** No Profile in their menu (RST-D3, fixed 2026-12-02); if one is sent anyway, the API refuses the save with 403.
 - **Name shown as hex** (F2). Any save writes the hex back as the name.
 - **No network.** Toast `Failed to update restaurant profile`; the typed values stay; saving again later works.
@@ -69,7 +69,7 @@ The user changes fields on Profile and taps `Save Changes`. The app checks a few
 7. Given Show KOT Number on Bill on and KOT name `Token`, then a bill header shows `Token : <n>`. Blank shows `KOT : <n>`. Off: the name field hides and the bill header shows no KOT numbers.
 8. Given a QR ID (UPI ID), then the Bill Payment QR encodes that UPI ID.
 9. Given Enable Takeaway off, then it is saved and Home no longer shows Takeaway; switched on again, Home shows it (RST-D1 fixed 2026-11-16).
-10. Given the panel set a service charge, when the owner saves anything in the app, then the service charge is unchanged afterwards (RST-D2, fixed 2026-12-02).
+10. Given the panel set a service charge, when the owner saves anything in the app, then the service charge is unchanged afterwards (RST-D2, app fixed 2026-12-03).
 11. Given WTR-A, then the phone menu has no Profile and an API save by WTR-A gets 403 (RST-D3, fixed 2026-12-02).
 12. Given no network, then the error toast shows and the typed values stay.
 

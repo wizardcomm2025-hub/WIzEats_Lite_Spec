@@ -13,19 +13,19 @@ Screen text exactly as in the code on 2026-11-10; re-checked in `POS_APP-kot` 20
 | Edit sheet | `Edit Floor` · same field · `Save Changes`; on success the list reloads with the new name |
 | Switch dialog | `Deactivate floor?` / `Are you sure you want to deactivate "<name>"?` · `Deactivate`; or `Activate floor?` · `Activate` |
 | Switch result | Toast `Floor "<name>" deactivated` / `Floor "<name>" activated` (since 2026-11-16); on failure the server message or `Failed to toggle floor status`. The card shows `Rooms: 0` until the list reloads |
-| Add / rename failure | Today nothing shown (the sheet has closed), even though the server now answers with a message. *Target (ROOM-D6, app part):* the sheet stays open; red text under the field with the server message (e.g. `Floor name already exists.`) or `Something went wrong. Please try again.` |
+| Add / rename failure | The sheet stays open; red text under the field with the server message (e.g. `Floor name already exists.`) or `Something went wrong. Please try again.` (ROOM-D6) |
 
 ## 2. Room Management
 
 | Part | Content |
 |---|---|
 | Header | `ROOM MANAGEMENT` · restaurant name · `Manage hotel rooms` · dark floor picker · green `+` (picker and `+` only when there are floors) |
-| List | The selected floor's rooms (ROOM-D1 fixed): today active rooms only (the app doesn't send `includeInactive`); *target (ROOM-D5, app part)* inactive ones too, faded. A floor without rooms: `No Rooms Found` / `Create rooms to better organize your dining areas and service zones.`; with no floors `No Floors Found` |
+| List | The selected floor's rooms (ROOM-D1 fixed): active and inactive rooms, inactive ones faded (ROOM-D5). A floor without rooms: `No Rooms Found` / `Create rooms to better organize your dining areas and service zones.`; with no floors `No Floors Found` |
 | Card | Room name · `Capacity: <n>` · edit button · switch; faded when inactive |
 | Loading | `Loading rooms...` |
 | Add sheet | `Add Room` · `Room Name` · `Capacity` (number pad) · `Save Room`; the new room appears first in the list |
 | Edit sheet | `Edit Room` · same fields · `Update Room`; the card updates |
-| Field errors | `Room name is required` · `Capacity is required` · `Must be a number`; `0` passes the form today (the server refuses it) — *target (ROOM-D3, app part)* `Capacity must be at least 1` |
+| Field errors | `Room name is required` · `Capacity is required` · `Must be a number` · `Capacity must be at least 1` (ROOM-D3) |
 | Switch dialog | `Deactivate room?` / `Are you sure you want to deactivate "<name>"?` · `Deactivate`; or `Activate room?` · `Activate` |
 | Switch result | Toast `Room "<name>" deactivated` / `Room "<name>" activated`; on failure the server message or `Failed to toggle room status` |
-| Add / edit failure | Today nothing shown (the sheet has closed). *Target (ROOM-D6, app part):* as for floors, e.g. `Room name already exists.`, `Invalid floor` |
+| Add / edit failure | As for floors, under the name field, e.g. `Room name already exists.`, `Invalid floor` (ROOM-D6) |

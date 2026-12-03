@@ -80,7 +80,7 @@ No input fields on these screens.
 | # | Gap | Effect | Proposed (needs approval) |
 |---|---|---|---|
 | C1 | Item price and Tax Rate aren't checked in the app (number, range) | The user learns only from the server's message (price), or not at all (tax: no server check yet) | Match the server rules in the form: price > 0 and ≤ 99 999 999.99; tax 0–100. FE-Q8 |
-| C2 | Room capacity `0` passes | A room with capacity 0 (ROOM-D3) | Same rule as tables: `Capacity must be at least 1` |
+| C2 | ~~Room capacity `0` passes~~ | Closed 2026-12-03: ROOM-D3 fixed in the app (`Capacity must be at least 1`) | Same rule as tables: `Capacity must be at least 1` |
 | C3 | Printer port not checked | Silent fallback to 9100, or prints that always fail (PRN-D2) | Already a PRN decision. No new rule here |
 | C4 | `status: false` inside HTTP 200 is checked only in cart and table (B4) | A future server change could make a failed save look done | One rule for all modules. FE-Q15 |
 | C5 | The version check fails open on a non-JSON reply | A captive portal or proxy skips a forced update | FE-Q2 / FE-Q3 |

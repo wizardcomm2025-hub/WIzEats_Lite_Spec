@@ -23,7 +23,7 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-ROOM-01 | Floor and Room Management (shown only when Room Service is on). Room capacity must be a number. | O | In app; capacity ≥ 1 *Target* ROOM-D3 | [ROOM-01](../../features/rooms/01-manage-floors.md), [ROOM-02](../../features/rooms/02-manage-rooms.md) |
+| FR-ROOM-01 | Floor and Room Management (shown only when Room Service is on). Room capacity must be a number. | O | In app; capacity ≥ 1 since 2026-12-03 (ROOM-D3 fixed) | [ROOM-01](../../features/rooms/01-manage-floors.md), [ROOM-02](../../features/rooms/02-manage-rooms.md) |
 
 ## 4. Workflow
 
@@ -34,7 +34,7 @@ No separate workflow: see the use cases.
 | Form (screen) | Field | Rule in the app | Message in the app | Server rule | Spec |
 |---|---|---|---|---|---|
 | Floor Management | Floor name | Required | `Floor name is required` | ROOM-01 | [ROOM ui-ux](../../features/rooms/ui-ux.md) |
-| Room Management | Room name; Capacity | Required; digits only. **`0` passes** | `Room name is required` · `Capacity is required` · `Must be a number` | Target ≥ 1: `Capacity must be at least 1` (ROOM-D3) | ROOM-02 |
+| Room Management | Room name; Capacity | Required; digits only; ≥ 1 | `Room name is required` · `Capacity is required` · `Must be a number` · `Capacity must be at least 1` | ≥ 1: `The capacity field must be at least 1.`; duplicate on the floor: `Room name already exists.` (ROOM-D3) | ROOM-02 |
 
 ## 6. API calls
 

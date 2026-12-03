@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Four use cases: manage categories, manage menu items, the menu in the panel, and image upload. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-03): MENU-D1 to MENU-D5 are fixed; MENU-D6 (the app's Edit Category sheet) is <em>To fix</em>.</p>
+    <p>Four use cases: manage categories, manage menu items, the menu in the panel, and image upload. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-03): MENU-D1 to MENU-D5 are fixed; MENU-D6 (the app's Edit Category sheet) is fixed in the app (2026-12-03).</p>
 
     <h2>How it works end-to-end</h2>
     <p><code>MenuCategoryScreen</code> reads <code>getItemsCategory</code> (categories, each with all its items) and creates, edits and switches categories through <code>categorySave</code>. <code>MenuItemManagementScreen</code> pages one category's items through <code>showCategoryMenuItems</code> and saves through <code>menuItemSave</code>, which can carry a base64 image. The ordering screen loads the whole active menu through <code>getMenuItems</code> (100 per page). The panel's <code>categories</code> and <code>items</code> pages write with the query builder.</p>
@@ -67,15 +67,14 @@
     <div class="card"><h3>POS app</h3><ul>
       <li>Add sends <code>menuItemId: ""</code> (MENU-D1 fixed); IDs are compared as strings (MENU-D2 fixed).</li>
       <li>Category and item sheets close only on success and toast the server message on failure. A category switch is optimistic, then reverted on failure.</li>
-      <li>The Edit Category sheet starts with an empty description and clears it on save (MENU-D6).</li>
+      <li>The Edit Category sheet is filled with the stored description and keeps it on save (MENU-D6, since 2026-12-03).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>Since 2026-12-03 (MENU-D3) both pages validate (422 JSON, because the fetch calls send <code>Accept: application/json</code>), give 404 for unknown IDs, the Items page writes <code>name</code> and renders hex IDs, and the category switch cascades to its items.</p></div>
     <div class="card"><h3>Integrations</h3><p>Local <code>public</code> disk for images; needs <code>storage:link</code>.</p></div>
 
-    <div class="card"><h3>Work list</h3><ul>
-      <li>MENU-D6, app: Edit Category keeps the description. Test: 01-T09.</li>
-      <li>Fixed in code 2026-12-03 (no work left): MENU-D3, MENU-D4, MENU-D5.</li>
-    </ul></div>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code 2026-12-03</h3><p>MENU-D3, MENU-D4, MENU-D5, and MENU-D6 (app): Edit Category keeps the description. Test: 01-T09.</p></div>
 
     <div class="meta">
       <p>Summary only — the formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a></p>

@@ -2,7 +2,7 @@
 
 **Screens:** How to Setup. · **Spec:** [19-How-to-Setup](../../Frontend-Specifications/19-How-to-Setup/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **5 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `4188505`, re-synced 2026-12-02 for the AUTH-D2 app fix (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `9dd0122`, re-synced 2026-12-03 for the app fixes of STAFF, TBL, MENU, ROOM and RST (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## FE-04 (new frontend use case)
 

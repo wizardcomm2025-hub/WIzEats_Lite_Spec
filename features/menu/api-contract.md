@@ -1,6 +1,6 @@
 # Menu — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8; `ItemService` changed 2026-11-05 and 2026-11-18) and 2026-12-03 (API commit `e4aa9e2`: MENU-D3, D4 and D5 fixed). The app part of MENU-D6 is still open.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8; `ItemService` changed 2026-11-05 and 2026-11-18) and 2026-12-03 (API commit `e4aa9e2`: MENU-D3, D4 and D5 fixed). MENU-D6 (app only) was fixed 2026-12-03.
 
 ## Endpoints
 

@@ -20,15 +20,15 @@ The owner opens Floor Management and sees the floors with their room counts. The
 
 1. The screen shows the header `FLOOR MANAGEMENT` / restaurant name / `Manage hotel floors` and a green `＋`. While loading, it shows the loading state.
 2. The app posts to `getFloorDetails`. Each card shows the floor name, `Rooms: <count>`, an edit button and a switch. Inactive floors are faded.
-3. **Add:** `＋` opens `Add Floor` with the field `Floor name (e.g. Ground Floor)` and the button `Add Floor`. An empty name shows `Floor name is required`. On submit the sheet closes (today at once; target only once saved — ROOM-D6, app part). The server creates the floor (active, `createdBy` = the caller's role) and answers `floor created successfully`. The floor appears first, with `Rooms: 0`.
+3. **Add:** `＋` opens `Add Floor` with the field `Floor name (e.g. Ground Floor)` and the button `Add Floor`. An empty name shows `Floor name is required`. On submit the button reads `Saving...` and the sheet closes once the server accepts (ROOM-D6). The server creates the floor (active, `createdBy` = the caller's role) and answers `floor created successfully`. The floor appears first, with `Rooms: 0`.
 4. **Rename:** the edit button opens `Edit Floor` with the name filled in and a `Save Changes` button. The app sends `{ floorId, floorName }`; the server answers `floor updated successfully` and the list reloads with the new name.
 5. **Switch:** the dialog `Deactivate floor?` / `Are you sure you want to deactivate "<name>"?` (or `Activate floor?`). On confirm the app sends `{ floorId, isActive }`. The server sets the floor **and all its rooms** to that state; the toast reads `Floor "<name>" deactivated` / `Floor "<name>" activated`. The card shows `Rooms: 0` until the list reloads.
 
 ## Alternative flows
 
 - **No floors.** `No Floors Found` / `Start by adding your first floor to organize your restaurant layout.`
-- **Add or rename fails** (no network, name over 255 characters, duplicate). Today the sheet has closed and there is no message, even though the server answers 422 / 404 with one (e.g. `Floor name already exists.`). *Target (ROOM-D6, app part):* the sheet stays open with the server message or `Something went wrong. Please try again.` in red.
-- **Duplicate name.** 422 `Floor name already exists.` (any case), on add and rename (since 2026-12-03, ROOM-D3). The app doesn't show it yet (ROOM-D6).
+- **Add or rename fails** (no network, name over 255 characters, duplicate). The sheet stays open with the name and shows the server message (e.g. `Floor name already exists.`) or `Something went wrong. Please try again.` in red under the field (ROOM-D6).
+- **Duplicate name.** 422 `Floor name already exists.` (any case), on add and rename (since 2026-12-03, ROOM-D3). The app shows it under the field (ROOM-D6).
 - **Switch fails.** Toast with the server message or `Failed to toggle floor status`.
 - **Switched back on.** All the floor's rooms become active again, including ones switched off on their own.
 - **Delete** (API only, `isDelete: true`). The floor disappears from the lists, and its rooms are deleted too (since 2026-12-03, ROOM-D3).
@@ -44,7 +44,7 @@ The owner opens Floor Management and sees the floors with their room counts. The
 5. Given `Ground Floor` is renamed to `Level 0`, then the list shows `Level 0` (ROOM-D1 fixed).
 6. Given `Ground Floor` is switched off and confirmed, then the toast `Floor "Ground Floor" deactivated` shows, the card fades, and all its rooms are inactive (ROOM-D1 fixed).
 7. Given a floor with rooms, then its card shows the number of all its rooms, including inactive ones.
-8. Given `Ground Floor` exists, when `ground floor` is added, then nothing is added (server: 422 `Floor name already exists.`, ROOM-D3). *(Target, ROOM-D6, app part)* The message shows under the field and the sheet stays open.
+8. Given `Ground Floor` exists, when `ground floor` is added, then nothing is added (server: 422 `Floor name already exists.`, ROOM-D3). The message shows under the field and the sheet stays open.
 
 ## Platform notes
 
@@ -60,8 +60,8 @@ The owner opens Floor Management and sees the floors with their room counts. The
 ### POS app
 
 - `FloorManagementScreen` (`floorScreen.tsx`), `floor.thunks`, `floor.slice`.
-- `loading` covers every action and shows the full-screen loading state.
-- `state.error` is never shown (ROOM-D6).
+- `loading` covers fetch and switch, and shows the full-screen loading state. Add and rename set `saving` instead, so the screen and its sheet stay in place (ROOM-D6, since 2026-12-03).
+- The screen awaits `CreateFloor` / `UpdateFloor` with `.unwrap()`: on success it closes the sheet (and re-reads the list after a rename); on failure it keeps the sheet open and shows the rejected message — the server's, or `Something went wrong. Please try again.` — under the field. Typing clears it.
 
 ### Super-admin panel
 
@@ -81,4 +81,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: ROOM-D1, ROOM-D2, ROOM-D3, ROOM-D4 (fixed), ROOM-D6 (app part open).
+- None open. Related decisions: ROOM-D1, ROOM-D2, ROOM-D3, ROOM-D4 (fixed), ROOM-D6 (fixed 2026-12-03).

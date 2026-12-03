@@ -1,6 +1,6 @@
 # Floors & rooms — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8; `RoomService` changed 2026-11-16 — ROOM-D1 fixed) and 2026-12-03 (API commit `e4aa9e2`: ROOM-D2 to ROOM-D5 fixed in the API). Rows marked **Target** are the app parts that are still open.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-10, re-checked 2026-11-24 (API commit d54d6c8; `RoomService` changed 2026-11-16 — ROOM-D1 fixed) and 2026-12-03 (API commit `e4aa9e2`: ROOM-D2 to ROOM-D5 fixed in the API). The app parts of ROOM-D3 and ROOM-D5, and ROOM-D6, were fixed in the app 2026-12-03.
 
 ## Endpoints
 

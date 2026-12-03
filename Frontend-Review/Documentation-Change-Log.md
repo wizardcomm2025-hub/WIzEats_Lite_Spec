@@ -6,7 +6,34 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-02 (latest) — AUTH-D2 fixed in the app
+## 2026-12-03 (latest) — App fixes for STAFF, TBL, MENU, ROOM and RST
+
+**Why.** The frontend developer fixed six decisions in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff and the new `__tests__/settingsSpecFixes.test.ts`). The user asked for RST-D2 to be re-checked: the 2026-12-02 spec update had recorded its app part as fixed without reading the app, and the app still sent `serviceChargePercent` and `companyAddress` as `null` until this change.
+
+- STAFF-D5 (app part): the Active switch shows the toast `You can have 1 active chef and 1 active waiter.` instead of the Activate dialog when the role is full.
+- TBL-D5 and ROOM-D6: the Zone, Floor and Room sheets stay open while saving (`Saving...`), close only when the server accepts, and on failure show the server message or `Something went wrong. Please try again.` under the name field.
+- ROOM-D3 (app part): the room form refuses capacity `0` with `Capacity must be at least 1`.
+- ROOM-D5 (app part): Room Management sends `includeInactive: true` and shows inactive rooms faded; the Room Service grid stays active-only.
+- MENU-D6: Edit Category is filled with the stored description and keeps it.
+- RST-D2 (app part): the Profile save leaves out `serviceChargePercent` and `companyAddress`.
+
+**What changed.**
+
+- Feature specs (STAFF, TBL, MENU, ROOM, RST): decision rows and entries now read *Fixed in code* with *Was (app)* / *Now (app)*. *(Target, …)* markers and *Today / Target* wording were removed from the use cases and `ui-ux.md`. The POS-app platform notes describe the code. Each developer guide's work list is now *None*, with the items moved to a "Fixed" card. RST-D2's app-side dates moved from 2026-12-02 to 2026-12-03, and the earlier claim is kept as history. The staff "Staff limit" key concept was updated.
+- AUTH-D2: the app fix is now committed as `ebfecf2` (`POS_APP`, branch `dev_spec`); the AUTH README cites it.
+- `project-overview.md`: bug-fix index (STAFF, TBL, ROOM and MENU have no *To fix* left), the "Updated" line, and the RST service-charge row. `GETTING-STARTED.md`: item 17, struck through as done.
+- Frontend specs: FR-RST-05 and FR-ROOM-01 are now *In app*; the room field-validation row was updated; gap C2 in 04 App shell is closed.
+- Copies in `Frontend-Test-Cases/` were re-synced from base `f283046`. That covers today's change and the server-side re-syncs `0fc8d33`…`9dd0122` (RST, STAFF, TBL, MENU, ROOM), which the copies had not picked up: 86 developer / tester copy rows, 69 rows of the security index, and 9 table notes. The derived Test Data cell of RST-02-T22 was recomputed. Header markers now say spec commit `9dd0122`.
+
+**Breaking / additive.** Additive: status and wording only. Exact UI and API texts are unchanged.
+
+**Test cases.** No case added or removed. `Fails until` tags (with their "(Today: …)" notes) were removed from STAFF-03-T06, TBL-01-T07, T09, T10, MENU-01-T09, ROOM-01-T08, T09 and ROOM-02-T01, T04, T07, T08, and from their copies. MENU-01-D16's "(today's app edit body)" note was reworded. Coverage-matrix labels were updated. The re-sync also carried over to the copies the tags that the server re-syncs had already removed from the feature files (MENU-D4, D5; ROOM-D2, D3, D4; RST-D3, D4, D6; STAFF-D2, D3; TBL-D2, D3, D4; X-D1 on the staff list). The copies' tags now equal their sources' for all 907 copied rows and 527 security rows.
+
+**Tooling note.** The first re-sync run duplicated "(accepted)" in RST-02-D28 and RST-02-T22, because a replacement whose old text is part of its new text was applied again on each run. The copies were restored and re-synced with a fixed, idempotent script; an exact-match check (titles, tags, Test Data) now passes.
+
+---
+
+## 2026-12-02 (later still) — AUTH-D2 fixed in the app
 
 **Why.** The frontend developer fixed the app part of AUTH-D2 / X-D2 in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff of `axiosInstance.ts`, `auth.thunks.ts`, `auth.slice.ts`, `store/index.ts` and the new `__tests__/authAccessRevoked.test.ts`). The axios interceptor now matches the three X-D2 403 messages by text. On `Your account is inactive.` and `Your restaurant is inactive.` it signs out and Login shows the message in red. On `Your restaurant is not approved.` it keeps the session and shows Pending-approval. Other 403s are still the screen's error. The server part was already fixed (spec commit `4188505`).
 
@@ -23,7 +50,7 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-02 (later still) — Specifications made folder-based
+## 2026-12-02 (later) — Specifications made folder-based
 
 **Why.** Requested: Frontend-Specifications to be folder-based, like Frontend-Test-Cases.
 
@@ -33,7 +60,7 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-02 (later) — Split by screen feature
+## 2026-12-02 (earlier) — Split by screen feature
 
 **Why.** Requested: organise the frontend documents per app screen, not as all-in-one files.
 

@@ -7,7 +7,7 @@ A super admin opens a restaurant's management page in the web panel. The page ha
 - **Restaurant Details:** name, contact, owner, GST, FSSAI, address.
 - **Configuration:** Enable Restaurant, Enable Delivery, Enable KOT, Enable Room Service, Tax %, Service Charge %, Invoice Prefix.
 
-Each form saves with its own button and confirms with a browser alert. Since 2026-12-02 (RST-D2) the API can change the KOT switch and the invoice prefix too, and the app save no longer clears the service charge.
+Each form saves with its own button and confirms with a browser alert. Since 2026-12-02 (RST-D2) the API can change the KOT switch and the invoice prefix too, and since 2026-12-03 the app save no longer clears the service charge.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ Each form saves with its own button and confirms with a browser alert. Since 202
 - **Service charge without two decimals** (`7`). Saved as `7.00`; the panel has no decimal rule.
 - **Delivery / Room Service switch.** The channel follows the switch (since 2026-12-02, RST-D5), so Home offers Delivery / Room Service exactly when ticked. Room Service on also shows the Floor / Room menus in the app.
 - **Enable Restaurant switch.** Stored; nothing in the app reads it today.
-- **Next app save.** Keeps the service charge (RST-D2, fixed 2026-12-02; before, it cleared it).
+- **Next app save.** Keeps the service charge (RST-D2, app fixed 2026-12-03; before, it cleared it).
 - **Session expired or CSRF token stale.** No alert; nothing is saved (the reply isn't JSON).
 - **Unknown restaurant in the URL.** 404 (since 2026-12-02, RST-D4 / X-D4; before, a server error page).
 
