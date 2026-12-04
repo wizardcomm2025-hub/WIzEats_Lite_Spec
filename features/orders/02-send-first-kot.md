@@ -2,7 +2,7 @@
 
 ## Summary
 
-From the menu, staff add items to the cart, tick the ones to send, add an optional KOT note, and tap to generate the KOT. The first KOT creates the order with its number and the restaurant's current tax rate, and marks the table or room as ordered. The app shows the KOT and keeps the order open in the cart for further KOTs. Since 2026-12-04 the server takes names and prices from the menu (ORD-D1), honours the app's retry key (ORD-D4) and saves customer details (ORD-D3); the app's customer block by channel code is still *To fix* (ORD-D3).
+From the menu, staff add items to the cart, tick the ones to send, add an optional KOT note, and tap to generate the KOT. The first KOT creates the order with its number and the restaurant's current tax rate, and marks the table or room as ordered. The app shows the KOT and keeps the order open in the cart for further KOTs. Since 2026-12-04 the server takes names and prices from the menu (ORD-D1), honours the app's retry key (ORD-D4) and saves customer details (ORD-D3); the cart asks for them by channel code (ORD-D3, app part since 2026-12-04).
 
 ## Prerequisites
 
@@ -33,7 +33,9 @@ From the menu, staff add items to the cart, tick the ones to send, add an option
 
 ## Alternative flows
 
-- **Takeaway.** Same, with no table. In the tablet panel, `New Order` starts the next customer and the toast says `Order #<number> saved — collect it from Order History.` *Target (ORD-D3):* the cart shows its customer block (`Enter customer name...` / `Enter phone number...`) for Takeaway (optional) and Delivery (required: `Customer name is required` / `Customer phone is required` under the fields).
+- **Takeaway.** Same, with no table. In the tablet panel, `New Order` starts the next customer and the toast says `Order #<number> saved — collect it from Order History.` The first KOT's cart shows the customer block `Customer Information (Optional)` (`Enter customer name...` / `Enter phone number...`); it may stay empty (ORD-D3, since 2026-12-04).
+- **Delivery.** The first KOT's cart shows the customer block as required: empty fields show `Customer name is required` / `Customer phone is required` and nothing is sent. A filled-in phone must have 10 digits (`Please enter a valid 10-digit phone number`), on Takeaway too.
+- **Dine In, Room Service, or adding a KOT.** No customer block (ORD-D3).
 - **No channel set.** The app sends `orderChannelId: ""` → 422 `The order channel id field is required.`
 - **No network / timeout.** The toast says `No reply from the server. The KOT may already have reached the kitchen — check before sending it again.` The retry carries the same key and gets the first answer back (ORD-D4, since 2026-12-04).
 - **Price 0, another restaurant's item, or an inactive item, through the API.** The price is ignored (the menu's is used); another restaurant's or an inactive item → 422 `Menu item not available` (ORD-D1, since 2026-12-04).
@@ -45,7 +47,7 @@ From the menu, staff add items to the cart, tick the ones to send, add an option
 2. Given (1), then the order's `tableId` is Table 1, Table 1 is `Ordered` in the grid, and tapping it opens this order (ORD-D2 fixed).
 3. Given two items with one ticked, then only that one is sent, and the toast mentions 1 held item.
 4. Given nothing ticked, then `Tick at least one item to send on this KOT.` shows and nothing is sent.
-5. *(ORD-D3; the cart part is still to fix in the app)* Given Delivery with customer name `Ravi` and phone `9876543210`, then the order holds them; without them, the cart asks for them and the API answers 422.
+5. *(ORD-D3, fixed 2026-12-04)* Given Delivery with customer name `Ravi` and phone `9876543210`, then the order holds them; without them, the cart asks for them and the API answers 422.
 6. *(ORD-D1)* Given the API is sent `price: 0` for `Paneer Tikka`, then the line costs 250.00 (the menu price).
 7. *(ORD-D4)* Given the same request is sent twice with the same `Idempotency-Key`, then one order exists and both answers are the same.
 
@@ -64,7 +66,8 @@ From the menu, staff add items to the cart, tick the ones to send, add an option
 ### POS app
 
 - `cart.tsx` `submitKot` → `createNewOrder`. The cart keeps the returned hex `orderId`, so later KOTs go to 03.
-- `getCustomerInfoRequirement` decides the customer fields from the channel ID (today `'0'`–`'2'` only; target by channel code — ORD-D3).
+- `getCustomerInfoRequirement(channelCode)` in `OrderForm.tsx` picks the customer block by channel code: `TAKEAWAY` optional, `DELIVERY` required, otherwise none (ORD-D3, since 2026-12-04; before, it compared the channel ID with `'0'`–`'2'` and never matched).
+- `cart.tsx` passes the channel code only while the cart has no order yet (the first KOT), and sends the name and phone trimmed, empty as `null`. The tablet panel (`PanelOrderDetails.tsx`) uses the same rule.
 
 ### Super-admin panel
 
@@ -84,4 +87,4 @@ None. KOT printing / sharing is device-side (PRN).
 
 ## Open questions
 
-- None open. Related decisions: ORD-D1 (fixed), ORD-D2 (fixed), ORD-D3 (app part open), ORD-D4 (fixed).
+- None open. Related decisions: ORD-D1 (fixed), ORD-D2 (fixed), ORD-D3 (fixed), ORD-D4 (fixed).

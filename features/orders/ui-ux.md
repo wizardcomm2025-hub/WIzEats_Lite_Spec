@@ -32,4 +32,6 @@ Channel tiles for the **active** channels: `DINE IN` always; `TAKEAWAY`, `ROOM S
 | Takeaway, tablet `New Order` | Toast `Order #<number> saved — collect it from Order History.` |
 | Channel change with items | `Switch to <channel>?` confirmation |
 | Re-opened order | The order's earlier KOTs and lines are shown (ORD-D2 fixed); an unknown order → `Failed to fetch order` |
-| Customer fields | Today never shown (the app checks channel IDs `0`–`2`). *Target (ORD-D3):* the existing customer block (placeholders `Enter customer name...` / `Enter phone number...`, compact `Name` / `10-digit phone`) for Takeaway (optional) and Delivery (required: `Customer name is required`, `Customer phone is required`) |
+| Customer fields | First KOT only, by channel code (ORD-D3, since 2026-12-04). Takeaway: `Customer Information (Optional)`, placeholders `Enter customer name...` / `Enter phone number...` (tablet panel: `Name` / `10-digit phone`). Delivery: required, `Customer name is required` / `Customer phone is required`. A filled-in phone: `Please enter a valid 10-digit phone number`. Dine In and Room Service: not shown |
+| Ordering menu, item added with no table / room | Dine In: `Please select a table first`, then the table grid. Room Service: `Please select a room first`, then the room grid (by channel code, since 2026-12-04) |
+| Re-opened order, buttons | Takeaway: `New Order` and `View Bill`, no `Continue Order`. Other channels: `Continue Order` and `View Bill`. No `Continue Order` once the bill is generated (since 2026-12-04) |

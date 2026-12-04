@@ -39,6 +39,7 @@ Home shows one tile per active order channel. Dine In opens the table grid for t
 - **No tables in the zone, or none with the filter.** `No <filter> tables found`, e.g. `No all tables found`.
 - **Changing channel with items in the cart.** A guard asks before the cart is emptied (`Switch to <channel>?`).
 - **Occupy fails.** The sheet stays; there is no message.
+- **No table or room chosen.** On the ordering menu, adding an item for Dine In without a table shows `Please select a table first` and then the table grid; Room Service without a room shows `Please select a room first` and then the room grid. Since 2026-12-04 the app checks the channel code (`DINE_IN`, `ROOM_SERVICE`); before, it compared the channel ID with `'0'` / `'2'`, so the checks never fired.
 - **Channel switched off in the settings.** Its tile is gone (RST).
 - **Waiter or chef.** Chefs have no Home, and the API refuses them (403, since 2026-12-04).
 
@@ -65,7 +66,7 @@ Read only, apart from `tables.status` / `rooms.status` through `tableSave` / `ro
 
 ### POS app
 
-`Home` / `useOpenChannel`; `Order.tsx` (table grid); `roomOrder.tsx` (room grid); `useLiveRefresh`; `cart.slice.setLocation` keeps the table's / room's hex ID; a table / room with an `orderId` sets the cart's order.
+`Home` / `useOpenChannel`; `Order.tsx` (table grid); `menuOrderFlowScreen.tsx` (the table / room checks above); `roomOrder.tsx` (room grid); `useLiveRefresh`; `cart.slice.setLocation` keeps the table's / room's hex ID; a table / room with an `orderId` sets the cart's order.
 
 ### Super-admin panel
 

@@ -6,7 +6,30 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-03 (latest) — App fixes for STAFF, TBL, MENU, ROOM and RST
+## 2026-12-04 (latest) — ORD-D3 fixed in the app
+
+**Why.** The frontend developer fixed the app part of ORD-D3 and two related channel checks in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff and `__tests__/billContract.test.ts`). The app compared channel IDs with `'0'`, `'1'` and `'2'`; the IDs are hex GUIDs, so those checks never matched. It now uses the channel code.
+
+- ORD-D3 (app part): the cart's customer block follows the channel code. `TAKEAWAY`: optional, `Customer Information (Optional)`. `DELIVERY`: required, `Customer name is required` / `Customer phone is required`. `DINE_IN` and `ROOM_SERVICE`: not shown. First KOT only; values trimmed, empty sent as `null`.
+- Ordering menu: `Please select a table first` (Dine In, no table) and `Please select a room first` (Room Service, no room) now show.
+- Cart, running order: Takeaway shows `New Order` and `View Bill`, no `Continue Order`. `findTakeawayChannel` matches `TAKEAWAY` first.
+- IMPEX: no app change. IMPEX-D1 stays *Accepted*.
+
+**What changed.**
+
+- `features/orders/`: `README.md` (intro, ORD-D3 row and entry now *Fixed in code 2026-12-04 (server and app)* with *Was (app)* / *Now (app)*; the 2026-11-24 target moved to "Original decision texts (history)"), `02-send-first-kot.md` (summary, Takeaway / Delivery / no-block flows, AC5 marker, POS-app notes, open questions), `ui-ux.md` (customer fields row; new rows for the menu's table / room check and the running-order buttons), `01-choose-channel-and-table.md` (new alternative flow: no table or room chosen), `04-view-running-order.md` (new alternative flow: the buttons under the order), `developer-guide.html` (work list *None*, a "Fixed in code" card), `test-cases/README.md` and `test-cases/02-send-first-kot.tester.md`.
+- Inherited ORD-D3 status in `features/billing/README.md`, `features/billing/data-model.md`, `features/delivery/README.md` and `features/order-history/README.md`.
+- `project-overview.md`: the "Updated" line and the ORD row of the bug-fix index (no *To fix* left). `GETTING-STARTED.md`: item 19.
+- `Frontend-Specifications/06-Menu-Cart-and-KOT/README.md`: FR-POS-09 and the customer-block row are *In app*; FR-ORD-01 and FR-KOT-02 say numbering is fixed.
+- Copies in `Frontend-Test-Cases/` were re-synced from base `428bfd6`. That covers today's change and the server re-sync `869db09` (ORD, IMPEX), which the copies had not picked up: 28 developer / tester copy rows (05, 06), 29 rows of the security index, and 3 table notes. IMPEX cases have no copies. Header markers now say spec commit `869db09`.
+
+**Breaking / additive.** Additive: status and wording only. Exact UI and API texts are unchanged.
+
+**Test cases.** No case added or removed. ORD-02-T05 lost its `Fails until ORD-D3 is fixed` tag and its "(today: …)" notes; its expected result now names `Customer Information (Optional)`. The re-sync carried over to the copies the tags the server re-sync had already removed: ORD-D1, ORD-D3 (server part), ORD-D4 and ORD-D5, including ORD-02-T07 and T08. Copy tags now equal their sources' for all 907 copied rows and 527 security rows.
+
+---
+
+## 2026-12-03 — App fixes for STAFF, TBL, MENU, ROOM and RST
 
 **Why.** The frontend developer fixed six decisions in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff and the new `__tests__/settingsSpecFixes.test.ts`). The user asked for RST-D2 to be re-checked: the 2026-12-02 spec update had recorded its app part as fixed without reading the app, and the app still sent `serviceChargePercent` and `companyAddress` as `null` until this change.
 

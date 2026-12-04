@@ -23,6 +23,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 
 ## Alternative flows
 
+- **Buttons under the order.** Takeaway: `New Order` and `View Bill`, no `Continue Order`. Other channels: `Continue Order` and `View Bill`. `Continue Order` is hidden once the bill is generated. Since 2026-12-04 the cart finds the Takeaway channel by its code `TAKEAWAY` first; before, it compared the channel ID with `'1'`, so Takeaway also showed `Continue Order`.
 - **Unknown order or another restaurant's.** 404 `Order not found`; the app shows `Failed to fetch order`.
 - **Not a hex ID** (API only). 404 `Order not found` (X-D5, since 2026-12-04; before, with the PHP warning text).
 
@@ -45,7 +46,7 @@ Read only.
 
 ### POS app
 
-`getAllOrders` / `getOrders` in `cart.api.ts` (handles the flat reply; one request per order at a time).
+`getAllOrders` / `getOrders` in `cart.api.ts` (handles the flat reply; one request per order at a time). `OrderActionsSection.tsx` shows the buttons; `findTakeawayChannel` in `useOpenChannel.ts` matches `TAKEAWAY` first, then the name `takeaway`, then the old ID `'1'`.
 
 ### Super-admin panel
 

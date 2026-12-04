@@ -49,7 +49,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 - **DLV-D3 — To fix (2026-11-24, was accepted 2026-11-11).** *Target:* the WhatsApp text for 1 / 3 / 4 goes to the order's `customerPhone` (no phone → not sent, logged), not to the number fixed in the code. `Complete Payment` opens the normal Bill Payment page for the order (BILL); when the bill is fully paid the server sets the order's KOT to Completed (3), which removes it from the board and sends the completed message.
 - **DLV-D4 — Accepted (new 2026-11-24).** The app has no way to start a delivery order; the board only handles orders placed online (PUB). Taking phone orders for delivery is out of scope for now.
 - **Watch:** a delivery KOT also appears in the kitchen (KITCH). The kitchen's path (Pending → Preparing → Completed → Ready) and the board's (Pending → Accepted → Out for Delivery → Completed) use the same `kots.status`, so a chef's Completed (3) removes the order from the board. Not decided yet — raise it if it shows up in testing.
-- **Inherited:** RST-D1 fixed (the tile follows the Delivery switch); ORD-D3 (To fix — customer fields; delivery orders from the app don't exist anyway, DLV-D4); AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
+- **Inherited:** RST-D1 fixed (the tile follows the Delivery switch); ORD-D3 (fixed in code 2026-12-04, server and app — customer fields; delivery orders from the app don't exist anyway, DLV-D4); AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
 
 Original decision texts (history):
 

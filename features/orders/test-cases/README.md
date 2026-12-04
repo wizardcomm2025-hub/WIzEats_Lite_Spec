@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - ORD-D2 is *fixed in code and the app*: table / room linking, the `Ordered` status and re-opening an order are asserted as working and pass today.
 - ORD-D1, ORD-D4 and ORD-D5 are *fixed in code* (2026-12-04), and so is the server part of ORD-D3: their cases are untagged and pass today.
-- The app part of ORD-D3 (customer block by channel code) is *To fix*: 02-T05 asserts the **target** and is tagged `Fails until ORD-D3 is fixed`; today's result is in brackets.
+- The app part of ORD-D3 (customer block by channel code) is fixed in the app (2026-12-04): 02-T05 is untagged and passes today.
 
 No case is blocked.
 
@@ -41,7 +41,7 @@ Body "**basic**" = `{ "orderChannelId": "<CH-TAKE>", "tableId": null, "roomId": 
 | 02 | AC2 linked to table / room (ORD-D2 fixed) | T02, T10 | D02, D03 |
 | 02 | AC3 held items | T03 | — |
 | 02 | AC4 nothing ticked | T04 | — |
-| 02 | AC5 customer captured (ORD-D3: server fixed; app target) | T05 | D04 |
+| 02 | AC5 customer captured (ORD-D3 fixed) | T05 | D04 |
 | 02 | AC6 menu price and items (ORD-D1 fixed) | — | D05, D06, D10, D11, D21 |
 | 02 | AC7 idempotency (ORD-D4 fixed) | T08 | D18 |
 | 02 | Alt: numbering, one order per table, errors, role, isolation | T06, T07, T09 | D07–D09, D12–D17, D19, D20 |

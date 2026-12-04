@@ -16,7 +16,7 @@ Sources:
 | `billNumber` | int; `max(billNumber) + 1` for the restaurant and year; no unique key today (BILL-D3); target unique (`restaurantId`, `financialYear`, `billNumber`) |
 | `subTotal` … `grandTotal` (8 totals) | **as posted** today (BILL-D1); target worked out by the server from the lines, the order's tax % and the discount |
 | `billStatus` | 0 on create; 1 on payment |
-| `customerName`, `customerPhone` | from the order (NULL for app orders until ORD-D3 is fixed) |
+| `customerName`, `customerPhone` | from the order (since 2026-12-04, ORD-D3: set when the app's Takeaway or Delivery cart filled them in; NULL otherwise) |
 | `createdBy` | caller's role |
 
 ## `bill_items`

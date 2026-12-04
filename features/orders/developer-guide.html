@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Four use cases: choose a channel and table, send the first KOT, add a KOT, and view a running order. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): ORD-D2 is fixed in code and the app; ORD-D1, ORD-D4 and ORD-D5 are fixed in code (2026-12-04); ORD-D3 is fixed on the server, and its app part is <em>To fix</em>.</p>
+    <p>Four use cases: choose a channel and table, send the first KOT, add a KOT, and view a running order. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): ORD-D2 is fixed in code and the app; ORD-D1, ORD-D4 and ORD-D5 are fixed in code (2026-12-04); ORD-D3 is fixed on the server and in the app (2026-12-04).</p>
 
     <h2>How it works end-to-end</h2>
     <p>Home lists <code>getOrderChannels</code>. Dine In shows <code>showDetails</code> zones and tables. Occupy / leave call TBL's <code>tableSave</code> (rooms: ROOM's <code>roomSave</code>) with <code>status</code> 1 / 0; a first KOT sets 2, and a table with an <code>orderId</code> opens its cart. The cart's <code>submitKot</code> posts <code>createOrder</code>; the cart then keeps the hex <code>orderId</code>, and later sends go to <code>kots/{orderId}</code>. <code>KotService</code> numbers the order and the KOT, copies the tax %, and stores each line with the menu's name and price. <code>orders/{orderId}</code> returns the live KOTs, or the bill snapshot.</p>
@@ -67,15 +67,18 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Sends the table / room hex ID and requests <code>/orders/&lt;hex&gt;</code>; <code>getOrders</code> rebuilds its shape from the flat reply (ORD-D2 fixed).</li>
-      <li><code>getCustomerInfoRequirement</code> checks channel IDs <code>'0'</code>–<code>'2'</code>, so the customer block never shows (ORD-D3, app part still to fix).</li>
+      <li><code>getCustomerInfoRequirement(channelCode)</code> shows the customer block by channel code: Takeaway optional, Delivery required, none for Dine In / Room Service; first KOT only; trimmed, empty sent as <code>null</code> (ORD-D3, 2026-12-04).</li>
+      <li>The menu's <code>Please select a table first</code> / <code>Please select a room first</code> checks and the Takeaway cart buttons (no <code>Continue Order</code>) use the channel code too (2026-12-04).</li>
       <li>A KOT is never empty; held items stay in the cart; one submission at a time.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None on the server. KOT print / share is on the device (PRN).</p></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>ORD-D3 (app part): show the customer block by channel code (Takeaway optional, Delivery required). Tests: 02-T05.</li>
-      <li>Fixed in code 2026-12-04 (API commit <code>41dd0f7</code>): ORD-D1, ORD-D4, ORD-D5 and the server part of ORD-D3.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-04 (API commit <code>41dd0f7</code>): ORD-D1, ORD-D4, ORD-D5 and the server part of ORD-D3.</li>
+      <li>2026-12-04 (<code>POS_APP</code>): ORD-D3, app part: the customer block by channel code (Takeaway optional, Delivery required). Test: 02-T05.</li>
     </ul></div>
 
     <div class="meta">

@@ -30,12 +30,12 @@
 | FR-POS-06 | Cart: add items, change quantity (+ / −; − at quantity 1 removes the line), tick or untick lines for the next KOT, add a KOT note. | O, W | In app | [ORD-02](../../features/orders/02-send-first-kot.md) |
 | FR-POS-07 | Line prices and subtotal are computed in the app from menu prices. | O, W | In app; server trusts them *To fix* ORD-D1 | [ORD README](../../features/orders/README.md#decisions) |
 | FR-POS-08 | Changing the channel with items in the cart asks `Switch to <channel>?`. | O, W | In app | [ORD ui-ux](../../features/orders/ui-ux.md) |
-| FR-POS-09 | Customer name and phone: optional for Takeaway, required for Delivery. | O, W | Target ORD-D3 (not shown today) | [ORD-02](../../features/orders/02-send-first-kot.md) |
+| FR-POS-09 | Customer name and phone: optional for Takeaway, required for Delivery. | O, W | In app (ORD-D3 fixed 2026-12-04) | [ORD-02](../../features/orders/02-send-first-kot.md) |
 | FR-POS-10 | Item customisation (notes per item, modifiers) | — | Not in app (one note per KOT only) | gap §4 |
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-ORD-01 | The first KOT creates the order (`<restaurantCode>/<n>`, restarting daily). The order is linked to its table or room. | O, W | In app (ORD-D2 fixed); numbering *To fix* ORD-D3 | [ORD-02](../../features/orders/02-send-first-kot.md) |
+| FR-ORD-01 | The first KOT creates the order (`<restaurantCode>/<n>`, restarting daily). The order is linked to its table or room. | O, W | In app (ORD-D2 fixed); numbering fixed (ORD-D3, 2026-12-04) | [ORD-02](../../features/orders/02-send-first-kot.md) |
 | FR-ORD-02 | Add KOTs to a running order until the bill is generated. | O, W | In app | [ORD-03](../../features/orders/03-add-kot.md) |
 | FR-ORD-03 | View a running order with all its KOTs and lines. | O, W | In app | [ORD-04](../../features/orders/04-view-running-order.md) |
 | FR-ORD-04 | One running order per table. | O, W | Target ORD-D4 | ORD-02-T07 |
@@ -45,7 +45,7 @@
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
 | FR-KOT-01 | Send a KOT with the ticked lines. With KOT grouping on, unticked lines are **held** in the cart for a later KOT on the same order. With it off, all lines go. | O, W | In app | [ORD-02](../../features/orders/02-send-first-kot.md), `kotSelection.ts` |
-| FR-KOT-02 | Several KOTs per order, each numbered. The KOT card lists them under one order number. | O, W | In app; numbering *To fix* ORD-D3 | [ORD-03](../../features/orders/03-add-kot.md) |
+| FR-KOT-02 | Several KOTs per order, each numbered. The KOT card lists them under one order number. | O, W | In app; numbering fixed (ORD-D3, 2026-12-04) | [ORD-03](../../features/orders/03-add-kot.md) |
 | FR-KOT-03 | KOT card / sheet (phone) and KOT banner (tablet) with `Print KOT`, share, `Continue Order`, and `Collect Payment` for takeaway. | O, W | In app | [ORD ui-ux](../../features/orders/ui-ux.md), [PRN-03](../../features/printer/03-print-bill-or-kot.md) |
 | FR-KOT-04 | No duplicate KOT on a retry after no reply: same `Idempotency-Key`, plus the warning text. | O, W | App side in app; server *To fix* ORD-D4 | FE-05-D06 |
 | FR-KOT-07 | KOT reprint: print again from the KOT card or banner while it's open. | O, W | In app | [PRN-03](../../features/printer/03-print-bill-or-kot.md) |
@@ -74,7 +74,7 @@
 
 | Form (screen) | Field | Rule in the app | Message in the app | Server rule | Spec |
 |---|---|---|---|---|---|
-| Cart — customer block | Name; Phone | Delivery: both required; phone pattern. Takeaway: optional, pattern if filled in | `Customer name is required` · `Customer phone is required` | Target ORD-D3. **Not shown today** | [ORD ui-ux](../../features/orders/ui-ux.md) |
+| Cart — customer block | Name; Phone | Delivery: both required; phone pattern. Takeaway: optional, pattern if filled in | `Customer name is required` · `Customer phone is required` | In app (ORD-D3 fixed 2026-12-04). First KOT only; not shown for Dine In / Room Service | [ORD ui-ux](../../features/orders/ui-ux.md) |
 | Cart — send KOT | Ticked lines | At least one ticked | toast `Tick at least one item to send on this KOT.` | `items` required, quantity integer ≥ 1 | ORD-02 |
 | Cart — quantity | Quantity | + / − only; − at 1 removes the line. Can't be typed, so no 0, negative or fraction | — | ≥ 1 integer; no maximum (ORD-02-D07) | ORD-02 |
 
