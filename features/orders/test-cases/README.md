@@ -5,7 +5,8 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - ORD-D2 is *fixed in code and the app*: table / room linking, the `Ordered` status and re-opening an order are asserted as working and pass today.
-- *To fix* decisions (ORD-D1, ORD-D3, ORD-D4): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- ORD-D1, ORD-D4 and ORD-D5 are *fixed in code* (2026-12-04), and so is the server part of ORD-D3: their cases are untagged and pass today.
+- The app part of ORD-D3 (customer block by channel code) is *To fix*: 02-T05 asserts the **target** and is tagged `Fails until ORD-D3 is fixed`; today's result is in brackets.
 
 No case is blocked.
 
@@ -40,18 +41,18 @@ Body "**basic**" = `{ "orderChannelId": "<CH-TAKE>", "tableId": null, "roomId": 
 | 02 | AC2 linked to table / room (ORD-D2 fixed) | T02, T10 | D02, D03 |
 | 02 | AC3 held items | T03 | — |
 | 02 | AC4 nothing ticked | T04 | — |
-| 02 | AC5 customer captured (target ORD-D3) | T05 | D04 |
-| 02 | AC6 menu price and items (target ORD-D1) | — | D05, D06, D10, D11, D21 |
-| 02 | AC7 idempotency (target ORD-D4) | T08 | D18 |
+| 02 | AC5 customer captured (ORD-D3: server fixed; app target) | T05 | D04 |
+| 02 | AC6 menu price and items (ORD-D1 fixed) | — | D05, D06, D10, D11, D21 |
+| 02 | AC7 idempotency (ORD-D4 fixed) | T08 | D18 |
 | 02 | Alt: numbering, one order per table, errors, role, isolation | T06, T07, T09 | D07–D09, D12–D17, D19, D20 |
 | 03 | AC1 add KOT | T01, T02 | D01 |
 | 03 | AC2 billed | T03 | D02 |
-| 03 | AC3 isolation (target 404) | — | D03 |
+| 03 | AC3 isolation (404) | — | D03 |
 | 03 | AC4 re-open adds to the same order (ORD-D2 fixed) | T04 | — |
 | 03 | Alt: bad IDs, note missing, tax snapshot, lock, idempotency | — | D04–D11 |
 | 04 | AC1–AC3 server | — | D01–D04 |
 | 04 | AC4 app shows the order's KOTs (ORD-D2 fixed) | T01, T02, T03 | D05, D06 |
-| 04 | Table / zone / channel names; room and floor (target ORD-D5) | — | D07 |
+| 04 | Table / zone / channel names; room and floor (ORD-D5 fixed) | — | D07 |
 
 ## Developer endpoint checklist
 

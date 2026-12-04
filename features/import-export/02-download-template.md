@@ -10,7 +10,7 @@ Three endpoints return an empty CSV template, with a header row only, for the zo
 
 ## Actors & preconditions
 
-- **Actor:** today any signed-in user; target owner only (X-D1 / IMPEX-D3). API only — IMPEX-D1.
+- **Actor:** the owner (others 403 since 2026-12-04 — X-D1 / IMPEX-D3). API only — IMPEX-D1.
 
 ## Main flow
 

@@ -1,19 +1,19 @@
 # Take an order & send KOTs — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-11, re-checked 2026-11-24 (API commit d54d6c8; `KotService` changed 2026-11-16 / 17). Rows marked **Target** describe agreed fixes and are not in the code yet.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-11, re-checked 2026-11-24 (API commit d54d6c8; `KotService` changed 2026-11-16 / 17) and 2026-12-04 (API commit `41dd0f7`: ORD-D1, ORD-D4, ORD-D5 and the server part of ORD-D3 fixed). Rows marked **Target** describe agreed fixes that are not in the code yet.
 
-| Endpoint | Middleware | Rate limit | Roles — target (X-D1) | Use case |
+| Endpoint | Middleware | Rate limit | Roles (X-D1, since 2026-12-04) | Use case |
 |---|---|---|---|---|
-| `POST /api/orders/getOrderChannels` | `auth:sanctum`, `restaurant.tenant` | none | owner, waiter | [01](./01-choose-channel-and-table.md) |
+| `POST /api/orders/getOrderChannels` | `auth:sanctum`, `restaurant.tenant`, `role:owner,waiter` | none | owner, waiter | [01](./01-choose-channel-and-table.md) |
 | `POST /api/orders/createOrder` | same | none | owner, waiter | [02](./02-send-first-kot.md) |
 | `POST /api/orders/kots/{orderId}` | same | none | owner, waiter | [03](./03-add-kot.md) |
 | `POST /api/orders/{orderId}` | same | none | owner, waiter | [04](./04-view-running-order.md) |
 
-Today there is no role check, and `Idempotency-Key` is ignored (ORD-D4). **Target:** chefs get 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`; `Idempotency-Key` honoured (below). The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+Since 2026-12-04 (ORD-D4): chefs get 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }` and nothing is written; `Idempotency-Key` is honoured (below). Unexpected errors on the four endpoints → 500 `{ "status": false, "message": "Something went wrong", "data": null }` (no `error` key, no exception text). The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 Route order matters: `/orders/orderHistory`, `/orderHistoryLive`, `/getOrderChannels`, `/createOrder`, `/kots/{id}`, `/generateBill/{id}` and `/update-status/{id}` are matched before `/orders/{orderId}`.
 
-**Target `Idempotency-Key` (ORD-D4)** on `createOrder` and `kots/{orderId}`: kept 24 hours per user. The same key with the same body → the first answer (status and body) again, nothing written. The same key with a different body → 422 `{ "status": false, "message": "Idempotency-Key reused with a different request", "data": null }`. No header → no protection.
+**`Idempotency-Key` (ORD-D4, since 2026-12-04)** on `createOrder` and `kots/{orderId}`: kept 24 hours per user and route (and order ID for `kots`), in Laravel's cache. The same key with the same body → the first answer (status and body) again, nothing written. The same key with a different body → 422 `{ "status": false, "message": "Idempotency-Key reused with a different request", "data": null }`. No header → no protection. Only successful (2xx) answers are stored: a refused request (4xx / 500) is not, so a retry with the same key runs again. A cache lock covers the request while it runs, so a parallel retry with the same key waits for the first answer.
 
 ---
 
@@ -27,52 +27,54 @@ Route order matters: `/orders/orderHistory`, `/orderHistoryLive`, `/getOrderChan
 
 ## `POST /api/orders/createOrder`
 
-| Field | Rule today | Target |
-|---|---|---|
-| `orderChannelId` | required string (hex; not checked against the restaurant) | an active channel of the restaurant → else 422 `Invalid channel` (ORD-D1 / X-D8) |
-| `tableId`, `roomId` | nullable string (hex; not checked) | an active, not-deleted table / room of the restaurant → else 422 `Invalid table` / `Invalid room`; one with a running order → 409 (ORD-D4) |
-| `kotNote` | nullable string | same |
-| `items` | required array, ≥ 1 | same |
-| `items.*.menuItemId` | required string (hex; not checked) | an active, not-deleted item of the restaurant in an active category → else 422 `Menu item not available` (ORD-D1) |
-| `items.*.menuItemName` | nullable string — stored as sent | ignored; the menu's name is stored |
-| `items.*.quantity` | required integer ≥ 1 | same |
-| `items.*.price` | required numeric ≥ 0 — stored as sent | ignored; the menu's price is stored (the field may be left out) |
-| `customerName`, `customerPhone` | nullable string; `required_if:orderChannelId,2` (never true for a GUID); never saved | saved when sent, any channel; required for the `DELIVERY` channel (ORD-D3) |
+Since 2026-12-04 (ORD-D1, ORD-D3, ORD-D4). The checks run in this order: field validation → channel → table / room → items → Delivery customer fields → running order (409).
+
+| Field | Rule |
+|---|---|
+| `orderChannelId` | required string; an active, not-deleted channel of the restaurant → else 422 `Invalid channel` (ORD-D1 / X-D8) |
+| `tableId`, `roomId` | nullable string, may be left out; an active, not-deleted table / room of the restaurant → else 422 `Invalid table` / `Invalid room`; one with a running order → 409 (ORD-D4) |
+| `kotNote` | nullable string |
+| `items` | required array, ≥ 1 |
+| `items.*.menuItemId` | required string; an active, not-deleted item of the restaurant in an active, not-deleted category → else 422 `Menu item not available` (ORD-D1) |
+| `items.*.menuItemName` | nullable string — ignored; the menu's name is stored |
+| `items.*.quantity` | required integer ≥ 1 |
+| `items.*.price` | nullable numeric ≥ 0 — validated when sent, never stored; the menu's price is stored |
+| `customerName`, `customerPhone` | nullable string, ≤ 255; saved when sent, any channel; both required for the `DELIVERY` channel (by `channelCode`) (ORD-D3) |
+
+IDs are 32 hex characters (dashes allowed); a malformed ID gives the field's 422 above.
 
 | Situation | HTTP | Body |
 |---|---|---|
 | Created | 201 | `{ "status": true, "message": "Order created successfully", "data": { "orderId": "<hex>", "orderNumber": "<code>/<n>", "kotId": "<hex>", "kotNumber": <n>, "subTotal": <number> } }` |
 | Validation | 422 | first error, e.g. `The items field is required.`, `The items.0.quantity field must be at least 1.`, `The items.0.price field must be at least 0.`, `The order channel id field is required.` |
-| **Target (ORD-D1)** item, channel, table or room not the restaurant's / not active / malformed | 422 | `{ "status": false, "message": "Menu item not available" \| "Invalid channel" \| "Invalid table" \| "Invalid room", "data": null }` |
-| **Target (ORD-D3)** Delivery without customer name / phone | 422 | `Customer name is required for delivery orders` / `Customer phone is required for delivery orders` |
-| **Target (ORD-D4)** table / room already has a running order (status 0 or 1) | 409 | `{ "status": false, "message": "This table already has a running order", "data": { "orderId": "<hex>" } }` (`This room …`) |
-| A bad hex ID, a total out of range, any other error | 500 | `{ "status": false, "message": "Something went wrong", "error": "<exception text>" }` (ORD-D4). **Target:** no `error` key (X-D5); bad IDs → the 422s above |
+| Item, channel, table or room not the restaurant's / not active / malformed (ORD-D1) | 422 | `{ "status": false, "message": "Menu item not available" \| "Invalid channel" \| "Invalid table" \| "Invalid room", "data": null }` |
+| Delivery without customer name / phone (ORD-D3) | 422 | `{ "status": false, "message": "Customer name is required for delivery orders", "data": null }` / `Customer phone is required for delivery orders` |
+| Table / room already has a running order (status 0 or 1) (ORD-D4) | 409 | `{ "status": false, "message": "This table already has a running order", "data": { "orderId": "<hex>" } }` (`This room …`) |
+| Any unexpected error (e.g. a total out of range for `decimal(10,2)`) | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` — nothing written (ORD-D4, X-D5). Before 2026-12-04: an `error` key with the exception text |
 
 ## `POST /api/orders/kots/{orderId}`
 
 | Field | Rule |
 |---|---|
-| `{orderId}` | 32-char hex (dashes removed) |
-| `kotNote` | nullable string — today **must be present** (key), else 400; target optional |
-| `items…` | as in createOrder (target: menu name and price, ORD-D1) |
+| `{orderId}` | 32-char hex (dashes allowed); malformed → 404 `Order not found` |
+| `kotNote` | nullable string, optional (since 2026-12-04; before, a missing key gave 400) |
+| `items…` | as in createOrder: menu name and price (ORD-D1) |
 
 | Situation | HTTP | Body |
 |---|---|---|
 | Added | 201 | `{ "status": true, "message": "KOT added successfully", "data": { orderId, orderNumber, kotId, kotNumber, subTotal } }` |
-| Order not in the caller's restaurant / unknown | 400 | `{ "status": false, "message": "Order not found" }`. **Target (X-D4):** 404 `{ "status": false, "message": "Order not found", "data": null }` |
+| Order not in the caller's restaurant / unknown / malformed ID | 404 | `{ "status": false, "message": "Order not found", "data": null }` (X-D4, since 2026-12-04; before, 400) |
 | Status ≠ 0 | 400 | `message`: `Bill already generated, cannot add items to this order` |
-| `kotNote` key missing | 400 | `message`: `Undefined array key "kotNote"`. **Target:** added with no note |
-| Bad hex | 400 | `message`: the PHP `hex2bin()` warning text. **Target:** 404 `Order not found` |
 | Validation | 422 | as createOrder |
-| **Target** unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` (today 400 with the exception text) |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` (since 2026-12-04; before, 400 with the exception text) |
 
 ## `POST /api/orders/{orderId}`
 
 | Situation | HTTP | Body |
 |---|---|---|
-| Status 0 | 200 | `{ "status": true, "data": { "source": "live", orderId, orderNumber, orderStatus: 0, subTotal, taxPercent, tableName, zoneName, orderChannelName, "kots": [ { kotId, kotNumber, items: [ { menuItemId, menuItemName (current menu name), totalQuantity, price, total, taxPercent, taxAmount } ] } ] } }` |
-| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, tableName, zoneName, orderChannelName, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` |
-| Not found / another restaurant | 404 | `{ "status": false, "message": "Order not found" }` |
+| Status 0 | 200 | `{ "status": true, "data": { "source": "live", orderId, orderNumber, orderStatus: 0, subTotal, taxPercent, tableName, zoneName, roomName, floorName, orderChannelName, "kots": [ { kotId, kotNumber, items: [ { menuItemId, menuItemName (current menu name), totalQuantity, price, total, taxPercent, taxAmount } ] } ] } }` |
+| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, tableName, zoneName, roomName, floorName, orderChannelName, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` |
+| Not found / another restaurant / malformed ID | 404 | `{ "status": false, "message": "Order not found", "data": null }` (since 2026-12-04; before, no `data` key, and a bad hex gave the PHP warning text) |
+| Unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` |
 
-Since 2026-12-01 (commit `a002cfd`) both shapes carry `tableName` and `zoneName` (the order's table and its zone; `null` when the order has no table) and `orderChannelName` (the channel's `channelName`). A Room Service order gets `null` for both and no room information — **target (ORD-D5):** also `roomName` and `floorName` (`null` when the order has no room). The app doesn't read these fields yet (it looks the table up itself).
-| Bad hex | 404 | `message`: the PHP warning text. **Target (X-D5):** `Order not found` |
+Since 2026-12-01 (commit `a002cfd`) both shapes carry `tableName` and `zoneName` (the order's table and its zone; `null` when the order has no table) and `orderChannelName` (the channel's `channelName`). Since 2026-12-04 (ORD-D5) both shapes also carry `roomName` (`rooms.roomName`) and `floorName` (`floors.floorName`), `null` when the order has no room. The app doesn't read these fields yet (it looks the table up itself).

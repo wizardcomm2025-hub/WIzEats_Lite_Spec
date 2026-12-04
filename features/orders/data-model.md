@@ -13,13 +13,13 @@ Sources:
 | `orderId` | new GUID | — |
 | `orderNumber` | `<restaurantCode>/<n>` (ORD-D3) | — |
 | `restaurantId` | the caller's restaurant | — |
-| `tableId`, `roomId` | `hex2bin` of what was sent (the app sends the real IDs since the ORD-D2 fix); not checked today (target ORD-D1) | — |
-| `orderChannelId` | `hex2bin` of the posted ID — **not checked** to be the restaurant's channel today (target ORD-D1) | — |
+| `tableId`, `roomId` | the sent table / room, checked to be the restaurant's, active and not deleted (since 2026-12-04, ORD-D1); a table / room holds at most one running order (ORD-D4) | — |
+| `orderChannelId` | the posted channel, checked to be the restaurant's active channel (since 2026-12-04, ORD-D1) | — |
 | `orderStatus` | 0 | — (BILL sets 1 / 2) |
 | `taxPercent` | `restaurant_configs.taxPercent` or 0 | — |
-| `subTotal` | Σ quantity × price as sent (target: menu prices) | + each added KOT |
+| `subTotal` | Σ quantity × menu price (since 2026-12-04; before, the sent prices) | + each added KOT |
 | `taxAmount`, `discount…`, `roundOff`, `grandTotal` | 0 (column defaults) | BILL |
-| `customerName`, `customerPhone` | never set today; target: as sent (ORD-D3) | — |
+| `customerName`, `customerPhone` | as sent, any channel; required for Delivery (since 2026-12-04, ORD-D3; before, never set) | — |
 | `createdBy`, `createdByUserId` | caller's role and user ID | — |
 
 ## `kots`
@@ -32,10 +32,10 @@ Sources:
 |---|---|
 | `orderItemId` | GUID |
 | `restaurantId`, `orderId`, `kotId` | the order's |
-| `menuItemId` | `hex2bin` of what was sent — not checked today (target: an active item of the restaurant — ORD-D1) |
-| `menuItemName` | as sent (may be null); target: the menu's name |
+| `menuItemId` | an active, not-deleted item of the restaurant in an active category (since 2026-12-04, ORD-D1) |
+| `menuItemName` | the menu's name (since 2026-12-04; before, as sent) |
 | `quantity` | int ≥ 1 |
-| `price` | decimal(10,2), as sent ≥ 0; target: the menu's price |
+| `price` | decimal(10,2), the menu's price (since 2026-12-04; before, as sent) |
 | `total` | quantity × price |
 | `taxPercent` | the order's |
 | `taxAmount` | round(total × taxPercent / 100, 2) |
@@ -44,7 +44,7 @@ Sources:
 
 - **Order:** take today's orders of the restaurant ordered by `created_at` DESC (since 2026-11-16; before, by the random `orderId`) and keep the first. If its number is `<code>/<k>`, the new number is `<code>/<k+1>`, else `<code>/1`.
 - **KOT:** take today's KOTs of the restaurant (through `order_items`) ordered by `created_at` DESC and keep the first. If its number is numeric `k`, the new number is `k+1`, else `1`.
-- There is no lock and no unique key on either, so parallel requests can get the same number. Target: allocated under a lock, unique per restaurant per day.
+- Since 2026-12-04 (ORD-D3) create order and add KOT first lock the restaurant row (`SELECT … FOR UPDATE`) and then compute the number, so parallel requests of one restaurant are serialised and get different numbers. There is still no unique key on either column.
 
 ## Status side effects
 

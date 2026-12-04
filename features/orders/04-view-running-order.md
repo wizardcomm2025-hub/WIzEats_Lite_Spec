@@ -10,7 +10,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 
 ## Actors & preconditions
 
-- **Actor:** owner or waiter (today any role through the API; target owner and waiter — X-D1).
+- **Actor:** owner or waiter (the API refuses chefs since 2026-12-04 — X-D1).
 - **Trigger:** the cart has an order ID: after a KOT, or from a table / room with a running order.
 
 ## Main flow
@@ -24,7 +24,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 ## Alternative flows
 
 - **Unknown order or another restaurant's.** 404 `Order not found`; the app shows `Failed to fetch order`.
-- **Not a hex ID** (API only). Today 404 with the PHP warning text; *target (X-D5)* 404 `Order not found`.
+- **Not a hex ID** (API only). 404 `Order not found` (X-D5, since 2026-12-04; before, with the PHP warning text).
 
 ## Acceptance criteria
 
@@ -37,7 +37,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 
 ### POS API
 
-`OrderController::getBill` → `KotService::getMergedBill`. On any error it answers 404 with the exception message (target: `Order not found` only). Since 2026-12-01 the reply also names the table, zone and channel (target: room and floor too — ORD-D5); see [api-contract.md](./api-contract.md#post-apiordersorderid).
+`OrderController::getBill` → `KotService::getMergedBill`. An unknown order answers 404 `Order not found`, any other error 500 `Something went wrong` (since 2026-12-04; before, 404 with the exception message). The reply names the table, zone and channel (since 2026-12-01) and the room and floor (since 2026-12-04 — ORD-D5); see [api-contract.md](./api-contract.md#post-apiordersorderid).
 
 ### Data — MySQL
 

@@ -16,7 +16,7 @@ Home shows one tile per active order channel. Dine In opens the table grid for t
 
 ## Actors & preconditions
 
-- **Actor:** owner or waiter (their Home). Today any role through the API; target owner and waiter only (X-D1).
+- **Actor:** owner or waiter (their Home). The API refuses other roles (since 2026-12-04, ORD-D4 / X-D1).
 - **Preconditions:** signed in; the restaurant has zones with tables (or floors with rooms for Room Service).
 
 ## Main flow
@@ -40,7 +40,7 @@ Home shows one tile per active order channel. Dine In opens the table grid for t
 - **Changing channel with items in the cart.** A guard asks before the cart is emptied (`Switch to <channel>?`).
 - **Occupy fails.** The sheet stays; there is no message.
 - **Channel switched off in the settings.** Its tile is gone (RST).
-- **Waiter or chef.** Chefs have no Home; *target (X-D1)* the API refuses them (403).
+- **Waiter or chef.** Chefs have no Home, and the API refuses them (403, since 2026-12-04).
 
 ## Acceptance criteria
 

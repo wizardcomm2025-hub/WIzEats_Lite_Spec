@@ -26,7 +26,7 @@ Channel tiles for the **active** channels: `DINE IN` always; `TAKEAWAY`, `ROOM S
 | Nothing ticked | Toast `Tick at least one item to send on this KOT.` |
 | First KOT sent | Toast `KOT generated successfully!` (plus ` <n> held item(s) still in the cart.` when some are held back); the KOT card / modal with the order number, KOT number, note and items |
 | Further KOT | Toast `Items added to KOT successfully!` |
-| Server error | Toast with the server's message (e.g. `Something went wrong`, `Bill already generated, cannot add items to this order`; target also `Menu item not available`, `This table already has a running order`, `Customer name is required for delivery orders`), or `Failed to generate KOT` |
+| Server error | Toast with the server's message (e.g. `Something went wrong`, `Bill already generated, cannot add items to this order`; since 2026-12-04 also `Menu item not available`, `This table already has a running order`, `Customer name is required for delivery orders`), or `Failed to generate KOT` |
 | No reply | Toast `No reply from the server. The KOT may already have reached the kitchen — check before sending it again.` |
 | Unexpected | Toast `Something went wrong. Please try again.` |
 | Takeaway, tablet `New Order` | Toast `Order #<number> saved — collect it from Order History.` |

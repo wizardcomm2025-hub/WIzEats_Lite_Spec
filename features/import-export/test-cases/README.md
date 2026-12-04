@@ -2,7 +2,7 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/import-export/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)): accepted IMPEX-D1 means there are **no tester cases** (no UI); *To fix* decisions (IMPEX-D2, IMPEX-D3) are asserted as **targets** and tagged `Fails until <ID> is fixed`, with today's result in brackets. No case is blocked.
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)): accepted IMPEX-D1 means there are **no tester cases** (no UI); IMPEX-D2 and IMPEX-D3 are *fixed in code* (2026-12-04), so their cases are untagged and pass today. No case is blocked.
 
 ## Fixtures
 
@@ -30,11 +30,11 @@ Reset REST-A's zones, tables, menu, floors and rooms before each case.
 | 01 | AC1 zones and tables | D01 |
 | 01 | AC2 menu | D02 |
 | 01 | AC3 floors and rooms | D03 |
-| 01 | AC4 skipped rows reported (target IMPEX-D2) | D05, D06, D19 |
-| 01 | AC5 no duplicates on re-import (target IMPEX-D2) | D07, D20 |
+| 01 | AC4 skipped rows reported (IMPEX-D2) | D05, D06, D19 |
+| 01 | AC5 no duplicates on re-import (IMPEX-D2) | D07, D20 |
 | 01 | AC6 no file | D08 |
-| 01 | AC7 value rules (target IMPEX-D3) | D05, D06, D21 |
-| 01 | AC8 owner only (target IMPEX-D3) | D11 |
+| 01 | AC7 value rules (IMPEX-D3) | D05, D06, D21 |
+| 01 | AC8 owner only (IMPEX-D3) | D11 |
 | 01 | Alt: type, size, header only, inactive parent, all three files, isolation, errors | D04, D09, D10, D12–D18 |
 | 02 | AC1–AC3 | 02-D01–D05 |
 
