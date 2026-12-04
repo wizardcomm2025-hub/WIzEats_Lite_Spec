@@ -24,8 +24,8 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-KOT-05 | Kitchen screen: tabs `New`, `Preparing`, `Completed`, `Ready`; `Accept` / `Reject`, `Mark Completed`, `Mark Ready`; polled every 15 s. | C | In app; **lists are empty until KITCH-D1 is fixed** (server sends raw IDs; still true in the backend checked 2026-12-02) | [KITCH](../../features/kitchen/) |
-| FR-KOT-09 | Chef / waiter dashboards: today's counts. | C, W | In app; figures *To fix* KITCH-D3 / WAIT-D3 | [KITCH-03](../../features/kitchen/03-chef-dashboard.md), [WAIT-03](../../features/waiter/03-waiter-dashboard.md) |
+| FR-KOT-05 | Kitchen screen: tabs `New`, `Preparing`, `Completed`, `Ready`; `Accept` / `Reject`, `Mark Completed`, `Mark Ready`; polled every 15 s. | C | In app (KITCH-D1 fixed 2026-12-04, server and app: the lists load; cards titled `KOT #<kotNumber>`) | [KITCH](../../features/kitchen/) |
+| FR-KOT-09 | Chef / waiter dashboards: today's counts. | C, W | In app (KITCH-D3 and WAIT-D3 fixed 2026-12-04; chef cards for `chef` in any letter case) | [KITCH-03](../../features/kitchen/03-chef-dashboard.md), [WAIT-03](../../features/waiter/03-waiter-dashboard.md) |
 
 ## 4. Workflow
 
@@ -38,7 +38,7 @@
 | 3 | `Mark Completed`, then `Mark Ready` | `Preparing` → `Completed` → `Ready` | KITCH-02 |
 | 4 | Today's counts | Chef Dashboard | KITCH-03 |
 
-**Today the tabs stay empty:** the server can't list or update KOTs (KITCH-D1, still present in the backend on 2026-12-02).
+Since 2026-12-04 the server lists and updates KOTs, and the cards show the KOT number (KITCH-D1 fixed, server and app).
 
 ## 5. Field validation
 
@@ -56,7 +56,7 @@ No input fields on these screens.
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Kitchen tabs, chef moves | Hex IDs in `pending-kots`; `update-status` finds KOTs by hex | KITCH-D1 | **Not fixed**: the backend checkout still selects the raw `k.kotId` and updates by the hex string |
+| Kitchen tabs, chef moves | Hex IDs in `pending-kots`; `update-status` finds KOTs by hex | KITCH-D1 | Fixed in code 2026-12-04 (server and app) |
 
 ## 8. Open questions
 

@@ -11,7 +11,7 @@ From the drawer (`Operations` → `Dashboard`) or the tablet rail, the waiter se
 
 ## Actors & preconditions
 
-- **Actor:** waiter. The API refuses other roles since 2026-12-04 (WAIT-D2); the app still opens this dashboard for a chef saved as `chef` (KITCH-D3, app part), whose call then gets 403.
+- **Actor:** waiter. The API refuses other roles since 2026-12-04 (WAIT-D2); since the same day the app opens the chef dashboard for a chef saved as `chef` in any letter case (KITCH-D3).
 - **Preconditions:** signed in.
 
 ## Main flow

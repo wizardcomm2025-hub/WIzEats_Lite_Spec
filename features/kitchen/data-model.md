@@ -10,7 +10,7 @@ Sources:
 | Column | Type | KITCH |
 |---|---|---|
 | `kotId` | `binary(16)` | lookup key; sent in lists as hex (since 2026-12-04; before, raw bytes — KITCH-D1) |
-| `kotNumber` | varchar | in the list since 2026-12-04; the app's card still shows `kotId` (target: the number — KITCH-D1, app) |
+| `kotNumber` | varchar | in the list since 2026-12-04; the app's card shows it (KITCH-D1, since 2026-12-04) |
 | `kotNote` | varchar | shown on the card |
 | `chefId` | `binary(16)` | set to the caller on accept / reject only (since 2026-12-04; before, on every change) |
 | `status` | `tinyint(1)`, default 0 | 0 Pending, 1 Preparing, 2 Rejected, 3 Completed, 4 Ready; 0–4 along the allowed path only (since 2026-12-04, KITCH-D2; before, any −128…127) |

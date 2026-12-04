@@ -177,7 +177,7 @@ Cross-cutting decisions, `X-Dn`, decided 2026-11-24 (first listed 2026-11-05 as 
 
 Updated 2026-12-02 (API commit `815855e`, dump of 2026-12-02): ORD-D5, HIST-D4 and the CFG feature added. Updated again 2026-12-03 (`POS_APP`, app fixes): the app parts of STAFF-D5, ROOM-D3 and ROOM-D5, and TBL-D5, MENU-D6 and ROOM-D6, fixed; RST-D2's app part re-checked and fixed only now. Updated again 2026-12-03 (API commit `e4aa9e2`): MENU-D3, D4, D5 and ROOM-D2, D4 fixed; ROOM-D3 and D5 fixed in the API (app parts open); MENU-D6 and ROOM-D6 (app) open. Updated again 2026-12-02 (API commit `5fa3207`): TBL-D2, D3, D4 fixed; TBL-D5 (the app's Zone sheet) still open. Updated again 2026-12-02 (API commit `54aa1d8`): STAFF-D2, D3, D6 and X-D1 on the list fixed; STAFF-D5 fixed on the server (app switch part open). Updated again 2026-12-02 (API commit `3912b78`): RST-D2 to RST-D5 fixed (RST-D2 and RST-D3 in the API and the app), RST-D6 accepted; first X-D1 piece built. Updated again 2026-12-02 (API commits `ee7813b`, `eef528c`): AUTH-D5, D7, D10, D11, ONB-D1, ONB-D2 and X-D9 fixed; AUTH-D2 / X-D2 fixed on the server, and the same day in the app (`POS_APP`).
 
-Updated again 2026-12-04 (API commit `f55c63a`): BILL-D1 and BILL-D3 fixed except two schema parts (the `payments.amount` column and the bill-number unique key — the migration was dropped); DLV-D1, DLV-D2, KITCH-D2, WAIT-D3 fixed; the server parts of DLV-D3, KITCH-D1, KITCH-D3, WAIT-D1, WAIT-D2 fixed (their app parts open). Updated again 2026-12-04 (API commit `41dd0f7`): ORD-D1, D4, D5 and IMPEX-D2, D3 fixed; ORD-D3 fixed on the server, and the same day in the app (`POS_APP`: customer block by channel code).
+Updated again 2026-12-04 (API commit `f55c63a`): BILL-D1 and BILL-D3 fixed except two schema parts (the `payments.amount` column and the bill-number unique key — the migration was dropped); DLV-D1, DLV-D2, KITCH-D2, WAIT-D3 fixed; the server parts of DLV-D3, KITCH-D1, KITCH-D3, WAIT-D1, WAIT-D2 fixed, and their app parts the same day (`POS_APP` commit `ff458df`). Updated again 2026-12-04 (API commit `41dd0f7`): ORD-D1, D4, D5 and IMPEX-D2, D3 fixed; ORD-D3 fixed on the server, and the same day in the app (`POS_APP`: customer block by channel code).
 
 Every feature decision by status, so a developer can pick the work. The details — *Today*, *Target*, tests — are in each feature README's **Decisions**. Tests of a *To fix* item carry `Fails until <ID> is fixed`.
 
@@ -192,9 +192,9 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [MENU](./features/menu/README.md#decisions) | — | D1 (app), D2, D3, D4, D5, D6 (app) (2026-12-03) | — |
 | [IMPEX](./features/import-export/README.md#decisions) | — | D2, D3 (2026-12-04) | D1 |
 | [ORD](./features/orders/README.md#decisions) | — | D1, D2, D4, D5 (2026-12-04); D3 (server and app, 2026-12-04) | — |
-| [KITCH](./features/kitchen/README.md#decisions) | D1, D3 — app parts | D2; D1, D3 — server parts (2026-12-04) | — |
-| [WAIT](./features/waiter/README.md#decisions) | D1, D2 — app parts | D3; D1, D2 — server parts (2026-12-04) | — |
-| [DLV](./features/delivery/README.md#decisions) | D3 — app part | D1, D2; D3 — server part (2026-12-04) | D4 |
+| [KITCH](./features/kitchen/README.md#decisions) | — | D1, D2, D3 (D1 and D3 server and app, 2026-12-04) | — |
+| [WAIT](./features/waiter/README.md#decisions) | — | D1, D2, D3 (D1 and D2 server and app, 2026-12-04) | — |
+| [DLV](./features/delivery/README.md#decisions) | — | D1, D2, D3 (D3 server and app, 2026-12-04) | D4 |
 | [BILL](./features/billing/README.md#decisions) | D1 (`payments.amount` column), D3 (bill-number unique key) — schema | D2; D1, D3 except the schema parts (2026-12-04) | — |
 | [HIST](./features/order-history/README.md#decisions) | D2, D3, D4 | D1 | — |
 | [RPT](./features/reports/README.md#decisions) | D1, D2, D3 (each partly fixed 2026-11-18 / 19) | — | — |

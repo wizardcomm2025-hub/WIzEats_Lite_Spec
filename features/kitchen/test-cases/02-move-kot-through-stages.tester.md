@@ -2,7 +2,7 @@
 
 Use case: [02-move-kot-through-stages.md](../02-move-kot-through-stages.md). Screen text: [ui-ux.md §2](../ui-ux.md#kot-card-shown-since-2026-12-04--kitch-d1-server-part-fixed). Fixtures: [README.md](./README.md#fixtures).
 
-CHF-A on DEV-1; a waiter on DEV-2 sends a KOT first (ORD). All cases need a KOT card on screen, so they fail at the first step until KITCH-D1 is fixed.
+CHF-A on DEV-1; a waiter on DEV-2 sends a KOT first (ORD). All cases need a KOT card on screen (KITCH-D1 fixed 2026-12-04).
 
 | ID | Covers | Steps | Expected |
 |---|---|---|---|

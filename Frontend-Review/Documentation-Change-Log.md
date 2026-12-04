@@ -6,7 +6,36 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-04 (latest) — ORD-D3 fixed in the app
+## 2026-12-04 (latest) — DLV, KITCH and WAIT fixed in the app
+
+**Why.** The frontend developer fixed the app parts left open by GETTING-STARTED item 20, in `POS_APP` commit `ff458df` (branch `dev_spec`; the same commit holds the ORD-D3 app fix). Checked against the commit diff. The unit and screen tests `__tests__/kitchenWaiterSpecFixes.test.ts` and `__tests__/kitchenWaiterScreens.test.tsx` pass. The fixes have not been run on a device with chef / waiter logins yet.
+
+- DLV-D3 (app part): `Complete Payment` opens Bill Payment for the order (`origin: 'delivery'`) instead of posting status 3. After a full payment the server completes the KOT. Closing the success dialog goes back to the board, which reloads on every visit. The cart is not touched.
+- KITCH-D1 and WAIT-D1 (app parts): the kitchen, Pickup and Delivered cards are titled `KOT #<kotNumber>` (the hex ID only if the number is missing).
+- KITCH-D3 (app part): the dashboard shows the chef cards for role `chef` in any letter case.
+- WAIT-D2 (app part): the `Delivered` tab loads `ready-kots` with `{ "pickedUp": true }` with every Pickup load. Pull-to-refresh works on both tabs. A refused pick-up (409) still shows no message.
+
+**What changed.**
+
+- `features/delivery/`: `README.md` (intro, key relation to BILL, DLV-D3 row and entry now *Fixed in code 2026-12-04 (server and app)* with *Was (app)* / *Now (app)*; the 2026-11-24 target moved to "Original decision texts (history)"), `02-move-delivery-order.md`, `ui-ux.md` (actions; the `payment completed` toast is gone), `developer-guide.html` (work list *None*, "Fixed in code" card), `test-cases/README.md`, `test-cases/02-move-delivery-order.tester.md`.
+- `features/kitchen/`: `README.md` (KITCH-D1 and KITCH-D3 rows and entries), `01-see-kots-by-stage.md`, `03-chef-dashboard.md`, `ui-ux.md` (card title; one dashboard row merged), `data-model.md` (`kotNumber` row), `developer-guide.html`, `test-cases/README.md`, `test-cases/01-see-kots-by-stage.tester.md`, `test-cases/02-move-kot-through-stages.tester.md` (header line), `test-cases/03-chef-dashboard.tester.md`.
+- `features/waiter/`: `README.md` (Delivered-tab key concept, WAIT-D1 and WAIT-D2 rows and entries, inherited KITCH-D1 / D3), `01-see-ready-orders.md`, `02-mark-kot-delivered.md`, `03-waiter-dashboard.md` (actor line), `ui-ux.md` (Delivered tab, refresh, card title), `developer-guide.html`, `test-cases/README.md`, `test-cases/01-see-ready-orders.tester.md`, `test-cases/02-mark-kot-delivered.tester.md` (header line no longer says all cases fail).
+- `features/billing/`: `README.md` (DLV relation) and `ui-ux.md` (the Delivery board is an entry point; `Next Order` only for a takeaway paid from the cart).
+- `features/orders/README.md`: ORD-D3 now cites the app commit `ff458df` (was "not yet committed").
+- `project-overview.md`: the "Updated" line and the KITCH, WAIT and DLV rows of the bug-fix index (no *To fix* left). `GETTING-STARTED.md`: item 21.
+- `Frontend-Specifications/`: 08 Kitchen (FR-KOT-05, FR-KOT-09, the "tabs stay empty" note, the waiting-on-server row), 09 Waiter (FR-KOT-06, FR-KOT-09, the `ready-kots` call, the WAIT-D1 rows), 10 Delivery Board (FR-ORD-08, the workflow line, the update-status call, the DLV rows).
+- `Frontend-Test-Cases/End-to-End-Test-Cases.md`: the tags on E2E-03 steps 4–5 (KITCH-D1, WAIT-D1) and E2E-07 steps 2–4 (DLV-D1, D2, D3) and their "(today: …)" notes were removed.
+- Copies in `Frontend-Test-Cases/` were re-synced from base `25bc7f8`. That covers today's change and the server re-sync `404f820` (BILL, DLV, KITCH, WAIT), which the copies had not picked up: 113 developer / tester copy rows (07, 08, 09, 10), 77 rows of the security index, and 16 table notes in 14 files. Two links to renamed ui-ux headings were fixed by hand (08 Kitchen → KITCH ui-ux §KOT card, 10 Delivery Board → DLV ui-ux §2). Header markers now say spec commit `404f820`.
+
+**Breaking / additive.** Additive: status and wording only. Exact UI and API texts are unchanged.
+
+**Test cases.** No case added or removed. Tags and "(Today: …)" notes removed from DLV-02-T03, KITCH-01-T03, KITCH-03-T06, WAIT-01-T03, WAIT-02-T02 and WAIT-02-T03. The header lines of KITCH-02 and WAIT-02 tester cases no longer say every case fails. The re-sync carried over to the copies the tags the server re-sync had already removed (BILL-D1, BILL-D3, DLV-D1, DLV-D2, KITCH-D2, WAIT-D3, and the server parts of DLV-D3, KITCH-D1, KITCH-D3, WAIT-D1, WAIT-D2). Six BILL-D1 tags stay, as in their sources (the `payments.amount` column). Copy tags now equal their sources' for all copied rows.
+
+**Not run yet.** The fixes have not been run on a device with chef / waiter logins.
+
+---
+
+## 2026-12-04 — ORD-D3 fixed in the app
 
 **Why.** The frontend developer fixed the app part of ORD-D3 and two related channel checks in `POS_APP` (branch `dev_spec`, not yet committed; checked against the working-tree diff and `__tests__/billContract.test.ts`). The app compared channel IDs with `'0'`, `'1'` and `'2'`; the IDs are hex GUIDs, so those checks never matched. It now uses the channel code.
 

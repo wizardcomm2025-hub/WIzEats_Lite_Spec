@@ -9,7 +9,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Cart with a loaded order (Dine In / Room Service) | `View Bill` | Bill Breakdown, then Bill Payment (a saved bill goes straight to Bill Payment) |
 | Takeaway KOT sheet (phone) / KOT banner (tablet) | `Collect Payment` (green) | Bill Payment (with the discount on the page) |
 | Order History → Live | bill button on a row (phone) / `Bill Payment` in the detail pane (tablet) | Bill Payment; spinner on the row while the order loads |
-| Delivery board | `Complete Payment` | today a status change only; target Bill Payment (DLV-D3) |
+| Delivery board | `Complete Payment` on an `Out for Delivery` card | Bill Payment; closing the success dialog goes back to the board (DLV-D3, since 2026-12-04) |
 
 ## 2. Bill Breakdown
 
@@ -24,5 +24,5 @@ The order's lines, subtotal, tax at the order's rate, and the discount entry (wh
 | States | `Already paid`, `Bill not up to date` (`Retry`), `Bill has no items`, `Bill not ready` |
 | Save mismatch | `The bill was saved at ₹<x>, not ₹<y>. Check the amount and confirm again.` |
 | Server refusal | Toast with the server's message (e.g. `Payment total does not match the bill`, `Order is already paid` — since 2026-12-04) |
-| Success | Payment success dialog; `Done` (or `Next Order` for takeaway) |
+| Success | Payment success dialog; `Done` (or `Next Order` for a takeaway paid from the cart) |
 | Customer display (terminals that have one) | The total to pay while the bill is open; the change after a cash payment with change; blank when the page closes |

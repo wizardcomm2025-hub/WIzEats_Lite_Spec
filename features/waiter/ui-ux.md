@@ -16,14 +16,14 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Header | Back arrow · `Ready Orders` · `Orders prepared by kitchen` · count bubble (number of ready KOTs) |
 | Tabs | `Pickup` · `Delivered`, each with a count badge when above 0 |
 | Pickup empty / failed | `No Pending Pickups` · `Kitchen hasn't marked any orders as ready yet. New ones appear here automatically.` |
-| Delivered empty | `No Deliveries Yet` · `Orders you deliver will appear here.` (today: this device since the app started; target: the restaurant's pick-ups today — WAIT-D2, app part; the server list exists since 2026-12-04) |
-| Refresh | Pull down (Pickup); automatic every 15 s while open and in the foreground |
+| Delivered empty | `No Deliveries Yet` · `Orders you deliver will appear here.` (the list loads the restaurant's pick-ups today from the server — WAIT-D2, since 2026-12-04) |
+| Refresh | Pull down (both tabs; since 2026-12-04); automatic every 15 s while open and in the foreground; both lists reload together |
 
 ### Cards (shown since 2026-12-04 — WAIT-D1 and KITCH-D1 server parts fixed)
 
 | Part | Pickup card | Delivered card |
 |---|---|---|
-| Title | `KOT #<kotId>` today, target `KOT #<kotNumber>` (WAIT-D1, app part) · green `READY` · time ago | same title rule · blue `DELIVERED` |
+| Title | `KOT #<kotNumber>` (the hex ID only if the number is missing — WAIT-D1, since 2026-12-04) · green `READY` · time ago | same title rule · blue `DELIVERED` |
 | Place | `<zone>  ·  <table>`, `Room: <room>` or `Takeaway` | same |
 | Items | quantity bubble + name | same |
 | Note | `📝 <note>` | same |

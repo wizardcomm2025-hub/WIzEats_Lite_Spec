@@ -23,13 +23,13 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-ORD-08 | Delivery board: `Pending` → `Accepted` → `Out for Delivery` → `Complete Payment`, polled every 15 s. Orders come from online ordering only (DLV-D4). | O, W | In app; the board is empty until DLV-D1 / D2 / D3 are fixed | [DLV](../../features/delivery/) |
+| FR-ORD-08 | Delivery board: `Pending` → `Accepted` → `Out for Delivery` → `Complete Payment`, polled every 15 s. Orders come from online ordering only (DLV-D4). | O, W | In app (DLV-D1, D2, D3 fixed 2026-12-04; `Complete Payment` opens Bill Payment) | [DLV](../../features/delivery/) |
 
 ## 4. Workflow
 
 ### W9. Delivery board
 
-Home `DELIVERY` → board (polled every 15 s) → `Accept` / `Reject` → `Out For Delivery` → `Complete Payment`. Orders come only from online ordering (DLV-D4). Today the board is empty (DLV-D1). Spec: [DLV](../../features/delivery/).
+Home `DELIVERY` → board (polled every 15 s) → `Accept` / `Reject` → `Out For Delivery` → `Complete Payment`. Orders come only from online ordering (DLV-D4). `Complete Payment` opens Bill Payment; after a full payment the order leaves the board (DLV-D3, since 2026-12-04). Spec: [DLV](../../features/delivery/).
 
 ## 5. Field validation
 
@@ -40,22 +40,22 @@ No input fields on these screens.
 | Screen | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
 | Delivery board | `POST /api/orders/channel/{channelId}` | T | Open, every 15 s | owner, waiter | [DLV](../../features/delivery/api-contract.md) |
-| Delivery board — move | `POST /api/orders/update-status/{kotId}` | T | `Accept`, `Reject`, `Out For Delivery`, `Complete Payment` | owner, waiter | DLV |
+| Delivery board — move | `POST /api/orders/update-status/{kotId}` | T | `Accept`, `Reject`, `Out For Delivery` (`Complete Payment` opens Bill Payment — BILL, since 2026-12-04) | owner, waiter | DLV |
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Delivery board | A valid channel query | DLV-D1 / D2 / D3 | Not fixed |
+| Delivery board | A valid channel query | DLV-D1 / D2 / D3 | Fixed 2026-12-04 (DLV-D3 server and app) |
 
 ## 7. Waiting on the server
 
 | Screen | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
 | Delivery board | `POST /api/orders/channel/{channelId}` | T | Open, every 15 s | owner, waiter | [DLV](../../features/delivery/api-contract.md) |
-| Delivery board — move | `POST /api/orders/update-status/{kotId}` | T | `Accept`, `Reject`, `Out For Delivery`, `Complete Payment` | owner, waiter | DLV |
+| Delivery board — move | `POST /api/orders/update-status/{kotId}` | T | `Accept`, `Reject`, `Out For Delivery` (`Complete Payment` opens Bill Payment — BILL, since 2026-12-04) | owner, waiter | DLV |
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Delivery board | A valid channel query | DLV-D1 / D2 / D3 | Not fixed |
+| Delivery board | A valid channel query | DLV-D1 / D2 / D3 | Fixed 2026-12-04 (DLV-D3 server and app) |
 
 ## 8. Open questions
 

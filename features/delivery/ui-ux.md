@@ -22,7 +22,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Address | Map pin + address (only when `orderChannel` is present in the row) |
 | Items | quantity bubble + name |
 | Total | `Order total` · `₹<grandTotal>` |
-| Actions | Pending: `Reject`, `Accept` · Accepted: `Out For Delivery` · Out for Delivery: `Complete Payment` (target: opens Bill Payment — DLV-D3) · Rejected / Completed: none |
-| Toasts | `Order #<orderId> accepted` / `rejected` (info) / `is out for delivery` / `payment completed`; `Order #<orderId> has no KOT to update`; failure: the server's message or `Failed to update delivery status` |
+| Actions | Pending: `Reject`, `Accept` · Accepted: `Out For Delivery` · Out for Delivery: `Complete Payment` (opens Bill Payment — DLV-D3, since 2026-12-04) · Rejected / Completed: none |
+| Toasts | `Order #<orderId> accepted` / `rejected` (info) / `is out for delivery`; `Order #<orderId> has no KOT to update`; failure: the server's message or `Failed to update delivery status` |
 
 `<orderId>` in toasts is the order's 32-char hex ID (the app no longer converts it with `Number()`).

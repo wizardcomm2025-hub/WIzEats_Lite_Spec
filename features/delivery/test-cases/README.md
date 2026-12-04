@@ -2,7 +2,7 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/delivery/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)). DLV-D1 and DLV-D2 are fixed in code (2026-12-04), and so is the server part of DLV-D3: their cases are untagged. The app part of DLV-D3 (`Complete Payment` → Bill Payment) is *To fix*: 02-T03 asserts the **target** and is tagged `Fails until DLV-D3 is fixed`, with today's result in brackets. DLV-D4 is accepted. No case is blocked.
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)). DLV-D1, DLV-D2 and DLV-D3 are fixed in code (2026-12-04; DLV-D3 on the server and in the app): their cases are untagged. DLV-D4 is accepted. No case is blocked.
 
 ## Fixtures
 
@@ -29,7 +29,7 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | 02 | AC1 accept (DLV-D2) | T01 | D01, D02 |
 | 02 | AC2 stage rules (DLV-D2) | — | D03, D04 |
 | 02 | AC3 WhatsApp to the customer (DLV-D3) | T02 | D13 |
-| 02 | AC4 Complete Payment through Bill Payment (target DLV-D3 — app) | T03 | D14 |
+| 02 | AC4 Complete Payment through Bill Payment (DLV-D3 fixed) | T03 | D14 |
 | 02 | AC5 other restaurant / non-delivery KOT (DLV-D2) | — | D05, D06 |
 | 02 | Alt: role, over-posting, auth, rate, injection, errors | — | D07–D12 |
 

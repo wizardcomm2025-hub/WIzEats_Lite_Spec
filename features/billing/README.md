@@ -33,7 +33,7 @@ The spec records today's behaviour plus targets (re-synced 2026-11-24 against AP
 - **ORD** — the order and its lines; `POST /api/orders/{id}` returns the bill snapshot once billed (ORD 04).
 - **TBL / ROOM** — table and room status, freed on payment.
 - **RST** — tax rate, discount switch, UPI QR on the bill.
-- **HIST** — the Live list's bill button. **PRN** — printing the bill. **DLV** — a delivery order's `Complete Payment` opens Bill Payment (target DLV-D3).
+- **HIST** — the Live list's bill button. **PRN** — printing the bill. **DLV** — a delivery order's `Complete Payment` opens Bill Payment (DLV-D3, since 2026-12-04).
 
 ## Decisions
 

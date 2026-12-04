@@ -88,8 +88,8 @@ Record results as for the tester cases (see [README.md](./README.md#recording-re
 | 1 | DEV-1: `DINE IN` → `Table 1` (occupy). | The table turns occupied; the menu opens. | ORD-01 |
 | 2 | Add `Paneer Tikka` × 2 and `Chicken 65`; open the cart; untick `Chicken 65`; send the KOT. | Toast `KOT generated successfully! 1 held item still in the cart.`; `Chicken 65` stays. | ORD-02-T03 |
 | 3 | DEV-2 (chef): KOT screen, `New`. | The KOT with `Paneer Tikka × 2`. | KITCH-01 |
-| 4 | Chef: `Accept`, then `Mark Completed`, then `Mark Ready`. | The card moves New → Preparing → Completed → Ready. *Fails until KITCH-D1 is fixed.* | KITCH-02-T01, KITCH-02-T02 |
-| 5 | DEV-1: drawer → `Ready Orders` → `Pickup` → `Delivered to Customer`. | The card moves to `Delivered` with a `DELIVERED` pill. *Fails until WAIT-D1 is fixed.* | WAIT-02-T01 |
+| 4 | Chef: `Accept`, then `Mark Completed`, then `Mark Ready`. | The card moves New → Preparing → Completed → Ready. | KITCH-02-T01, KITCH-02-T02 |
+| 5 | DEV-1: drawer → `Ready Orders` → `Pickup` → `Delivered to Customer`. | The card moves to `Delivered` with a `DELIVERED` pill. | WAIT-02-T01 |
 | 6 | DEV-1: back to `Table 1`; the held `Chicken 65` is in the cart; send it. | Toast `Items added to KOT successfully!` (same order number). | ORD-03-T01 |
 | 7 | Go back to the table grid. | `Table 1` shows `Ordered`. Tapping it opens this order. | ORD-02-T02 |
 | 8 | In the cart tap `View Bill`; continue to Bill Payment. | Lines, subtotal, 5 % tax, total; bill number on the receipt. A further KOT is refused. | BILL-01-T02 |
@@ -155,9 +155,9 @@ Record results as for the tester cases (see [README.md](./README.md#recording-re
 | Step | Action | Expected result | Source |
 |---|---|---|---|
 | 1 | Home → `DELIVERY` before the order is placed. | `Delivery Orders`, `No Delivery Orders` · `No delivery orders in this section. Pull down to refresh.` | DLV-01-T01 |
-| 2 | *Developer:* place the delivery order. Pull down on the board. | The order shows as a `Pending` card. *Fails until DLV-D1 is fixed* (today the board stays empty). | [DLV-01](../features/delivery/01-open-delivery-board.md) |
-| 3 | On the board tap `Accept`, then `Out For Delivery`. | Toasts `Order #… accepted`, `Order #… is out for delivery`; button `Complete Payment`. *Fails until DLV-D2 / DLV-D3 are fixed.* | DLV-02-T01, DLV-02-T02 |
-| 4 | Tap `Complete Payment`; pay by cash. | Bill Payment opens for the order; after full payment the order leaves the board. *Fails until DLV-D3 is fixed* (today: toast `Order #<orderId> payment completed` and no payment is recorded). | [DLV-02](../features/delivery/02-move-delivery-order.md), BILL-02 |
+| 2 | *Developer:* place the delivery order. Pull down on the board. | The order shows as a `Pending` card. | [DLV-01](../features/delivery/01-open-delivery-board.md) |
+| 3 | On the board tap `Accept`, then `Out For Delivery`. | Toasts `Order #… accepted`, `Order #… is out for delivery`; button `Complete Payment`. | DLV-02-T01, DLV-02-T02 |
+| 4 | Tap `Complete Payment`; pay by cash. | Bill Payment opens for the order; after full payment the order leaves the board. | [DLV-02](../features/delivery/02-move-delivery-order.md), BILL-02 |
 
 ## E2E-08 — Tablet order at the counter
 

@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: see KOTs by stage, move a KOT through its stages, and the chef dashboard. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): KITCH-D2 is fixed, and KITCH-D1 and KITCH-D3 on the server (API commit <code>f55c63a</code>); their app parts are <em>To fix</em>.</p>
+    <p>Three use cases: see KOTs by stage, move a KOT through its stages, and the chef dashboard. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): KITCH-D2 is fixed, and KITCH-D1 and KITCH-D3 on the server (API commit <code>f55c63a</code>) and in the app (<code>ff458df</code>).</p>
 
     <h2>How it works end-to-end</h2>
     <p>A chef signs in and lands on Kitchen Orders. Each tab posts <code>chef/pending-kots</code> with its status (0, 1, 3, 4) and polls every 15 s. A card's button posts <code>chef/update-status/{kotId}</code> with the next status. The dashboard posts <code>chef/dashboard</code> for today's counts of the restaurant's KOTs.</p>
@@ -65,8 +65,8 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Errors are stored but never shown; a failed list looks like an empty one.</li>
-      <li>Tab badges are hard-coded to 0. The card title is <code>KOT #&lt;kotId&gt;</code>, not the KOT number (target: the number — KITCH-D1).</li>
-      <li>The dashboard checks <code>role === 'Chef'</code> (case-sensitive); the rest of the app ignores case (KITCH-D3).</li>
+      <li>Tab badges are hard-coded to 0. The card title is <code>KOT #&lt;kotNumber&gt;</code> via <code>kotTitle()</code> (KITCH-D1, 2026-12-04).</li>
+      <li>The dashboard reads the role with <code>resolveRole()</code>, in any letter case like the rest of the app (KITCH-D3, 2026-12-04).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None. The WhatsApp status message is on <code>orders/update-status</code> (DLV).</p></div>
@@ -75,10 +75,11 @@
       <li>None — all three KITCH decisions are To fix (see the README).</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>KITCH-D1 (app part): card title <code>KOT #&lt;kotNumber&gt;</code>. Tests: 01-T03.</li>
-      <li>KITCH-D3 (app part): chef cards for <code>chef</code> in any case. Tests: 03-T06.</li>
-      <li>Fixed in code 2026-12-04 (API commit <code>f55c63a</code>): KITCH-D2 and the server parts of KITCH-D1 and KITCH-D3.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-04 (API commit <code>f55c63a</code>): KITCH-D2 and the server parts of KITCH-D1 and KITCH-D3.</li>
+      <li>2026-12-04 (<code>POS_APP</code> <code>ff458df</code>): KITCH-D1, app part: card title <code>KOT #&lt;kotNumber&gt;</code> (01-T03). KITCH-D3, app part: chef cards for <code>chef</code> in any case (03-T06).</li>
     </ul></div>
 
     <div class="meta">

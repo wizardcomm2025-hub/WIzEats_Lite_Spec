@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: see ready orders, mark a KOT delivered, and the waiter dashboard. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): WAIT-D3 is fixed, and WAIT-D1 and WAIT-D2 on the server (API commit <code>f55c63a</code>); their app parts are <em>To fix</em>.</p>
+    <p>Three use cases: see ready orders, mark a KOT delivered, and the waiter dashboard. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): WAIT-D3 is fixed, and WAIT-D1 and WAIT-D2 on the server (API commit <code>f55c63a</code>) and in the app (<code>ff458df</code>).</p>
 
     <h2>How it works end-to-end</h2>
     <p>Ready Orders polls <code>waiter/ready-kots</code> every 15 s for status-4, un-picked KOTs. <code>Delivered to Customer</code> posts <code>waiter/updatePickedUpStatus/{kotId}</code>, and the app moves the card to an in-memory Delivered tab. The dashboard posts <code>waiter/dashboard</code> for the caller's counts of today's orders and top items.</p>
@@ -65,7 +65,7 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Errors are never shown; a failed list looks empty, a failed confirm leaves the card.</li>
-      <li>The Delivered tab is memory only (lost on restart or sign-out). Target: loaded from <code>ready-kots</code> with <code>pickedUp: true</code>, which the server offers since 2026-12-04 (WAIT-D2, app part).</li>
+      <li>The Delivered tab loads <code>ready-kots</code> with <code>pickedUp: true</code> with every Pickup load (WAIT-D2, 2026-12-04). Cards are titled <code>KOT #&lt;kotNumber&gt;</code> via <code>kotTitle()</code> (WAIT-D1).</li>
       <li>Revenue, average and turnover are hidden on the dashboard.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
@@ -75,10 +75,11 @@
       <li>None — all three WAIT decisions are To fix (see the README).</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>WAIT-D1 (app part): cards show <code>KOT #&lt;kotNumber&gt;</code>. Tests: 01-T03.</li>
-      <li>WAIT-D2 (app part): the Delivered tab loads <code>ready-kots</code> with <code>pickedUp: true</code>. Tests: 02-T02, T03.</li>
-      <li>Fixed in code 2026-12-04 (API commit <code>f55c63a</code>): WAIT-D3 and the server parts of WAIT-D1 and WAIT-D2.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-04 (API commit <code>f55c63a</code>): WAIT-D3 and the server parts of WAIT-D1 and WAIT-D2.</li>
+      <li>2026-12-04 (<code>POS_APP</code> <code>ff458df</code>): WAIT-D1, app part: cards show <code>KOT #&lt;kotNumber&gt;</code> (01-T03). WAIT-D2, app part: the Delivered tab loads from the server (02-T02, T03).</li>
     </ul></div>
 
     <div class="meta">

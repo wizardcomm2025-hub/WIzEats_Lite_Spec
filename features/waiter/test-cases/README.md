@@ -2,7 +2,7 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/waiter/test-results.md`, never here.
 
-**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)). WAIT-D3 and the server parts of WAIT-D1 and WAIT-D2 are fixed in code (2026-12-04): their cases are untagged. The app parts are *To fix*: 01-T03 (card title, WAIT-D1) and 02-T02, 02-T03 (Delivered tab from the server, WAIT-D2) assert the **target** and keep their tag, with today's result in brackets. No case is blocked.
+**Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)). WAIT-D1, WAIT-D2 and WAIT-D3 are fixed in code (2026-12-04; WAIT-D1 and WAIT-D2 on the server and in the app): their cases are untagged. No case is blocked.
 
 ## Fixtures
 
@@ -20,13 +20,13 @@ The AUTH, ORD and KITCH fixtures apply ([AUTH](../../auth/test-cases/README.md#f
 | Use case | Acceptance criterion / alternative flow | Tester IDs | Developer IDs |
 |---|---|---|---|
 | 01 | AC1 empty list | T01, T02, T05 | D01, D03 |
-| 01 | AC2 ready KOT listed with number and place (WAIT-D1; title on the card — app, T03) | T03, T04 | D02, D10 |
+| 01 | AC2 ready KOT listed with number and place (WAIT-D1 fixed) | T03, T04 | D02, D10 |
 | 01 | AC3 restaurant scope | — | D04, D07 |
 | 01 | Alt: role, auth, rate, errors | — | D05, D06, D08, D09 |
 | 02 | AC1 pick-up by hex ID (WAIT-D1) | T01 | D01, D07, D13 |
 | 02 | AC2 only Ready, only once (WAIT-D2) | — | D05, D14 |
 | 02 | AC3 other restaurant → 404 (WAIT-D2) | — | D03, D04 |
-| 02 | AC4 Delivered tab from the server (WAIT-D2; the tab — app, T02, T03) | T02, T03 | D15 |
+| 02 | AC4 Delivered tab from the server (WAIT-D2 fixed) | T02, T03 | D15 |
 | 02 | Alt: role, over-posting, concurrency, auth, rate, errors | — | D02, D06, D08–D12 |
 | 03 | AC1 today's orders (WAIT-D3) | T01, T04, T05 | D01, D02 |
 | 03 | AC2 top selling | T02, T03 | D01, D05 |

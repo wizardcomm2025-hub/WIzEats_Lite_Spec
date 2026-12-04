@@ -24,7 +24,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 
 | Part | Content |
 |---|---|
-| Title | `KOT #<kotId>` today (target `KOT #<kotNumber>` — KITCH-D1) · status pill (`Pending` blue, `Preparing` amber, `Rejected` red, `Completed` accent, `Ready` green) · `Just now` / `<n>m ago` / `<h>h <m>m ago` |
+| Title | `KOT #<kotNumber>` (the hex ID only if the number is missing — KITCH-D1, since 2026-12-04) · status pill (`Pending` blue, `Preparing` amber, `Rejected` red, `Completed` accent, `Ready` green) · `Just now` / `<n>m ago` / `<h>h <m>m ago` |
 | Place | `Zone : <zone>  <table>`, or `Room: <room>`, or `N/A` (Takeaway / Delivery) |
 | Items | quantity bubble + item name, one row per line |
 | Note | `📝 <note>` when there is one |
@@ -40,7 +40,6 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Part | Content |
 |---|---|
 | Header | `Hello, <name>!` · `Here's your performance summary` · `Today's Overview` · `CHEF-<userId hex>` |
-| Cards (role exactly `Chef`; target any case) | `Received` · `Accepted` · `Rejected` |
-| Role `chef` / `CHEF` | Today the waiter dashboard: `Total Orders`; header `WAIT-<userId>` (KITCH-D3). Target: the chef cards |
+| Cards (role `chef` in any letter case — KITCH-D3, since 2026-12-04) | `Received` · `Accepted` · `Rejected` |
 | Loading | `Loading your dashboard...` |
 | Refresh | Pull down |

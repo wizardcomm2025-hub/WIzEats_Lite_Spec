@@ -2,7 +2,7 @@
 
 ## Summary
 
-The waiter opens **Ready Orders** and sees the KOTs the kitchen has marked Ready and nobody has picked up yet, with the KOT number, the place, the items and the note. Since 2026-12-04 the server lists them (WAIT-D1 and KITCH-D1 server parts); the card title still shows the KOT ID instead of its number (app part, To fix).
+The waiter opens **Ready Orders** and sees the KOTs the kitchen has marked Ready and nobody has picked up yet, with the KOT number, the place, the items and the note. Since 2026-12-04 the server lists them, and the card title shows the KOT number (WAIT-D1, KITCH-D1).
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ The waiter opens **Ready Orders** and sees the KOTs the kitchen has marked Ready
 1. The waiter opens the drawer → `Operations` → `Ready Orders` (phone), or the `Ready` rail button (tablet).
 2. The app posts `/waiter/ready-kots` (no body) and polls it every 15 s while the screen is open and the app is in the foreground. Pull down asks again with a spinner.
 3. The server selects the restaurant's KOTs (through `order_items.restaurantId`) with status 4 and `isPickedUp` 0, newest first, one entry per KOT with its items.
-4. 200 with hex IDs, `kotNumber` and `orderNumber`; one green card per KOT — `KOT #<kotNumber>` (target — today `KOT #<kotId>`, WAIT-D1 app part), `READY`, age, place (`<zone>  ·  <table>`, `Room: <room>` or `Takeaway`), items, note, `Delivered to Customer` — and the count in the header and on the `Pickup` tab. (Before 2026-12-04 a non-empty result was a 500 and the list stayed empty.)
+4. 200 with hex IDs, `kotNumber` and `orderNumber`; one green card per KOT — `KOT #<kotNumber>` (the hex ID only if a KOT has no number; WAIT-D1, since 2026-12-04), `READY`, age, place (`<zone>  ·  <table>`, `Room: <room>` or `Takeaway`), items, note, `Delivered to Customer` — and the count in the header and on the `Pickup` tab. (Before 2026-12-04 a non-empty result was a 500 and the list stayed empty.)
 
 ## Alternative flows
 
@@ -31,7 +31,7 @@ The waiter opens **Ready Orders** and sees the KOTs the kitchen has marked Ready
 ## Acceptance criteria
 
 1. Given REST-A has no Ready KOT, when WTR-A opens Ready Orders, then `No Pending Pickups` shows and the header count is 0.
-2. *(WAIT-D1; the `KOT #<n>` title is the app part, still to fix)* Given the chef marked a Table 1 KOT Ready, when the list refreshes, then a card shows `KOT #<n>`, `READY`, `Main Hall  ·  Table 1`, its items and note, and the header count is 1.
+2. *(WAIT-D1, fixed 2026-12-04)* Given the chef marked a Table 1 KOT Ready, when the list refreshes, then a card shows `KOT #<n>`, `READY`, `Main Hall  ·  Table 1`, its items and note, and the header count is 1.
 3. Given only REST-B has a Ready KOT, then REST-A's request answers 200 with `data: []`.
 
 ## Platform notes
@@ -46,7 +46,7 @@ Read only.
 
 ### POS app
 
-`waiterDashboard/WaiterOrderScreen.tsx`, `fetchReadyKots` thunk, `usePolling` (15 s). Card title `KOT #<kotId>` today (target `KOT #<kotNumber>`); place `<zone>  ·  <table>`, `Room: <room>` or `Takeaway`.
+`waiterDashboard/WaiterOrderScreen.tsx`, `fetchReadyKots` thunk, `usePolling` (15 s). Card title `KOT #<kotNumber>` through `kotTitle()` (since 2026-12-04); place `<zone>  ·  <table>`, `Room: <room>` or `Takeaway`.
 
 ### Super-admin panel
 
@@ -66,4 +66,4 @@ Polling interval 15 s.
 
 ## Open questions
 
-- None open. Related decisions: WAIT-D1, WAIT-D2 (server fixed, app parts open), KITCH-D1.
+- None open. Related decisions: WAIT-D1, WAIT-D2 (fixed), KITCH-D1 (fixed).

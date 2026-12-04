@@ -25,8 +25,8 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-KOT-06 | Waiter pick-up: `Ready Orders` → `Delivered to Customer`; a `Delivered` tab shared across devices. | W | In app; *To fix* WAIT-D1 / D2 | [WAIT](../../features/waiter/) |
-| FR-KOT-09 | Chef / waiter dashboards: today's counts. | C, W | In app; figures *To fix* KITCH-D3 / WAIT-D3 | [KITCH-03](../../features/kitchen/03-chef-dashboard.md), [WAIT-03](../../features/waiter/03-waiter-dashboard.md) |
+| FR-KOT-06 | Waiter pick-up: `Ready Orders` → `Delivered to Customer`; a `Delivered` tab shared across devices. | W | In app (WAIT-D1 and WAIT-D2 fixed 2026-12-04, server and app: cards titled `KOT #<kotNumber>`; `Delivered` loaded from the server) | [WAIT](../../features/waiter/) |
+| FR-KOT-09 | Chef / waiter dashboards: today's counts. | C, W | In app (KITCH-D3 and WAIT-D3 fixed 2026-12-04; chef cards for `chef` in any letter case) | [KITCH-03](../../features/kitchen/03-chef-dashboard.md), [WAIT-03](../../features/waiter/03-waiter-dashboard.md) |
 
 ## 4. Workflow
 
@@ -42,24 +42,24 @@ No input fields on these screens.
 
 | Screen | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
-| Ready Orders | `POST /api/waiter/ready-kots` | T | Open, every 15 s | waiter | [WAIT](../../features/waiter/api-contract.md) |
+| Ready Orders | `POST /api/waiter/ready-kots` | T | Open, every 15 s, pull, after a pick-up; again with `{ "pickedUp": true }` for `Delivered` (WAIT-D2, since 2026-12-04) | waiter | [WAIT](../../features/waiter/api-contract.md) |
 | Ready Orders — pick up | `POST /api/waiter/updatePickedUpStatus/{kotId}` | T | `Delivered to Customer` | waiter | WAIT |
 | Waiter Dashboard | `POST /api/waiter/dashboard` | T | Open | waiter | WAIT |
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Ready Orders | Same for `ready-kots` / `updatePickedUpStatus` | WAIT-D1 | Not fixed |
+| Ready Orders | Same for `ready-kots` / `updatePickedUpStatus` | WAIT-D1 | Fixed 2026-12-04 (server and app) |
 
 ## 7. Waiting on the server
 
 | Screen | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
-| Ready Orders | `POST /api/waiter/ready-kots` | T | Open, every 15 s | waiter | [WAIT](../../features/waiter/api-contract.md) |
+| Ready Orders | `POST /api/waiter/ready-kots` | T | Open, every 15 s, pull, after a pick-up; again with `{ "pickedUp": true }` for `Delivered` (WAIT-D2, since 2026-12-04) | waiter | [WAIT](../../features/waiter/api-contract.md) |
 | Ready Orders — pick up | `POST /api/waiter/updatePickedUpStatus/{kotId}` | T | `Delivered to Customer` | waiter | WAIT |
 
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
-| Ready Orders | Same for `ready-kots` / `updatePickedUpStatus` | WAIT-D1 | Not fixed |
+| Ready Orders | Same for `ready-kots` / `updatePickedUpStatus` | WAIT-D1 | Fixed 2026-12-04 (server and app) |
 
 ## 8. Open questions
 
