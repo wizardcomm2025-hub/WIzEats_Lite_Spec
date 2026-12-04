@@ -20,7 +20,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Empty / failed list | `No Orders Here` · `No orders in this section. Pull down to refresh.` |
 | Refresh | Pull down; also automatic every 15 s while open and in the foreground |
 
-### KOT card (never shown today — KITCH-D1; shown once it is fixed)
+### KOT card (shown since 2026-12-04 — KITCH-D1 server part fixed)
 
 | Part | Content |
 |---|---|

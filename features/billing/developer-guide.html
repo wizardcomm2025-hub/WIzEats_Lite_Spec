@@ -48,22 +48,21 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: generate the bill, take payment, get a saved bill. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; no billing server code changed): BILL-D2 is fixed in the app; BILL-D1 and BILL-D3 are <em>To fix</em>.</p>
+    <p>Three use cases: generate the bill, take payment, get a saved bill. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24, updated 2026-12-04): BILL-D2 is fixed in the app; BILL-D1 and BILL-D3 are fixed in code (2026-12-04, API commit <code>f55c63a</code>) except two schema parts that stay <em>To fix</em>.</p>
 
     <h2>How it works end-to-end</h2>
-    <p>The app's Bill Payment page prices the order and posts <code>orders/generateBill/{id}</code> with eight totals, then <code>payments/create2</code> with the legs. The server stores the totals as sent, snapshots the lines into <code>bill_items</code>, numbers the bill per financial year, and on payment closes the order, marks the bill paid and frees the table or room.</p>
+    <p>The app's Bill Payment page prices the order and posts <code>orders/generateBill/{id}</code> (the server uses only the discount), then <code>payments/create2</code> with the legs. The server works the totals out, checks the legs add up, snapshots the lines into <code>bill_items</code>, numbers the bill per financial year, and on payment closes the order, marks the bill paid and frees the table or room.</p>
 
     <h2>What matters where you sit</h2>
     <div class="card"><h3>POS API</h3><ul>
-      <li>All totals and payment amounts come from the client; nothing is reconciled (BILL-D1). Target: the server works the bill out from the lines, the order's tax % and the discount (the app's rules), and the legs must add up to the grand total.</li>
-      <li><code>payments.*.amount</code> is validated but not stored; <code>paymentType</code> is free text. Target: stored (new column), <code>CASH</code> / <code>UPI</code> only.</li>
-      <li>Payment errors are always HTTP 500, with exception text for non-database errors (BILL-D3). Target: 404 / 409 / 422 and no exception text; owner and waiter only; <code>Idempotency-Key</code> honoured.</li>
-      <li><code>payments/bill/{id}</code> converts the ID outside its <code>try</code> (target 404 — BILL-D3).</li>
+      <li><code>BillService::calculate()</code> works the bill out in paise from the lines, the order's tax % and the discount (cap and switch checks); pay-and-bill uses it too (BILL-D1).</li>
+      <li><code>PaymentService</code> checks each leg (<code>CASH</code> / <code>UPI</code>, &gt; 0, CASH received ≥ amount) and that the legs add up to the grand total; change is computed. <code>payments.*.amount</code> is still not stored (target: new column).</li>
+      <li>Owner and waiter only; <code>Idempotency-Key</code> via <code>IdempotencyGuard</code>; refusals 404 / 409 / 422 via <code>OrderRefusal</code>; 500 without exception text (BILL-D3).</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
-      <li>Bill numbers: <code>max + 1</code> per restaurant and financial year, serialised by locking <code>restaurant_configs</code>; no unique key (target: unique key — BILL-D3).</li>
-      <li><code>bill_items.menuItemName</code> is NOT NULL, so orders with an unnamed line can't be billed.</li>
-      <li>Generating a bill overwrites the order's <code>subTotal</code> with the posted one.</li>
+      <li>Bill numbers: <code>max + 1</code> per restaurant and financial year, serialised by locking the <code>restaurants</code> row; no unique key yet (target — BILL-D3).</li>
+      <li><code>bill_items.menuItemName</code> is NOT NULL; lines always have the menu's name since ORD-D1.</li>
+      <li>Generating a bill copies the server's totals onto the order.</li>
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>The bill pages open from the cart (<code>View Bill</code>, <code>Collect Payment</code>) and Order History → Live (BILL-D2 fixed with ORD-D2).</li>
@@ -77,9 +76,9 @@
     </ul></div>
 
     <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>BILL-D1: server-computed bill (discount only from the client; switch and cap checks); payments CASH / UPI, amounts stored and adding up to the grand total. Tests: 01-D04–D06, D14, D15, 02-D03, D05, D18, D19.</li>
-      <li>BILL-D3: owner + waiter; <code>Idempotency-Key</code>; unique bill numbers; 404 / 409 / 422 codes; no exception text; dashed IDs everywhere. Tests: 01-D02, D03, D07, D08, D12, 02-D06, D07, D09, D11, D12, 03-D03, D04.</li>
-      <li>Also (DLV-D3): paying a delivery order completes its KOT and sends the completed message.</li>
+      <li>BILL-D1 (rest): store each leg's <code>amount</code> in a new <code>payments.amount</code> column (migration). Tests: the <code>amount</code> parts of 02-D01, D19.</li>
+      <li>BILL-D3 (rest): unique key (<code>restaurantId</code>, <code>financialYear</code>, <code>billNumber</code>) (migration).</li>
+      <li>Fixed in code 2026-12-04 (API commit <code>f55c63a</code>): the rest of BILL-D1 and BILL-D3, and DLV-D3's server part (paying a delivery order completes its KOTs).</li>
     </ul></div>
 
     <div class="meta">

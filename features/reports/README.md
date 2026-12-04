@@ -46,7 +46,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 - **RPT-D1 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* `get-all-items` counts only lines of paid orders whose payments cover the grand total, like Top Selling. Still accepted: an order paid for less than its total (possible until BILL-D1 is fixed) counts in `Total Orders` but not in Top Selling or the items export; the trends sum `grandTotal` of paid orders.
 - **RPT-D2 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* every period, both trends and both exports use IST calendar days (converted to UTC for the query); `last_30_days` = today and the 29 days before; the daily trend lists Monday first. Still accepted: the weekly trend's `Week 1`–`Week 5` by `CEIL(day / 7)`; `top-selling-items` returns every item (the app shows up to 100).
 - **RPT-D3 — To fix (2026-11-24, was accepted 2026-11-12).** *Target:* `get-all-orders` returns `grandTotal` as a plain decimal string (`"1050.00"`); the app quotes every CSV field (RFC 4180: in double quotes, inner quotes doubled) and prefixes a cell starting with `=`, `+`, `-` or `@` with an apostrophe; all six endpoints owner only (X-D1: 403 `You do not have permission to perform this action`); 500s carry no `error` key or exception text (X-D5).
-- **Inherited:** BILL-D1 (To fix — once fixed only CASH / UPI exist and payments add up); BILL-D2 and ORD-D2 fixed; AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
+- **Inherited:** BILL-D1 (fixed in code 2026-12-04 except storing the leg `amount` — since then only CASH / UPI are stored and payments add up); BILL-D2 and ORD-D2 fixed; AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
 
 Original decision texts (history):
 

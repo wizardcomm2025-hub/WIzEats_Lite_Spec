@@ -11,7 +11,7 @@ Reads an order's saved bill (for a reprint). The app has a call for it but no sc
 
 ## Actors & preconditions
 
-- **Actor:** today any signed-in restaurant user; target owner and waiter (BILL-D3).
+- **Actor:** owner or waiter (chefs 403 since 2026-12-04 — BILL-D3).
 - **Preconditions:** none.
 
 ## Main flow
@@ -22,13 +22,13 @@ Reads an order's saved bill (for a reprint). The app has a call for it but no sc
 ## Alternative flows
 
 - **No bill, or another restaurant's order.** 404 `{ status: false, message: "Bill not found" }`.
-- **ID not hex / odd length.** Today 500 `{ "message": "Server Error" }` — the conversion happens outside the error handling. *Target (BILL-D3):* 404 `Bill not found`.
+- **ID not hex / odd length.** 404 `Bill not found` (BILL-D3, since 2026-12-04; before, 500 `{ "message": "Server Error" }`).
 
 ## Acceptance criteria
 
 1. Given ORDER-BILLED, then 200 with its `billNumber`, `billStatus` 0 and items.
 2. Given ORDER-RUN (not billed) or ORDER-B, then 404 `Bill not found`.
-3. *(Target, BILL-D3)* Given `xyz`, then 404 `Bill not found`. (Today: 500 `Server Error`.)
+3. *(BILL-D3)* Given `xyz`, then 404 `Bill not found`.
 
 ## Platform notes
 
@@ -62,4 +62,4 @@ None.
 
 ## Open questions
 
-- None open. Related decision: BILL-D3.
+- None open. Related decision: BILL-D3 (fixed in code).

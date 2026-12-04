@@ -9,26 +9,26 @@ Sources:
 
 | Table | Columns |
 |---|---|
-| `orders` | `orderId`, `orderNumber`, `restaurantId`, `orderChannelId`, **`orderChannel`** (not in the GUID schema — DLV-D1; target: dropped, the channel is checked through `order_channels.channelCode`), `customerName`, `customerPhone`, `customerAddress`, `grandTotal`, `created_at` |
+| `orders` | `orderId`, `orderNumber`, `restaurantId`, `orderChannelId`, (the old `orderChannel` column is no longer used since 2026-12-04 — DLV-D1; the channel is checked through `order_channels.channelCode`), `customerName`, `customerPhone`, `customerAddress`, `grandTotal`, `created_at` |
 | `order_items` | `kotId`, `menuItemName`, `quantity` |
 | `kots` | `status` (as `kotStatus`), `kotNumber` |
-| `order_channels` | target: `channelCode = 'DELIVERY'` of the path channel |
+| `order_channels` | `channelCode = 'DELIVERY'` of the path channel, the caller's restaurant, not deleted |
 
 ## List query
 
-Today: `orders` ⋈ `order_items` ⟕ `kots`, where restaurant = caller's, `orderChannelId` = path, `orderChannel = 'DELIVERY'` (fails — the column doesn't exist), `kots.status != 3`, ordered by `orderId` DESC (random). Grouped by `orderId`; each order takes `kotId`, `kotStatus`, `kotNumber` from its first line; `items` = all its lines (status 3 lines excluded). IDs are returned as hex.
+Since 2026-12-04: the path channel is first checked to be the restaurant's `DELIVERY` channel (else 404). Then `orders` ⋈ `order_items` ⟕ `kots`, where restaurant = caller's, `orderChannelId` = path, `kots.status != 3`, ordered by `orders.created_at` DESC. Grouped by `orderId`; each order takes `kotId`, `kotStatus`, `kotNumber` from its first line; `items` = all its lines (status 3 lines excluded). IDs are returned as hex.
 
-Target: the same grouping, with the channel checked to be the restaurant's `DELIVERY` channel and the order newest first by `created_at`.
+Before 2026-12-04 the query also filtered on `orders.orderChannel = 'DELIVERY'` (the column doesn't exist, so it always failed) and sorted by the random `orderId`.
 
 ## Status update (DLV-D2)
 
-| Step | Today | Target |
+| Step | Since 2026-12-04 | Before |
 |---|---|---|
-| Lookup | `SELECT * FROM kots WHERE kotId = <int> LIMIT 1` — binary IDs compared as numbers | by `hex2bin` of the path, joined to an `order_items` row of the restaurant whose order is on the `DELIVERY` channel |
-| Update | `UPDATE kots SET status = ?, updated_at = now WHERE kotId = <int>` — fails in strict mode when IDs don't read as numbers | `status`, `updated_at` of that KOT, after the allowed-change check |
+| Lookup | by the hex path (dashes allowed), joined to an `order_items` row of the restaurant whose order is on the `DELIVERY` channel; locked `FOR UPDATE` in a transaction | `SELECT * FROM kots WHERE kotId = <int> LIMIT 1` — binary IDs compared as numbers |
+| Update | `status`, `updated_at` of that KOT, after the allowed-change check | `UPDATE kots SET status = ?, updated_at = now WHERE kotId = <int>` — failed in strict mode when IDs didn't read as numbers |
 
 No other column (`chefId`, stage times, `isPickedUp`) is touched.
 
 ## WhatsApp (DLV-D3)
 
-Today to a number fixed in `KotService::sendKOTStatusWhatsAppMessage`; target to `orders.customerPhone` of the KOT's order (skipped when empty).
+Since 2026-12-04 `App\Services\Delivery\DeliveryNotifier` sends to `orders.customerPhone` of the KOT's order, exactly as stored (skipped and logged when empty; a send failure is only logged). It is also called when a fully paid Delivery-channel order's KOTs are completed by BILL's payment. Before, the text went to a number fixed in `KotService::sendKOTStatusWhatsAppMessage`. `WHATSAPP_API_URL` / `WHATSAPP_ACCESS_TOKEN` are read with `env()`, so with a cached config every send fails (logged) — noted, not changed.

@@ -10,10 +10,10 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Title | `Delivery Orders` · `Accept, reject and track home delivery` (or `<n> order(s) in this list`) · bike icon |
 | First load | `Loading delivery orders...` |
 | Empty | `No Delivery Orders` · `No delivery orders in this section. Pull down to refresh.` |
-| Load failure | Red toast with the server's message when the server answers with an HTTP error. Today, with the real channel ID, the server's failure comes back as a 200 and the board is just empty (DLV-D1) |
+| Load failure | Red toast with the server's message when the server answers with an HTTP error. Since 2026-12-04 the server answers real errors with an HTTP error (DLV-D1); before, its failure came back as a 200 and the board was just empty |
 | Refresh | Pull down; automatic every 15 s while open and in the foreground |
 
-## 2. Delivery card (never shown today — DLV-D1; shown once it is fixed)
+## 2. Delivery card (shown since 2026-12-04 — DLV-D1 fixed)
 
 | Part | Content |
 |---|---|

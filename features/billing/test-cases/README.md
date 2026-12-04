@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - BILL-D2 is *fixed in the app*: the app paths into the bill pages and the freeing of the table are asserted as working and pass today.
-- *To fix* decisions (BILL-D1, BILL-D3): the case asserts the **target** and is tagged `Fails until <ID> is fixed`; today's result is in brackets.
+- BILL-D1 and BILL-D3 are *fixed in code* (2026-12-04) except their schema parts: their cases are untagged and pass today. Only the storing of the leg `amount` (BILL-D1) is still *To fix*: the `amount` parts of 02-D01 and 02-D19 are tagged `Fails until BILL-D1 is fixed`. The bill-number unique key (BILL-D3) has no case of its own (01-D09 passes through the lock).
 
 No case is blocked.
 
@@ -20,8 +20,8 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | ORDER-T1 | REST-A order on Dine In, Table 1 (created in the app or through the API with Table 1's hex); Table 1 `status` 2 |
 | ORDER-NONAME | REST-A order created through the API whose line has `menuItemName: null` (possible only until ORD-D1 is fixed) |
 | ORDER-B / ORDER-B-BILLED | REST-B running order / REST-B billed order |
-| TOT-525 | `{ "subTotal": 500, "taxPercent": 5, "taxAmount": 25, "isDiscountPercent": 0, "discountPercent": 0, "discountAmount": 0, "roundOff": 0, "grandTotal": 525 }` (what the app sends today; the target uses only the discount fields) |
-| DISC-10 | `{ "isDiscountPercent": true, "discountPercent": 10 }` (plus, for today's server, the matching totals: subTotal 500, discountAmount 50, taxAmount 22.5, roundOff 0.5, grandTotal 473) |
+| TOT-525 | `{ "subTotal": 500, "taxPercent": 5, "taxAmount": 25, "isDiscountPercent": 0, "discountPercent": 0, "discountAmount": 0, "roundOff": 0, "grandTotal": 525 }` (what the app sends; since 2026-12-04 the server ignores all but the discount fields) |
+| DISC-10 | `{ "isDiscountPercent": true, "discountPercent": 10 }` (the server works out subTotal 500, discountAmount 50, taxAmount 22.5, roundOff 0.5, grandTotal 473) |
 | PAY-525 | `{ "orderId": "<order hex>", "payments": [ { "paymentType": "CASH", "amount": 525, "receivedAmount": 600, "changeAmount": 75, "paymentNote": "" } ] }` |
 | N | The highest REST-A `billNumber` of the current financial year before the case |
 
@@ -30,13 +30,13 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | Use case | Acceptance criterion / alternative flow | Tester IDs | Developer IDs |
 |---|---|---|---|
 | 01 | AC1 bill generated | T02 | D01, D13 |
-| 01 | AC2 billed twice (target 409) | — | D02 |
-| 01 | AC3–AC4 server totals and discount (target BILL-D1) | T04 | D04, D14, D15 |
+| 01 | AC2 billed twice (409) | — | D02 |
+| 01 | AC3–AC4 server totals and discount (BILL-D1) | T04 | D04, D14, D15 |
 | 01 | AC5 app opens the bill (BILL-D2 fixed) | T01–T03 | — |
 | 01 | Alt: isolation, validation, bad ID, role, concurrency, over-posting, auth, idempotency | — | D03, D05–D12 |
 | 02 | AC1 cash payment | T01 | D01, D02 |
-| 02 | AC2 amounts must add up (target BILL-D1) | T04 | D03, D18, D19 |
-| 02 | AC3 already paid (target 409) | — | D06, D12 |
+| 02 | AC2 amounts must add up (BILL-D1) | T04 | D03, D18, D19 |
+| 02 | AC3 already paid (409) | — | D06, D12 |
 | 02 | AC4 pay-and-bill | — | D04, D05 |
 | 02 | AC5 table freed (BILL-D2 fixed) | T02 | D10 |
 | 02 | Alt: isolation, validation, role, over-posting, auth, legacy, rate, injection, customer display | T03 | D07–D09, D11, D13–D17 |

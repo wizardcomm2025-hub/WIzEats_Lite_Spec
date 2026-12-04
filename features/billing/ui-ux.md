@@ -23,6 +23,6 @@ The order's lines, subtotal, tax at the order's rate, and the discount entry (wh
 | Payment dock | Methods `CASH`, `UPI`; amount pre-filled with what is owed; quick-cash amounts; change due for cash; split legs list |
 | States | `Already paid`, `Bill not up to date` (`Retry`), `Bill has no items`, `Bill not ready` |
 | Save mismatch | `The bill was saved at ₹<x>, not ₹<y>. Check the amount and confirm again.` |
-| Server refusal | Toast with the server's message (target e.g. `Payment total does not match the bill`, `Order is already paid`) |
+| Server refusal | Toast with the server's message (e.g. `Payment total does not match the bill`, `Order is already paid` — since 2026-12-04) |
 | Success | Payment success dialog; `Done` (or `Next Order` for takeaway) |
 | Customer display (terminals that have one) | The total to pay while the bill is open; the change after a cash payment with change; blank when the page closes |

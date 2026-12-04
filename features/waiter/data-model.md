@@ -9,25 +9,25 @@ Sources:
 
 | Column | WAIT |
 |---|---|
-| `kotId` (`binary(16)`) | lookup key; sent raw in replies today (WAIT-D1); target hex |
-| `kotNumber` | target: in the lists and the pick-up reply |
-| `status` | read: 4 = Ready. Never changed by WAIT. Target: pick-up only from 4 |
-| `isPickedUp` (tinyint, default 0) | set to 1 (target: once) |
-| `pickedUp_at` | today now on every call that matches (WAIT-D2); target set once |
+| `kotId` (`binary(16)`) | lookup key; sent as hex (since 2026-12-04; before, raw — WAIT-D1) |
+| `kotNumber` | in the lists and the pick-up reply (since 2026-12-04) |
+| `status` | read: 4 = Ready. Never changed by WAIT. Pick-up only from 4 (since 2026-12-04) |
+| `isPickedUp` (tinyint, default 0) | set to 1, once (since 2026-12-04) |
+| `pickedUp_at` | set once, with `isPickedUp` (since 2026-12-04; before, on every call that matched — WAIT-D2) |
 
-`kots` has no `restaurantId`. The ready list scopes through `order_items.restaurantId`; today the pick-up update and its reply have no scope at all (WAIT-D2); target: the same `order_items` scope.
+`kots` has no `restaurantId`. The ready list scopes through `order_items.restaurantId`; since 2026-12-04 the pick-up and its reply use the same `order_items` scope (before, none — WAIT-D2).
 
 ## Ready list row (per KOT)
 
-Today: `kotId` (raw), `kotNote`, `status` (number 4), `tableName`, `zoneName`, `roomName`, `floorName`, `created_at`, `isPickedUp` (0), `items: [ { menuItemName, quantity } ]`. Target: `kotId` hex plus `kotNumber` and `orderNumber`; the `pickedUp: true` list adds `pickedUp_at`. Place names are filled for app orders with a table or room since the ORD-D2 fix; Takeaway and Delivery KOTs show `Takeaway` in the app.
+`kotId` (hex), `kotNumber`, `orderNumber`, `kotNote`, `status` (number 4), `tableName`, `zoneName`, `roomName`, `floorName`, `created_at`, `isPickedUp` (0), `items: [ { menuItemName, quantity } ]`; the `pickedUp: true` list adds `pickedUp_at` (since 2026-12-04; before, raw `kotId` and no numbers). Place names are filled for app orders with a table or room since the ORD-D2 fix; Takeaway and Delivery KOTs show `Takeaway` in the app.
 
 ## Pick-up reply rows
 
-Today: full `kots` rows with `isPickedUp` 1, from all restaurants: `kotId`, `kotNumber`, `kotNote`, `createdBy`, `chefId`, `status`, `preparing_at`, `rejected_at`, `completed_at`, `isPickedUp`, `pickedUp_at`, `created_at`, `updated_at`. Target: `{ kotId, kotNumber, pickedUp_at }` of the KOT just picked up.
+`{ kotId, kotNumber, pickedUp_at }` of the KOT just picked up (since 2026-12-04). Before: full `kots` rows with `isPickedUp` 1, from all restaurants.
 
 ## Dashboard sources
 
-| Value | Today (WAIT-D3) | Target |
+| Value | Before 2026-12-04 (WAIT-D3) | Since 2026-12-04 |
 |---|---|---|
 | `totalOrders` | `COUNT(orders)` where restaurant and `createdByUserId` = caller, any date | same, `created_at` today |
 | `totalRevenue` | `SUM(grandTotal)` of those with `orderStatus` 2, any date | of today's |

@@ -16,14 +16,14 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Header | Back arrow · `Ready Orders` · `Orders prepared by kitchen` · count bubble (number of ready KOTs) |
 | Tabs | `Pickup` · `Delivered`, each with a count badge when above 0 |
 | Pickup empty / failed | `No Pending Pickups` · `Kitchen hasn't marked any orders as ready yet. New ones appear here automatically.` |
-| Delivered empty | `No Deliveries Yet` · `Orders you deliver will appear here.` (today: this device since the app started; target: the restaurant's pick-ups today — WAIT-D2) |
+| Delivered empty | `No Deliveries Yet` · `Orders you deliver will appear here.` (today: this device since the app started; target: the restaurant's pick-ups today — WAIT-D2, app part; the server list exists since 2026-12-04) |
 | Refresh | Pull down (Pickup); automatic every 15 s while open and in the foreground |
 
-### Cards (never shown today — WAIT-D1; shown once it and KITCH-D1 are fixed)
+### Cards (shown since 2026-12-04 — WAIT-D1 and KITCH-D1 server parts fixed)
 
 | Part | Pickup card | Delivered card |
 |---|---|---|
-| Title | `KOT #<kotId>` today, target `KOT #<kotNumber>` · green `READY` · time ago | same title rule · blue `DELIVERED` |
+| Title | `KOT #<kotId>` today, target `KOT #<kotNumber>` (WAIT-D1, app part) · green `READY` · time ago | same title rule · blue `DELIVERED` |
 | Place | `<zone>  ·  <table>`, `Room: <room>` or `Takeaway` | same |
 | Items | quantity bubble + name | same |
 | Note | `📝 <note>` | same |
@@ -34,7 +34,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Part | Content |
 |---|---|
 | Header | `Hello, <name>!` · `Here's your performance summary` · `Today's Overview` · `WAIT-<userId hex>` |
-| Card | `Total Orders` (today all-time; target today's — WAIT-D3) |
+| Card | `Total Orders` (today's orders since 2026-12-04 — WAIT-D3) |
 | Table | `Your Top Selling Items` · `Today`; columns `ITEM`, `QUANTITY`; rank bubble 1–10 |
 | Empty table | `No items sold yet today` |
 | Loading | `Loading your dashboard...` |
