@@ -1,13 +1,13 @@
 # Order history — API contract
 
-Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-11, re-checked 2026-11-24 (API commit d54d6c8; history changed 2026-11-18). Rows marked **Target** describe agreed fixes (HIST-D2, HIST-D3) and are not in the code yet.
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Facts from the code on 2026-11-11, re-checked 2026-11-24 (API commit d54d6c8; history changed 2026-11-18) and 2026-12-07 (API commit `c3ad05f`: HIST-D2 server part, HIST-D3, HIST-D4 fixed). The earlier behaviour is in [README → Decisions](./README.md#decisions) (history).
 
-| Endpoint | Middleware | Rate limit | Roles — target (X-D1) | Use case |
+| Endpoint | Middleware | Rate limit | Roles (X-D1, since 2026-12-07) | Use case |
 |---|---|---|---|---|
-| `POST /api/orders/orderHistoryLive` | `auth:sanctum`, `restaurant.tenant` | none | owner, waiter | [01](./01-see-live-orders.md), [03](./03-filter-and-search.md) |
+| `POST /api/orders/orderHistoryLive` | `auth:sanctum`, `restaurant.tenant`, `role:owner,waiter` | none | owner, waiter | [01](./01-see-live-orders.md), [03](./03-filter-and-search.md) |
 | `POST /api/orders/orderHistory` | same | none | owner, waiter | [02](./02-see-past-orders.md), [03](./03-filter-and-search.md) |
 
-Today no role check (HIST-D3). **Target:** chefs → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
+The role is compared in any letter case. Chefs → 403 `{ "status": false, "message": "You do not have permission to perform this action", "data": null }`. The common failures: no or invalid token → 401 `{ "message": "Unauthenticated." }`; no `restaurantId` → 403 `Restaurant context missing`; `GET` → 405. Since 2026-12-02 (AUTH-D2 / X-D2, fixed in code): 403 `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.`
 
 ## Request fields (both endpoints)
 
@@ -30,7 +30,7 @@ Validation failure: 422 `{ "status": false, "message": "<first error>", "errors"
 | OK | 200 | `{ "status": true, "message": "Live order history retrieved successfully", "data": [ <live row> ] }` — [row](./data-model.md#live-status-0-1); newest first |
 | Error | 500 | `{ "status": false, "message": "Failed to retrieve live order history", "data": null }` |
 
-Filters today: channel, dates (UTC days). **Target (HIST-D2):** channel and `search`; dates, payment mode and paging ignored; rows add `orderDateTime`.
+Filters (since 2026-12-07, HIST-D2): channel and `search` (as History); `startDate` / `endDate`, `paymentType`, `page` and `perPage` are validated but ignored — every running order is listed. Rows carry `orderDateTime` (IST).
 
 ## `POST /api/orders/orderHistory`
 

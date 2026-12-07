@@ -11,7 +11,7 @@ The `History` tab lists paid orders page by page (10 at a time), newest first, e
 
 ## Actors & preconditions
 
-- **Actor:** owner or waiter. Today any role through the API; target owner and waiter (HIST-D3 / X-D1).
+- **Actor:** owner or waiter; the API refuses chefs (since 2026-12-07, HIST-D3 / X-D1).
 - **Preconditions:** signed in.
 
 ## Main flow
@@ -26,7 +26,7 @@ The `History` tab lists paid orders page by page (10 at a time), newest first, e
 - **No paid orders.** `No Past Orders` · `Settled and closed orders will appear here. Pull down to refresh.`
 - **`page` beyond the last.** Empty `data` with `pagination` (`from` / `to` 0).
 - **An order paid for less than its total** (API, until BILL-D1 is fixed). `paymentStatus` `Partial`.
-- **A `paymentType` with `:` or `|`, or very many payments.** Today its chip text is cut or split (HIST-D3); *target* shown as stored. (Once BILL-D1 is fixed, only `CASH` / `UPI` exist.)
+- **A `paymentType` with `:` or `|`, or very many payments.** Shown as stored, all of them (since 2026-12-07, HIST-D3). Since BILL-D1 (2026-12-04) only `CASH` / `UPI` can be posted, so such rows come only from older data.
 - **Server error.** 500 `Failed to retrieve order history`, shown as a toast.
 
 ## Acceptance criteria
@@ -68,4 +68,4 @@ None.
 
 ## Open questions
 
-- None open. Related decision: HIST-D3.
+- None open. Related decisions: HIST-D3, HIST-D4 (fixed 2026-12-07).

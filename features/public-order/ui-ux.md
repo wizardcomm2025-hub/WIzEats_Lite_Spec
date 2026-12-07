@@ -6,4 +6,4 @@ There is no screen. Neither the POS app (`POS_APP-kot`) nor the Laravel project 
 
 So this feature has **no tester cases**. Everything is checked through the API ([test-cases/README.md](./test-cases/README.md)).
 
-If a customer page is built later, its screens, texts and tester cases are specified then. The API it would use is specified as the target in [api-contract.md](./api-contract.md) (PUB-D1 to PUB-D3). Staff see public orders on their own screens (ORD table grid, KITCH, HIST Live, DLV board); those screens' tester cases cover them once the API works.
+If a customer page is built later, its screens, texts and tester cases are specified then. The API it would use is in [api-contract.md](./api-contract.md) (working since 2026-12-07, PUB-D1 to PUB-D3). Staff see public orders on their own screens (ORD table grid, KITCH, HIST Live, DLV board); those screens' tester cases cover them.

@@ -2,7 +2,7 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/public-order/test-results.md`, never here.
 
-**Expected results describe the target** (PUB-D1 to PUB-D3 are *To fix* — [README](../README.md#decisions)); each case tagged *Fails until PUB-Dn is fixed* says what happens today in "(today: …)". Re-synced 2026-11-24. **Developer cases only:** there is no customer screen ([ui-ux.md](../ui-ux.md)), so there are no tester files. Staff screens that show public orders are tested in ORD, KITCH, HIST and DLV.
+**Expected results describe the working API** (PUB-D1 to PUB-D3 fixed in code 2026-12-07, API commit `c3ad05f` — [README](../README.md#decisions)); no case is tagged. Re-synced 2026-11-24; updated 2026-12-07. **Developer cases only:** there is no customer screen ([ui-ux.md](../ui-ux.md)), so there are no tester files. Staff screens that show public orders are tested in ORD, KITCH, HIST and DLV.
 
 ## Fixtures
 
@@ -10,33 +10,32 @@ The AUTH, MENU and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fi
 
 | Fixture | State |
 |---|---|
-| PUB-BODY | JSON `{ "restaurantId": "<REST-A hex>", "channelCode": "TAKEAWAY", "orderChannelId": 3, "tableId": null, "roomId": null, "kotNote": "less spicy", "items": [ { "menuItemId": "<ITEM-1 hex>", "menuItemName": "Paneer Tikka", "quantity": 2, "price": 250 } ], "customerName": "Cust One", "customerPhone": "9990001111", "customerAddress": "5 B Road" }`. `orderChannelId`, `menuItemName` and `price` are required today and ignored in the target |
-| PUB-ORD | A REST-A Takeaway order created by PUB-02-D01 (target): `createdBy` `customer`, status 0 |
+| PUB-BODY | JSON `{ "restaurantId": "<REST-A hex>", "channelCode": "TAKEAWAY", "orderChannelId": 3, "tableId": null, "roomId": null, "kotNote": "less spicy", "items": [ { "menuItemId": "<ITEM-1 hex>", "menuItemName": "Paneer Tikka", "quantity": 2, "price": 250 } ], "customerName": "Cust One", "customerPhone": "9990001111", "customerAddress": "5 B Road" }`. `orderChannelId`, `menuItemName` and `price` are ignored (kept to show that) |
+| PUB-ORD | A REST-A Takeaway order created by PUB-02-D01: `createdBy` `customer`, status 0 |
 | PUB-ORD-BILLED | PUB-ORD after OWN-A runs BILL `generateBill` (status 1) |
-| RAWB(r) | *Today only.* A form-encoded body whose `restaurantId` is restaurant `r`'s 16 raw bytes, percent-encoded (`%` before every pair of `HEX(restaurantId)`); other fields as PUB-BODY in form syntax. If `r`'s ID starts or ends with byte `00`, `09`, `0A`, `0B`, `0D` or `20`, re-create the restaurant (Laravel trims them). Used only to show today's results |
-| ORDER-L / ORDER-L-BILLED / ORDER-B-RUN | *Today's results only.* An ORD-created REST-A in-progress order (REST-A's only order; `HEX(orderId)` starts with `A`–`F`), the same after `generateBill`, and REST-B's only running order |
+| ORDER-B-RUN | REST-B's running order (ORD) |
 | ROW-SNAP | Before each order case, save the row counts of `orders`, `kots`, `order_items` (all restaurants), every `tables.status` / `rooms.status`, and any fixture order's `subTotal`, `grandTotal`, `updated_at`. "Unchanged" = all equal after |
 | SHEET-CATCH | `GOOGLE_SHEET_LOG_URL` points at a local request catcher, `GOOGLE_SHEET_LOG_SECRET` is a dummy |
 
-`APP_DEBUG=false` unless a case says otherwise. No token is sent unless a case says so. Run against `php artisan serve`. Clear the rate limiter (`php artisan cache:clear`) before each case except the rate-limit ones.
+`APP_DEBUG=false` unless a case says otherwise. The forced-failure cases (01-D11, 02-D10, 03-D11) may use a stubbed service that throws instead of renaming tables in a throwaway database (the PHPUnit suite does, since it shares one database); the reply checks are the same. SHEET-CATCH isn't configured in the PHPUnit suite, so its rows are checked by hand. The PHPUnit suite turns the two public rate limiters off except in the rate-limit cases. No token is sent unless a case says so. Run against `php artisan serve`. Clear the rate limiter (`php artisan cache:clear`) before each case except the rate-limit ones.
 
 ## Coverage matrix
 
 | Use case | Acceptance criterion / alternative flow | Tester IDs | Developer IDs |
 |---|---|---|---|
-| 01 | AC1 hex ID → menu (target PUB-D1) | — | D01, D02 |
-| 01 | AC2 only active items in active categories (target PUB-D2) | — | D03 |
-| 01 | AC3 pending / rejected / off → 404 (target PUB-D2) | — | D04 |
+| 01 | AC1 hex ID → menu (PUB-D1) | — | D01, D02 |
+| 01 | AC2 only active items in active categories (PUB-D2) | — | D03 |
+| 01 | AC3 pending / rejected / off → 404 (PUB-D2) | — | D04 |
 | 01 | AC4 validation | — | D06 |
-| 01 | Alt: isolation, over-posting, auth, rate (target PUB-D3), injection, DB failure | — | D05, D07–D11 |
-| 02 | AC1 created with menu prices, `CODE-A/<n>` (target PUB-D1, D2) | — | D01, D05 |
-| 02 | AC2 Delivery reaches the board and kitchen (target PUB-D1) | — | D13 |
-| 02 | AC3 Dine In table `Ordered`; one order per table (target PUB-D1) | — | D12, D14 |
-| 02 | AC4 no SQL / path / customer data in replies (target PUB-D3) | — | D03, D10 |
+| 01 | Alt: isolation, over-posting, auth, rate (PUB-D3), injection, DB failure | — | D05, D07–D11 |
+| 02 | AC1 created with menu prices, `CODE-A/<n>` (PUB-D1, D2) | — | D01, D05 |
+| 02 | AC2 Delivery reaches the board and kitchen (PUB-D1) | — | D13 |
+| 02 | AC3 Dine In table `Ordered`; one order per table (PUB-D1) | — | D12, D14 |
+| 02 | AC4 no SQL / path / customer data in replies (PUB-D3) | — | D03, D10 |
 | 02 | AC5 validation | — | D02, D04 |
 | 02 | Alt: channel / table / room checks, item checks, over-posting, auth, rate, idempotency, injection, isolation | — | D06–D09, D11, D12, D15 |
-| 03 | AC1 KOT added to a public order (target PUB-D1) | — | D01 |
-| 03 | AC2 staff-created / other restaurant's order → 404 (target PUB-D1) | — | D02, D03, D07 |
+| 03 | AC1 KOT added to a public order (PUB-D1) | — | D01 |
+| 03 | AC2 staff-created / other restaurant's order → 404 (PUB-D1) | — | D02, D03, D07 |
 | 03 | AC3 billed → 409 | — | D06 |
 | 03 | Alt: `kotNote` optional, `orderId` variants, validation, auth / rate / injection, error text | — | D04, D05, D08–D11 |
 
@@ -53,4 +52,4 @@ The AUTH, MENU and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fi
 
 ## How to run the developer cases
 
-PHPUnit feature tests (decided 2026-11-13): `laravel-pos-api/api/tests/Feature/<FeatureFolder>/`, one class per use case, one test method per case ID. No token is needed. Check the database with a SQL client (`HEX()` for IDs), and check SHEET-CATCH for error rows. Cases tagged *Fails until …* are expected to fail until the decision is fixed in code.
+PHPUnit feature tests (decided 2026-11-13): `laravel-pos-api/api/tests/Feature/<FeatureFolder>/`, one class per use case, one test method per case ID. No token is needed. Check the database with a SQL client (`HEX()` for IDs), and check SHEET-CATCH for error rows. No case is tagged *Fails until …* (all three decisions fixed 2026-12-07).

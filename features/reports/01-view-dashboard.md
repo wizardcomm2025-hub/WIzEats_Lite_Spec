@@ -2,7 +2,7 @@
 
 ## Summary
 
-The owner opens the Dashboard and picks a period. The stat cards, the revenue breakdown, Top Selling and Order Channels load for that period, from the orders paid in the app (BILL-D2 fixed). Revenue is the money actually collected (since 2026-11-18). **Today the periods use UTC days and `30 Days` is the calendar month (RPT-D2, To fix).**
+The owner opens the Dashboard and picks a period. The stat cards, the revenue breakdown, Top Selling and Order Channels load for that period, from the orders paid in the app (BILL-D2 fixed). Revenue is the money actually collected (since 2026-11-18). Since 2026-12-07 the periods are IST days and `30 Days` is today and the 29 days before (RPT-D2 fixed).
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ The owner opens the Dashboard and picks a period. The stat cards, the revenue br
 
 ## Actors & preconditions
 
-- **Actor:** owner (the app shows the screen to owners only). Today any role through the API; target owner only (RPT-D3 / X-D1).
+- **Actor:** owner (the app shows the screen to owners only). The API refuses waiters and chefs (since 2026-12-07, RPT-D3 / X-D1).
 - **Preconditions:** signed in.
 
 ## Main flow
@@ -26,8 +26,8 @@ The owner opens the Dashboard and picks a period. The stat cards, the revenue br
 ## Alternative flows
 
 - **Only running orders in the period.** Every figure 0, `No Payments Yet`, `No Sales Data`, `No Channel Data`.
-- **Order created 00:00–05:29 IST.** Today counted under the previous day (UTC); *target* under its IST day.
-- **`30 Days`.** Today the calendar month; *target* today and the 29 days before.
+- **Order created 00:00–05:29 IST.** Counted under its IST day (since 2026-12-07).
+- **`30 Days`.** Today and the 29 days before (since 2026-12-07).
 - **Server error.** A toast with the server's message (e.g. `Failed to fetch top selling items`).
 - **`filter_type` missing or unknown** (API). 422.
 
@@ -35,7 +35,7 @@ The owner opens the Dashboard and picks a period. The stat cards, the revenue br
 
 1. Given REST-A has today only running orders from the app (`Paneer Tikka` × 2), when the Dashboard opens, then `Total Revenue ₹0`, `Total Orders 0`, `Avg Order Value ₹0.00`, `Table Turnover Rate 0.0x`, `No Payments Yet`, `No Channel Data`, and `No Sales Data`.
 2. Given ORDER-PAID (paid today, 525.00, CASH received 600 change 75), then `Total Revenue ₹525.00`, `Total Orders 1`, `Avg Order Value ₹525.00`, the breakdown shows Cash 525 (100 %), UPI 0, and Top Selling shows `Paneer Tikka` `2 units sold`.
-3. *(Target, RPT-D2)* Given the period `30 Days` on 24 Nov, then orders from 26 Oct onwards count. (Today: from 1 Nov.)
+3. Given the period `30 Days` on 24 Nov, then orders from 26 Oct onwards count (RPT-D2, fixed 2026-12-07).
 4. Given REST-B's paid orders, then REST-A's figures don't include them.
 5. Given a paid Dine In order on Table 1 of 4 tables, then `table_turnover_rate` is 0.25 (the card shows it with one decimal).
 
@@ -63,7 +63,7 @@ None.
 
 ## Configuration
 
-Server timezone UTC.
+Server timezone UTC; reports convert to IST days (since 2026-12-07).
 
 ## Out of scope
 
@@ -71,4 +71,4 @@ Server timezone UTC.
 
 ## Open questions
 
-- None open. Related decisions: RPT-D1, RPT-D2, RPT-D3.
+- None open. Related decisions: RPT-D1, RPT-D2 (fixed 2026-12-07), RPT-D3 (server fixed, app part open).

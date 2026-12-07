@@ -8,7 +8,7 @@ Screen text exactly as in the code on 2026-11-12; re-checked in `POS_APP-kot` 20
 |---|---|
 | Entry | Owner: drawer `Analytics` (expands) → `Dashboard`; tablet rail `Dashboard` |
 | Header | `Dashboard` |
-| Period chips | `Today` · `Yesterday` · `7 Days` · `15 Days` · `30 Days` (today the calendar month; target the last 30 days — RPT-D2) |
+| Period chips | `Today` · `Yesterday` · `7 Days` · `15 Days` · `30 Days` (today and the 29 days before, since 2026-12-07 — RPT-D2) |
 | Loading | `Loading analytics data...` (new period); `Updating…` bar (revisit) |
 | Stat cards | `Total Revenue ₹<x>` (money collected) · `Total Orders <n>` · `Avg Order Value ₹<x.xx>` · `Table Turnover Rate <x.x>x` |
 | Revenue Breakdown | `Collections` / `Revenue Breakdown`: `Cash`, `UPI` with shares; empty `No Payments Yet` · `Cash and UPI collections will appear here once bills are paid.` |
@@ -28,4 +28,4 @@ Screen text exactly as in the code on 2026-11-12; re-checked in `POS_APP-kot` 20
 | Permission refused (Android ≤ 9) | `Storage permission denied` |
 | Unexpected error | `Export failed!` |
 
-Files: `reports_<timestamp>.csv` (`Item Name,Quantity,Total`), `orders_<timestamp>.csv` (`Order ID,Channel,[Table ID],[Room ID],Grand Total,Payment Status,Created At`). Today unquoted; target every field quoted, formula-leading cells prefixed with `'` (RPT-D3).
+Files: `reports_<timestamp>.csv` (`Item Name,Quantity,Total`), `orders_<timestamp>.csv` (`Order ID,Channel,[Table ID],[Room ID],Grand Total,Payment Status,Created At`). Today unquoted; target every field quoted, formula-leading cells prefixed with `'` (RPT-D3 app part, to fix).

@@ -48,37 +48,32 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: load the menu, place an order, add to an order. There is no customer UI, so all cases are developer cases. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; no code change since 2026-11-12). PUB-D1 to PUB-D3 are <em>To fix</em>: the target is a working, checked public API — the only source of Delivery orders (DLV-D4).</p>
+    <p>Three use cases: load the menu, place an order, add to an order. There is no customer UI, so all cases are developer cases. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07). PUB-D1 to PUB-D3 are fixed in code (2026-12-07, API commit <code>c3ad05f</code>): a working, checked public API — the only source of Delivery orders (DLV-D4).</p>
 
     <h2>How it works end-to-end</h2>
-    <p><code>public/menu</code> reads the restaurant, tax, active channels and items by the <code>restaurantId</code> in the body. <code>public/order</code> creates an order with its first KOT, or, when <code>orderId</code> is sent, adds a KOT to that order. Neither route has any middleware.</p>
+    <p><code>public/menu</code> reads the restaurant, tax, active channels and items by the <code>restaurantId</code> in the body. <code>public/order</code> creates an order with its first KOT, or, when <code>orderId</code> is sent, adds a KOT to that order. No auth; each route has its per-IP rate limiter.</p>
 
     <h2>What matters where you sit</h2>
     <div class="card"><h3>POS API</h3><ul>
-      <li>IDs are used as sent, with no <code>hex2bin</code>. A hex <code>restaurantId</code> matches nothing, so the menu comes back empty.</li>
-      <li>Create: the channel is fixed to <code>3</code>; the insert names the missing <code>orders.orderChannel</code> column; the reply is 500 with the SQL text (PUB-D1, D3).</li>
-      <li>Create reads <code>$validated['tableId']</code> and <code>['roomId']</code>, so both keys must be sent.</li>
-      <li>Add: <code>addKotToPublicOrder(int $orderId)</code>. A hex ID gives a <code>TypeError</code> with the file path; <code>0</code> matches some order of the restaurant sent.</li>
-      <li>Prices, names and item IDs come from the client; the menu includes inactive and deleted items (PUB-D2).</li>
+      <li>Hex IDs (any case, dashes); approved, active restaurants only (404 <code>Restaurant not found</code>); the menu lists active items in active categories (PUB-D1, D2).</li>
+      <li>Create: channel by <code>channelCode</code>; <code>DINE_IN</code> / <code>ROOM_SERVICE</code> / <code>DELIVERY</code> checks; then ORD's <code>KotService::forActor(&lt;restaurant&gt;, 'customer', null, public)</code> — menu prices, numbering under the lock, the running-order 409 without the <code>orderId</code>.</li>
+      <li>Add: <code>orderId</code> validated (32 hex); only the restaurant's in-progress <code>createdBy = customer</code> orders; billed → 409 (staff keep ORD's 400).</li>
+      <li>Rate limiters <code>publicMenu</code> 60 / min and <code>publicOrder</code> 10 / min per IP; <code>IdempotencyGuard</code> scoped by IP + restaurant; fixed 500 texts (PUB-D3).</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
-      <li><code>kots</code> / <code>order_items</code> inserts give no primary key: strict-mode error 1364.</li>
+      <li>Every row gets a server-generated GUID; <code>orders.customerAddress</code> is stored.</li>
       <li>Everything runs in one transaction, so failures leave no rows.</li>
     </ul></div>
     <div class="card"><h3>POS app</h3><p>Never calls these endpoints. Its QR codes are UPI payment codes.</p></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
-    <div class="card"><h3>Integrations</h3><p>The Google Sheet error log (<code>GOOGLE_SHEET_LOG_URL</code>) receives each failure, including the SQL text with customer details.</p></div>
+    <div class="card"><h3>Integrations</h3><p>The Google Sheet error log (<code>GOOGLE_SHEET_LOG_URL</code>) receives each failure once; the caller sees only the fixed text.</p></div>
 
     <div class="card warn"><h3>Accepted risks (do not "fix" without a new decision)</h3><ul>
       <li>PUB-D3 (part): no captcha or bot check — the rate limits are the only guard.</li>
       <li>Any approved restaurant's active menu is readable by anyone with its ID (by design).</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>PUB-D1: hex IDs; channel by <code>channelCode</code> (table / room / delivery-customer rules); server-generated IDs; ORD numbering under a lock; add only to the restaurant's public, unbilled order; 201 replies. Tests: 01-D01–D03, 02-D01–D03, D12–D14, 03-D01–D07.</li>
-      <li>PUB-D2 (replaces X-D10): approved, active restaurants only (404); menu lists active items in active categories; names and prices from the menu; items, table and room must be the restaurant's and active. Tests: 01-D03–D05, 02-D05–D07, D11, D15.</li>
-      <li>PUB-D3: per-IP limits (menu 60 / min, order 10 / min); <code>Idempotency-Key</code> as ORD-D4; no exception text; phone format, 255-character limits. Tests: 01-D09, 02-D04, D08, D10, 03-D10, D11.</li>
-    </ul></div>
+    <div class="card"><h3>Done in code 2026-12-07</h3><p>PUB-D1 (working menu, create and add), PUB-D2 (replaces X-D10: the server checks the restaurant, channel, table, room and items and takes prices from the menu) and PUB-D3 (rate limits, idempotency, no exception text). Nothing is left to fix.</p></div>
 
     <div class="meta">
       <p>Summary only. The formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a></p>

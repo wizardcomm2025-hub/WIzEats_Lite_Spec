@@ -2,7 +2,7 @@
 
 **Order History** has two tabs. **Live** lists orders still running (in progress or billed, not paid), each with a `Bill Payment` button. **History** lists paid orders with their payments, page by page, and can reprint a saved bill. Both share a filter sheet (channel, payment mode, date range) and a search box.
 
-The spec records today's behaviour plus targets (re-synced 2026-11-24 against API commit d54d6c8 and `POS_APP-kot`). Since 2026-11-18 the channel filter works by channel code (HIST-D1 fixed), History is sorted by time and shows `Paid` / `Partial` / `Unpaid`, and — with payment working in the app (BILL-D2) — History fills with paid orders. HIST-D2 (Live tab) and HIST-D3 are *To fix*.
+The spec records today's behaviour plus targets (re-synced 2026-11-24 against API commit d54d6c8 and `POS_APP-kot`; updated 2026-12-07 for API commit `c3ad05f`). Since 2026-11-18 the channel filter works by channel code (HIST-D1 fixed), History is sorted by time and shows `Paid` / `Partial` / `Unpaid`, and — with payment working in the app (BILL-D2) — History fills with paid orders. Since 2026-12-07 both lists are owner and waiter only, Live lists every running order with search and its time, History loads payments as rows and names the room and floor (HIST-D3, HIST-D4 fixed; HIST-D2 fixed on the server — the app part is open).
 
 **Feature code:** `HIST` (test IDs `HIST-01-T01`, `HIST-02-D04`, …)
 
@@ -10,7 +10,7 @@ The spec records today's behaviour plus targets (re-synced 2026-11-24 against AP
 
 | # | Use case | Actor | Tester file | Developer file |
 |---|---|---|---|---|
-| 01 | [See live orders](./01-see-live-orders.md) | Owner, waiter (today any role through the API — HIST-D3) | [tester](./test-cases/01-see-live-orders.tester.md) | [developer](./test-cases/01-see-live-orders.developer.md) |
+| 01 | [See live orders](./01-see-live-orders.md) | Owner, waiter (enforced since 2026-12-07 — HIST-D3) | [tester](./test-cases/01-see-live-orders.tester.md) | [developer](./test-cases/01-see-live-orders.developer.md) |
 | 02 | [See past orders](./02-see-past-orders.md) | same | [tester](./test-cases/02-see-past-orders.tester.md) | [developer](./test-cases/02-see-past-orders.developer.md) |
 | 03 | [Filter and search](./03-filter-and-search.md) | same | [tester](./test-cases/03-filter-and-search.tester.md) | [developer](./test-cases/03-filter-and-search.developer.md) |
 
@@ -18,7 +18,7 @@ The spec records today's behaviour plus targets (re-synced 2026-11-24 against AP
 
 - **Live order** — `orderStatus` 0 (in progress) or 1 (bill generated).
 - **Past order** — `orderStatus` 2 (fulfilled / paid).
-- **Filters** — date range (default `Today`; presets 7 / 15 / 30 days; custom), one order channel (sent as its `channelCode`, e.g. `TAKEAWAY`), one payment mode (`CASH` / `UPI`). All are sent on every request. Target: on Live only channel and search apply (HIST-D2).
+- **Filters** — date range (default `Today`; presets 7 / 15 / 30 days; custom), one order channel (sent as its `channelCode`, e.g. `TAKEAWAY`), one payment mode (`CASH` / `UPI`). All are sent on every request. On Live only channel and search apply (since 2026-12-07, HIST-D2); the app still shows the date chips and payment mode there (HIST-D2 app part, to fix).
 - **Search** — text with `#`, `₹` and `,` stripped; matched on the server.
 
 ## Documents
@@ -39,19 +39,23 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 | ID | Status | Short | Tests |
 |---|---|---|---|
 | HIST-D1 | **Fixed in code 2026-11-18** (and in the app) | Channel filter always failed | 01-D05, 03-D04; 03-T03, 03-T04 |
-| HIST-D2 | **To fix** | Live tab: date-bound (UTC), ignores search, no time | 01-D02, 01-D03, 01-D10; 01-T05, 03-T02 |
-| HIST-D3 | **To fix** (sorting fixed 2026-11-18; with X-D1) | Any role; payments rebuilt from joined text | 01-D07, 02-D06, 02-D07, 02-D11 |
-| HIST-D4 | **To fix** (new 2026-12-02) | History rows name the table and zone but not the room and floor | 02-D13 |
+| HIST-D2 | **Partly fixed** (server fixed in code 2026-12-07; app part to fix) | Live tab: date-bound (UTC), ignored search, no time | 01-D02, 01-D03, 01-D09, 01-D10; 03-T02; app part 01-T05 |
+| HIST-D3 | **Fixed in code 2026-12-07** (sorting 2026-11-18; with X-D1) | Any role; payments rebuilt from joined text | 01-D07, 02-D06, 02-D07, 02-D11 |
+| HIST-D4 | **Fixed in code 2026-12-07** (new 2026-12-02) | History rows name the table and zone but not the room and floor | 02-D13 |
 | AUTH-D2 (inherited) | Fixed in code 2026-12-02 (X-D2) | Switched-off / unapproved callers are refused (403) | 01-D08, 02-D08 |
 
 - **HIST-D1 — Fixed in code 2026-11-18 and in the app.** The request field is now `channelCode` (`nullable|string|exists:order_channels,channelCode`); both lists filter on `order_channels.channelCode` (upper-cased); the app sends the channel's code (`DINE_IN`, `TAKEAWAY`, `ROOM_SERVICE`, `DELIVERY`). An unknown code → 422 `The selected channel code is invalid.`
 - **Also changed 2026-11-18 (History):** sorted newest first by `created_at` (it was the random `orderId`); the total counts distinct orders; `paymentStatus` is worked out from the completed payments — `Paid` when Σ(received − change) ≥ grand total − 0.01, `Partial` when something was paid, else `Unpaid`; IDs are produced as hex in SQL.
-- **HIST-D2 — To fix (2026-11-24, was accepted 2026-11-11).** *Today:* Live ignores `search`, `paymentType`, `page` and `perPage`, filters on UTC days, so a running order from an earlier day (or created 00:00–05:29 IST) doesn't show under `Today`, and its rows have no time. *Target:* Live always lists **every** running order of the restaurant (status 0 / 1), whatever `startDate` / `endDate` say; the channel filter and `search` apply (the same matching as History); `paymentType` and paging don't apply; each row adds `orderDateTime` (IST). The app hides the date chips and the payment-mode filter on the Live tab. Still accepted: a billed order's Live card shows the subtotal labelled `Sub Total`.
-- **HIST-D3 — To fix (2026-11-24, was accepted 2026-11-11); sorting fixed 2026-11-18.** *Target:* both lists owner and waiter only (X-D1: 403 `You do not have permission to perform this action`); History loads each order's payments as rows (no `type:received:change` text joining, so no garbling and no 1024-character cut-off). Still accepted: search is `LIKE %text%` on the order number (wildcards not escaped) or an exact grand total; each History row runs its own bill and KOT queries (≤ 100 rows a page).
+- **HIST-D2 — Partly fixed: server fixed in code 2026-12-07 (API commit `c3ad05f`); app part to fix.** Live always lists **every** running order of the restaurant (status 0 / 1), whatever `startDate` / `endDate` say; the channel filter and `search` apply (the same matching as History, through a shared helper); `paymentType` and paging don't apply; each row adds `orderDateTime` (IST, `YYYY-MM-DD HH:MM:SS`, as in History). *To fix (app):* the Live tab hides the date chips and the payment-mode filter, and the Live card subtitle adds the date and time ([ui-ux](./ui-ux.md)). Tests: 01-T05. Still accepted: a billed order's Live card shows the subtotal labelled `Sub Total`.
+- **HIST-D3 — Fixed in code 2026-12-07 (API commit `c3ad05f`); sorting fixed 2026-11-18.** Both lists are owner and waiter only (`role:owner,waiter`, X-D1: a chef gets 403 `You do not have permission to perform this action`); History loads the page's COMPLETED payments as rows in one query, grouped per order (no `type:received:change` text joining, so no garbling and no 1024-character cut-off). The controllers' catches answer the fixed bodies (`Failed to retrieve order history` / `Failed to retrieve live order history`, no exception text — X-D5). Still accepted: search is `LIKE %text%` on the order number (wildcards not escaped) or an exact grand total; each History row runs its own bill and KOT queries (≤ 100 rows a page).
 - **Inherited:** BILL-D2 fixed (the Live `Bill Payment` button opens the bill); ORD-D3 (fixed in code 2026-12-04, server and app — customer fields); AUTH-D2 (fixed in code 2026-12-02, X-D2); AUTH-D5 / X-D5.
-- **HIST-D4 — To fix (new 2026-12-02).** *Today* (since 2026-12-01): each History row has `tableName` and `zoneName`; a Room Service order gets `null` and nothing about its room. Live rows have none of these. *Target:* History rows also carry `roomName` and `floorName` (`null` without a room). Live is unchanged. The app doesn't show these fields yet. Tests: 02-D13.
+- **HIST-D4 — Fixed in code 2026-12-07 (API commit `c3ad05f`; new 2026-12-02).** History rows carry `tableName` and `zoneName` (since 2026-12-01) and `roomName` and `floorName` (`null` without a room). Live is unchanged. The app doesn't show these fields (not required). Tests: 02-D13.
 
 Original decision texts (history):
+
+- **HIST-D2 (2026-11-24):** *To fix.* Live ignores `search`, `paymentType`, `page` and `perPage`, filters on UTC days, so a running order from an earlier day (or created 00:00–05:29 IST) doesn't show under `Today`, and its rows have no time.
+- **HIST-D3 (2026-11-24):** *To fix.* Any role reads both lists; History rebuilds payments from joined `type:received:change` text.
+- **HIST-D4 (2026-12-02):** *To fix.* History rows have `tableName` and `zoneName` but nothing about the room; a Room Service order gets `null`.
 
 - **HIST-D1 (2026-11-11):** The channel filter always fails.
   - The app sends a channel code: `Dine In` 0, `Takeaway` 1, `Room Service` 2, `Delivery` 3, or the channel's own ID for any other name.

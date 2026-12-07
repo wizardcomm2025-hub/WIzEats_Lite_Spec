@@ -2,7 +2,7 @@
 
 ## Summary
 
-Under the stat cards, **Revenue Trend** (line chart) and **Order Trend** (bar chart) show paid orders over this week, this month or this year, picked with `Daily` / `Weekly` / `Monthly`. **Today the windows use UTC days and the daily trend lists Sunday first (RPT-D2, To fix).**
+Under the stat cards, **Revenue Trend** (line chart) and **Order Trend** (bar chart) show paid orders over this week, this month or this year, picked with `Daily` / `Weekly` / `Monthly`. Since 2026-12-07 the windows are IST days and the daily trend lists Monday first (RPT-D2 fixed).
 
 ## Prerequisites
 
@@ -11,14 +11,14 @@ Under the stat cards, **Revenue Trend** (line chart) and **Order Trend** (bar ch
 
 ## Actors & preconditions
 
-- **Actor:** owner. Today any role through the API; target owner only (RPT-D3 / X-D1).
+- **Actor:** owner. The API refuses waiters and chefs (since 2026-12-07, RPT-D3 / X-D1).
 - **Preconditions:** Dashboard open.
 
 ## Main flow
 
 1. The trend type starts as `Daily`. The app posts `{ trend_type: "daily" }`.
 2. The server groups the restaurant's paid orders:
-   - `daily` — this week Monday–Sunday, by day name (`label` e.g. `Monday`); today sorted by `DAYOFWEEK` (Sunday first), *target* Monday first;
+   - `daily` — this week Monday–Sunday, by day name (`label` e.g. `Monday`); Monday first (since 2026-12-07);
    - `weekly` — this month, `Week 1` … `Week 5` (`CEIL(day / 7)`);
    - `monthly` — this year, by month name (`January` …).
    It returns `revenue` (`label`, `total_revenue` = Σ `grandTotal`) and `orders` (`label`, `total_orders`), only for periods that have orders.
@@ -32,7 +32,7 @@ Under the stat cards, **Revenue Trend** (line chart) and **Order Trend** (bar ch
 ## Acceptance criteria
 
 1. Given no paid orders, then both charts show their empty states.
-2. *(Target, RPT-D2)* Given paid orders on Monday (2) and Sunday (1) of this week, when `daily` is requested, then `orders` = `[ { label: "Monday", total_orders: 2 }, { label: "Sunday", total_orders: 1 } ]`. (Today: Sunday first.)
+2. Given paid orders on Monday (2) and Sunday (1) of this week, when `daily` is requested, then `orders` = `[ { label: "Monday", total_orders: 2 }, { label: "Sunday", total_orders: 1 } ]` (RPT-D2, fixed 2026-12-07).
 3. Given a paid order on the 30th of this month, when `weekly`, then it is under `Week 5`.
 
 ## Platform notes
@@ -59,7 +59,7 @@ None.
 
 ## Configuration
 
-Week starts on Monday (Carbon default); UTC today, IST in the target.
+Week starts on Monday (Carbon default); IST days (since 2026-12-07).
 
 ## Out of scope
 
@@ -67,4 +67,4 @@ Week starts on Monday (Carbon default); UTC today, IST in the target.
 
 ## Open questions
 
-- None open. Related decision: RPT-D2.
+- None open. Related decision: RPT-D2 (fixed 2026-12-07).

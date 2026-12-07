@@ -16,7 +16,7 @@ The spec records today's behaviour plus targets (re-synced 2026-11-24 against AP
 ## Key concepts
 
 - **Delivery channel** — the restaurant's `order_channels` row with `channelCode` `DELIVERY` (created at onboarding). Its ID is a GUID.
-- **Delivery order** — an `orders` row on that channel, with customer name, phone and address. The app has no way to create one (the tile opens only the board — DLV-D4); online orders come from the public QR / web flow (PUB).
+- **Delivery order** — an `orders` row on that channel, with customer name, phone and address. The app has no way to create one (the tile opens only the board — DLV-D4); online orders come from the public QR / web flow (PUB, working in the API since 2026-12-07).
 - **Board stage** — the stage of the order's first KOT (`kots.status`), shown with board labels: 0 `Pending`, 1 `Accepted`, 2 `Rejected`, 3 `Completed`, 4 `Out for Delivery`.
 - **Board actions** — `Accept` → 1, `Reject` → 2, `Out For Delivery` → 4, `Complete Payment` → 3.
 

@@ -48,16 +48,17 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: view the dashboard, see trends, export the report. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24): revenue, Top Selling and the orders export were fixed in code on 2026-11-18 / 19; RPT-D1 to RPT-D3 are <em>To fix</em> for the rest.</p>
+    <p>Three use cases: view the dashboard, see trends, export the report. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): revenue, Top Selling and the orders export were fixed in code on 2026-11-18 / 19; RPT-D1, RPT-D2 and the server part of RPT-D3 on 2026-12-07. The app's CSV quoting (RPT-D3 app part) is <em>To fix</em>.</p>
 
     <h2>How it works end-to-end</h2>
     <p>The screen posts three period reports with <code>filter_type</code> and the trend with <code>trend_type</code> on every focus. Export posts <code>get-all-items</code> and <code>get-all-orders</code> for today and writes CSV files to Downloads.</p>
 
     <h2>What matters where you sit</h2>
     <div class="card"><h3>POS API</h3><ul>
-      <li>Summary, channels and trends count paid orders only; Top Selling counts fully paid orders (since 2026-11-18); the items export still counts all lines (target paid-only — RPT-D1).</li>
-      <li>UTC days; <code>last_30_days</code> is the calendar month; trend sorting and week numbering quirks (RPT-D2).</li>
-      <li><code>get-all-orders</code> works since 2026-11-18/19 (hex IDs, IST) but formats <code>grandTotal</code> as <code>en_IN</code>; no role checks (RPT-D3).</li>
+      <li>All six endpoints: <code>role:owner</code> (RPT-D3). 500s carry fixed texts only.</li>
+      <li>Summary, channels and trends count paid orders only; Top Selling (since 2026-11-18) and the items export (since 2026-12-07, RPT-D1) count fully paid orders.</li>
+      <li>IST days everywhere (<code>istRange()</code>); <code>last_30_days</code> = today + 29 days; daily trend Monday first (RPT-D2, since 2026-12-07).</li>
+      <li><code>get-all-orders</code> works since 2026-11-18/19 (hex IDs, IST); <code>grandTotal</code> is a plain decimal since 2026-12-07 (RPT-D3).</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
       <li>Revenue is the money collected: Σ(<code>receivedAmount</code> − <code>changeAmount</code>) of completed payments (since 2026-11-18).</li>
@@ -75,12 +76,10 @@
       <li>RPT-D2 (part): weekly <code>Week 1–5</code> by <code>CEIL(day/7)</code>; Top Selling returns every item.</li>
     </ul></div>
 
-    <div class="card"><h3>Done in code 2026-11-18 / 19</h3><p>Revenue = money collected (received − change); Top Selling counts fully paid orders only; <code>get-all-orders</code> returns hex IDs, IST dates and IST <code>created_at</code> (and an <code>en_IN</code>-formatted total, to be undone — RPT-D3).</p></div>
+    <div class="card"><h3>Done in code 2026-11-18 / 19</h3><p>Revenue = money collected (received − change); Top Selling counts fully paid orders only; <code>get-all-orders</code> returns hex IDs, IST dates and IST <code>created_at</code> (its <code>en_IN</code>-formatted total was undone 2026-12-07 — RPT-D3).</p></div>
 
     <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>RPT-D1: items export paid-only. Tests: 03-D01, D08, 03-T01.</li>
-      <li>RPT-D2: IST days everywhere; <code>30 Days</code> = today + 29 days before; daily trend Monday first. Tests: 01-D05, D06, 02-D01, 03-D09.</li>
-      <li>RPT-D3: plain <code>grandTotal</code>; app quotes CSV fields and neutralises formulas; owner only; no exception text. Tests: 01-D09, D13, 02-D07, 03-D05, D09, 01-T04, 03-T03, T04.</li>
+      <li>RPT-D3 (app part): the app quotes CSV fields and neutralises formulas. Tests: 03-T01, 03-T03.</li>
     </ul></div>
 
     <div class="meta">

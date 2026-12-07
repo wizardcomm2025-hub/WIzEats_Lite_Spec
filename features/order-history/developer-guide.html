@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24): HIST-D1 is fixed in code (2026-11-18); HIST-D2 and HIST-D3 are <em>To fix</em>.</p>
+    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): HIST-D1 is fixed in code (2026-11-18); HIST-D3 and HIST-D4 are fixed in code (2026-12-07); HIST-D2 is fixed on the server, its app part is <em>To fix</em>.</p>
 
     <h2>How it works end-to-end</h2>
     <p>Each tab posts its endpoint (<code>orders/orderHistoryLive</code>, <code>orders/orderHistory</code>) with the same filter body. Live returns all running orders; History pages paid orders and adds payments, the bill and KOTs to each row.</p>
@@ -56,17 +56,18 @@
     <h2>What matters where you sit</h2>
     <div class="card"><h3>POS API</h3><ul>
       <li>The channel filter is <code>channelCode</code>, validated against <code>order_channels.channelCode</code> and matched upper-cased (HIST-D1 fixed 2026-11-18).</li>
-      <li>Live ignores search, payment type and paging, and uses UTC days; History uses IST days (HIST-D2). Target: Live lists every running order, applies channel and search, adds <code>orderDateTime</code>.</li>
+      <li>Both lists: <code>role:owner,waiter</code> (chef → 403, HIST-D3).</li>
+      <li>Live lists every running order, applies channel and search (shared <code>applySearch()</code>), ignores dates, payment type and paging, and adds <code>orderDateTime</code>; History uses IST days (HIST-D2, since 2026-12-07).</li>
       <li>Both sort by <code>created_at</code>, newest first (since 2026-11-18). History works out <code>Paid</code> / <code>Partial</code> / <code>Unpaid</code> from the payments.</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
-      <li>Payments are folded into one <code>GROUP_CONCAT</code> string per order and split again in PHP (target: loaded as rows — HIST-D3).</li>
+      <li>Payments are loaded as rows for the whole page in one query and grouped per order (HIST-D3, since 2026-12-07). History rows join <code>rooms</code> / <code>floors</code> for <code>roomName</code> / <code>floorName</code> (HIST-D4).</li>
       <li>History runs a bill and a KOT query per row.</li>
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>The filter sends the channel's <code>channelCode</code> (<code>orderHistory.filters.ts</code>).</li>
       <li>Live cards show <code>Sub Total</code> because Live rows carry no bill.</li>
-      <li>The Live <code>Bill Payment</code> button opens Bill Payment (BILL-D2 fixed). Target: Live hides the date chips and the payment-mode filter.</li>
+      <li>The Live <code>Bill Payment</code> button opens Bill Payment (BILL-D2 fixed). Target: Live hides the date chips and the payment-mode filter and shows the order's date and time (HIST-D2 app part).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None.</p></div>
@@ -77,9 +78,7 @@
     </ul></div>
 
     <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>HIST-D2: Live lists every running order; channel and search apply; <code>orderDateTime</code> on rows; app hides date and payment filters on Live. Tests: 01-D02, D03, D10, 01-T05, 03-T02.</li>
-      <li>HIST-D3: owner + waiter only; payments loaded as rows. Tests: 01-D07, 02-D06, D07, D11.</li>
-      <li>HIST-D4: History rows also return <code>roomName</code> / <code>floorName</code> (they have <code>tableName</code>, <code>zoneName</code> since 2026-12-01). Tests: 02-D13.</li>
+      <li>HIST-D2 (app part): Live hides the date chips and the payment-mode filter; the Live card shows the date and time from <code>orderDateTime</code>. Tests: 01-T05.</li>
     </ul></div>
 
     <div class="meta">

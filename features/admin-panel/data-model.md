@@ -24,40 +24,38 @@ Sessions are rows in `sessions` (driver `database`, lifetime 120 min). The remem
 
 `restaurants` where `isOnboardingDone` = 1, by `created_at` DESC, 10 per page. The counters count `status` = 1 / 0 among those.
 
-## Overview queries (all filtered by the restaurant and the period on `created_at`)
+## Overview queries (all filtered by the restaurant and the period on the order's `created_at`)
 
-Today's queries below. *Target (ADM-D2):* every figure, the chart, `Order Channel` and `Popular Items` add `orderStatus` = 2 (lines through their order); Avg = revenue ÷ paid orders; Popular Items `LIMIT 10`; the chart fills every IST date of the period.
+Since 2026-12-07 (ADM-D2): paid orders only, except Recent Orders.
 
 | Figure | Query |
 |---|---|
 | Total Revenue | `SUM(orders.grandTotal)` where `orderStatus` = 2 |
-| Total Orders | `COUNT(orders)` |
-| Avg Order Value | revenue ÷ total orders, rounded to 2 |
-| Total Items Sold | `SUM(order_items.quantity)` (period on the line's `created_at`) |
-| Order Channel | orders ⟕ `order_channels` (same restaurant), grouped by channel; percent = count ÷ total × 100, rounded to 2 |
-| Popular Items | `order_items` grouped by `menuItemId`, `menuItemName`; `SUM(quantity)`, `SUM(total)`; by quantity DESC |
+| Total Orders | `COUNT(orders)` where `orderStatus` = 2 |
+| Avg Order Value | revenue ÷ paid orders, rounded to 2 |
+| Total Items Sold | `SUM(order_items.quantity)` of lines ⋈ paid orders (period on the order's `created_at`) |
+| Order Channel | paid orders ⟕ `order_channels` (same restaurant), grouped by channel; percent = count ÷ total × 100, rounded to 2 |
+| Popular Items | `order_items` ⋈ paid orders, grouped by `menuItemId`, `menuItemName`; `SUM(quantity)`, `SUM(total)`; by quantity DESC, `LIMIT 10` |
 | Recent Orders | orders ⟕ `order_items`, grouped by order: `HEX(orderId)`, line count, `grandTotal`, `orderStatus = 2` → Paid; by `created_at` DESC, 10 |
-| Revenue chart | `DATE(created_at)`, `SUM(grandTotal)` where `orderStatus` = 2, by date |
+| Revenue chart | `DATE(CONVERT_TZ(created_at, '+00:00', '+05:30'))`, `SUM(grandTotal)` where `orderStatus` = 2, by IST date; every IST date of the period listed, `0.00` when nothing was paid |
 
-Periods (`applyDateFilter`, UTC today):
+Periods (`normaliseFilter()`, `istPeriod()`, `applyDateFilter()`, since 2026-12-07): IST calendar days — `created_at >= <IST midnight of the first day, as UTC>` and `< <IST midnight after the last day, as UTC>`.
 
-| `filter` | Condition |
+| `filter` | IST days |
 |---|---|
-| `today` (default) | `DATE(col) = today` |
-| `yesterday` | `DATE(col) = today − 1` |
-| `7days` / `15days` / `30days` | `DATE(col) >= (now − n days)`, i.e. n + 1 calendar days |
-| anything else | no condition (all time) |
+| `today` (also missing, empty or unknown) | today |
+| `yesterday` | yesterday |
+| `7days` / `15days` / `30days` | today and the 6 / 14 / 29 days before (7 / 15 / 30 calendar days) |
 
-*Target (ADM-D2):* IST days — `created_at >= <IST midnight of the first day, as UTC>` and `< <IST midnight after the last day, as UTC>`; `7days` / `15days` / `30days` = 7 / 15 / 30 calendar days including today; anything else = `today`.
+Until 2026-12-07: UTC days, `n days` = n + 1 calendar days, an unknown value = all time.
 
 ## Order History / Item History
 
-Today (below): today's UTC date only, no paging. *Target (ADM-D2):* the period of `filter` (IST), 25 a page; Order History adds `orderNumber` and shows `created_at` in IST; Item History counts lines of paid orders only, default sort `quantity` DESC, and validates `sort_by` / `sort_order`.
+Both follow the period of `filter` (IST, as above) and page 25 rows (`paginate(25)->withQueryString()`) (since 2026-12-07, ADM-D2).
 
-- Orders where `DATE(created_at)` = today (UTC), newest first. Columns: `HEX(orderId)`, `channelName`, `grandTotal`, Paid = `orderStatus = 2`, `created_at`.
-- Lines where `DATE(created_at)` = today, grouped by `menuItemName`: `SUM(quantity)`, `SUM(total)`, `MAX(orderItemId)`.
-  - Sorts: `menuItemName`, `quantity`, `total`, `last_id` (default; the largest line ID).
-  - Direction: `sort_order` is passed unchecked, and anything other than `asc` / `desc` throws.
+- **Order History:** every order of the period, newest first. Columns: `orderNumber`, `HEX(orderId)`, `channelName`, `grandTotal`, Paid = `orderStatus = 2`, `CONVERT_TZ(created_at, '+00:00', '+05:30')`.
+- **Item History:** lines ⋈ paid orders (`orderStatus` 2; period on the order's `created_at`), grouped by `menuItemName`: `SUM(quantity)`, `SUM(total)`.
+  - Sorts: `menuItemName`, `quantity` (default), `total`; direction `asc` / `desc` (default `desc`, case-insensitive). Other values fail validation (no query runs).
 
 ## Restaurant ID in the URL
 

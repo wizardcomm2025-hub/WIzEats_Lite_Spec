@@ -2,7 +2,7 @@
 
 ## Summary
 
-A customer's page (not built yet) asks for a restaurant's menu by its ID and gets the restaurant name, tax rate, active channels and items. **Today a normal (hex) ID returns empty data, and the raw ID returns every item including inactive and deleted ones (PUB-D1, PUB-D2 — To fix).**
+A customer's page (not built yet) asks for a restaurant's menu by its ID and gets the restaurant name, tax rate, active channels and items. Working since 2026-12-07 (PUB-D1, PUB-D2 fixed).
 
 ## Prerequisites
 
@@ -17,26 +17,26 @@ A customer's page (not built yet) asks for a restaurant's menu by its ID and get
 ## Main flow
 
 1. The caller posts `{ "restaurantId": "<hex>" }`.
-2. *Target:* the server converts the ID, checks the restaurant exists, is approved and active, and returns its name, tax %, active channel codes and its active, not-deleted items in active, not-deleted categories (IDs hex). *Today:* the hex ID matches nothing; 200 with empty data.
+2. The server converts the ID, checks the restaurant exists, is approved and active, and returns its name, tax %, active channel codes and its active, not-deleted items in active, not-deleted categories (IDs hex).
 
 ## Alternative flows
 
-- **Unknown, malformed, pending, rejected or switched-off restaurant.** *Target:* 404 `Restaurant not found`. Today: empty data (hex), or the full menu (raw ID) whatever its state.
-- **More than 60 calls a minute from one IP.** *Target:* 429.
-- **Database failure.** 500 `Failed to retrieve public menu items`.
+- **Unknown, malformed, pending, rejected or switched-off restaurant.** 404 `Restaurant not found`.
+- **More than 60 calls a minute from one IP.** 429 `Too Many Attempts.`
+- **Database failure.** 500 `Failed to retrieve public menu items`; the detail goes to the Google Sheet log only.
 
 ## Acceptance criteria
 
-1. *(Target, PUB-D1)* Given REST-A's hex ID, then 200 with `restaurantName` `Rest A`, `taxPercent` `5.00`, its active channel codes and its active items. (Today: empty data.)
-2. *(Target, PUB-D2)* Given an inactive item, a deleted item and an item in an inactive category, then none of them is listed.
-3. *(Target, PUB-D2)* Given a pending, rejected or switched-off restaurant, then 404 `Restaurant not found`.
+1. Given REST-A's hex ID, then 200 with `restaurantName` `Rest A`, `taxPercent` `5.00`, its active channel codes and its active items.
+2. Given an inactive item, a deleted item and an item in an inactive category, then none of them is listed.
+3. Given a pending, rejected or switched-off restaurant, then 404 `Restaurant not found`.
 4. Given `{}`, then 422 `The restaurant id field is required.`
 
 ## Platform notes
 
 ### POS API
 
-`PublicController::menu` → `PublicService::getPublicMenu`.
+`PublicController::menu` → `PublicService::getPublicMenuItems`.
 
 ### Data — MySQL
 
@@ -52,11 +52,11 @@ None.
 
 ### Integrations
 
-Failures go to the Google Sheet log.
+Failures go to the Google Sheet log (one entry each).
 
 ## Configuration
 
-None (target: the rate limit in the route).
+Rate limiter `publicMenu` (60 / min per IP) in `AppServiceProvider`.
 
 ## Out of scope
 
@@ -64,4 +64,4 @@ None (target: the rate limit in the route).
 
 ## Open questions
 
-- None open. Related decisions: PUB-D1, PUB-D2, PUB-D3.
+- None open. Related decisions: PUB-D1, PUB-D2, PUB-D3 (fixed 2026-12-07).
