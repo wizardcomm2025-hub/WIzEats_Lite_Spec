@@ -1,0 +1,246 @@
+# WhizEats Lite reports (app)
+
+In the owner's app, the **Dashboard** is replaced by a **Reports** page with 9 reports in four sections: Sales, Payments and channels, Menu, and Tax and discounts. The Analytics menu then holds **Reports** and **Order History**. Order History stays exactly as it is ([HIST](../order-history/README.md)).
+
+Every report page has the same layout: a header with a download button, the date chips taken from Order History, a range line, and the same loading, empty and error states. Only the body differs. Today's Dashboard becomes the **Sales Summary**, which is also the restaurant's End Day Report. Tax, Discount and Category-wise Sales are new reports.
+
+**Status: API built 2026-12-08 (not committed yet); app not built.** The spec was written first (2026-12-08), and the API was then built from it: `POST /api/reports/{report}` for all nine reports, with the developer cases passing ([api-contract.md](./api-contract.md); results in `laravel-pos-api/api/specs/lite-reports/test-results.md`). The app screens and the PDF / CSV files are still to build, so the tester cases fail until the app is built.
+
+- A feature-wide note replaces the per-case `Fails until` tags. This departs from [conventions.md → Decision status](../../conventions.md#decision-status), as in [ARP](../admin-restaurant-profile/README.md).
+- Cases whose expected result depends on an open question are marked `Blocked: LRP-Qn`.
+- Until LRP is built, today's Dashboard stays specified in [RPT](../reports/README.md), which LRP replaces (see [Replaces](#replaces)).
+
+**Sources:**
+
+- *WhizEats Lite — Reports Spec & Design*, 4 Nov 2026, by Debansu Paul: [assets/reports-spec-2026-11-04.pdf](./assets/reports-spec-2026-11-04.pdf). The figures on its two mock-ups are placeholders (`₹0,000.00`).
+- The decisions of 2026-12-08:
+  - Counting and revenue keep today's RPT rules. The document's rules are LRP-Q1 and LRP-Q2.
+  - The Order Channel Report lists every channel, not just Dine In and Takeaway (LRP-D5).
+  - The category of an item at billing time is open (LRP-Q3).
+
+**Feature code:** `LRP` (test IDs `LRP-01-T01`, `LRP-03-D04`, …)
+
+## Use cases
+
+| # | Use case | Actor | Tester file | Developer file |
+|---|---|---|---|---|
+| 01 | [Open the Reports list](./01-open-reports-list.md) | Owner | [tester](./test-cases/01-open-reports-list.tester.md) | [developer](./test-cases/01-open-reports-list.developer.md) |
+| 02 | [Pick a date range](./02-pick-a-date-range.md) (common page behaviour) | Owner | [tester](./test-cases/02-pick-a-date-range.tester.md) | [developer](./test-cases/02-pick-a-date-range.developer.md) |
+| 03 | [View the Sales Summary (End Day Report)](./03-sales-summary.md) | Owner | [tester](./test-cases/03-sales-summary.tester.md) | [developer](./test-cases/03-sales-summary.developer.md) |
+| 04 | [View the Sales Trend Report](./04-sales-trend.md) | Owner | [tester](./test-cases/04-sales-trend.tester.md) | [developer](./test-cases/04-sales-trend.developer.md) |
+| 05 | [View the Payment Mode and Order Channel reports](./05-payments-and-channels.md) | Owner | [tester](./test-cases/05-payments-and-channels.tester.md) | [developer](./test-cases/05-payments-and-channels.developer.md) |
+| 06 | [View the Day-wise Sales and Tax reports](./06-day-wise-and-tax.md) | Owner | [tester](./test-cases/06-day-wise-and-tax.tester.md) | [developer](./test-cases/06-day-wise-and-tax.developer.md) |
+| 07 | [View the Item-wise and Category-wise Sales reports](./07-items-and-categories.md) | Owner | [tester](./test-cases/07-items-and-categories.tester.md) | [developer](./test-cases/07-items-and-categories.developer.md) |
+| 08 | [View the Discount Report](./08-discount-report.md) | Owner | [tester](./test-cases/08-discount-report.tester.md) | [developer](./test-cases/08-discount-report.developer.md) |
+| 09 | [Download a report](./09-download-a-report.md) | Owner | [tester](./test-cases/09-download-a-report.tester.md) | [developer](./test-cases/09-download-a-report.developer.md) |
+
+## Key concepts
+
+See the [glossary](../../project-overview.md#glossary) and RPT's [key concepts](../reports/README.md#key-concepts). Terms specific to this feature:
+
+- **Range:** one of the chips `Today` (the default), `7 days`, `15 days` and `30 days`, or a `Custom` from–to. There is no `Yesterday` chip, unlike today's Dashboard: a single day is picked in Custom with the same start and end date.
+  - Days are IST calendar days.
+  - `7 days` means today and the 6 days before it, and `15 days` and `30 days` work the same way (as in RPT since 2026-12-07).
+- **Counted order:** a paid order (`orderStatus` 2) whose `created_at` falls in the range (LRP-D3). Live (unpaid) orders are never counted. The document's rule, which uses the payment time instead, is LRP-Q1.
+- **Total Revenue:** the money collected, Σ(`receivedAmount` − `changeAmount`) of the completed payments of the counted orders (LRP-D4). The document's formula is LRP-Q2.
+- **Bill terms:** these are read from the values saved on each order and never recalculated (LRP-D4):
+  - **Gross sales:** Σ `subTotal`.
+  - **Discount:** Σ `discountAmount`.
+  - **Taxable value:** Gross sales − Discount.
+  - **CGST / SGST:** each is half of `taxAmount`.
+  - **Rounding:** Σ `roundOff`.
+- **Split order:** a counted order with a completed CASH leg and a completed UPI leg. It counts once, as Split, and its parts add to Cash and to UPI (LRP-D6).
+- **Item revenue:** Σ `order_items.total`, which is before the order-level discount. Item totals therefore match Gross sales, not Total Revenue (LRP-D8).
+- **Report slug:** `sales-summary`, `sales-trend`, `day-wise-sales`, `payment-mode`, `order-channel`, `item-wise-sales`, `category-wise-sales`, `tax` and `discount`. These are the same slugs as ARP.
+
+## Documents
+
+- [data-model.md](./data-model.md): the tables read, how each term maps to columns, and the counting rules
+- [api-contract.md](./api-contract.md): the proposed report endpoints (LRP-Q6), their parameters and responses, and the downloads
+- [ui-ux.md](./ui-ux.md): navigation, the page template, the texts of each report, states, design tokens, components and charts
+- [test-cases/README.md](./test-cases/README.md): fixtures, coverage matrix and the endpoint checklist
+- [developer-guide.html](./developer-guide.html): a plain-language overview
+- Implementation: `laravel-pos-api/api/specs/lite-reports/` and the app's plan (created with the first plan)
+
+## Depends on
+
+- **[RPT](../reports/README.md):** today's Dashboard and its six endpoints. LRP replaces them.
+- **[HIST](../order-history/README.md):** the date chips, the date-range picker, the `Updating…` banner, `Load More`, and the order detail screen that the Discount Report opens.
+- **[ORD](../orders/README.md) and [BILL](../billing/README.md):** orders, lines, the saved totals (`subTotal`, `taxPercent`, `taxAmount`, `discountAmount`, `roundOff`, `grandTotal`), and payment legs. BILL's open `payments.amount` column limits how exact the split parts can be (LRP-D6).
+- **[MENU](../menu/README.md):** item categories (LRP-Q3). **[TBL](../tables/README.md):** the table count for the turnover rate.
+- **[ARP](../admin-restaurant-profile/README.md):** the super-admin panel shows the same 9 reports and must read the same figures (ARP-D4). Its ARP-Q1, ARP-Q7 and ARP-Q8 are the same questions as LRP-Q6, LRP-Q1 and LRP-Q2.
+
+## Replaces
+
+| Today (RPT) | New place in LRP |
+|---|---|
+| Drawer `Analytics` → `Dashboard`; tablet rail `Dashboard` | Drawer `Analytics` → `Reports` / `Order History`; tablet rail `Orders`, `Reports` ([01](./01-open-reports-list.md)) |
+| The Dashboard ([RPT-01](../reports/01-view-dashboard.md)) | Sales Summary ([03](./03-sales-summary.md)) |
+| Revenue and Order Trend with fixed windows (this week, this month, this year) ([RPT-02](../reports/02-see-trends.md)) | Sales Trend Report, grouped over the selected range ([04](./04-sales-trend.md)) |
+| `Export Report (CSV)`: two files, `reports_<timestamp>.csv` and `orders_<timestamp>.csv` ([RPT-03](../reports/03-export-report.md)) | A download on each report: PDF, CSV or both ([09](./09-download-a-report.md)) |
+| Period chip `Yesterday` | `Custom`, with the same start and end date |
+| `POST /api/reports/*` (six endpoints) | One endpoint per report (proposed, LRP-Q6). The old six are removed once the app has switched |
+
+RPT's spec stays valid until LRP is built. When it ships, RPT's use cases are marked replaced in the same change.
+
+## Decisions
+
+Design decisions come from the document of 4 Nov 2026 and from the answers of 2026-12-08. Status **To build** means designed and not built yet, as in ARP. **API built 2026-12-08** means the server part is built (not committed yet) and the app part is still to build. When the app is built too, the decision becomes *Fixed in code YYYY-MM-DD* (built).
+
+| ID | Status | Short |
+|---|---|---|
+| LRP-D1 | To build (2026-12-08) | A Reports page with 9 reports in four sections replaces the Dashboard; tablet list and detail side by side |
+| LRP-D2 | To build (2026-12-08) | One page template: header and download, date chips (no `Yesterday`), range line, states; no other filters |
+| LRP-D3 | API built 2026-12-08; app to build | Counted orders: paid orders by the order's `created_at` (today's rule kept; LRP-Q1) |
+| LRP-D4 | API built 2026-12-08; app to build | Total Revenue is the money collected (today's rule kept; LRP-Q2); bill terms read from the saved order values |
+| LRP-D5 | API built 2026-12-08; app to build | Channels: one row per channel that is enabled or has counted orders; rows add up to Total Orders |
+| LRP-D6 | API built 2026-12-08; app to build | Split orders count once as Split; their parts add to Cash and UPI |
+| LRP-D7 | API built 2026-12-08; app to build | Table Turnover Rate: Dine In only |
+| LRP-D8 | API built 2026-12-08; app to build | Item revenue is before the order discount and adds up to Gross sales |
+| LRP-D9 | To build (2026-12-08) | Number format `₹1,23,456.00` everywhere on screen; counts without decimals |
+| LRP-D10 | To build (2026-12-08) | Downloads: formats per report, file name, PDF header, plain-number CSV, toasts |
+| LRP-D11 | API built 2026-12-08; app to build | Sales Trend follows the selected range, with Monday–Sunday weeks, edge labels and a single-day view |
+| LRP-D12 | API built 2026-12-08; app to build | Tax at the rate each order was billed at; CGST = SGST = half; by-rate block only when there is more than one rate |
+| LRP-D13 | To build (2026-12-08) | The Dashboard's look is reused: tokens, type scale, 14 shared components, three chart types |
+
+- **LRP-D1: To build (2026-12-08).** The Reports page lists the 9 reports in four sections, with the names and one-line descriptions of [ui-ux.md §2](./ui-ux.md#2-reports-list).
+  - **Phone:** drawer `Analytics` → `Reports` | `Order History`. Tapping a row opens the report full screen.
+  - **Tablet:** the left rail items become `Orders` and `Reports`, and `Reports` replaces `Dashboard`. The list stays on the left and the selected report opens on the right, as Order History does on a tablet.
+  - Only the owner sees Reports, as RPT is owner only today (X-D1).
+- **LRP-D2: To build (2026-12-08).** Every report page has:
+  - **Header:** a back arrow, the report name, and a download button at the top right.
+  - **Date chips:** `Today` (the default), `7 days`, `15 days`, `30 days` and `Custom`. Custom opens the date-range picker, and a single day is picked as the same start and end date.
+  - **Range line:** `<from> – <to> · <n> orders`, for example `1 Nov – 4 Nov 2026 · 51 orders`.
+  - **States:**
+    - Loading uses pull to refresh with the existing `Updating…` banner.
+    - Empty shows `No paid orders in this period` with the range, and download is disabled.
+    - Offline or error shows `Couldn't load this report` with `Retry`.
+  - **No other filters** on any report.
+- **LRP-D3: To build (2026-12-08). Today's rule kept.** A counted order is a paid order (`orderStatus` 2) whose `created_at` falls in the range (IST days, converted to UTC bounds), as in RPT since 2026-12-07.
+  - Live orders (`orderStatus` 0 or 1) are left out of every report.
+  - The document instead counts "closed (paid) orders whose payment falls in the selected range". That is LRP-Q1.
+- **LRP-D4: To build (2026-12-08). Today's rule kept for revenue.** Total Revenue is the money collected, Σ(`receivedAmount` − `changeAmount`) of the counted orders' completed payments, as `total_revenue` is in RPT since 2026-11-18. Avg Order Value = Total Revenue ÷ Total Orders.
+  - **All other terms** are read from the values saved on each order (`subTotal`, `discountAmount`, `taxAmount`, `roundOff`, and `taxPercent` for the rate), never recalculated.
+  - **The document's formula** for Total Revenue is Taxable value + GST ± Rounding, which is Σ `grandTotal`. That is LRP-Q2.
+  - **When the two differ:** they are equal when every counted order was paid in full. They can differ only for orders paid short, which exist only in data stored before BILL-D1 was fixed on 2026-12-04.
+- **LRP-D5: To build (2026-12-08).** The document compares Dine In and Takeaway only. It was decided on 2026-12-08 to list one row per channel instead: Dine In, Takeaway, Delivery and Room Service.
+  - **Which channels show:** a channel shows when the restaurant has it enabled (its `order_channels` row is active, `isActive` 1, the same source as the panel) **or** has counted orders on it in the range. An order whose channel is unknown shows in a row `Other`. The rows therefore add up to Total Orders.
+  - An order counts under the channel saved on it (`orders.orderChannelId`).
+  - The same rule applies to the Sales Summary's Order Channels card and the Order Channel Report.
+  - **Colours** (as in ARP-D3): Dine In `#F8A94C`, Takeaway `#0F172A`, Delivery `#2563EB`, Room Service `#A855F7`.
+  - `Most Popular` names the channel with the most counted orders.
+- **LRP-D6: To build (2026-12-08).** A counted order with completed CASH and UPI legs counts once, as **Split**, in the Payment Mode Report's order counts. Its cash part and UPI part add to Cash and to UPI in `Collected by method` and in the Sales Summary's Revenue Breakdown. A note reads `Includes <n> split-payment orders`.
+  - **Leg amounts:** a leg's amount is its `receivedAmount` − `changeAmount`, as RPT's breakdown computes it today. It becomes the leg's `amount` when BILL's open schema part adds that column.
+  - **Check:** the Payment Mode Total row equals Total Orders and Total Revenue.
+- **LRP-D7: API built 2026-12-08; app to build.** Table Turnover Rate = counted Dine In orders ÷ the restaurant's tables (not deleted), as the panel computes it (one source, ARP-D4). The API returns `null` when the restaurant has no tables or the range has no Dine In orders (the LRP-Q8 proposal). It shows only against Dine In: the Sales Summary card labelled `Dine In only`, and the Dine In row of the Order Channel Report, where every other channel's cell is blank. What the card shows for a period with no Dine In orders is LRP-Q8.
+- **LRP-D8: To build (2026-12-08).** Item-wise, Category-wise and Top Selling figures are Σ `order_items.total` and Σ `quantity` over the counted orders' lines, which is before the order-level discount. Item revenue therefore adds up to Gross sales.
+  - RPT's Top Selling and items export also require the payments to cover the grand total. Whether that extra check stays is part of LRP-Q2. *Proposed:* drop it, so the totals match.
+  - Ranking is by quantity, with ties broken by revenue.
+  - Items with no sales are not listed.
+- **LRP-D9: To build (2026-12-08).** On screen, money shows `₹`, Indian digit grouping and two decimals (`₹1,23,456.00`), and counts have no decimals. This fixes today's mix of `₹4265.00` and `₹4,265`.
+  - **Tables:** numbers are right-aligned, with tabular digits.
+  - **CSV files:** plain numbers (`1050.00`).
+  - **Chart axis labels:** rounded (`₹8k`).
+- **LRP-D10: To build (2026-12-08).** Each report downloads exactly what is on screen for the selected range.
+  - **Formats:**
+    - PDF only: Sales Summary.
+    - CSV only: Sales Trend, Day-wise, Item-wise, Category-wise and Discount.
+    - Both, chosen in a `Download as` sheet: Payment Mode, Order Channel and Tax.
+  - **Where the file goes:** the device's Downloads folder.
+  - **File name:** `<file key>_<from>_<to>.<pdf|csv>`, for example `tax_report_2026-11-01_2026-11-04.csv`.
+  - **PDF:** A4, with a header that has the restaurant name, report name, date range and the generated date and time.
+  - **CSV:**
+    - one header row, then plain numbers with no `₹` and no grouping commas;
+    - every field quoted per RFC 4180;
+    - a cell that starts with `=`, `+`, `-` or `@` gets an apostrophe in front, the rule from RPT-D3's app part.
+  - **Toasts:** green `File saved to Downloads folder`; red `Couldn't save the file. Try again.` Both hide after 3 s.
+  - **Empty range:** download is disabled at 40 % opacity.
+- **LRP-D11: To build (2026-12-08).** The Sales Trend Report and the Sales Summary's trend cards group the **selected range** `Daily`, `Weekly` or `Monthly`. Today's trends use fixed windows: this week, this month in weeks 1–5, and this year.
+  - Weeks run Monday to Sunday.
+  - Partial weeks and months at the edges of the range are labelled with their actual dates (`1–2 Nov`).
+  - An option is selectable only if it gives at least two points. The document's examples: Weekly is off for 7 days, and Monthly is off for 7 and 15 days. The exact rule is LRP-Q7.
+  - A one-day range hides the toggle, and each chart shows that day's total as one labelled value.
+- **LRP-D12: To build (2026-12-08).** The Tax Report uses each order's saved `taxPercent` and `taxAmount`. A change of rate in setup affects new orders only.
+  - CGST = SGST = `taxAmount` ÷ 2.
+  - The `By tax rate` block shows only when the range has more than one rate.
+  - Orders billed at 0 % count in Orders and Taxable value, with zero tax.
+- **LRP-D13: To build (2026-12-08).** The reports reuse the Dashboard's look ([ui-ux.md §13–§15](./ui-ux.md#13-design-tokens)): the colour tokens, the type scale, spacing, the 14 shared components and three chart types. There are two chart fixes: the channel donut gets distinct colours, and order bars become tappable like revenue dots. On a tablet, KPI cards sit four in a row and section cards pair up two per row.
+
+**Inherited:**
+
+- RPT-D3's app part: CSV quoting, which LRP-D10 includes.
+- BILL-D1 / BILL-D3 schema parts: the `payments.amount` column (LRP-D6).
+- X-D1: owner only.
+- X-D5: no exception text.
+- AUTH-D2: switched-off and unapproved callers get 403.
+
+## Cross-cutting open questions
+
+Status **Open — needs answer** (2026-12-08). LRP-Q3 to Q5 come from the document's *Open items*. The others were found while checking the document against the code on 2026-12-08.
+
+- **LRP-Q1: Payment time or creation time.** The document counts orders "whose payment falls in the selected range". On 2026-12-08 it was decided to keep today's rule (the order's `created_at`, LRP-D3) and to record the document's rule here.
+  - An order opened at 23:50 and paid at 00:10 lands on different days under the two rules.
+  - `orders` has no paid-at column. The payment time would be the `created_at` of the completing `payments` row, with a split order's time being its last completed leg.
+  - Same question as ARP-Q7. Under ARP-D4 both must answer it the same way.
+
+  Move to payment time? **Open — needs answer.**
+- **LRP-Q2: Which revenue.** The document defines Total Revenue as Taxable value + GST ± Rounding (Σ `grandTotal`, "the amount collected"). On 2026-12-08 it was decided to keep the money collected (LRP-D4).
+  - The two differ only for orders paid short, which exist only in data stored before 2026-12-04.
+  - The related question is whether item figures keep RPT's "payments cover the grand total" check. *Proposed:* drop it, so item totals equal Gross sales (LRP-D8).
+  - Same question as ARP-Q8.
+
+  **Open — needs answer.**
+- **LRP-Q3: Category at billing time.** The document says "an item moved to another category is counted under the category it had when the order was billed" (Category-wise report), and asks whether the category is saved on each order line.
+  - *Found 2026-12-08:* `order_items` saves only `menuItemId` and `menuItemName`, so the rule needs new columns (for example `categoryId` and `categoryName`, filled when the line is created). Older lines would fall back to the item's current category (`menu_items.categoryId`).
+  - The alternative is to drop the rule and always use the current category.
+  - *Until answered:* the tests that depend on it are Blocked.
+
+  **Open — needs answer** (kept open on 2026-12-08).
+- **LRP-Q4: Business day past midnight.** This is an open item of the document. Does an order at 12:30 am count for the previous day? Today days are IST calendar days. Is a cut-off time needed, and per restaurant? Same as ARP-Q4. **Open — needs answer.**
+- **LRP-Q5: 80 mm thermal print.** This is an open item of the document. Is an 80 mm thermal print of the End Day Report needed, alongside the A4 PDF? The app already prints bills ([PRN](../printer/README.md)). **Open — needs answer.**
+- **LRP-Q6: Endpoints and where files are made.** Today's six RPT endpoints cover parts of Sales Summary, Sales Trend and Item-wise only. Payment Mode, Order Channel (with revenue), Day-wise, Category-wise, Tax and Discount have no endpoint.
+  - *Proposed:*
+    - one endpoint per report, `POST /api/reports/{report}` with `from` / `to` ([api-contract.md](./api-contract.md));
+    - backed by a report service that takes the restaurant ID, so ARP's panel reads the same figures (ARP-Q1);
+    - the app builds the PDF and CSV files from the same responses (it already has `react-native-html-to-pdf` and `react-native-blob-util`).
+  - The alternative is server-made files, shared with ARP's downloads.
+
+  **Open — needs answer.**
+- **LRP-Q7: Grouping and range rules the document leaves open.**
+  - The rule "selectable only if it gives at least two points" disagrees with the examples:
+    - a 7-day range that doesn't start on a Monday spans two Monday–Sunday weeks, yet Weekly is "off for 7 days";
+    - a 30-day range ending on the 30th or 31st can fall in one calendar month, which gives Monthly one point.
+
+    *Proposed:* Weekly needs a range of 8 days or more and Monthly 16 days or more, and each then also needs at least two points.
+  - The default grouping isn't given. *Proposed:* Daily.
+  - Custom has no stated limits. *Proposed:* no dates after today (IST), `from` ≤ `to`, and at most 366 days.
+
+  **Open — needs answer.**
+- **LRP-Q8: Texts and states the document doesn't give.** Each item has a proposal:
+  - **Turnover with no Dine In orders:** what the Table Turnover card shows for a period with no Dine In orders, since "never shown for a Takeaway-only period". *Proposed:* the card shows `—`.
+  - **Most Popular tie:** *Proposed:* the channel that comes first in the order Dine In, Takeaway, Delivery, Room Service.
+  - **Discount (%) column:** the stored `discountPercent` when `isDiscountPercent` is 1, otherwise `discountAmount` ÷ `subTotal` × 100. *Proposed:* always `discountAmount` ÷ `subTotal` × 100, to 2 dp.
+  - **Storage permission refused** (Android 9 and earlier): today's toast is `Storage permission denied`. *Proposed:* keep it.
+  - **Page size for Load More** on Item-wise and Discount. *Proposed:* 20, as in Order History.
+  - **Tablet's first selection:** which report is selected when Reports opens. *Proposed:* Sales Summary, as in the mock-up.
+  - **First load:** whether it still shows `Loading analytics data...`. *Proposed:* the KPI skeleton bars, with no full-screen text.
+
+  **Open — needs answer.**
+- **LRP-Q9: White text on `primary`.** The document fills the active chip and toggle with `primary` `#F8A94C` and white text, which is only about 2:1 contrast. ARP-D12 says the panel uses `primary-strong` `#C2410C` for white-text fills, and that the same change applies to the Lite Reports Spec. Adopt `#C2410C` for white-text fills in the app, or keep `#F8A94C` with dark text? **Open — needs answer.**
+
+## Feature-wide out of scope
+
+From the document:
+
+- people reports such as cashier-wise;
+- income and expense (finance);
+- all inventory and stock reports;
+- the HSN summary;
+- a cancelled items report;
+- any filter other than the date;
+- changes to Order History.
+
+Also:
+
+- the super-admin panel ([ARP](../admin-restaurant-profile/README.md));
+- the User Guide's section 7.2, which the document says will be rewritten for Reports once the screens are final (it is a document task, outside this spec).

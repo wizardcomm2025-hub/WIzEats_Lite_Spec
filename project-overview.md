@@ -82,6 +82,7 @@ Feature list agreed 2026-11-05, in spec order. Each gets `features/<folder>/` wh
 | 18 | ADM | Super-admin panel: sign-in, restaurant list, Overview / Order / Item History, language (other panel pages live in ONB, RST, STAFF, TBL, MENU) | [features/admin-panel/](./features/admin-panel/) |
 | 19 | CFG | App configuration: public `GET /api/app-configuration` (added 2026-12-02; developer cases only — the app doesn't call it yet) | [features/app-configuration/](./features/app-configuration/) |
 | 20 | ARP | Super-admin restaurant profile & reports: one profile per restaurant with Reports (the 9 Lite reports), Order History (Live / History), Menu, Tables & Zones, Users and Settings tabs; replaces ADM's restaurant pages (added 2026-12-08; designed, not built) | [features/admin-restaurant-profile/](./features/admin-restaurant-profile/) |
+| 21 | LRP | WhizEats Lite reports (app): a Reports page with 9 reports in four sections replaces the owner's Dashboard (RPT); shared date chips, PDF / CSV downloads, data read from saved order values (added 2026-12-08; API built 2026-12-08, app not built) | [features/lite-reports/](./features/lite-reports/) |
 
 ---
 
@@ -180,7 +181,7 @@ Updated 2026-12-02 (API commit `815855e`, dump of 2026-12-02): ORD-D5, HIST-D4 a
 
 Updated again 2026-12-07 (API commit `c3ad05f`): HIST-D3, HIST-D4, RPT-D1, RPT-D2, PUB-D1 to PUB-D3 (with X-D10) and ADM-D2 fixed; the server parts of HIST-D2 (Live) and RPT-D3 fixed, their app parts open (Live hides the date and payment filters and shows the time; CSV quoting). Updated again 2026-12-04 (API commit `f55c63a`): BILL-D1 and BILL-D3 fixed except two schema parts (the `payments.amount` column and the bill-number unique key — the migration was dropped); DLV-D1, DLV-D2, KITCH-D2, WAIT-D3 fixed; the server parts of DLV-D3, KITCH-D1, KITCH-D3, WAIT-D1, WAIT-D2 fixed, and their app parts the same day (`POS_APP` commit `ff458df`). Updated again 2026-12-04 (API commit `41dd0f7`): ORD-D1, D4, D5 and IMPEX-D2, D3 fixed; ORD-D3 fixed on the server, and the same day in the app (`POS_APP`: customer block by channel code).
 
-Updated again 2026-12-08: the ARP feature added (super-admin restaurant profile & reports, from the design of 8 Dec 2026); its decisions are *To build* and its tests fail until it is built.
+Updated again 2026-12-08: the ARP feature added (super-admin restaurant profile & reports, from the design of 8 Dec 2026); its decisions are *To build* and its tests fail until it is built. The same day the LRP feature added (the app's 9 Lite reports, from the WhizEats Lite Reports Spec of 4 Nov 2026, replacing RPT's Dashboard when built); also *To build*; its API (`POST /api/reports/{report}`, nine reports, sharing the panel's figures) was built the same day, not committed yet.
 
 Every feature decision by status, so a developer can pick the work. The details — *Today*, *Target*, tests — are in each feature README's **Decisions**. Tests of a *To fix* item carry `Fails until <ID> is fixed`.
 
@@ -206,6 +207,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [ADM](./features/admin-panel/README.md#decisions) | — | D2 (2026-12-07; es / de / bn texts to be reviewed) | D1, D3 |
 | [CFG](./features/app-configuration/README.md#decisions) | — | — | D1, D2 (open question CFG-Q1) |
 | [ARP](./features/admin-restaurant-profile/README.md#decisions) | D1–D12 — *To build*: a new feature, designed 2026-12-08, not built; 14 open questions ARP-Q1–Q14 | — | — |
+| [LRP](./features/lite-reports/README.md#decisions) | D1–D13 — *To build*; the API part of D3–D8, D11, D12 built 2026-12-08 (not committed), the app part to build; 9 open questions LRP-Q1–Q9 | — | — |
 
 Cross-cutting *To fix*: X-D1 (role middleware built; covered for RST, STAFF, TBL, MENU, ROOM, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST and RPT — the rest open), X-D4, X-D5 (done for AUTH, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST, RPT, PUB), X-D7, X-D8 (table above); X-D2 and X-D9 fixed 2026-12-02, X-D10 fixed 2026-12-07. Suggested order: the shared layers first (X-D1 role checks, X-D4 / X-D5 error handling; X-D2 is done), because most feature decisions cite them. When a decision is fixed, update its status here and in the feature README in the same change ([conventions.md → Decision status](./conventions.md#decision-status)).
 

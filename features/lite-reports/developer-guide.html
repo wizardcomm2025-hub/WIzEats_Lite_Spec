@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhizEats Lite reports (app) — developer guide</title>
+<style>
+  :root {
+    --bg: #fafaf7; --panel: #ffffff; --panel-alt: #f4f3ee; --text: #1a1a1a; --text-muted: #5b5b5b;
+    --accent: #2b5a8c; --accent-soft: #e6effa; --warn: #8a4b0a; --warn-soft: #fdf1e1;
+    --rule: #d8d4c8; --code-bg: #f3f1ea; --code-text: #2b2b2b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c; --panel: #1d2126; --panel-alt: #232830; --text: #e8e6e1; --text-muted: #a5a39b;
+      --accent: #82b1e0; --accent-soft: #1f2c3a; --warn: #e6b27a; --warn-soft: #2e2418;
+      --rule: #2d333c; --code-bg: #11141a; --code-text: #d8d6cf;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+  .page { max-width: 880px; margin: 0 auto; padding: 48px 16px 96px; }
+  header.hero { border-bottom: 1px solid var(--rule); padding-bottom: 32px; margin-bottom: 40px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
+  .lede { font-size: 18px; color: var(--text-muted); max-width: 64ch; margin: 0; }
+  h2 { font-size: 22px; margin: 48px 0 16px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: ui-monospace, Consolas, monospace; background: var(--code-bg); color: var(--code-text); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 14px; box-shadow: var(--shadow); }
+  .card.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .card p, .card ul { margin: 0; color: var(--text-muted); font-size: 15px; }
+  .meta { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Feature developer guide · LRP</div>
+      <h1>WhizEats Lite reports (app)</h1>
+      <p class="lede">The owner&#39;s Dashboard becomes a Reports page with 9 reports in four sections. Every report shares one page template (date chips, range line, download, states), and every figure comes from the values saved on each order.</p>
+    </header>
+
+    <div class="card warn"><h3>Status: API built 2026-12-08, app not built</h3><p>The spec came first, and the API was built from it the same day (not committed yet). The tester cases fail until the app is built. Nine open questions (LRP-Q1 to Q9) are listed in the <a href="./README.md#cross-cutting-open-questions">README</a>. Answer LRP-Q6 (endpoints and where files are made), LRP-Q3 (category at billing time) and LRP-Q7 (grouping rules) before building.</p></div>
+
+    <h2>v1 scope</h2>
+    <p>There are nine use cases (<a href="./README.md#use-cases">README</a>): the Reports list, the shared date filter, then Sales Summary, Sales Trend, Payment Mode and Order Channel, Day-wise and Tax, Item-wise and Category-wise, Discount, and downloads. It replaces RPT&#39;s Dashboard, trends and CSV export (<a href="./README.md#replaces">Replaces</a>). Order History is unchanged.</p>
+
+    <h2>How it works end-to-end</h2>
+    <p>The owner opens Reports and taps a report. The app sends <code>from</code> and <code>to</code> (IST dates) to that report&#39;s endpoint. The server counts the paid orders created in the range (today&#39;s rule, LRP-D3) and returns figures read from the saved order values. Revenue is the money collected (LRP-D4). The app formats money as <code>₹1,23,456.00</code> and draws the cards, tables and charts. A download builds a PDF or CSV from the same response and saves it to the Downloads folder.</p>
+
+    <h2>What matters where you sit</h2>
+
+    <div class="card"><h3>POS API</h3><p>Nine endpoints, built: <code>POST /api/reports/{report}</code>, owner only. <code>LiteReportService</code> shapes the figures of the panel&#39;s <code>ProfileReports</code>, so the app and the super-admin panel (ARP) read the same numbers. The six RPT endpoints are removed once the app has switched (<a href="./api-contract.md">api-contract.md</a>).</p></div>
+    <div class="card"><h3>Data — MySQL</h3><p>Read only. <code>orders</code> already saves the tax rate, GST, discount and rounding. CGST and SGST are each half of <code>taxAmount</code>. Split parts come from each leg&#39;s received − change until BILL adds <code>payments.amount</code>. LRP-Q3 may add the category to <code>order_items</code> (<a href="./data-model.md">data-model.md</a>).</p></div>
+    <div class="card"><h3>POS app</h3><p>A Reports list (tablet: list and detail side by side), one shared page template, 14 shared components and three chart types (<a href="./ui-ux.md">ui-ux.md</a>). The app already has <code>react-native-chart-kit</code>, <code>react-native-html-to-pdf</code> and <code>react-native-blob-util</code>. English only.</p></div>
+    <div class="card"><h3>Super-admin panel</h3><p>Not changed by LRP. ARP shows the same 9 reports with admin differences (restaurant in the file name, <code>Yesterday</code> chip, logged downloads).</p></div>
+    <div class="card"><h3>Integrations</h3><p>PDF rendering (A4, charts as images) and CSV writing (RFC 4180, plain numbers, formula-safe cells) on the device.</p></div>
+
+    <div class="card warn"><h3>Security notes</h3><p>Owner only (<code>role:owner</code>); the restaurant comes from the token, and a <code>restaurantId</code> in the body is ignored. Dates are validated, never concatenated into SQL. CSV cells that start with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> get an apostrophe. Errors carry no exception text.</p></div>
+
+    <div class="meta">
+      <p>Summary only. The formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a> · design <a href="./assets/reports-spec-2026-11-04.pdf">document</a></p>
+    </div>
+  </main>
+</body>
+</html>

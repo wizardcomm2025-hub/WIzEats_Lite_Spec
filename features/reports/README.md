@@ -4,6 +4,8 @@ The owner's **Dashboard** (drawer `Analytics` → `Dashboard`, tablet rail `Dash
 
 The spec records today's behaviour plus targets (re-synced 2026-11-24 against API commit d54d6c8 and `POS_APP-kot`; updated 2026-12-07 for API commit `c3ad05f`). Payments are taken in the app now (BILL-D2 fixed), so the figures fill up. Since 2026-11-18 revenue is the money actually collected and Top Selling counts fully paid orders only; since 2026-11-19 the orders export works (hex IDs, IST days). Since 2026-12-07 the reports are owner only, use IST days everywhere, the items export counts fully paid orders only and the orders export has a plain `grandTotal` (RPT-D1, RPT-D2 fixed; RPT-D3 fixed on the server — the app's CSV quoting is open).
 
+> **Redesign (2026-12-08):** the WhizEats Lite Reports Spec of 4 Nov 2026 replaces this Dashboard with a Reports page of 9 reports: [LRP](../lite-reports/README.md) (designed, not built). This spec stays valid until LRP is built; see [LRP → Replaces](../lite-reports/README.md#replaces).
+
 **Feature code:** `RPT` (test IDs `RPT-01-T01`, `RPT-02-D04`, …)
 
 ## Use cases

@@ -1,0 +1,169 @@
+# WhizEats Lite reports — API contract
+
+**Built 2026-12-08 (API, not committed yet), on the LRP-Q6 proposal.** The code is `LiteReportController`, `LiteReportRequest` and `LiteReportService`, which takes its figures from the panel's `ProfileReports` (one source, ARP-D4). Today's six RPT endpoints ([RPT api-contract](../reports/api-contract.md)) stay until the app has switched to these, and are then removed. `{report}` accepts only the nine slugs. Any other value gives 404.
+
+Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Figures: [data-model.md](./data-model.md).
+
+| Endpoint | Middleware | Roles | Use case |
+|---|---|---|---|
+| `POST /api/reports/sales-summary` | `auth:sanctum`, `restaurant.tenant`, `role:owner` | owner | [03](./03-sales-summary.md) |
+| `POST /api/reports/sales-trend` | same | owner | [04](./04-sales-trend.md) |
+| `POST /api/reports/payment-mode` | same | owner | [05](./05-payments-and-channels.md) |
+| `POST /api/reports/order-channel` | same | owner | [05](./05-payments-and-channels.md) |
+| `POST /api/reports/day-wise-sales` | same | owner | [06](./06-day-wise-and-tax.md) |
+| `POST /api/reports/tax` | same | owner | [06](./06-day-wise-and-tax.md) |
+| `POST /api/reports/item-wise-sales` | same | owner | [07](./07-items-and-categories.md) |
+| `POST /api/reports/category-wise-sales` | same | owner | [07](./07-items-and-categories.md) |
+| `POST /api/reports/discount` | same | owner | [08](./08-discount-report.md) |
+
+The figures come from a report service that takes the restaurant ID and the range, so ARP's panel can call it with the URL's restaurant (ARP-D4, ARP-Q1).
+
+## Common parameters
+
+| Field | Rule |
+|---|---|
+| `from` | required, date `Y-m-d`, an IST day |
+| `to` | required, date `Y-m-d`, ≥ `from`, ≤ today (IST); the range at most 366 days (built on the LRP-Q7 proposal). `from` is also ≤ today |
+
+The app sends both for every chip: `Today` sends today twice, and `7 days` sends today − 6 and today.
+
+| Situation | HTTP | Body |
+|---|---|---|
+| OK | 200 | `{ "status": true, "message": "<report> fetched successfully", "data": { "range": { "from", "to" }, "order_count", … } }`. Money is a decimal string (`"1928.00"`), counts are integers and percentages are decimal strings (`"66.67"`) |
+| Bad or missing date | 422 | `{ "status": false, "message": "<first error>", "errors": { … } }`, with Laravel's default texts: `The from field is required.`, `The from field must be a valid date.`, `The to field must be a date after or equal to from.`, `The to field must be a date before or equal to <today>.` A range over 366 days gives `The date range may not be longer than 366 days.` |
+| Unknown `{report}` | 404 | Laravel's not-found response |
+| No / invalid token | 401 | `{ "message": "Unauthenticated." }` |
+| Waiter or chef | 403 | `{ "status": false, "message": "You do not have permission to perform this action", "data": null }` (X-D1) |
+| Switched-off or unapproved | 403 | `Your account is inactive.` / `Your restaurant is not approved.` / `Your restaurant is inactive.` (AUTH-D2) |
+| `GET` | 405 | — |
+| Error | 500 | `{ "status": false, "message": "Failed to fetch <report>", "data": null }`, with no exception text (X-D5) |
+
+The OK messages are `Sales summary`, `Sales trend`, `Payment mode report`, `Order channel report`, `Day-wise sales`, `Tax report`, `Item-wise sales`, `Category-wise sales` and `Discount report`, each followed by `fetched successfully`. The 500 messages are `Failed to fetch ` followed by the same name in lower case (for example `Failed to fetch sales summary`).
+
+`order_count` in every response feeds the range line. When it is 0, the app shows the empty state.
+
+## `POST /api/reports/sales-summary`
+
+`data`:
+
+- `kpi`: `total_revenue`, `total_orders`, `avg_order_value`, `table_turnover_rate` (`null` when there are no tables, or none of the counted orders is Dine In; LRP-Q8).
+- `revenue_breakdown`: `cash`, `upi`, `total`, `split_orders`.
+- `channels`: [ { `code`, `name`, `orders`, `orders_percent` } ], plus `most_popular` (code).
+- `bill`: `gross_sales`, `discount`, `taxable_value`, `cgst`, `sgst`, `rounding`, `total_revenue`.
+- `top_selling`: up to 5 of { `menuItemId` (hex), `name`, `qty`, `revenue` }.
+- `trend`: as `sales-trend` with its default grouping.
+
+Message `Sales summary fetched successfully`.
+
+## `POST /api/reports/sales-trend`
+
+Extra field: `group`, optional: `daily` / `weekly` / `monthly`. The default is `daily`. A group that isn't available for the range → 422 `The selected group is invalid.` A one-day range ignores `group`.
+
+Available groups (the LRP-Q7 proposal):
+
+- `daily` needs at least 2 days.
+- `weekly` needs at least 8 days and two Monday–Sunday weeks.
+- `monthly` needs at least 16 days and two calendar months.
+
+Labels:
+
+- daily: `Tue 8`;
+- weekly: `2–8 Nov`, or `31 Oct–1 Nov` across a month boundary, or `8 Dec` for a one-day edge;
+- monthly: `Nov`, or `Nov 2026` when the range spans two years.
+
+`data`:
+
+- `group`.
+- `available_groups`: [ … ].
+- `rows`: [ { `label` (`Sat 1`, `27 Oct–2 Nov`, `Oct`), `from`, `to`, `orders`, `revenue`, `avg_order_value` } ].
+- `total_orders`, `total_revenue`.
+
+A one-day range returns one row and `available_groups` [].
+
+## `POST /api/reports/payment-mode`
+
+`data`:
+
+- `collected`: { `cash`, `upi`, `total` }.
+- `by_type`: [ { `mode`: `CASH_ONLY` / `UPI_ONLY` / `SPLIT`, `orders`, `amount`, `percent`, `cash_part`, `upi_part` (Split only) } ]. The three rows are always listed, with zeros when empty. A fourth row, `NONE`, appears only when a counted order has no completed payment, so the counts still add up to Total Orders.
+- `total`: { `orders`, `amount`, `percent` }.
+
+## `POST /api/reports/order-channel`
+
+`data`:
+
+- `channels`: [ { `code`, `name`, `orders`, `orders_percent`, `revenue`, `revenue_percent`, `avg_order_value`, `table_turnover_rate` (Dine In only, else `null`) } ].
+- `most_popular`.
+- `total`: { `orders`, `revenue`, `avg_order_value` }.
+
+## `POST /api/reports/day-wise-sales`
+
+`data`:
+
+- `days`: [ { `date`, `orders`, `gross_sales`, `discount`, `taxable_value`, `cgst`, `sgst`, `rounding`, `total_revenue`, `cash`, `upi` } ], one per day, oldest first.
+- `total`: the same keys without `date`.
+
+## `POST /api/reports/tax`
+
+`data`:
+
+- `summary`: { `taxable_value`, `cgst`, `sgst`, `total_gst` }.
+- `by_rate`: [ { `rate`, `orders`, `taxable_value`, `cgst`, `sgst`, `total_gst` } ]. Always returned; the app shows it when it has two or more rows.
+- `by_day`: [ { `date`, `orders`, `taxable_value`, `cgst`, `sgst`, `total_gst` } ].
+- `total`.
+
+## `POST /api/reports/item-wise-sales`
+
+Extra field: `page` (optional integer ≥ 1, default 1; otherwise 422 `The page field must be at least 1.` / `The page field must be an integer.`). The page size is 20 (the LRP-Q8 proposal). `all: true` returns every row, for the CSV.
+
+`data`:
+
+- `items`: [ { `rank`, `menuItemId` (hex), `name`, `category`, `qty`, `revenue`, `revenue_percent` } ].
+- `gross_sales`.
+- `page`, `per_page`, `total_items`, `has_more`.
+
+Items are ranked by quantity, then revenue, then name. `category` is the item's current category, or `null` (LRP-Q3).
+
+## `POST /api/reports/category-wise-sales`
+
+`data`:
+
+- `categories`: [ { `categoryId` (hex or `null`), `name` (`null` for items without a category; the app shows its own label), `items_sold`, `qty`, `revenue`, `revenue_percent`, `items`: [ { `name`, `qty`, `revenue` } ] } ], by revenue, highest first.
+- `total`.
+
+## `POST /api/reports/discount`
+
+Extra fields: `page`, and `all` as for item-wise.
+
+`data`:
+
+- `summary`: { `total_discount`, `discounted_orders`, `total_orders`, `avg_discount`, `discount_percent_of_gross` }.
+- `orders`: [ { `orderId` (hex), `orderNumber`, `created_at` (IST, `Y-m-d H:i:s`), `channel` (channel code), `gross_bill`, `discount_amount`, `discount_percent`, `bill_after_discount` } ], newest first.
+- `page`, `per_page`, `total_discounted`, `has_more`.
+
+## Downloads
+
+Proposed: the app builds the files from the responses above (LRP-Q6).
+
+| Report | Formats | File key |
+|---|---|---|
+| Sales Summary | PDF | `sales_summary` |
+| Sales Trend Report | CSV | `sales_trend_report` |
+| Day-wise Sales Report | CSV | `day_wise_sales_report` |
+| Payment Mode Report | PDF, CSV | `payment_mode_report` |
+| Order Channel Report | PDF, CSV | `order_channel_report` |
+| Item-wise Sales Report | CSV | `item_wise_sales_report` |
+| Category-wise Sales Report | CSV | `category_wise_sales_report` |
+| Tax Report | PDF, CSV | `tax_report` |
+| Discount Report | CSV | `discount_report` |
+
+| Rule | Detail |
+|---|---|
+| File name | `<file key>_<from>_<to>.<pdf/csv>`, the IST dates of the range |
+| CSV | UTF-8; one header row; plain numbers (`1928.00`); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe |
+| CSV contents | Sales Trend: the table rows of the selected grouping. Day-wise: all columns, one row per day, then Total. Item-wise: all items, all columns. Category-wise: one row per category, then Total. Payment Mode: the collected block, then the by-type table. Order Channel: the table. Tax: the summary, the by-rate block (if shown) and by day. Discount: the summary rows, then one row per discounted order |
+| PDF | A4. Header: restaurant name, report name, date range, generated date and time (IST). Charts as static images with the period total above. Sales Summary: all six sections |
+| Where | The device's Downloads folder |
+| Empty range | Not offered (button disabled) |
+
+The panel's file names differ (restaurant prefix, ARP-04).

@@ -1,0 +1,212 @@
+# WhizEats Lite reports — UI / UX
+
+Texts are copied from the design document of 4 Nov 2026 ([assets/reports-spec-2026-11-04.pdf](./assets/reports-spec-2026-11-04.pdf)). Texts marked *(proposed)* are not in the document (LRP-Q8). The app is English only. Designed, not built.
+
+## 1. Navigation
+
+| Device | Entry |
+|---|---|
+| Phone | Drawer `☰` → `Analytics` → `Reports` \| `Order History` (no `Dashboard`) |
+| Tablet | Left rail: `Home`, `Tables`, `Menu`, `Orders`, `Reports`, `Setup`, `Logout` (as in the mock-up; `Reports` replaces `Dashboard`) |
+| Role | Owner only |
+
+## 2. Reports list
+
+Title `Reports`. Each row: the name (body strong), the description (caption, ink-muted) and a chevron.
+
+| Section label | Report | Description |
+|---|---|---|
+| `SALES` | `Sales Summary` | `Your period at a glance · End Day Report` |
+| | `Sales Trend Report` | `Revenue and order charts by day, week, month` |
+| | `Day-wise Sales Report` | `Sales, tax and collections for each day` |
+| `PAYMENTS AND CHANNELS` | `Payment Mode Report` | `Cash, UPI and split payments` |
+| | `Order Channel Report` | `Dine In vs Takeaway` *(the document's text; with LRP-D5 the report lists every channel. Proposed: `Orders and revenue by channel`)* |
+| `MENU` | `Item-wise Sales Report` | `Every item sold, best sellers first` |
+| | `Category-wise Sales Report` | `Sales by menu category` |
+| `TAX AND DISCOUNTS` | `Tax Report` | `GST collected, split into CGST and SGST` |
+| | `Discount Report` | `Discounts given and on which orders` |
+
+The descriptions are as on the phone mock-up. The document's table words Sales Summary as `Your day or period at a glance (End Day Report)`.
+
+- **Phone:** a tap opens the report full screen.
+- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left.
+
+## 3. Report page template
+
+The order from top to bottom: header, date chips, range line, summary cards, then the detail cards or tables.
+
+| Part | Content |
+|---|---|
+| Header | `←` back arrow, the report name (page title), and the download icon at the right |
+| Chips | `Today` · `7 days` · `15 days` · `30 days` · `Custom`. 36 tall, scroll sideways if needed. Active: primary fill (LRP-Q9) |
+| Range line | `1 Nov – 4 Nov 2026 · 51 orders`; one day: `4 Nov 2026 · 8 orders` |
+| Custom | The date-range picker of Order History. Half-picked: `Pick both a start and an end date.` |
+
+## 4. States, download and toasts
+
+| State | Content |
+|---|---|
+| First load | Skeleton bars in the KPI values *(proposed: no full-screen text, LRP-Q8)* |
+| Refresh | Pull down; the `Updating…` banner |
+| Empty | Centred icon (48), `No paid orders in this period`, then the range. Download disabled (40 % opacity) |
+| Error / offline | Centred icon, `Couldn't load this report`, `Retry` (primary, outlined). Pull to refresh still works |
+| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Payment Mode, Order Channel, Tax only) |
+| Saved | Green toast at the bottom: `File saved to Downloads folder` (3 s) |
+| Save failed | Red toast: `Couldn't save the file. Try again.` (3 s) |
+| Permission refused | `Storage permission denied` *(proposed: today's text, LRP-Q8)* |
+
+## 5. Sales Summary
+
+| Card (eyebrow / title) | Content | Link |
+|---|---|---|
+| KPI cards | `TOTAL REVENUE`, `TOTAL ORDERS`, `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
+| `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` | `View report ›` → Payment Mode |
+| `DISTRIBUTION` / `Order Channels` | Donut, legend with counts and %, `Most popular <channel>` | `View report ›` → Order Channel |
+| `BILL BREAKDOWN` / `Tax and Discount` | `Gross sales`, `Discount` (`−₹…`), `Taxable value`, `CGST`, `SGST`, `Rounding`, `Total Revenue` | `View report ›` → Tax; `View report ›` → Discount |
+| `LEADERBOARD` / `Top Selling` | `#1 Best seller · <n> sold` card (ink fill, amber badge), then ranks 2–5 `<item> · <n> sold` with revenue | `View report ›` → Item-wise |
+| `PERFORMANCE` / `Revenue Trend` and `Order Trend` | As §6 | `View report ›` → Sales Trend |
+
+The mock-up's tablet summary shows `CGST + SGST` as one line. The document's text lists CGST and SGST separately, and this spec follows the text.
+
+## 6. Sales Trend Report
+
+| Part | Content |
+|---|---|
+| Toggle | `Daily` \| `Weekly` \| `Monthly`: full card width, 36 tall, input-bg track. Unavailable: 40 % opacity. Hidden for one day |
+| Revenue Trend | Period total above; line chart |
+| Order Trend | Total orders above; bar chart |
+| Table | `Period` \| `Orders` \| `Revenue` \| `Avg Order Value` |
+| One day | A centred value in KPI value style with the date under it, no axes |
+
+## 7. Payment Mode Report
+
+| Part | Content |
+|---|---|
+| KPI / tiles | `Collected by method`: `Cash` tile, `UPI` tile, total |
+| Table | `Mode` \| `Orders` \| `Amount` \| `% of revenue`; rows `Cash only`, `UPI only`, `Split` (with `Cash ₹<x> · UPI ₹<y>` under it *(proposed wording)*), `Total` |
+
+## 8. Order Channel Report
+
+| Part | Content |
+|---|---|
+| Chart | Donut of orders by channel, `Most popular <channel>` |
+| Table | `Channel` \| `Orders` \| `% of orders` \| `Revenue` \| `% of revenue` \| `Avg Order Value` \| `Table Turnover` (Dine In only; others blank), `Total` row |
+
+## 9. Day-wise Sales Report
+
+| Device | Content |
+|---|---|
+| Tablet | Table `Date` \| `Orders` \| `Gross sales` \| `Discount` \| `Taxable value` \| `CGST` \| `SGST` \| `Rounding` \| `Total Revenue` \| `Cash` \| `UPI`, then `Total` |
+| Phone | One card per day: Date, Orders, Total Revenue; tap to expand the rest |
+| Date format | `Wed 29` (as in the Tax mock-up) |
+
+## 10. Tax Report
+
+| Part | Content |
+|---|---|
+| Cards | `TAXABLE VALUE`, `CGST`, `SGST`, `TOTAL GST` (the mock-up highlights Total GST with the accent-blue-soft tint) |
+| `BY RATE` *(proposed eyebrow)* | Shown only with more than one rate. `Rate` \| `Orders` \| `Taxable value` \| `CGST (<half>%)` \| `SGST (<half>%)` \| `Total GST` |
+| `BY DAY` / `Tax by day` | `Date` \| `Orders` \| `Taxable` \| `CGST` \| `SGST` \| `GST` (the phone mock-up's short headings), `Total` |
+
+## 11. Item-wise and Category-wise Sales reports
+
+| Report | Content |
+|---|---|
+| Item-wise | `Rank` \| `Item` \| `Category` \| `Qty sold` \| `Revenue` \| `% of revenue`; `Load More` |
+| Category-wise | `Category` \| `Items sold` \| `Qty sold` \| `Revenue` \| `% of revenue`, `Total`; a tap expands `Item` \| `Qty sold` \| `Revenue` (indented 16) |
+| No category | `Uncategorised` *(proposed; the API returns `null`)* |
+
+## 12. Discount Report
+
+| Part | Content |
+|---|---|
+| Cards | `TOTAL DISCOUNT`, `DISCOUNTED ORDERS` (`12 of 51 orders`), `AVG DISCOUNT PER DISCOUNTED ORDER`, `DISCOUNT AS % OF GROSS SALES` |
+| List | `Order no.` \| `Date and time` \| `Channel` \| `Gross bill` \| `Discount (₹)` \| `Discount (%)` \| `Bill after discount`; newest first; `Load More` |
+| No discounts | `No discounts in this period` *(proposed)* |
+| Tap | Opens the Order History order detail |
+
+## 13. Design tokens
+
+The colours were sampled from the User Guide screenshots. The document marks three of them "confirm".
+
+| Token | Hex | Used for |
+|---|---|---|
+| primary | `#F8A94C` | Download button, active chip and toggle, active tablet nav item, page icon tile |
+| primary-soft | `#FDE5C9` | Bar chart fill (gradient from `#FBCD98` at the top), selected tablet row |
+| ink | `#0F172A` | Primary text, tablet sidebar, best seller card |
+| ink-muted | `#64748B` (confirm) | Labels, eyebrow text, axis labels, secondary values |
+| border | `#E2E8F0` (confirm) | Card borders, table row dividers, input borders |
+| page-bg | `#F1F5F9` | Screen background behind cards |
+| surface | `#FFFFFF` | Cards, table backgrounds |
+| input-bg | `#F9FBFD` | Date-range box, inactive chips |
+| accent-blue | `#2563EB` | Revenue line and dots, `Most popular` value, links (`View report`) |
+| accent-blue-soft | `#EFF6FF` | UPI tile, Total Orders card tint, revenue area fill (`#E9EFFD`) |
+| success | `#22C55E` | Cash icon, success toast |
+| success-soft | `#F0FDF4` | Cash tile, Total Revenue card tint |
+| purple / purple-soft | `#A855F7` / `#FAF5FF` | Avg Order Value icon and card tint |
+| amber / amber-soft | `#F59E0B` / `#FFFBEB` | Table Turnover icon and card tint, best seller badge |
+| danger | `#EF4444` (confirm) | Error state |
+
+**Type scale** (sp; the app's font):
+
+| Style | Size / weight | Used for |
+|---|---|---|
+| Page title | 20 / 700 | `Reports`, the report name in the header |
+| Card title | 18 / 700 | `Revenue Breakdown`, `Tax by day` |
+| Eyebrow | 11 / 600, uppercase, 0.08em spacing | `COLLECTIONS`, `PERFORMANCE` |
+| KPI value | 22 / 700 | Numbers on KPI and summary cards |
+| KPI label | 11 / 600, uppercase | `TOTAL REVENUE` |
+| Body | 14 / 400 | Rows, descriptions |
+| Body strong | 14 / 600 | Report names in the list, table totals row |
+| Caption | 12 / 400 | Range line, chart axis, table header |
+
+**Spacing and shape:**
+
+- **Spacing:** page side padding 16, gap between cards 12, card inner padding 16 (20 on a tablet).
+- **Radius:** cards 16; tiles, tables and buttons 12; chips fully round.
+- **Cards:** white, 1 px border, shadow `0 1 3 rgba(15,23,42,0.06)`.
+- **Touch targets:** at least 44 × 44.
+- **Numbers in tables:** right-aligned, with tabular digits.
+
+## 14. Components
+
+| Component | Anatomy | States | Used in |
+|---|---|---|---|
+| Report list row | 64 tall, 16 side padding; name over description, chevron; divider | Pressed: page-bg. Tablet selected: primary-soft + 3 px primary bar | Reports list |
+| Section label | Eyebrow, 24 above the first row of each group | — | Reports list |
+| Report header | Back arrow, report name, download icon | Download disabled (40 %) when empty | Every report |
+| Date chips | Today, 7 days, 15 days, 30 days, Custom; 36 tall | Active: primary fill, white text (LRP-Q9) | Every report |
+| Range line | `1 Nov – 4 Nov 2026 · 51 orders` | Updates with the filter | Every report |
+| KPI card | Icon tile 36 (tinted), KPI label, KPI value; 2 per row phone, 4 tablet | Skeleton bar while loading | Sales Summary, Tax, Discount, Payment Mode |
+| Section card | Eyebrow + card title left, icon tile right, content, optional `View report ›` | — | All reports |
+| Breakdown tile | Tinted tile: icon, label, amount; total row under a divider | — | Revenue Breakdown, Collected by method |
+| Segmented toggle | `Daily` \| `Weekly` \| `Monthly`, full width, 36 tall | Active: primary. Unavailable: 40 %, not tappable. Hidden for one day | Sales Trend, Sales Summary trends |
+| Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | Wider than the screen: first column sticks | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
+| Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise, Day-wise phone cards |
+| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel` | Two-format reports only | Payment Mode, Order Channel, Tax |
+| Toast | Bottom; green / red | Hides after 3 s | Every report |
+| Empty and error states | Icon 48, title (body strong), one line (body, ink-muted); error adds `Retry` | Pull to refresh works | Every report |
+
+`Load More` reuses the Order History button and paging (Item-wise, Discount).
+
+## 15. Charts
+
+| Chart | Style | Interaction |
+|---|---|---|
+| Revenue Trend (line) | Smooth line 2 px accent-blue; dots 8 px, white fill, blue border; area accent-blue-soft; period total above (KPI value) | Tap a dot → tooltip with period label and amount (`₹8,079.00`); the dot fills blue |
+| Order Trend (bar) | Vertical bars, gradient `#FBCD98` → `#FDE5C9`, top corners radius 4; total orders above | Tap a bar → tooltip with period label and count; the bar turns solid primary |
+| Order Channels (donut) | 60 % inner radius; Dine In `#F8A94C`, Takeaway `#0F172A`, Delivery `#2563EB`, Room Service `#A855F7` (LRP-D5); total orders in the centre; legend right with counts and % | Tap a slice or legend item to highlight it |
+
+**Common chart rules:**
+
+- **Size:** height 200 on a phone and 260 on a tablet; the chart fills the card width.
+- **Y-axis:** 4–5 gridlines in the border colour, with rounded labels (`₹8k`).
+- **X-axis:** caption-size labels in ink-muted. The labels are:
+  - Daily: `Sat 1`;
+  - Weekly: `27 Oct–2 Nov`;
+  - Monthly: `Oct`.
+
+  They thin out automatically for 30 points.
+- **Single day:** a centred value with the date under it, and no axes.
+- **Tooltips:** one at a time; tapping outside the chart closes it.
+- **PDF:** charts are static images, with the period total printed above.

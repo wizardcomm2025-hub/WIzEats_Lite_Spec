@@ -1,0 +1,96 @@
+# 03 — View the Sales Summary (End Day Report)
+
+## Summary
+
+The Sales Summary is today's Dashboard, kept as the owner's one-screen view of the period and used as the restaurant's End Day Report. It has six sections, and each ends with a `View report ›` link to the detailed report. It downloads as an A4 PDF with all six sections and the charts.
+
+## Prerequisites
+
+- **Backend:** `POST /api/reports/sales-summary` (proposed, [api-contract.md](./api-contract.md#post-apireportssales-summary)).
+- **Data:** counted orders, their payments and lines ([data-model.md](./data-model.md)).
+- **Depends on:** [02](./02-pick-a-date-range.md). The download is in [09](./09-download-a-report.md).
+
+## Actors & preconditions
+
+- **Actor:** the owner.
+- **Trigger:** the `Sales Summary` row.
+- **Preconditions:** signed in as the owner.
+
+## Main flow
+
+1. **KPI cards:**
+   - `Total Revenue`: the money collected (LRP-D4).
+   - `Total Orders`.
+   - `Avg Order Value`: Total Revenue ÷ Total Orders.
+   - `Table Turnover Rate`, labelled `Dine In only` (LRP-D7).
+2. **Revenue Breakdown** (`COLLECTIONS`):
+   - `Cash`, `UPI`, and `Total collected` under a divider.
+   - Split parts add to their own method. When the range has split orders, a note reads `Includes <n> split-payment orders`.
+   - Link → Payment Mode Report.
+3. **Order Channels** (`DISTRIBUTION`):
+   - A donut of orders by channel, one row per channel shown (LRP-D5), with orders and %, and `Most popular <channel>`.
+   - Link → Order Channel Report.
+4. **Tax and Discount** (`BILL BREAKDOWN`):
+   - `Gross sales`, `Discount` (shown negative), `Taxable value`, `CGST`, `SGST`, `Rounding` (signed) and `Total Revenue`.
+   - Links → Tax Report, Discount Report.
+5. **Top Selling** (`LEADERBOARD`):
+   - The best seller card (`#1 Best seller`, units, revenue), then the next 4 with units and revenue.
+   - Ranked by quantity, ties broken by revenue (LRP-D8).
+   - Link → Item-wise Sales Report.
+6. **Revenue Trend and Order Trend:** the same charts and grouping rules as the Sales Trend Report ([04](./04-sales-trend.md)). Link → Sales Trend Report.
+7. **Layout:** on a phone the cards stack. On a tablet, the KPI cards sit four in a row and the section cards pair up two per row.
+
+## Alternative flows
+
+- **Empty range.** The empty state of [02](./02-pick-a-date-range.md), with no cards.
+- **No split orders.** The note is not shown.
+- **No Dine In orders in the range.** The turnover card is Blocked: LRP-Q8 (proposed: `—`).
+- **Fewer than 5 items sold.** Top Selling shows only those items.
+- **A total that differs from `Taxable value + GST ± Rounding`.** This happens only for orders paid short, from data stored before 2026-12-04, and is accepted under LRP-D4 (LRP-Q2).
+
+## Acceptance criteria
+
+Fixture DAY-A ([test-cases/README.md](./test-cases/README.md#fixtures)), range `Today`:
+
+1. KPI cards: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Avg Order Value ₹642.67`, `Table Turnover Rate 0.5x` labelled `Dine In only`.
+2. Revenue Breakdown: `Cash ₹1,350.00`, `UPI ₹578.00`, `Total collected ₹1,928.00`, and the note `Includes 1 split-payment orders`.
+3. Order Channels: Dine In 2 (66.67 %), Takeaway 1 (33.33 %), `Most popular Dine In`. The slices are `#F8A94C` and `#0F172A`.
+4. Tax and Discount: `Gross sales ₹1,880.00`, `Discount −₹40.00`, `Taxable value ₹1,840.00`, `CGST ₹46.00`, `SGST ₹46.00`, `Rounding −₹4.00`, `Total Revenue ₹1,928.00`.
+5. Top Selling: `#1 Best seller` Paneer Tikka, 5 sold, ₹1,250.00. Then Masala Dosa (3, ₹600.00) and Lassi (1, ₹30.00).
+6. Each section's `View report ›` opens the report named in the main flow, with the same range.
+7. Given today only (one day), then the trend cards show a single labelled value each, with no toggle.
+8. Given CH-ALL, then Order Channels lists Dine In, Takeaway, Delivery and Room Service, and their counts add up to Total Orders.
+
+## Platform notes
+
+### POS API
+
+One proposed endpoint returns all six sections ([api-contract.md](./api-contract.md#post-apireportssales-summary)). It replaces `dashboard-summary`, `top-selling-items`, `order-count-by-channel` and `revenue-and-order-trend` (LRP-Q6).
+
+### Data — MySQL
+
+Read only ([data-model.md](./data-model.md)).
+
+### POS app
+
+The Dashboard's cards are reused with the fixes of LRP-D9 (number format) and LRP-D13 (two donut colours, tappable bars). Texts are in [ui-ux.md §5](./ui-ux.md#5-sales-summary).
+
+### Super-admin panel
+
+The panel shows the same report (ARP, Reports → Sales Summary).
+
+### Integrations
+
+PDF: [09](./09-download-a-report.md).
+
+## Configuration
+
+None.
+
+## Out of scope
+
+- An 80 mm thermal print (LRP-Q5).
+
+## Open questions
+
+- LRP-Q2, LRP-Q5, LRP-Q6 and LRP-Q8. See the [README](./README.md#cross-cutting-open-questions).
