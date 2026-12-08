@@ -84,4 +84,4 @@ Original decision texts (history):
 
 ## Feature-wide out of scope
 
-- The waiter and chef dashboards — WAIT, KITCH. Order lists — HIST. The super-admin panel's statistics — ADM.
+- The waiter and chef dashboards — WAIT, KITCH. Order lists — HIST. The super-admin panel's statistics — ADM, and from 2026-12-08 its redesign [ARP](../admin-restaurant-profile/README.md), which must read the same figures as these endpoints (ARP-D4). ARP's open questions ARP-Q1 (shared endpoints with a restaurant ID, the 9 Lite reports), ARP-Q7 (payment time vs `created_at`) and ARP-Q8 (which revenue) may change this feature.

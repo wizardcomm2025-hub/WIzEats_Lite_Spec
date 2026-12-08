@@ -1,0 +1,14 @@
+# 03 — View a report — developer cases
+
+Use case: [03-view-a-report.md](../03-view-a-report.md). Contract: [api-contract.md](../api-contract.md#shared-query-parameters). Rules: [data-model.md → Counting rules](../data-model.md#counting-rules-arp-d4-arp-d5). Fixtures: [README.md](./README.md#fixtures).
+
+All requests: `GET /admin/restaurants/<id>/reports/<report>` with SESS. Read only.
+
+| ID | Category | Caller | Request / manipulation | Expected |
+|---|---|---|---|---|
+| ARP-03-D01 | — (happy path) | SESS | `sales-summary` with no query; with `?range=yesterday`; with `?from=2026-11-01&to=2026-11-04` | 200 each; the range line shows today, yesterday, `1 Nov – 4 Nov 2026`; every report-list and tab link carries the same range parameters |
+| ARP-03-D02 | — | SESS | PAID-AT(today − 6 d 14:00 IST) and PAID-AT(today − 7 d 14:00 IST); `?range=7d`, `?range=15d` | `7d`: 1 counted order; `15d`: 2 (IST days, today + 6 / + 14 before) |
+| ARP-03-D03 | Restaurant isolation; one source | SESS | REST-A with ORDER-PAID and ORDER-LIVE; REST-B with a paid order today. `sales-summary` for REST-A; then the owner's `POST /api/reports/dashboard-summary` (OWN-A token, `today`) | REST-A: 1 order, ₹525.00; REST-B's order not included; the two sources give the same order count and revenue (ARP-D4; revenue Blocked: ARP-Q8 until the definition is fixed) |
+| ARP-03-D04 | Injection | SESS | `item-wise-sales?q=' OR 1=1 --`, `?q=<script>`, `?page=2` with ITEMS-60 | 200; no rows for the first two, the text escaped; page 2 has 10 rows |
+| ARP-03-D05 | Input validation, error hygiene | SESS | `?range=99d`; `?from=2026-11-05&to=2026-11-01`; `?from=abc&to=2026-11-01`; `?to=<tomorrow>&from=<today>` | Blocked: ARP-Q12 (proposed: each treated as `Today`, 200). Never a 500 |
+| ARP-03-D06 | Input validation | SESS | `GET …/reports/profit-report` | Blocked: ARP-Q12 (proposed: 404) |

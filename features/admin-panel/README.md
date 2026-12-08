@@ -21,6 +21,8 @@ The other panel pages are specified where their data lives:
 
 The spec records today's behaviour plus targets (re-synced 2026-11-24; updated 2026-12-07 for API commit `c3ad05f`). ADM-D2 is fixed in code (2026-12-07) — the figures and history pages follow the RPT rules (paid only, IST days); ADM-D1 and ADM-D3 stay accepted.
 
+> **Redesign (2026-12-08, not built):** [ARP — restaurant profile & reports](../admin-restaurant-profile/README.md) replaces the restaurant list's details row, the sidebar, and the Overview, Order History and Item History pages with one profile page per restaurant. The old URLs will redirect ([ARP → Replaces](../admin-restaurant-profile/README.md#replaces)). This spec stays valid for today's pages until ARP is built; ADM-D3's dead `Export Report`, wrong titles and page-only search are re-decided there for the new pages.
+
 **Feature code:** `ADM` (test IDs `ADM-01-T01`, `ADM-03-D04`, …)
 
 ## Use cases

@@ -1,0 +1,118 @@
+# Super-admin restaurant profile — HTTP contract
+
+**Status: designed, not built (2026-12-08).** These are web routes in `routes/web.php`, inside the `web` middleware group (session, CSRF, `SetLocale`) and the `admin` prefix with `auth:admin`. They return Blade pages, a few JSON or HTML fragments, and files. The common rules are ADM's ([admin-panel/api-contract.md](../admin-panel/api-contract.md)), unchanged:
+- a guest gets 302 → `/`;
+- an API bearer token is ignored, so it is treated as a guest;
+- a POST without CSRF gets 419;
+- the wrong method gets 405;
+- a server error is the standard 500 page (`Server Error`), with no exception text.
+
+`{id}` is the restaurant ID, as 32-character hex or a dashed GUID, as in ADM. Route names, and the query parameter names marked *(proposed)*, may change in the plan. If they do, this file changes in the same commit.
+
+## Shared query parameters
+
+| Parameter | Values | Rule |
+|---|---|---|
+| `range` | `today` (the default), `yesterday`, `7d`, `15d`, `30d` | IST days; `7d` = today and the 6 days before, `15d` and `30d` likewise (ARP-D2). An unknown value means `today` (proposed, ARP-Q12) |
+| `from`, `to` | `YYYY-MM-DD` | Custom range, both inclusive IST days. When both are present and valid they win over `range`. An unreadable date, `from` > `to`, or `to` after today (IST) → treated as `today` (proposed, ARP-Q12) |
+
+Every link inside the profile (tabs, report list, sub-tabs, pagination) carries the current `range` or `from`/`to`, so the range is kept (ARP-D2).
+
+## Directory
+
+| Route | Query | Response |
+|---|---|---|
+| `GET /admin` | `status` *(proposed)* = `active` / `inactive` / `pending` (the clicked count; none = all); `q` *(proposed)*: search text; `sort` *(proposed)* = `last_order` (default) / `name`; `dir` = `desc` (default for `last_order`) / `asc` (default for `name`); `page` (25 a page) | 200 HTML ([01](./01-browse-directory.md)). An unknown `status` / `sort` / `dir` is ignored (the default applies). `page` beyond the last → an empty table with the footer, as today |
+
+Search is server-side over **all** onboarded restaurants. It matches name, owner, phone, or restaurant ID (hex, with or without dashes, any letter case). The `q` text is used as a bound value.
+
+## Profile
+
+| Route | Response |
+|---|---|
+| `GET /admin/restaurants/{id}` | 302 → `/admin/restaurants/{id}/reports/sales-summary`, query kept |
+| `GET /admin/restaurants/{id}/reports` | same as above |
+| `GET /admin/restaurants/{id}/reports/{report}` | 200 HTML: header, tabs, report list, the report ([03](./03-view-a-report.md)) |
+| `GET /admin/restaurants/{id}/reports/{report}/download` | the file ([04](./04-download-a-report.md)); see [Downloads](#downloads) |
+| `GET /admin/restaurants/{id}/orders` | 302 → `…/orders/live`, query kept |
+| `GET /admin/restaurants/{id}/orders/live` | 200 HTML ([05](./05-watch-live-orders.md)). `channel` *(proposed)* = a channel code (`DINE_IN`, `TAKEAWAY`, `DELIVERY`, `ROOM_SERVICE`) or none (All). With `Accept: application/json`: 200 `{ "updatedAt", "summary": { … }, "orders": [ … ] }` for the 30-second refresh (fields in [05 → Platform notes](./05-watch-live-orders.md#pos-api)) |
+| `GET /admin/restaurants/{id}/orders/history` | 200 HTML ([06](./06-browse-order-history.md)). `range` / `from` / `to`; `status` *(proposed)* = `paid` (default) / `cancelled` / `all`; `q` *(proposed)*: order number or order ID; `page` (25 a page) |
+| `GET /admin/restaurants/{id}/orders/history/download` | CSV of the filtered list ([06](./06-browse-order-history.md)); see [Downloads](#downloads) |
+| `GET /admin/restaurants/{id}/orders/{orderId}` | 200 HTML fragment: the order detail panel (live or closed, chosen by the order's state). `orderId` is hex |
+| `GET /admin/restaurants/{id}/menu` | 302 → `…/menu/categories` |
+| `GET /admin/restaurants/{id}/menu/categories` | 200 HTML ([07](./07-use-setup-tabs.md)) |
+| `GET /admin/restaurants/{id}/menu/items` | 200 HTML. `category` *(proposed)*: a category ID (hex) or none; `q` *(proposed)*: item name |
+| `GET /admin/restaurants/{id}/tables` | 302 → `…/tables/zones` |
+| `GET /admin/restaurants/{id}/tables/zones` | 200 HTML |
+| `GET /admin/restaurants/{id}/tables/tables` | 200 HTML: tables grouped by zone |
+| `GET /admin/restaurants/{id}/users` | 200 HTML |
+| `GET /admin/restaurants/{id}/settings` | 200 HTML ([08](./08-edit-settings.md)) |
+
+The tabs without a range (Menu, Tables & Zones, Users, Settings) still carry `range` / `from` / `to` in their links, so going back to Reports keeps it. They ignore it otherwise.
+
+**Unknown values (proposed, ARP-Q12):**
+- an unknown, malformed or not-onboarded `{id}` → 404 page;
+- an unknown `{report}` → 404;
+- an `orderId` that doesn't exist or belongs to another restaurant → 404, and no order data is shown.
+
+The report slugs are:
+
+| `{report}` | Report | Download formats | File key |
+|---|---|---|---|
+| `sales-summary` | Sales Summary | PDF | `sales_summary` |
+| `sales-trend` | Sales Trend Report | CSV | `sales_trend_report` |
+| `day-wise-sales` | Day-wise Sales Report | CSV | `day_wise_sales_report` |
+| `payment-mode` | Payment Mode Report | PDF, CSV | `payment_mode_report` |
+| `order-channel` | Order Channel Report | PDF, CSV | `order_channel_report` |
+| `item-wise-sales` | Item-wise Sales Report | CSV | `item_wise_sales_report` |
+| `category-wise-sales` | Category-wise Sales Report | CSV | `category_wise_sales_report` |
+| `tax` | Tax Report | PDF, CSV | `tax_report` |
+| `discount` | Discount Report | PDF, CSV | `discount_report` |
+| *(History download)* | Order History | CSV | `order_history` |
+
+Report-specific query parameters:
+- `sales-trend` takes `group` *(proposed)* = `daily` (default) / `weekly` / `monthly`.
+- `item-wise-sales` takes `q` *(proposed)*: the item name, and `page`, at 50 a page.
+
+## Old URLs (redirects)
+
+Every redirect is 301. It maps the old `filter` to `range`: `today` → `today`, `yesterday` → `yesterday`, `7days` → `7d`, `15days` → `15d`, `30days` → `30d`. Any other `filter` is dropped.
+
+| Old | New |
+|---|---|
+| `GET /admin/analytics/{id}` | `/admin/restaurants/{id}/reports/sales-summary` |
+| `GET /admin/items/{id}` | `/admin/restaurants/{id}/reports/item-wise-sales` |
+| `GET /admin/orders/{id}` | `/admin/restaurants/{id}/orders/history` (the old page listed all orders of a period) |
+| `GET /admin/categories-management/{id}` | `/admin/restaurants/{id}/menu/categories` |
+| `GET /admin/items-management/{id}` | `/admin/restaurants/{id}/menu/items` |
+| `GET /admin/zones-management/{id}` | `/admin/restaurants/{id}/tables/zones` |
+| `GET /admin/table-management/{id}` | `/admin/restaurants/{id}/tables/tables` |
+| `GET /admin/user-management/{id}` | `/admin/restaurants/{id}/users` |
+| `GET /admin/restaurant-management/{id}` | `/admin/restaurants/{id}/settings` |
+
+`GET /dashboard` (the placeholder page, ADM-D3) is outside this feature.
+
+## Saves (unchanged routes, changed rules)
+
+The tabs post to today's panel routes, specified in [RST](../restaurant-settings/api-contract.md), [STAFF](../staff/api-contract.md), [TBL](../tables/api-contract.md), [MENU](../menu/api-contract.md) and [ONB](../onboarding/api-contract.md). ARP changes only these rules:
+
+| Route | Change |
+|---|---|
+| `POST /admin/restaurant/update` | Each Settings card saves only its own fields. A field that is **not sent** keeps its value (today a missing contact, GST, FSSAI or address is set to `NULL`). New checks: `restaurantGstId` empty or exactly 15 characters → 422 `The restaurant gst id field must be 15 characters.`; `restaurantFssaiId` empty or exactly 14 digits → 422 `The restaurant fssai id field must be 14 digits.` (Laravel's standard `size` / `digits` texts). Nothing is saved on 422 (ARP-Q10) |
+| `POST /admin/restaurant/config/update` | A field that is not sent keeps its value (today an empty tax / service charge is stored `NULL` and a missing switch is a 422), so the Configuration card can send only the four switches (ARP-Q10) |
+| `POST /admin/user/update` | The owner's `status` can't be set to `0`: 422, nothing saved; the message is open (`Blocked: ARP-Q12`) |
+| `POST /admin/update-status/{id}` | Unchanged (ONB-03); also used by the pending banner on the profile |
+
+## Downloads
+
+| Rule | Detail |
+|---|---|
+| Query | `format` = `pdf` / `csv`, plus the range parameters (and `q` / `status` for History). A single-format report needs no `format` |
+| Unsupported `format` for the report | 404 (proposed, ARP-Q12) |
+| Response | 200, `Content-Disposition: attachment; filename="<name>"`; `Content-Type: application/pdf` or `text/csv; charset=UTF-8` |
+| File name | `<restaurant>_<file key>_<from>_<to>.<pdf/csv>`, for example `the-wooddy-pizza_tax_report_2026-11-04_2026-12-03.csv`. `<restaurant>`: the name in lower case, with every run of characters that are not letters or digits replaced by one hyphen and leading and trailing hyphens trimmed. Letters of other scripts (e.g. Devanagari) are kept (proposed, ARP-Q12). `<from>` / `<to>` are the IST dates of the range (both today for `Today`) |
+| CSV | UTF-8, one header row, then the rows; numbers plain (`1050.00`, no `₹`, no grouping commas); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe (the same rule as RPT-D3's app part) |
+| PDF | A4. Header: restaurant name, GST number (`Not added` when empty), report name, date range, `Generated by Super Admin` with the date and time (IST) |
+| Empty range | The UI disables Download. A direct request returns the file with headers only (CSV) / the "No paid orders in this period" body (PDF) (proposed, ARP-Q12) |
+| Log | One `admin_report_downloads` row per successful download (ARP-D10, ARP-Q13) |
+| Failure | 500, standard page, no row logged; the UI shows `Couldn't create the file. Try again.` |

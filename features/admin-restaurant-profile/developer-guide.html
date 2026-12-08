@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super-admin restaurant profile &amp; reports — developer guide</title>
+<style>
+  :root {
+    --bg: #fafaf7; --panel: #ffffff; --panel-alt: #f4f3ee; --text: #1a1a1a; --text-muted: #5b5b5b;
+    --accent: #2b5a8c; --accent-soft: #e6effa; --warn: #8a4b0a; --warn-soft: #fdf1e1;
+    --rule: #d8d4c8; --code-bg: #f3f1ea; --code-text: #2b2b2b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c; --panel: #1d2126; --panel-alt: #232830; --text: #e8e6e1; --text-muted: #a5a39b;
+      --accent: #82b1e0; --accent-soft: #1f2c3a; --warn: #e6b27a; --warn-soft: #2e2418;
+      --rule: #2d333c; --code-bg: #11141a; --code-text: #d8d6cf;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+  .page { max-width: 880px; margin: 0 auto; padding: 48px 16px 96px; }
+  header.hero { border-bottom: 1px solid var(--rule); padding-bottom: 32px; margin-bottom: 40px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
+  .lede { font-size: 18px; color: var(--text-muted); max-width: 64ch; margin: 0; }
+  h2 { font-size: 22px; margin: 48px 0 16px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: ui-monospace, Consolas, monospace; background: var(--code-bg); color: var(--code-text); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 14px; box-shadow: var(--shadow); }
+  .card.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .card p, .card ul { margin: 0; color: var(--text-muted); font-size: 15px; }
+  .meta { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Feature developer guide · ARP</div>
+      <h1>Super-admin restaurant profile &amp; reports</h1>
+      <p class="lede">One page per restaurant in the super-admin panel. A fixed header shows identity, compliance and setup, and six tabs hold the 9 WhizEats Lite reports, live and past orders, and the setup forms. Admins and owners see the same numbers for the same range.</p>
+    </header>
+
+    <div class="card warn"><h3>Status: designed, not built (2026-12-08)</h3><p>The spec comes first, and the backend and panel UI are built from it. Every test fails until the feature is built. Fourteen open questions (ARP-Q1 to Q14) are listed in the <a href="./README.md#cross-cutting-open-questions">README</a>. Answer ARP-Q1 (shared report endpoints and the Lite Reports Spec), ARP-Q7 (payment time) and ARP-Q8 (which revenue) before building the reports.</p></div>
+
+    <h2>v1 scope</h2>
+    <p>There are eight use cases (<a href="./README.md#use-cases">README</a>): the directory, the profile, viewing a report, downloading it, live orders, order history, the Menu / Tables / Users tabs and Settings. The feature replaces ADM&#39;s Overview, Order History and Item History pages and the sidebar pages of MENU, TBL, STAFF and RST. Their old URLs redirect (<a href="./README.md#replaces">Replaces</a>).</p>
+
+    <h2>How it works end-to-end</h2>
+    <p>Clicking a directory row opens <code>/admin/restaurants/{id}</code>, which redirects to the Reports tab. Each tab is a Blade page behind <code>auth:admin</code>. The range (<code>?range=</code> or <code>?from=&amp;to=</code>) travels in every link. Report pages and the header figures call the <strong>shared report service</strong> with the restaurant ID and the range. The owner&#39;s app calls the same service with its token&#39;s restaurant. Only paid orders whose payment falls in the range are counted. Live Orders reads unpaid orders and refreshes every 30 seconds. Downloads stream a PDF or CSV and write one log row each.</p>
+
+    <h2>What matters where you sit</h2>
+
+    <div class="card"><h3>POS API</h3><p>No new <code>/api</code> endpoint. The report logic moves into services that take a restaurant ID (ARP-Q1), so the app&#39;s <code>reports/*</code> endpoints and the panel share it. If ARP-Q7 / Q8 change the counting, RPT&#39;s contract changes with it.</p></div>
+    <div class="card"><h3>Data — MySQL</h3><p>Read only, except one new table, <code>admin_report_downloads</code> (ARP-Q13). The counting rules are in <a href="./data-model.md#counting-rules-arp-d4-arp-d5">data-model.md</a>. <code>orders</code> already stores tax, discount and rounding. The split payment&#39;s leg amounts wait for BILL&#39;s schema part (ARP-Q2). No order status means &ldquo;cancelled&rdquo; (ARP-Q11).</p></div>
+    <div class="card"><h3>POS app</h3><p>Not touched, except that under ARP-D4 the owner&#39;s reports read the same source, so their numbers may change if ARP-Q7 / Q8 are answered differently from RPT today.</p></div>
+    <div class="card"><h3>Super-admin panel</h3><p>New routes under <code>/admin/restaurants/{id}/…</code>, with 301 redirects from the old pages. The design tokens change (darker top bar, <code>primary-strong</code> <code>#C2410C</code>). The date filter and Download appear only on Reports and History. Saves keep today&#39;s routes, but a field that is not sent is no longer cleared, GST and FSSAI are length-checked, and the owner can&#39;t be deactivated (<a href="./api-contract.md#saves-unchanged-routes-changed-rules">api-contract.md</a>).</p></div>
+    <div class="card"><h3>Integrations</h3><p>PDF rendering (A4, with charts) and CSV writing (RFC 4180 quoting, formula-safe cells, plain numbers). The libraries are an implementation choice.</p></div>
+
+    <div class="card warn"><h3>Security notes</h3><p>Only super-admin sessions reach these pages; a POS bearer token is ignored. Every query filters on the profile&#39;s restaurant. An order ID of another restaurant must not show data (ARP-Q12). Search text is bound, never concatenated into SQL. CSV cells are formula-safe. Errors show the standard page without exception text. Downloads are logged (ARP-D10).</p></div>
+
+    <div class="meta">
+      <p>Summary only. The formal specs win if they disagree: <a href="./README.md">README.md</a> · <a href="./api-contract.md">api-contract.md</a> · <a href="./data-model.md">data-model.md</a> · <a href="./ui-ux.md">ui-ux.md</a> · <a href="./test-cases/README.md">test cases</a> · design <a href="./assets/design-spec-2026-12-08.pdf">spec</a> and <a href="./assets/screens-2026-12-08.pdf">screens</a></p>
+    </div>
+  </main>
+</body>
+</html>
