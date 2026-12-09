@@ -16,7 +16,7 @@
 
 | Use Case ID | Use case | App role | Screen | What happens | T | D |
 |---|---|---|---|---|---|---|
-| [HIST-01](../../features/order-history/01-see-live-orders.md) | See live orders | O, W | Order History — Live | Running orders with a `Bill Payment` button. | 6 | 10 |
+| [HIST-01](../../features/order-history/01-see-live-orders.md) | See live orders | O, W | Order History — Live | Running orders with a `Bill Payment` button (Bill Payment has the discount entry when the switch is on: [FE-08](../07-Bill-and-Payment/README.md#fe-08--discount-on-bill-payment-opened-from-order-history-phone)). | 6 | 10 |
 | [HIST-02](../../features/order-history/02-see-past-orders.md) | See past orders | O, W | Order History — History | Paid orders, 10 a page, with `Print Bill No. <n>`. | 5 | 13 |
 | [HIST-03](../../features/order-history/03-filter-and-search.md) | Filter and search | O, W | Order History | Date range, channel, payment mode; search by number or amount. | 7 | 8 |
 

@@ -1,6 +1,6 @@
 # 07 — Bill Breakdown & Bill Payment: tester UI test cases
 
-**Screens:** Bill Breakdown, Bill Payment, payment success dialog, customer display. · **Spec:** [07-Bill-and-Payment](../../Frontend-Specifications/07-Bill-and-Payment/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **8 cases**
+**Screens:** Bill Breakdown, Bill Payment, payment success dialog, customer display. · **Spec:** [07-Bill-and-Payment](../../Frontend-Specifications/07-Bill-and-Payment/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **15 cases**
 
 > Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
@@ -39,4 +39,32 @@ Use case: [02-take-payment.md](../../features/billing/02-take-payment.md) · Sou
 ## BILL-03 — Get a saved bill
 
 No tester cases in the source: [03-get-saved-bill.md](../../features/billing/03-get-saved-bill.md) has no screen of its own (it is tested through other screens).
+
+## FE-06 (new frontend use case)
+
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A (tax 5 %, discount switch on) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| FE-06-T01 | FE-06 | Bill Breakdown & Bill Payment | AC1, AC3, AC4, AC7 — odd paisa: SGST and CGST the same | Signed in as OWN-A or WTR-A; REST-A tax 5 % | `Paneer Tikka` × 2 (₹500); discount ₹9.80 | Takeaway → add `Paneer Tikka` × 2 → `View Bill`. On Bill Breakdown enter a ₹ discount of 9.80, then continue to Bill Payment. | Bill Breakdown shows one row `Tax (5%)` 24.51. The receipt shows `SGST 2.5%` **12.26** and `CGST 2.5%` **12.26** (the same amount, not 12.26 and 12.25), `Round off` +0.29, `Grand Total` 515.00. | High |
+| FE-06-T02 | FE-06 | Bill Breakdown & Bill Payment | AC2, AC6 — even tax, and tax 0.00 | As T01 | `Paneer Tikka` × 2 (₹500); then a 100 % discount | (1) Repeat T01 with no discount. (2) Repeat with a 100 % discount. | (1) `SGST 2.5%` 12.50 and `CGST 2.5%` 12.50; `Grand Total` 525.00. (2) Both rows show 0.00; `Grand Total` 0.00. | Medium |
+| FE-06-T03 | FE-06 | Bill Breakdown & Bill Payment | AC5 — printed and shared bill | As T01; a saved printer, or share as PDF | T01's order | On T01's Bill Payment, print the bill (or share it as PDF). | The bill shows `SGST 2.5%` 12.26 and `CGST 2.5%` 12.26, the same as the receipt on screen, then `Round off` +0.29 and the grand total 515.00. | High |
+
+## FE-07 (new frontend use case)
+
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-07--take-cash-the-button-shows-the-cash-the-customer-gives). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A and the ₹525 order (`Paneer Tikka` × 2, tax 5 %) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| FE-07-T01 | FE-07 | Bill Breakdown & Bill Payment | AC1, AC2, AC3 — cash more than the bill | Signed in as OWN-A or WTR-A; Bill Payment open for a ₹525 order | `Cash Received` ₹600 | Pick `Cash`. Replace the pre-filled amount with 600. Then tap a quick-cash amount, then type 600 again. Tap the button and confirm the payment. | With 600: the button reads `Take ₹600.00 by Cash` (not `Take ₹525.00 by Cash`); `Settled by Cash` ₹525.00; `Return to Customer` ₹75.00. With a quick amount: the button shows that amount. After the tap: remaining ₹0.00, `Return to Customer` ₹75.00 for the bill; the success dialog shows after confirming. | High |
+| FE-07-T02 | FE-07 | Bill Breakdown & Bill Payment | AC4, AC5, AC6 — cash less than the bill, cleared field, UPI | As T01 | `Cash Received` ₹300; then cleared | (1) Pick `Cash`, enter 300. (2) Clear `Cash Received`. (3) Pick `UPI / Online` and enter 225. | (1) `Take ₹300.00 by Cash`; `Balance for UPI / Online` ₹225.00. (2) The button shows ₹0.00 and is disabled while UPI is still available (on a bill where cash is the last method: `Take ₹525.00 by Cash`). (3) The UPI button shows ₹225.00, as before. | Medium |
+
+## FE-08 (new frontend use case)
+
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-08--discount-on-bill-payment-opened-from-order-history-phone). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A (discount switch on) and ORDER-RUN (`Paneer Tikka` × 2, ₹500, tax 5 %, bill not saved) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| FE-08-T01 | FE-08 | Bill Breakdown & Bill Payment | AC1, AC2, AC3 — discount from Order History on a phone | Phone, signed in as OWN-A or WTR-A; ORDER-RUN running and not billed | 10 % | Order History → `Live` → tap the bill button on ORDER-RUN. On Bill Payment tap `Add a Discount`, pick `Percentage %`, enter 10, tap `Add Discount`. Pay ₹473 in cash and confirm. | `Add a Discount` shows above the receipt (before 2026-12-09 it was missing). After applying: `Discount Applied!` · `−₹50.00`; the row reads `10% off`; the receipt shows the discount −50.00, `SGST 2.5%` 11.25, `CGST 2.5%` 11.25, `Round off` +0.50, `Grand Total` 473.00. The payment succeeds; in History the order shows `Discount (10%)` and ₹473.00. | High |
+| FE-08-T02 | FE-08 | Bill Breakdown & Bill Payment | AC4, AC5 — switch off; saved bill | As T01 | — | (1) Turn the discount switch off in Profile, then open Bill Payment from Order History → `Live`. (2) Turn it on again, open Bill Payment from `Live`, print or share the bill, go back and open it again. | (1) No discount row. (2) After the bill is saved, no discount row; the receipt keeps the saved totals. | Medium |
 

@@ -15,7 +15,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | 04 | [App shell: role menus, connection banner & errors](./04-App-Shell-Navigation-and-Errors/README.md) | Drawer, nav rail, order panel, banner, toasts | FE-02, FE-03, FE-05 | 14 | 25 |
 | 05 | [Home, Dine In & Room Service grids](./05-Home-and-Table-Room-Selection/README.md) | Home, table grid, room grid | ORD-01 | 9 | 8 |
 | 06 | [Ordering menu, cart & KOT](./06-Menu-Cart-and-KOT/README.md) | Menu, Cart, KOT sheet / banner | ORD-02 … 04 | 40 | 17 |
-| 07 | [Bill Breakdown & Bill Payment](./07-Bill-and-Payment/README.md) | Bill Breakdown, Bill Payment | BILL-01 … 03 | 40 | 8 |
+| 07 | [Bill Breakdown & Bill Payment](./07-Bill-and-Payment/README.md) | Bill Breakdown, Bill Payment | BILL-01 … 03, FE-06, FE-07, FE-08 | 40 | 15 |
 | 08 | [Kitchen Orders & Chef Dashboard](./08-Kitchen/README.md) | KOT screen, Chef Dashboard | KITCH-01 … 03 | 36 | 16 |
 | 09 | [Waiter Dashboard & Ready Orders](./09-Waiter-Dashboard-and-Ready-Orders/README.md) | Ready Orders, Waiter Dashboard | WAIT-01 … 03 | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/README.md) | Delivery Orders | DLV-01, 02 | 24 | 9 |

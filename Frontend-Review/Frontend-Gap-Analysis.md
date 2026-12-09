@@ -81,7 +81,7 @@ Recorded only, as decided on 2026-12-02. Nothing here is a requirement. Each nee
 | Order editing (change or remove a sent line) | None; held items can be changed before sending | — |
 | Order cancellation | None; a chef can reject a KOT (KITCH-02) | — |
 | KOT reprint from history | Bills can be reprinted from History; KOTs can't | — |
-| Per-item tax, CGST / SGST split | One rate per bill | GST invoices may need a split |
+| Per-item tax, CGST / SGST split | One rate per bill; the bill shows it as equal SGST and CGST rows at half the rate (FE-06, 2026-12-09) | Per-item tax; CGST and SGST are not stored (FE-Q21) |
 | Card / wallet payments, refunds, voids | Cash and UPI only; void and refund out of scope | — |
 | Multi-language POS app | English only (platform decision) | — |
 | Token expiry | Never (X-D3, accepted) | — |

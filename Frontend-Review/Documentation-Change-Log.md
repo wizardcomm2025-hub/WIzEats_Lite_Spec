@@ -6,7 +6,52 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-09 (latest) — Lite reports and HIST-D5 built in the app
+## 2026-12-09 (latest) — Discount on Bill Payment opened from Order History on a phone (FE-08)
+
+**Why.** On a phone, Order History → `Live` → the bill button opened Bill Payment without the discount row, even with the discount switch on; this path has no Bill Breakdown step, so no discount could be given. On 2026-12-09 the frontend developer fixed it (`useOrderBilling.ts` passes `showDiscount: true`; `POS_APP` branch `dev_spec`, not committed yet). No spec covered the discount on this path, so this is a new frontend use case, FE-08.
+
+**Layers.** POS app only. The API and the discount rules (BILL-01) don't change. **Additive.**
+
+**What changed.**
+
+- `Frontend-Specifications/07-Bill-and-Payment/README.md`: FE-08 specified in full (AC1–AC6, *Was* / *Now*); FR-BILL-01 text and status; FE-08 in the use-case table.
+- `Frontend-Specifications/11-Order-History/README.md`: HIST-01 row links FE-08.
+- `Frontend-Test-Cases/07-Bill-and-Payment/Tester-UI-Test-Cases.md`: new FE-08-T01 (10 % discount from `Live` on a phone) and FE-08-T02 (switch off; saved bill). 13 → 15 cases.
+- `Frontend-Test-Cases/README.md`: row 07 (15), totals (446 tester, 47 FE), FE note. `Frontend-Specifications/README.md`: row 07.
+
+**Test cases.** Added: FE-08-T01, T02. Updated or removed: none.
+
+## 2026-12-09 — Cash button shows the cash received (FE-07)
+
+**Why.** On 2026-12-09 the frontend developer changed the cash button on Bill Payment (`PaymentSplitSection.tsx`, `POS_APP` branch `dev_spec`, not committed yet): `Take ₹<amount> by Cash` now shows the cash the customer gives (₹600.00 on a ₹525 bill), not the settled amount (₹525.00). No spec described the cash panel, so this is a new frontend use case, FE-07.
+
+**Layers.** POS app only (label). The recorded leg, the change and the API call don't change. **Additive.**
+
+**What changed.**
+
+- `Frontend-Specifications/07-Bill-and-Payment/README.md`: FE-07 specified in full (AC1–AC6, *Was* / *Now*); FR-BILL-04 text and status; FE-07 in the use-case table.
+- `Frontend-Test-Cases/07-Bill-and-Payment/Tester-UI-Test-Cases.md`: new FE-07-T01 (₹600 for ₹525) and FE-07-T02 (₹300 split, cleared field, UPI). 11 → 13 cases.
+- `Frontend-Test-Cases/README.md`: row 07 (13), totals (444 tester, 45 FE), FE note. `Frontend-Specifications/README.md`: row 07.
+
+**Test cases.** Added: FE-07-T01, T02. Updated or removed: none.
+
+## 2026-12-09 — GST shown as equal SGST and CGST on the bill (FE-06)
+
+**Why.** On 2026-12-09 the frontend developer changed `splitGst` (`POS_APP` branch `dev_spec`, not committed yet) so the bill's SGST and CGST rows always show the same amount: half the tax, with an odd paisa rounded up in both (tax 24.51 → 12.26 and 12.26). Before, CGST took the odd paisa (12.26 and 12.25). No feature spec described the two rows, so this is a new frontend use case, FE-06. Checked against the working-tree diff of `billFormat.ts`, `BillReceipt.tsx` and `usePrintBill.ts`.
+
+**Layers.** POS app only (receipt on Bill Payment, printed and shared bill). API and database not touched. **Additive** (new use case and cases); the shown CGST changes by 1 paisa on odd-paisa bills.
+
+**What changed.**
+
+- `Frontend-Specifications/07-Bill-and-Payment/README.md`: FE-06 specified in full (rule, examples, acceptance criteria AC1–AC7, *Was* / *Now*); new FR-BILL-10 (**New (FE-06)**); FE-06 in the use-case table; FE-Q21 under open questions.
+- `Frontend-Test-Cases/07-Bill-and-Payment/Tester-UI-Test-Cases.md`: new FE-06-T01 (odd paisa, 12.26 and 12.26), FE-06-T02 (even tax, and tax 0.00), FE-06-T03 (printed or shared bill). 8 → 11 cases.
+- `Frontend-Test-Cases/README.md`: row 07 (11 tester cases), totals (442 tester, 43 FE), note on FE-06. `Frontend-Specifications/README.md`: row 07.
+- `Frontend-Specifications/13-Profile-Restaurant-Settings/README.md` (FR-RST-04) and `Frontend-Review/Frontend-Gap-Analysis.md` (per-item tax row): no longer say there is no CGST / SGST split on the bill.
+- `Frontend-Review/Open-Questions.md`: new FE-Q21 (the 1-paisa excess, the Tax Report's different split, and the line in `project-overview.md`).
+
+**Test cases.** Added: FE-06-T01, T02, T03. Updated or removed: none.
+
+## 2026-12-09 (middle) — Lite reports and HIST-D5 built in the app
 
 **Why.** On 2026-12-09 the frontend developer built the Lite reports (LRP) and HIST-D5's app part, in `POS_APP` commit `25d6a1e` (branch `dev_spec`). Checked against the commit diff. The feature specs were updated first (`features/lite-reports/`, `features/order-history/`, and the RPT CSV path); this entry covers the frontend documents.
 

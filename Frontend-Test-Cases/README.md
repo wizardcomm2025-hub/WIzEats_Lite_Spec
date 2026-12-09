@@ -15,7 +15,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 04 | [App shell, banner & errors](./04-App-Shell-Navigation-and-Errors/) — [dev](./04-App-Shell-Navigation-and-Errors/Developer-Test-Cases.md) · [tester](./04-App-Shell-Navigation-and-Errors/Tester-UI-Test-Cases.md) | 14 | 25 |
 | 05 | [Home & table / room grids](./05-Home-and-Table-Room-Selection/) — [dev](./05-Home-and-Table-Room-Selection/Developer-Test-Cases.md) · [tester](./05-Home-and-Table-Room-Selection/Tester-UI-Test-Cases.md) | 9 | 8 |
 | 06 | [Menu, cart & KOT](./06-Menu-Cart-and-KOT/) — [dev](./06-Menu-Cart-and-KOT/Developer-Test-Cases.md) · [tester](./06-Menu-Cart-and-KOT/Tester-UI-Test-Cases.md) | 40 | 17 |
-| 07 | [Bill & payment](./07-Bill-and-Payment/) — [dev](./07-Bill-and-Payment/Developer-Test-Cases.md) · [tester](./07-Bill-and-Payment/Tester-UI-Test-Cases.md) | 40 | 8 |
+| 07 | [Bill & payment](./07-Bill-and-Payment/) — [dev](./07-Bill-and-Payment/Developer-Test-Cases.md) · [tester](./07-Bill-and-Payment/Tester-UI-Test-Cases.md) | 40 | 15 |
 | 08 | [Kitchen](./08-Kitchen/) — [dev](./08-Kitchen/Developer-Test-Cases.md) · [tester](./08-Kitchen/Tester-UI-Test-Cases.md) | 36 | 16 |
 | 09 | [Waiter dashboard & ready orders](./09-Waiter-Dashboard-and-Ready-Orders/) — [dev](./09-Waiter-Dashboard-and-Ready-Orders/Developer-Test-Cases.md) · [tester](./09-Waiter-Dashboard-and-Ready-Orders/Tester-UI-Test-Cases.md) | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/) — [dev](./10-Delivery-Board/Developer-Test-Cases.md) · [tester](./10-Delivery-Board/Tester-UI-Test-Cases.md) | 24 | 9 |
@@ -28,7 +28,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/) — [dev](./17-Category-and-Item-Management/Developer-Test-Cases.md) · [tester](./17-Category-and-Item-Management/Tester-UI-Test-Cases.md) | 38 | 20 |
 | 18 | [Printer & printing](./18-Printer-and-Printing/) — [dev](./18-Printer-and-Printing/Developer-Test-Cases.md) · [tester](./18-Printer-and-Printing/Tester-UI-Test-Cases.md) | 0 (device only) | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/) — [dev](./19-How-to-Setup/Developer-Test-Cases.md) · [tester](./19-How-to-Setup/Tester-UI-Test-Cases.md) | 0 (no API) | 5 |
-| | **Total** (562 + 27 FE developer, 399 + 40 FE tester) | **589** | **439** |
+| | **Total** (562 + 27 FE developer, 399 + 47 FE tester) | **589** | **446** |
 
 Shared across features:
 
@@ -75,7 +75,7 @@ Fixtures (REST-A, OWN-A, WTR-A, CHF-A, …) are defined in each feature's `featu
 ## Where the cases come from
 
 - **Copied cases** (`AUTH-…`, `ORD-…`, `BILL-…` and the rest): copied from `features/<feature>/test-cases/` at spec commit `9b23b64` (branch `backend`, 2026-12-09; first copied at `71a27a7`, re-synced for the AUTH-D2 app fix, the app fixes of STAFF, TBL, MENU, ROOM and RST, the ORD-D3 app fix, the DLV, KITCH and WAIT app fixes, the HIST-D2 and RPT-D3 app fixes, and HIST-D5 (server and app) in `11-Order-History` and the security index, at `2c834ed`). The text is unchanged; only the columns are rearranged. **The feature files are the source of truth.**
-- **New cases** (`FE-…`): written 2026-12-02 from the app code (branch `kot`, v1.0.7, commit `191faee`). They cover app behaviour no feature spec has yet: version check, connection banner, role navigation, How to Setup, error handling. They exist only here until moved into a feature folder (see [Open-Questions.md](../Frontend-Review/Open-Questions.md) FE-Q18).
+- **New cases** (`FE-…`): written 2026-12-02 from the app code (branch `kot`, v1.0.7, commit `191faee`). They cover app behaviour no feature spec has yet: version check, connection banner, role navigation, How to Setup, error handling. FE-06 (GST as equal SGST and CGST on the bill, 3 tester cases), FE-07 (the cash button shows the cash received, 2 tester cases) and FE-08 (discount on Bill Payment opened from Order History on a phone, 2 tester cases) were added 2026-12-09 from `POS_APP` branch `dev_spec` (not committed yet). They exist only here until moved into a feature folder (see [Open-Questions.md](../Frontend-Review/Open-Questions.md) FE-Q18).
 - **E2E cases** (`E2E-…`): new flows that chain the cases above. They add no behaviour.
 
 ### What is not copied, and why
