@@ -6,7 +6,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 
 - **Since 2026-12-08 the API is built:** the developer cases are automated in `laravel-pos-api/api/tests/Feature/LiteReports/LiteReportsTest.php` and pass (results in `laravel-pos-api/api/specs/lite-reports/test-results.md`). Cases marked Blocked behave as the open question's proposal.
 - **The tester cases (and 09-D01 / D02, app tests) fail until the app is built.** This feature-wide note replaces per-case `Fails until` tags ([README](../README.md)).
-- Cases marked `Blocked: LRP-Qn` wait for that question's answer.
+- No case is blocked now: LRP-Q1–Q4 and Q7–Q9 were decided on 2026-12-09. LRP-Q5 (80 mm print) and LRP-Q6 (where files are made) are open, to be addressed later, and no case depends on them.
 - Tester cases run on an Android phone and a tablet with the owner signed in.
 - Developer cases send HTTP requests with a Sanctum token. Endpoints are as proposed in [api-contract.md](../api-contract.md) (LRP-Q6).
 

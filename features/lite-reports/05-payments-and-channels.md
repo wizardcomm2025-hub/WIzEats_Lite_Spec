@@ -38,7 +38,7 @@ The **Payment Mode Report** shows how the period's money came in. It has the cas
 - **A leg type other than CASH / UPI.** The API stores only CASH and UPI since 2026-12-04 (BILL-D1), so none is expected.
 - **A channel enabled but with no orders.** Its row shows 0 orders, ₹0.00 and 0.00 %.
 - **A channel switched off but with orders in the range (CH-OFF).** Its row still shows.
-- **Ties for Most Popular.** Blocked: LRP-Q8.
+- **Ties for Most Popular.** The first channel in the order Dine In, Takeaway, Delivery, Room Service (LRP-Q8, decided 2026-12-09).
 - **Empty range.** The empty state.
 - **Split parts.** Each part is the leg's received amount − change, until BILL's `payments.amount` exists (LRP-D6).
 

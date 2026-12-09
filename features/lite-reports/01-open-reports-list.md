@@ -27,7 +27,7 @@ The owner opens **Reports** from the Analytics menu (phone) or the left rail (ta
 
 ## Alternative flows
 
-- **Tablet, first open.** Which report is selected first is Blocked: LRP-Q8 (proposed: Sales Summary, as in the mock-up).
+- **Tablet, first open.** Which report is selected first is Decided 2026-12-09 (LRP-Q8): Sales Summary, as in the mock-up.
 - **Waiter or chef.** Their menus have no Reports entry (LRP-D1). A direct API call is refused ([02](./02-pick-a-date-range.md)).
 - **Pressed row.** The row fills `page-bg` while it is pressed.
 - **Rotating a tablet to portrait.** The layout follows today's Order History breakpoint (list and detail on a tablet, a single screen on a phone).

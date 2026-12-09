@@ -47,7 +47,8 @@ The OK messages are `Sales summary`, `Sales trend`, `Payment mode report`, `Orde
 `data`:
 
 - `kpi`: `total_revenue`, `total_orders`, `avg_order_value`, `table_turnover_rate` (`null` when there are no tables, or none of the counted orders is Dine In; LRP-Q8).
-- `revenue_breakdown`: `cash`, `upi`, `total`, `split_orders`.
+- `revenue_breakdown`: `cash`, `upi`, `total` (Total collected = cash + UPI, the money collected), `split_orders`.
+- `kpi.total_revenue` and `bill.total_revenue` are the bill total, Σ `grandTotal` (LRP-D4, decided 2026-12-09).
 - `channels`: [ { `code`, `name`, `orders`, `orders_percent` } ], plus `most_popular` (code).
 - `bill`: `gross_sales`, `discount`, `taxable_value`, `cgst`, `sgst`, `rounding`, `total_revenue`.
 - `top_selling`: up to 5 of { `menuItemId` (hex), `name`, `qty`, `revenue` }.
@@ -84,7 +85,8 @@ A one-day range returns one row and `available_groups` [].
 
 `data`:
 
-- `collected`: { `cash`, `upi`, `total` }.
+- `collected`: { `cash`, `upi`, `total` } (the money collected).
+- Amounts in `by_type`, `total` and the channel / trend / day figures are bill totals (Σ `grandTotal`), so the `total` row equals Total Revenue.
 - `by_type`: [ { `mode`: `CASH_ONLY` / `UPI_ONLY` / `SPLIT`, `orders`, `amount`, `percent`, `cash_part`, `upi_part` (Split only) } ]. The three rows are always listed, with zeros when empty. A fourth row, `NONE`, appears only when a counted order has no completed payment, so the counts still add up to Total Orders.
 - `total`: { `orders`, `amount`, `percent` }.
 

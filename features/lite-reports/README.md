@@ -14,7 +14,7 @@ Every report page has the same layout: a header with a download button, the date
 
 - *WhizEats Lite — Reports Spec & Design*, 4 Nov 2026, by Debansu Paul: [assets/reports-spec-2026-11-04.pdf](./assets/reports-spec-2026-11-04.pdf). The figures on its two mock-ups are placeholders (`₹0,000.00`).
 - The decisions of 2026-12-08:
-  - Counting and revenue keep today's RPT rules. The document's rules are LRP-Q1 and LRP-Q2.
+  - Counting keeps today's rule (the order's creation day, LRP-Q1). Total Revenue is the bill total, as in the document (LRP-Q2, decided 2026-12-09).
   - The Order Channel Report lists every channel, not just Dine In and Takeaway (LRP-D5).
   - The category of an item at billing time is open (LRP-Q3).
 
@@ -41,8 +41,9 @@ See the [glossary](../../project-overview.md#glossary) and RPT's [key concepts](
 - **Range:** one of the chips `Today` (the default), `7 days`, `15 days` and `30 days`, or a `Custom` from–to. There is no `Yesterday` chip, unlike today's Dashboard: a single day is picked in Custom with the same start and end date.
   - Days are IST calendar days.
   - `7 days` means today and the 6 days before it, and `15 days` and `30 days` work the same way (as in RPT since 2026-12-07).
-- **Counted order:** a paid order (`orderStatus` 2) whose `created_at` falls in the range (LRP-D3). Live (unpaid) orders are never counted. The document's rule, which uses the payment time instead, is LRP-Q1.
-- **Total Revenue:** the money collected, Σ(`receivedAmount` − `changeAmount`) of the completed payments of the counted orders (LRP-D4). The document's formula is LRP-Q2.
+- **Counted order:** a paid order (`orderStatus` 2) whose `created_at` falls in the range (LRP-D3). Live (unpaid) orders are never counted. The document's payment-time rule was decided against (LRP-Q1, 2026-12-09).
+- **Total Revenue:** the bill total, Σ `grandTotal` of the counted orders = Taxable value + GST ± Rounding (LRP-D4, decided 2026-12-09).
+- **Total collected:** Σ(`receivedAmount` − `changeAmount`) of the completed payments, i.e. Cash + UPI. It equals Total Revenue unless an order was paid short (only in data stored before 2026-12-04).
 - **Bill terms:** these are read from the values saved on each order and never recalculated (LRP-D4):
   - **Gross sales:** Σ `subTotal`.
   - **Discount:** Σ `discountAmount`.
@@ -92,7 +93,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D1 | To build (2026-12-08) | A Reports page with 9 reports in four sections replaces the Dashboard; tablet list and detail side by side |
 | LRP-D2 | To build (2026-12-08) | One page template: header and download, date chips (no `Yesterday`), range line, states; no other filters |
 | LRP-D3 | API built 2026-12-08; app to build | Counted orders: paid orders by the order's `created_at` (today's rule kept; LRP-Q1) |
-| LRP-D4 | API built 2026-12-08; app to build | Total Revenue is the money collected (today's rule kept; LRP-Q2); bill terms read from the saved order values |
+| LRP-D4 | API built 2026-12-09; app to build | Total Revenue is the bill total (Σ `grandTotal`; LRP-Q2 decided 2026-12-09); Cash / UPI are the money collected; bill terms read from the saved order values |
 | LRP-D5 | API built 2026-12-08; app to build | Channels: one row per channel that is enabled or has counted orders; rows add up to Total Orders |
 | LRP-D6 | API built 2026-12-08; app to build | Split orders count once as Split; their parts add to Cash and UPI |
 | LRP-D7 | API built 2026-12-08; app to build | Table Turnover Rate: Dine In only |
@@ -116,13 +117,14 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
     - Empty shows `No paid orders in this period` with the range, and download is disabled.
     - Offline or error shows `Couldn't load this report` with `Retry`.
   - **No other filters** on any report.
-- **LRP-D3: To build (2026-12-08). Today's rule kept.** A counted order is a paid order (`orderStatus` 2) whose `created_at` falls in the range (IST days, converted to UTC bounds), as in RPT since 2026-12-07.
+- **LRP-D3: API built 2026-12-08; app to build. Today's rule kept (decided 2026-12-09, LRP-Q1).** A counted order is a paid order (`orderStatus` 2) whose `created_at` falls in the range (IST days, converted to UTC bounds), as in RPT since 2026-12-07.
   - Live orders (`orderStatus` 0 or 1) are left out of every report.
   - The document instead counts "closed (paid) orders whose payment falls in the selected range". That is LRP-Q1.
-- **LRP-D4: To build (2026-12-08). Today's rule kept for revenue.** Total Revenue is the money collected, Σ(`receivedAmount` − `changeAmount`) of the counted orders' completed payments, as `total_revenue` is in RPT since 2026-11-18. Avg Order Value = Total Revenue ÷ Total Orders.
+- **LRP-D4: API built 2026-12-09; app to build.** Total Revenue is the **bill total**, Σ `grandTotal` of the counted orders = Taxable value + GST ± Rounding, as in the document (decided 2026-12-09, LRP-Q2; before that the spec and RPT used the money collected). Avg Order Value = Total Revenue ÷ Total Orders.
   - **All other terms** are read from the values saved on each order (`subTotal`, `discountAmount`, `taxAmount`, `roundOff`, and `taxPercent` for the rate), never recalculated.
-  - **The document's formula** for Total Revenue is Taxable value + GST ± Rounding, which is Σ `grandTotal`. That is LRP-Q2.
-  - **When the two differ:** they are equal when every counted order was paid in full. They can differ only for orders paid short, which exist only in data stored before BILL-D1 was fixed on 2026-12-04.
+  - **Cash, UPI and `Total collected`** stay the money collected, Σ(`receivedAmount` − `changeAmount`) of the completed payments. For an order paid short (only in data stored before BILL-D1 was fixed on 2026-12-04), Total Revenue is the full bill total and Cash + UPI is lower.
+  - **The Payment Mode Report's** by-type amounts are bill totals, so its Total row equals Total Revenue. Its `Collected by method` block shows the collected money.
+  - **The admin panel** reads the same figures (ARP-D4), so its Total Revenue changed with this decision (ARP-Q8).
 - **LRP-D5: To build (2026-12-08).** The document compares Dine In and Takeaway only. It was decided on 2026-12-08 to list one row per channel instead: Dine In, Takeaway, Delivery and Room Service.
   - **Which channels show:** a channel shows when the restaurant has it enabled (its `order_channels` row is active, `isActive` 1, the same source as the panel) **or** has counted orders on it in the range. An order whose channel is unknown shows in a row `Other`. The rows therefore add up to Total Orders.
   - An order counts under the channel saved on it (`orders.orderChannelId`).
@@ -134,7 +136,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Check:** the Payment Mode Total row equals Total Orders and Total Revenue.
 - **LRP-D7: API built 2026-12-08; app to build.** Table Turnover Rate = counted Dine In orders ÷ the restaurant's tables (not deleted), as the panel computes it (one source, ARP-D4). The API returns `null` when the restaurant has no tables or the range has no Dine In orders (the LRP-Q8 proposal). It shows only against Dine In: the Sales Summary card labelled `Dine In only`, and the Dine In row of the Order Channel Report, where every other channel's cell is blank. What the card shows for a period with no Dine In orders is LRP-Q8.
 - **LRP-D8: To build (2026-12-08).** Item-wise, Category-wise and Top Selling figures are Σ `order_items.total` and Σ `quantity` over the counted orders' lines, which is before the order-level discount. Item revenue therefore adds up to Gross sales.
-  - RPT's Top Selling and items export also require the payments to cover the grand total. Whether that extra check stays is part of LRP-Q2. *Proposed:* drop it, so the totals match.
+  - RPT's Top Selling and items export also require the payments to cover the grand total. That extra check is dropped (LRP-Q2, decided 2026-12-09), so the item totals match Gross sales.
   - Ranking is by quantity, with ties broken by revenue.
   - Items with no sales are not listed.
 - **LRP-D9: To build (2026-12-08).** On screen, money shows `₹`, Indian digit grouping and two decimals (`₹1,23,456.00`), and counts have no decimals. This fixes today's mix of `₹4265.00` and `₹4,265`.
@@ -176,28 +178,28 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 
 ## Cross-cutting open questions
 
-Status **Open — needs answer** (2026-12-08). LRP-Q3 to Q5 come from the document's *Open items*. The others were found while checking the document against the code on 2026-12-08.
+LRP-Q3 to Q5 come from the document's *Open items*. The others were found while checking the document against the code on 2026-12-08. **Answered 2026-12-09:** Q1–Q4 and Q7–Q9 (details under each). **Still open, to be addressed later:** Q5 and Q6.
 
 - **LRP-Q1: Payment time or creation time.** The document counts orders "whose payment falls in the selected range". On 2026-12-08 it was decided to keep today's rule (the order's `created_at`, LRP-D3) and to record the document's rule here.
   - An order opened at 23:50 and paid at 00:10 lands on different days under the two rules.
   - `orders` has no paid-at column. The payment time would be the `created_at` of the completing `payments` row, with a split order's time being its last completed leg.
   - Same question as ARP-Q7. Under ARP-D4 both must answer it the same way.
 
-  Move to payment time? **Open — needs answer.**
+  **Resolved 2026-12-09:** the order's creation day stays (LRP-D3). The document's payment-time rule is not adopted. The same for the admin panel (ARP-Q7).
 - **LRP-Q2: Which revenue.** The document defines Total Revenue as Taxable value + GST ± Rounding (Σ `grandTotal`, "the amount collected"). On 2026-12-08 it was decided to keep the money collected (LRP-D4).
   - The two differ only for orders paid short, which exist only in data stored before 2026-12-04.
   - The related question is whether item figures keep RPT's "payments cover the grand total" check. *Proposed:* drop it, so item totals equal Gross sales (LRP-D8).
   - Same question as ARP-Q8.
 
-  **Open — needs answer.**
+  **Resolved 2026-12-09:** Total Revenue is the **bill total**, Taxable value + GST ± Rounding = Σ `grandTotal`, as in the document. Cash, UPI and `Total collected` stay the money collected. The item full-payment check is dropped. The API and the admin panel were changed the same day (ARP-Q8).
 - **LRP-Q3: Category at billing time.** The document says "an item moved to another category is counted under the category it had when the order was billed" (Category-wise report), and asks whether the category is saved on each order line.
   - *Found 2026-12-08:* `order_items` saves only `menuItemId` and `menuItemName`, so the rule needs new columns (for example `categoryId` and `categoryName`, filled when the line is created). Older lines would fall back to the item's current category (`menu_items.categoryId`).
   - The alternative is to drop the rule and always use the current category.
   - *Until answered:* the tests that depend on it are Blocked.
 
-  **Open — needs answer** (kept open on 2026-12-08).
-- **LRP-Q4: Business day past midnight.** This is an open item of the document. Does an order at 12:30 am count for the previous day? Today days are IST calendar days. Is a cut-off time needed, and per restaurant? Same as ARP-Q4. **Open — needs answer.**
-- **LRP-Q5: 80 mm thermal print.** This is an open item of the document. Is an 80 mm thermal print of the End Day Report needed, alongside the A4 PDF? The app already prints bills ([PRN](../printer/README.md)). **Open — needs answer.**
+  **Resolved 2026-12-09:** remains as it is: an item counts under its current category. No new column on `order_items`.
+- **LRP-Q4: Business day past midnight.** This is an open item of the document. Does an order at 12:30 am count for the previous day? Today days are IST calendar days. Is a cut-off time needed, and per restaurant? Same as ARP-Q4. **Resolved 2026-12-09:** remains as it is: IST calendar days, no business-day cut-off.
+- **LRP-Q5: 80 mm thermal print.** This is an open item of the document. Is an 80 mm thermal print of the End Day Report needed, alongside the A4 PDF? The app already prints bills ([PRN](../printer/README.md)). **Open — to be addressed later (2026-12-09).**
 - **LRP-Q6: Endpoints and where files are made.** Today's six RPT endpoints cover parts of Sales Summary, Sales Trend and Item-wise only. Payment Mode, Order Channel (with revenue), Day-wise, Category-wise, Tax and Discount have no endpoint.
   - *Proposed:*
     - one endpoint per report, `POST /api/reports/{report}` with `from` / `to` ([api-contract.md](./api-contract.md));
@@ -205,7 +207,7 @@ Status **Open — needs answer** (2026-12-08). LRP-Q3 to Q5 come from the docume
     - the app builds the PDF and CSV files from the same responses (it already has `react-native-html-to-pdf` and `react-native-blob-util`).
   - The alternative is server-made files, shared with ARP's downloads.
 
-  **Open — needs answer.**
+  **Open — to be addressed later (2026-12-09).** The nine report endpoints are built; no download endpoint exists.
 - **LRP-Q7: Grouping and range rules the document leaves open.**
   - The rule "selectable only if it gives at least two points" disagrees with the examples:
     - a 7-day range that doesn't start on a Monday spans two Monday–Sunday weeks, yet Weekly is "off for 7 days";
@@ -215,7 +217,7 @@ Status **Open — needs answer** (2026-12-08). LRP-Q3 to Q5 come from the docume
   - The default grouping isn't given. *Proposed:* Daily.
   - Custom has no stated limits. *Proposed:* no dates after today (IST), `from` ≤ `to`, and at most 366 days.
 
-  **Open — needs answer.**
+  **Resolved 2026-12-09:** as proposed: Weekly from 8 days, Monthly from 16 days (each with at least two points), default Daily, no future dates, at most 366 days.
 - **LRP-Q8: Texts and states the document doesn't give.** Each item has a proposal:
   - **Turnover with no Dine In orders:** what the Table Turnover card shows for a period with no Dine In orders, since "never shown for a Takeaway-only period". *Proposed:* the card shows `—`.
   - **Most Popular tie:** *Proposed:* the channel that comes first in the order Dine In, Takeaway, Delivery, Room Service.
@@ -225,9 +227,10 @@ Status **Open — needs answer** (2026-12-08). LRP-Q3 to Q5 come from the docume
   - **Tablet's first selection:** which report is selected when Reports opens. *Proposed:* Sales Summary, as in the mock-up.
   - **First load:** whether it still shows `Loading analytics data...`. *Proposed:* the KPI skeleton bars, with no full-screen text.
 
-  **Open — needs answer.**
+  **Resolved 2026-12-09:** as proposed, every item above (turnover `—`, tie order, Discount % = discount ÷ subtotal, page size 20, `Storage permission denied`, Sales Summary first on a tablet, skeleton bars).
 - **LRP-Q9: White text on `primary`.** The document fills the active chip and toggle with `primary` `#F8A94C` and white text, which is only about 2:1 contrast. ARP-D12 says the panel uses `primary-strong` `#C2410C` for white-text fills, and that the same change applies to the Lite Reports Spec. Adopt `#C2410C` for white-text fills in the app, or keep `#F8A94C` with dark text? **Open — needs answer.**
 
+  **Resolved 2026-12-09:** kept as it is: `primary` `#F8A94C` with white text, as in the document.
 ## Feature-wide out of scope
 
 From the document:

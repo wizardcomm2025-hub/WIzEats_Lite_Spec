@@ -6,7 +6,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 
 ## Prerequisites
 
-- **Backend:** the report's endpoint ([api-contract.md → Downloads](./api-contract.md#downloads)). Where the files are made is Blocked: LRP-Q6 (proposed: in the app, from the same response).
+- **Backend:** the report's endpoint ([api-contract.md → Downloads](./api-contract.md#downloads)). Where the files are made is still open (LRP-Q6, to be addressed later; proposed: in the app, from the same response).
 - **Data:** the report's figures.
 - **Depends on:** the report's use case (03–08).
 
@@ -32,7 +32,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 
 - **Empty range.** The download button is disabled at 40 % opacity.
 - **Writing fails.** The red toast `Couldn't save the file. Try again.`
-- **Storage permission refused** (Android 9 and earlier). Blocked: LRP-Q8 (proposed: today's `Storage permission denied`).
+- **Storage permission refused** (Android 9 and earlier). Decided 2026-12-09 (LRP-Q8): today's `Storage permission denied`.
 - **Cancel** in the sheet. Nothing is downloaded.
 - **The same file twice.** Android gives the second one a new name (for example `… (1).csv`). This is harmless.
 - **An item named `=HYPERLINK("x")`.** The CSV cell reads `"'=HYPERLINK(""x"")"`.

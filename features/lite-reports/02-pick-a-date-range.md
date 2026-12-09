@@ -32,7 +32,7 @@ Every report page works the same way. It has a header with the report name and a
 - **Offline or server error.** The body shows `Couldn't load this report` with `Retry`. Pull to refresh still works.
 - **Only live orders in the range.** These are not counted, so the empty state shows.
 - **A half-picked Custom range.** As in Order History: the toast `Pick both a start and an end date.`
-- **Dates after today, `from` after `to`, a range longer than 366 days.** Blocked: LRP-Q7 (proposed: the picker doesn't allow them, and the API returns 422).
+- **Dates after today, `from` after `to`, a range longer than 366 days.** Decided 2026-12-09 (LRP-Q7): the picker doesn't allow them, and the API returns 422.
 - **Switching reports (tablet).** The document doesn't say whether the chosen range is kept across reports. *Assumed:* each report opens on `Today`, the stated default.
 - **Waiter, chef, no token.** The API refuses with 403 or 401 ([api-contract.md](./api-contract.md#common-parameters)).
 

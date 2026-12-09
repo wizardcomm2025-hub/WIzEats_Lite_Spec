@@ -12,4 +12,4 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-01-T04 | AC4 | Phone | Tap `Tax Report`, then back. | The Tax Report opens full screen; back returns to the list. |
 | LRP-01-T05 | AC5 | Tablet | Tap `Tax Report`. | It opens on the right; the list stays; the row has the soft orange fill and a bar on its left. |
 | LRP-01-T06 | AC6 | Sign in as WTR-A, then as CHEF-A | Look through every menu. | No `Reports` entry. |
-| LRP-01-T07 | Alt: first selection | Tablet | Open `Reports`. | Blocked: LRP-Q8 (proposed: Sales Summary is selected and shown). |
+| LRP-01-T07 | Alt: first selection | Tablet | Open `Reports`. | Decided 2026-12-09 (LRP-Q8): Sales Summary is selected and shown. |

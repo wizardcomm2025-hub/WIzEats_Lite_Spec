@@ -35,7 +35,7 @@ The **Day-wise Sales Report** has one row per day of the range, for reconciling 
 
 - **A rate changed in setup during the range (RATES-2).** Each order keeps its saved rate. The by-rate block shows both rates.
 - **An odd number of paise.** The document says each is half, which doesn't divide ₹0.05 evenly. *Rule (built 2026-12-08):* the GST of the group (the whole range, a day or a rate) is added up first; then CGST = round(GST ÷ 2, 2) and SGST = GST − CGST (₹0.05 → CGST ₹0.03, SGST ₹0.02), so the two always add up to Total GST.
-- **Total Revenue ≠ Taxable + GST ± Rounding for a day.** This happens only with orders paid short, from data stored before 2026-12-04 (LRP-D4, LRP-Q2).
+- **Total Revenue = Taxable value + GST ± Rounding for every day,** because Total Revenue is the bill total (LRP-D4). Cash + UPI can be lower for orders paid short, from data stored before 2026-12-04.
 - **Tax by day for days with no orders.** The document doesn't say. *Assumed:* listed with zeros, as in Day-wise.
 - **Empty range.** The empty state.
 

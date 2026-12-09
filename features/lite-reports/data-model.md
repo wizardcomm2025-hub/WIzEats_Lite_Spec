@@ -2,7 +2,7 @@
 
 Sources: `db_script/pos_stage.sql` (MySQL 8 stage dump, 2026-11-24), RPT's `ReportService` (API commit `c3ad05f`, 2026-12-07) and, since 2026-12-08, the built `LiteReportService` on top of the panel's `ProfileReports`.
 
-Every report is **read only**. No table is written, unless LRP-Q3 adds columns to `order_items`. Every figure comes from values saved on the order, its lines and its payments, and is never recalculated from prices or rates (LRP-D4).
+Every report is **read only**. No table is written (LRP-Q3: no new column on `order_items`). Every figure comes from values saved on the order, its lines and its payments, and is never recalculated from prices or rates (LRP-D4).
 
 ## Tables read
 
@@ -23,7 +23,7 @@ Every report is **read only**. No table is written, unless LRP-Q3 adds columns t
 - **Counted orders:** `orders` of the token's restaurant with `orderStatus` = 2 and `created_at` in [`from` 00:00 IST, `to` + 1 day 00:00 IST), converted to UTC bounds (LRP-D3).
   - The document's rule, the payment time, would use the `created_at` of the order's last completed payment (LRP-Q1).
 - **Total Orders:** the count of counted orders.
-- **Total Revenue:** Σ(`receivedAmount` − `changeAmount`) of the counted orders' completed payments (LRP-D4).
+- **Total Revenue:** Σ `grandTotal` of the counted orders (LRP-D4, LRP-Q2).
 - **Avg Order Value:** Total Revenue ÷ Total Orders, rounded to 2 dp. It is 0 when there are no orders.
 - **Percentages:** to 2 dp. Rounding is not adjusted, so a column of percentages may add up to 99.99 or 100.01.
 - **A day's figures:** the counted orders whose `created_at` falls on that IST day.
@@ -39,7 +39,8 @@ Every report is **read only**. No table is written, unless LRP-Q3 adds columns t
 | CGST | round(Total GST ÷ 2, 2), worked out on the group's total (the whole range, a day or a rate), as built 2026-12-08 |
 | SGST | Total GST − CGST |
 | Rounding | Σ `roundOff` (signed) |
-| Total Revenue | as above (collected, LRP-D4). Taxable value + Total GST + Rounding = Σ `grandTotal`; this equals Total Revenue when every order was paid in full (LRP-Q2) |
+| Total Revenue | Σ `grandTotal` = Taxable value + Total GST + Rounding (LRP-D4, LRP-Q2 decided 2026-12-09) |
+| Total collected | Σ(`receivedAmount` − `changeAmount`) of the completed payments; equals Total Revenue when every order was paid in full |
 
 ## Payment mode
 
@@ -61,7 +62,7 @@ For each counted order, take its completed legs. A leg's amount is `receivedAmou
 - **Per channel:**
   - orders;
   - % of orders;
-  - revenue: the collected revenue of its orders;
+  - revenue: Σ `grandTotal` of its orders;
   - % of revenue;
   - Avg Order Value.
 - **Table Turnover (Dine In row only):**
@@ -75,7 +76,7 @@ For each counted order, take its completed legs. A leg's amount is `receivedAmou
 - **Weekly:** Monday–Sunday weeks, clipped to the range.
 - **Monthly:** calendar months, clipped to the range.
 - **Labels:** an edge period carries its own dates (`1–2 Nov`).
-- **Each point:** orders, revenue (collected, LRP-D4) and Avg Order Value.
+- **Each point:** orders, revenue (Σ `grandTotal`, LRP-D4) and Avg Order Value.
 - **Days with no orders:** they are zero points.
 - **Availability:** see LRP-Q7.
 
@@ -85,7 +86,7 @@ For each counted order, take its completed legs. A leg's amount is `receivedAmou
 - **Grouping:** by `menuItemId` (lines without one, by `menuItemName`), showing the alphabetically last saved name (`MAX(menuItemName)`, as built 2026-12-08).
 - **Figures:** Qty sold = Σ `quantity`, and Revenue = Σ `total` (LRP-D8).
 - **Category:** today, only via `menu_items.categoryId` → `item_categories.itemCategoryName` (the current category). A missing item or category is returned as `null`; the app shows `Uncategorised` (proposed).
-- **LRP-Q3** would add `order_items.categoryId binary(16) NULL` and `order_items.categoryName varchar(255) NULL`, filled from the item when the line is created. Reports would then use the saved category, falling back to the current one for older lines.
+- **Decided 2026-12-09 (LRP-Q3):** no new columns. A moved item counts under its current category. Saving `categoryId` / `categoryName` on each order line stays a possible later change.
 - **Items sold** (Category-wise): the count of distinct `menuItemId` with Qty sold > 0.
 
 ## Tax rates

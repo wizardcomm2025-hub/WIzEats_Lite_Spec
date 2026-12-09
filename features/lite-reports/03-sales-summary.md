@@ -19,7 +19,7 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 ## Main flow
 
 1. **KPI cards:**
-   - `Total Revenue`: the money collected (LRP-D4).
+   - `Total Revenue`: the bill total, Taxable value + GST ± Rounding (LRP-D4).
    - `Total Orders`.
    - `Avg Order Value`: Total Revenue ÷ Total Orders.
    - `Table Turnover Rate`, labelled `Dine In only` (LRP-D7).
@@ -44,9 +44,9 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 
 - **Empty range.** The empty state of [02](./02-pick-a-date-range.md), with no cards.
 - **No split orders.** The note is not shown.
-- **No Dine In orders in the range.** The turnover card is Blocked: LRP-Q8 (proposed: `—`).
+- **No Dine In orders in the range.** The turnover card is Decided 2026-12-09 (LRP-Q8): `—`.
 - **Fewer than 5 items sold.** Top Selling shows only those items.
-- **A total that differs from `Taxable value + GST ± Rounding`.** This happens only for orders paid short, from data stored before 2026-12-04, and is accepted under LRP-D4 (LRP-Q2).
+- **Orders paid short** (only in data stored before 2026-12-04). Total Revenue still counts the full bill total, while `Total collected` (Cash + UPI) is lower. This is accepted (LRP-D4, LRP-Q2).
 
 ## Acceptance criteria
 

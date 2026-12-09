@@ -12,4 +12,4 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-03-T04 | AC6 | DAY-A, `7 days` | Tap each `View report ›`. | Payment Mode, Order Channel, Tax, Discount, Item-wise and Sales Trend open; each shows `7 days`' range. |
 | LRP-03-T05 | AC7 | DAY-A | Look at the trend cards on `Today`. | No toggle; each chart shows one value with today's date. |
 | LRP-03-T06 | AC8 | CH-ALL | Look at Order Channels. | Four channels in four colours; counts add up to Total Orders. |
-| LRP-03-T07 | Alt: no Dine In | NO-DINEIN | Look at the turnover card. | Blocked: LRP-Q8 (proposed: `—`). |
+| LRP-03-T07 | Alt: no Dine In | NO-DINEIN | Look at the turnover card. | Decided 2026-12-09 (LRP-Q8): `—`. |

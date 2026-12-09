@@ -34,12 +34,12 @@ The **Item-wise Sales Report** lists every item sold in the period, best sellers
 
 ## Alternative flows
 
-- **An item moved to another category after it was sold (ITEM-MOVED).** Blocked: LRP-Q3. Either the category it had when billed (needs a new column) or its current category.
+- **An item moved to another category after it was sold (ITEM-MOVED).** It counts under its current category, so its past sales move with it (LRP-Q3, decided 2026-12-09: remains as it is; saving the category on each order line is not built).
 - **An item deleted, or with no category.** The API returns the category as `null` (`categoryId` and `name`), with the name saved on the line (`menuItemName`). *Proposed:* the app shows it as `Uncategorised`.
 - **The same item sold under two names** (renamed between orders). Lines are grouped by `menuItemId` (lines without one, by name), and the alphabetically last of the saved names is shown (as built 2026-12-08, shared with the panel).
 - **Fewer items than a page.** No `Load More`.
 - **Empty range.** The empty state.
-- **Orders paid short (data before 2026-12-04).** Whether their lines count is part of LRP-Q2 (proposed: yes).
+- **Orders paid short (data before 2026-12-04).** Their lines count, so item revenue still adds up to Gross sales (LRP-Q2, decided 2026-12-09).
 
 ## Acceptance criteria
 
@@ -51,10 +51,10 @@ Fixture DAY-A, range `Today`:
    - 3 Lassi (Drinks): 1, ₹30.00, 1.60 %.
 2. Given any range, then the item revenues add up to the Sales Summary's Gross sales.
 3. Given two items with the same quantity, then the one with more revenue ranks first.
-4. Given ITEMS-25 (25 items sold today), then 20 rows show with `Load More`, and tapping it shows the other 5 (page size Blocked: LRP-Q8, proposed 20).
+4. Given ITEMS-25 (25 items sold today), then 20 rows show with `Load More`, and tapping it shows the other 5 (page size 20, LRP-Q8 decided 2026-12-09).
 5. Category-wise: Starters (1 item, 5, ₹1,250.00), Mains (1, 3, ₹600.00), Drinks (1, 1, ₹30.00), Total (3, 9, ₹1,880.00).
 6. Given a tap on Starters, then its item list shows Paneer Tikka 5, ₹1,250.00.
-7. Given ITEM-MOVED, then the item counts under the category of LRP-Q3's answer (Blocked: LRP-Q3).
+7. Given ITEM-MOVED, then the item counts under its current category, Mains (LRP-Q3, decided 2026-12-09).
 
 ## Platform notes
 
@@ -64,7 +64,7 @@ Two proposed endpoints ([api-contract.md](./api-contract.md#post-apireportsitem-
 
 ### Data — MySQL
 
-Read only, unless LRP-Q3 adds `order_items.categoryId` / `categoryName` ([data-model.md](./data-model.md#items-and-categories)).
+Read only ([data-model.md](./data-model.md#items-and-categories)).
 
 ### POS app
 

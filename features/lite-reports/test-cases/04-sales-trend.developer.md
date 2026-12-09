@@ -9,5 +9,5 @@ OWN-A's token and body `{ "from": "<today>", "to": "<today>" }` unless stated. E
 | LRP-04-D01 | — | DAY-A; `from` = today − 14, no `group` | `group` "daily"; `available_groups` ["daily","weekly"]; 15 rows |
 | LRP-04-D02 | — | DAY-A; today | One row; `available_groups` [] |
 | LRP-04-D03 | Business rule | Orders on 31 Oct, 5 Nov, 12 Nov; `from` 2026-10-31, `to` 2026-11-14, `group` weekly | `rows` labels `31 Oct–1 Nov`, `2–8 Nov`, `9–14 Nov`; `from` / `to` per row; orders 1 each |
-| LRP-04-D04 | Business rule (LRP-D4) | SHORT-PAID and DAY-A today | Today's row revenue "2378.00" (1928 + 450, collected). Blocked: LRP-Q2 for "2428.00" |
-| LRP-04-D05 | Input validation; injection | (a) `group` "yearly" (b) `group` monthly for a 7-day range (c) `group` "daily'--" | 422 (a)(c) `The selected group is invalid.` (b) Blocked: LRP-Q7 (proposed: 422 `The selected group is invalid.`) |
+| LRP-04-D04 | Business rule (LRP-D4) | SHORT-PAID and DAY-A today | Today's row revenue "2428.00" (1928 + 500, the bill total; LRP-Q2) |
+| LRP-04-D05 | Input validation; injection | (a) `group` "yearly" (b) `group` monthly for a 7-day range (c) `group` "daily'--" | 422 (a)(c) `The selected group is invalid.` (b) Decided 2026-12-09 (LRP-Q7): 422 `The selected group is invalid.` |
