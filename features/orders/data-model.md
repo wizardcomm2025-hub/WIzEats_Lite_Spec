@@ -13,7 +13,7 @@ Sources:
 | `orderId` | new GUID | — |
 | `orderNumber` | `<restaurantCode>/<n>` (ORD-D3) | — |
 | `restaurantId` | the caller's restaurant | — |
-| `tableId`, `roomId` | the sent table / room, checked to be the restaurant's, active and not deleted (since 2026-12-04, ORD-D1); a table / room holds at most one running order (ORD-D4) | — |
+| `tableId`, `roomId` | `tableId` required on Dine In and `roomId` on Room Service (ORD-D7, since 2026-12-09); the sent table / room, checked to be the restaurant's, active and not deleted (since 2026-12-04, ORD-D1); a table / room holds at most one running order (ORD-D4) | — |
 | `orderChannelId` | the posted channel, checked to be the restaurant's active channel (since 2026-12-04, ORD-D1) | — |
 | `orderStatus` | 0 | — (BILL sets 1 / 2) |
 | `taxPercent` | `restaurant_configs.taxPercent` or 0 | — |

@@ -19,7 +19,7 @@ From the menu, staff add items to the cart, tick the ones to send, add an option
 
 1. The ordering screen lists the active menu items of active categories. Tapping adds an item to the cart. In the cart, quantities can be changed and each item ticked for this KOT.
 2. With nothing ticked, the toast says `Tick at least one item to send on this KOT.`
-3. On send, the app posts `{ orderChannelId: <channel hex>, tableId: <table hex or null>, roomId: <room hex or null>, kotNote, customerName, customerPhone, items: [ { menuItemId, menuItemName, quantity, price } ] }` with an `Idempotency-Key` header (the same key when the same items are retried).
+3. On send, the app posts `{ orderChannelId: <channel hex>, tableId: <table hex or null>, roomId: <room hex or null>, kotNote, customerName, customerPhone, items: [ { menuItemId, menuItemName, quantity, price } ] }` with an `Idempotency-Key` header (the same key when the same items are retried). The server requires `tableId` for Dine In and `roomId` for Room Service (422 `Table is required for dine in orders` / `Room is required for room service orders`; ORD-D7, since 2026-12-09).
 4. The server (one transaction):
    1. Checks the role (X-D1), the `Idempotency-Key` (ORD-D4), then the fields, the channel, the table / room and the items (the restaurant's and active — ORD-D1), the customer fields for Delivery (ORD-D3), and that the table / room has no running order (ORD-D4). Since 2026-12-04.
    2. Reads the tax %; null counts as 0.

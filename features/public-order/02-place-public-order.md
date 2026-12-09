@@ -26,7 +26,7 @@ A customer sends their items to the restaurant without signing in. The order and
 ## Alternative flows
 
 - **Channel not active, or not the restaurant's.** 422 `Invalid channel`.
-- **Dine In without a valid table / Room Service without a valid room.** 422 `Invalid table` / `Invalid room`.
+- **Dine In without a valid table / Room Service without a valid room.** 422 `Invalid table` / `Invalid room`; with no table / room sent at all, 422 `Table is required for dine in orders` / `Room is required for room service orders` (ORD-D7, since 2026-12-09).
 - **Table / room already has a running order.** 409 `This table already has a running order` (no order ID given out).
 - **Inactive, deleted or unknown item.** 422 `Menu item not available`.
 - **Delivery without name, phone or address; bad phone.** 422 with the field's message.

@@ -32,7 +32,7 @@ Since 2026-12-04 (ORD-D1, ORD-D3, ORD-D4). The checks run in this order: field v
 | Field | Rule |
 |---|---|
 | `orderChannelId` | required string; an active, not-deleted channel of the restaurant → else 422 `Invalid channel` (ORD-D1 / X-D8) |
-| `tableId`, `roomId` | nullable string, may be left out; an active, not-deleted table / room of the restaurant → else 422 `Invalid table` / `Invalid room`; one with a running order → 409 (ORD-D4) |
+| `tableId`, `roomId` | nullable string, left out for Takeaway and Delivery. **`tableId` is required when the channel is `DINE_IN`, `roomId` when it is `ROOM_SERVICE`** → else 422 `Table is required for dine in orders` / `Room is required for room service orders` (ORD-D7, since 2026-12-09). When sent: an active, not-deleted table / room of the restaurant → else 422 `Invalid table` / `Invalid room`; one with a running order → 409 (ORD-D4) |
 | `kotNote` | nullable string |
 | `items` | required array, ≥ 1 |
 | `items.*.menuItemId` | required string; an active, not-deleted item of the restaurant in an active, not-deleted category → else 422 `Menu item not available` (ORD-D1) |
@@ -48,6 +48,7 @@ IDs are 32 hex characters (dashes allowed); a malformed ID gives the field's 422
 | Created | 201 | `{ "status": true, "message": "Order created successfully", "data": { "orderId": "<hex>", "orderNumber": "<code>/<n>", "kotId": "<hex>", "kotNumber": <n>, "subTotal": <number> } }` |
 | Validation | 422 | first error, e.g. `The items field is required.`, `The items.0.quantity field must be at least 1.`, `The items.0.price field must be at least 0.`, `The order channel id field is required.` |
 | Item, channel, table or room not the restaurant's / not active / malformed (ORD-D1) | 422 | `{ "status": false, "message": "Menu item not available" \| "Invalid channel" \| "Invalid table" \| "Invalid room", "data": null }` |
+| Dine In without a table / Room Service without a room (ORD-D7) | 422 | `{ "status": false, "message": "Table is required for dine in orders" \| "Room is required for room service orders", "data": null }` |
 | Delivery without customer name / phone (ORD-D3) | 422 | `{ "status": false, "message": "Customer name is required for delivery orders", "data": null }` / `Customer phone is required for delivery orders` |
 | Table / room already has a running order (status 0 or 1) (ORD-D4) | 409 | `{ "status": false, "message": "This table already has a running order", "data": { "orderId": "<hex>" } }` (`This room …`) |
 | Any unexpected error (e.g. a total out of range for `decimal(10,2)`) | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` — nothing written (ORD-D4, X-D5). Before 2026-12-04: an `error` key with the exception text |

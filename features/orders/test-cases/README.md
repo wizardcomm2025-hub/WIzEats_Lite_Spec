@@ -44,6 +44,7 @@ Body "**basic**" = `{ "orderChannelId": "<CH-TAKE>", "tableId": null, "roomId": 
 | 02 | AC5 customer captured (ORD-D3 fixed) | T05 | D04 |
 | 02 | AC6 menu price and items (ORD-D1 fixed) | — | D05, D06, D10, D11, D21 |
 | 02 | AC7 idempotency (ORD-D4 fixed) | T08 | D18 |
+| 02 | Dine In needs a table, Room Service a room (ORD-D7 fixed) | — | D23 |
 | 02 | Alt: numbering, one order per table, errors, role, isolation | T06, T07, T09 | D07–D09, D12–D17, D19, D20 |
 | 03 | AC1 add KOT | T01, T02 | D01 |
 | 03 | AC2 billed | T03 | D02 |
