@@ -2,7 +2,7 @@
 
 ## Summary
 
-The `Live` tab lists the restaurant's running orders (in progress or billed, not paid), with their items and running total, and a `Bill Payment` button on each that opens the bill (BILL-D2 fixed). Since 2026-12-07 every running order is listed, whatever dates are sent (HIST-D2, server). Since 2026-12-09 the app shows `All running orders` instead of the date chips, and each card shows the order's date and time (HIST-D2, app).
+The `Live` tab lists the restaurant's running orders (in progress or billed, not paid), with their items and running total, and a `Bill Payment` button on each that opens the bill (BILL-D2 fixed). Since 2026-12-09 the Live API takes the same parameters and returns the same rows and paging as History, for running orders (HIST-D5, server); the app has not been updated for it yet. Between 2026-12-07 and 2026-12-09 it listed every running order whatever dates were sent (HIST-D2). Since 2026-12-09 the app shows `All running orders` instead of the date chips, and each card shows the order's date and time (HIST-D2, app).
 
 ## Prerequisites
 

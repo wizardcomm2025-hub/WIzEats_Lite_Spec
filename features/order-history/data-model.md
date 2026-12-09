@@ -9,7 +9,7 @@ Read only. No table is written.
 
 ## Live (status 0, 1)
 
-`orders` ⋈ `order_items` ⟕ `order_channels` (same restaurant), restaurant = caller's, optional channel (by `channelCode`) and `search`; no date filter (since 2026-12-07, HIST-D2). Sorted by `created_at` DESC. Grouped per order; orders without lines are not listed.
+`orders` ⋈ `order_items` ⟕ `order_channels` (same restaurant), restaurant = caller's, with the same filters as History (see [Filters](#filters)); since 2026-12-09 (HIST-D5) Live is built by the same code as History and its rows have the [History fields](#history-status-2) — the list below is the core. Sorted by `created_at` DESC; orders without lines are not listed.
 
 | Field | Source |
 |---|---|
@@ -33,8 +33,8 @@ Each row has the Live fields plus: `tableName`, `zoneName` (since 2026-12-01; `n
 
 | Filter | Live | History |
 |---|---|---|
-| `startDate` + `endDate` (both needed) | ignored (since 2026-12-07) | `created_at` in [start 00:00 IST, end+1 00:00 IST), as UTC |
+| `startDate` + `endDate` (both needed) | `created_at` in [start 00:00 IST, end+1 00:00 IST), as UTC (since 2026-12-09, HIST-D5) | same |
 | `channelCode` | `order_channels.channelCode` = the code, upper-cased | same |
-| `paymentType` | ignored | `EXISTS` a COMPLETED payment of that type |
-| `search` | as History (since 2026-12-07) | `orderNumber LIKE %s%` OR (numeric) `grandTotal = s` |
-| `page`, `perPage` | ignored | default 1 / 10 |
+| `paymentType` | `EXISTS` a COMPLETED payment of that type (since 2026-12-09) | same |
+| `search` | as History | `orderNumber LIKE %s%` OR (numeric) `grandTotal = s` |
+| `page`, `perPage` | default 1 / 10 (since 2026-12-09) | default 1 / 10 |

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-07 History applies all four, Live only channel and search (HIST-D2, server). Since 2026-12-09 the app shows only the channel filter on Live (HIST-D2, app).
+Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-09 both the History and Live APIs apply all four (HIST-D5, server; Live ignored dates and payment mode from 2026-12-07 to 2026-12-09). Since 2026-12-09 the app shows only the channel filter on Live (HIST-D2, app).
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Staff narrow either tab by date range, channel and payment mode (filter sheet an
 3. **Search:** `Search by order number or amount`; `#`, `₹` and `,` are removed and spaces collapsed before sending.
 4. Any change empties both tabs and reloads the visible one from page 1.
 5. The server applies:
-   - **dates** — History: whole IST days; Live: none (since 2026-12-07, HIST-D2);
+   - **dates** — whole IST days, both tabs (Live since 2026-12-09, HIST-D5);
    - **channel** — the channel's code, both tabs;
    - **payment mode** — History only: orders with a completed payment of that type;
    - **search** — both tabs (Live since 2026-12-07): `orderNumber LIKE %text%`, or `grandTotal = text` when numeric.

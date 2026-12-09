@@ -27,10 +27,10 @@ Validation failure: 422 `{ "status": false, "message": "<first error>", "errors"
 
 | Situation | HTTP | Body |
 |---|---|---|
-| OK | 200 | `{ "status": true, "message": "Live order history retrieved successfully", "data": [ <live row> ] }` — [row](./data-model.md#live-status-0-1); newest first |
-| Error | 500 | `{ "status": false, "message": "Failed to retrieve live order history", "data": null }` |
+| OK | 200 | `{ "status": true, "message": "Live order history retrieved successfully", "data": [ <history row> ], "pagination": { currentPage, perPage, total, lastPage, from, to } }` — same row and paging as History (HIST-D5); newest first |
+| Error | 500 | `{ "status": false, "message": "Failed to retrieve live order history", "data": null, "pagination": null }` |
 
-Filters (since 2026-12-07, HIST-D2): channel and `search` (as History); `startDate` / `endDate`, `paymentType`, `page` and `perPage` are validated but ignored — every running order is listed. Rows carry `orderDateTime` (IST).
+Filters (since 2026-12-09, HIST-D5): the same as History — `startDate` + `endDate` (IST days), `channelCode`, `search`, `paymentType`, `page`, `perPage`. Only the order set differs: `orderStatus` 0 or 1. Before this (2026-12-07 to 2026-12-09) Live ignored dates, payment mode and paging.
 
 ## `POST /api/orders/orderHistory`
 

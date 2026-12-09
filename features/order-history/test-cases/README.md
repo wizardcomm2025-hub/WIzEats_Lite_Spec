@@ -34,9 +34,9 @@ The AUTH, ORD and BILL fixtures apply ([AUTH](../../auth/test-cases/README.md#fi
 | 01 | AC2 billed still `Sub Total` (accepted) | T03 | D01 |
 | 01 | AC3 paid leaves Live | T06 | D01 |
 | 01 | AC4 isolation | — | D04 |
-| 01 | AC5 every running order, any date (HIST-D2 fixed) | T05 | D02 |
+| 01 | AC5 running orders by IST day, like History (HIST-D5) | T05 | D02 |
 | 01 | AC6 `Bill Payment` opens the bill (BILL-D2 fixed) | T04 | — |
-| 01 | Alt: search and ignored filters (HIST-D2), channel, role, auth | — | D03, D05–D10 |
+| 01 | Alt: search, payment mode and paging (HIST-D5), channel, role, auth | — | D03, D05–D10 |
 | 02 | AC1 paid order details | T02, T03 | D01 |
 | 02 | AC2 paging | T04 | D02 |
 | 02 | AC3 only paid / empty | T01 | D03, D04 |
