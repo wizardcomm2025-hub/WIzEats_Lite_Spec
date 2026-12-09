@@ -53,6 +53,7 @@ Body "**basic**" = `{ "orderChannelId": "<CH-TAKE>", "tableId": null, "roomId": 
 | 04 | AC1–AC3 server | — | D01–D04 |
 | 04 | AC4 app shows the order's KOTs (ORD-D2 fixed) | T01, T02, T03 | D05, D06 |
 | 04 | Table / zone / channel names; room and floor (ORD-D5 fixed) | — | D07 |
+| 04 | KOTs oldest first on every channel (ORD-D6 fixed) | — | D08 |
 
 ## Developer endpoint checklist
 

@@ -27,7 +27,7 @@ Read only. No table is written.
 2. Take page `page` of `perPage` order IDs, `created_at` DESC.
 3. Load those orders with lines and channel; then one query loads the page's COMPLETED `payments` rows (`orderId` in the page's IDs, same restaurant, by `created_at`), grouped per order in PHP, amounts formatted with 2 decimals (since 2026-12-07, HIST-D3; the old `GROUP_CONCAT` text is gone).
 
-Each row has the Live fields plus: `tableName`, `zoneName` (since 2026-12-01; `null` without a table), `roomName` (`rooms.roomName`), `floorName` (`floors.floorName`) (since 2026-12-07, HIST-D4; `null` without a room), `orderDateTime` (`CONVERT_TZ(created_at, '+00:00', '+05:30')`), `paymentStatus` (`Paid` / `Partial` / `Unpaid` from Σ(received − change) against the grand total), `payments` `[ { paymentType, receivedAmount, changeAmount } ]` (strings), `bill` (bill object or null — [BILL](../billing/api-contract.md)), `kots` `[ { kotId, kotNumber, kotStatus, kotNote, items } ]`.
+Each row has the Live fields plus: `tableName`, `zoneName` (since 2026-12-01; `null` without a table), `roomName` (`rooms.roomName`), `floorName` (`floors.floorName`) (since 2026-12-07, HIST-D4; `null` without a room), `orderDateTime` (`CONVERT_TZ(created_at, '+00:00', '+05:30')`), `paymentStatus` (`Paid` / `Partial` / `Unpaid` from Σ(received − change) against the grand total), `payments` `[ { paymentType, receivedAmount, changeAmount } ]` (strings), `bill` (bill object or null — [BILL](../billing/api-contract.md)), `kots` `[ { kotId, kotNumber, kotStatus, kotNote, items } ]`, oldest KOT first (ORD-D6, since 2026-12-09).
 
 ## Filters
 

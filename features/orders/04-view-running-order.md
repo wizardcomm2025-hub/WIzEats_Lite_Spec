@@ -17,7 +17,7 @@ The cart shows an existing order's KOTs and lines by calling `POST /api/orders/{
 
 1. The app requests `/orders/<orderId hex>`.
 2. The server finds the order in the caller's restaurant.
-3. **Status 0** (`source: "live"`): it returns the order number, status, subtotal, tax % and `kots`. Each KOT has its number and its items grouped by item and price: `totalQuantity`, `total`, `taxAmount`. The item name is the **current** menu name, and lines whose menu item no longer exists are dropped (inner join).
+3. **Status 0** (`source: "live"`): it returns the order number, status, subtotal, tax % and `kots`. The KOTs are listed oldest first, on every channel (ORD-D6, fixed 2026-12-09). Each KOT has its number and its items grouped by item and price: `totalQuantity`, `total`, `taxAmount`. The item name is the **current** menu name, and lines whose menu item no longer exists are dropped (inner join).
 4. **Status 1 or 2 with a bill** (`source: "bill"`): it returns the bill's number, status, grand total and lines.
 5. The app rebuilds its `{ order, kots }` shape from the flat reply and shows the order's KOTs and lines in the cart.
 
