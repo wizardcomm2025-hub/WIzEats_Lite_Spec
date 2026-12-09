@@ -20,7 +20,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | 09 | [Waiter Dashboard & Ready Orders](./09-Waiter-Dashboard-and-Ready-Orders/README.md) | Ready Orders, Waiter Dashboard | WAIT-01 … 03 | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/README.md) | Delivery Orders | DLV-01, 02 | 24 | 9 |
 | 11 | [Order History](./11-Order-History/README.md) | Live, History, filters | HIST-01 … 03 | 31 | 18 |
-| 12 | [Owner Dashboard (reports)](./12-Owner-Dashboard-Reports/README.md) | Dashboard | RPT-01 … 03 | 30 | 10 |
+| 12 | [Reports (Lite reports)](./12-Owner-Dashboard-Reports/README.md) | Reports list, 9 report pages (replaced the Owner Dashboard 2026-12-09) | LRP-01 … 09 | 40 | 53 |
 | 13 | [Profile (restaurant settings)](./13-Profile-Restaurant-Settings/README.md) | Profile | RST-01, 02 | 40 | 32 |
 | 14 | [User Management](./14-User-Management/README.md) | User Management, Add Staff | STAFF-01 … 03 | 45 | 26 |
 | 15 | [Zone & Table Management](./15-Zone-and-Table-Management/README.md) | Zone / Table Management | TBL-01, 02 | 37 | 21 |

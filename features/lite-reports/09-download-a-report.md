@@ -6,7 +6,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 
 ## Prerequisites
 
-- **Backend:** the report's endpoint ([api-contract.md → Downloads](./api-contract.md#downloads)). Where the files are made is still open (LRP-Q6, to be addressed later; proposed: in the app, from the same response).
+- **Backend:** the report's endpoint ([api-contract.md → Downloads](./api-contract.md#downloads)). Where the files are made is still open (LRP-Q6, to be addressed later; proposed: in the app, from the same response). The app builds them on the device (2026-12-09).
 - **Data:** the report's figures.
 - **Depends on:** the report's use case (03–08).
 
@@ -21,12 +21,12 @@ The owner downloads exactly what the report shows for the selected range. Single
 1. **Single-format reports** (Sales Summary → PDF; Sales Trend, Day-wise, Item-wise, Category-wise, Discount → CSV) start the download straight away.
 2. **Two-format reports** (Payment Mode, Order Channel, Tax) open the bottom sheet `Download as`, with `PDF`, `CSV` and `Cancel`.
 3. The file is written to the Downloads folder as `<file key>_<from>_<to>.<pdf|csv>`, for example `tax_report_2026-11-01_2026-11-04.csv`.
-4. **A PDF** is A4. Its header has the restaurant name, report name, date range and the generated date and time. Charts are static images with the period total above. The Sales Summary PDF holds all six sections.
+4. **A PDF** is A4. Its header has the restaurant name, report name, date range and the generated date and time. Charts are inline SVG with the period total above (LRP-D17). The Sales Summary PDF holds all six sections.
 5. **A CSV** is UTF-8:
    - one header row, then the rows, with plain numbers (`1050.00`);
    - every field quoted per RFC 4180;
    - formula-safe cells (LRP-D10).
-6. The green toast `File saved to Downloads folder` shows at the bottom and hides after 3 s.
+6. The green toast `File saved to Downloads folder` shows at the top (LRP-D14) and hides after 3 s.
 
 ## Alternative flows
 
@@ -55,7 +55,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 
 ### POS API
 
-Proposed: no download endpoint. The app builds the files from the report response (LRP-Q6).
+No download endpoint. The app builds the files from the report response (LRP-Q6, still open).
 
 ### Data — MySQL
 
@@ -63,7 +63,7 @@ Read only. Unlike ARP, app downloads are not logged.
 
 ### POS app
 
-The app already uses `react-native-html-to-pdf` and `react-native-blob-util`. The file keys are in [api-contract.md → Downloads](./api-contract.md#downloads), and the texts in [ui-ux.md §4](./ui-ux.md#4-states-download-and-toasts).
+Built in `reports/reports.download.ts`, `reports/reports.pdfHtml.ts` and `reports/reports.csv.ts`, with `react-native-html-to-pdf` and `react-native-blob-util`. The file keys are in [api-contract.md → Downloads](./api-contract.md#downloads), and the texts in [ui-ux.md §4](./ui-ux.md#4-states-download-and-toasts).
 
 ### Super-admin panel
 

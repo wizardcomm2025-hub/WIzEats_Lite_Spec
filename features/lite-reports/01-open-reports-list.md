@@ -23,7 +23,7 @@ The owner opens **Reports** from the Analytics menu (phone) or the left rail (ta
 3. The Reports page shows four sections, `SALES`, `PAYMENTS AND CHANNELS`, `MENU` and `TAX AND DISCOUNTS`, with the rows of [ui-ux.md §2](./ui-ux.md#2-reports-list) in that order.
 4. Each row shows the report name, its description and a chevron.
 5. **Phone:** tapping a row opens the report full screen, and the back arrow returns to the list.
-6. **Tablet:** tapping a row opens the report on the right. The row gets the `primary-soft` fill and a 3 px `primary` bar on its left.
+6. **Tablet:** tapping a row opens the report on the right. The row gets the `primary-soft` fill and a 3 px `primary` bar on its left. The report loads once, on `Today`: one request with its own range, never first with the previous report's range.
 
 ## Alternative flows
 
@@ -40,6 +40,7 @@ The owner opens **Reports** from the Analytics menu (phone) or the left rail (ta
 4. Given a phone, when `Tax Report` is tapped, then the Tax Report opens full screen. Back returns to the list.
 5. Given a tablet, when `Tax Report` is tapped, then it opens on the right and its row is highlighted, while the list stays visible.
 6. Given a waiter or chef, then no menu shows Reports.
+7. Given a tablet with a report on `30 days`, when another report is tapped, then exactly one request is sent: the new report, on `Today`.
 
 ## Platform notes
 
@@ -53,7 +54,7 @@ None.
 
 ### POS app
 
-This replaces the Dashboard screen (`src/app/main/analytics/analyticsScreen.tsx`) and the drawer and rail entries. The tablet layout follows Order History's list-and-detail pattern. Texts are in [ui-ux.md §1–§2](./ui-ux.md#1-navigation).
+This replaced the Dashboard screen (`src/app/main/analytics/analyticsScreen.tsx`, removed 2026-12-09) and the drawer and rail entries. Built in `reports/ReportsScreen.tsx` (the list; on a tablet, list and detail, with the report view keyed by its report so each choice starts fresh) and `reports/ReportDetailScreen.tsx` (phone). The tablet layout follows Order History's list-and-detail pattern. Texts are in [ui-ux.md §1–§2](./ui-ux.md#1-navigation).
 
 ### Super-admin panel
 

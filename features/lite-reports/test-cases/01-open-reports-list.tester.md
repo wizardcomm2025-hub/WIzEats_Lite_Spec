@@ -13,3 +13,4 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-01-T05 | AC5 | Tablet | Tap `Tax Report`. | It opens on the right; the list stays; the row has the soft orange fill and a bar on its left. |
 | LRP-01-T06 | AC6 | Sign in as WTR-A, then as CHEF-A | Look through every menu. | No `Reports` entry. |
 | LRP-01-T07 | Alt: first selection | Tablet | Open `Reports`. | Decided 2026-12-09 (LRP-Q8): Sales Summary is selected and shown. |
+| LRP-01-T08 | AC7 (regression) | Tablet; DAY-A; the app's requests visible (API log or a proxy) | Open `Order Channel Report`, tap `30 days`. Then tap `Tax Report`. | Exactly one request after the tap: `POST /api/reports/tax` with today as `from` and `to`; none for the Tax Report with the 30-day range. The Tax Report shows `Today`. |

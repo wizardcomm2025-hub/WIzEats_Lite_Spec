@@ -2,7 +2,7 @@
 
 **Screens:** Order History (Live, History), filter sheet, date range. · **Spec:** [11-Order-History](../../Frontend-Specifications/11-Order-History/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **18 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `2c834ed`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes and HIST-D5 (server and app) (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## HIST-01 — See live orders
 
@@ -19,7 +19,7 @@ Use case: [01-see-live-orders.md](../../features/order-history/01-see-live-order
 | HIST-01-T02 | HIST-01 | Order History | AC1 | As in the shared setup above | Fixtures in the shared setup | Tap the card. | Expands: `Paneer Tikka`, `₹250.00 × 2`, `₹500.00`; `Sub Total ₹500.00`; note `Tax and round-off are added when the bill is generated.` | High |
 | HIST-01-T03 | HIST-01 | Order History | AC2 | As in the shared setup above | Fixtures in the shared setup | Generate the bill for that order (share it from Bill Payment, BILL 01). Back in Order History, pull down. | Card shows `Bill generated` next to `Pending`, and still `₹500.00` `SUB TOTAL` (accepted). | High |
 | HIST-01-T04 | HIST-01 | Order History | AC6 (BILL-D2 fixed) | As in the shared setup above | `Bill Payment` | Tap `Bill Payment`. | Button shows `Loading Bill…`, then Bill Payment opens for that order. | High |
-| HIST-01-T05 | HIST-01 | Order History | AC5 (HIST-D2 fixed 2026-12-09) | As in the shared setup above | `Live` | With ORDER-OLD prepared, open `Live`. | ORDER-OLD is listed with yesterday's date and time; no date chips on the Live tab (`All running orders` instead). | High |
+| HIST-01-T05 | HIST-01 | Order History | AC5 (HIST-D5 fixed 2026-12-09) | As in the shared setup above | `Live` | With ORDER-OLD prepared, open `Live`. Tap `30 days`. Then open `Filters`. | On `Today` the date chips show and only today's running orders are listed; ORDER-OLD is not. On `30 days` the older running orders are listed too, each with its date and time: ORDER-OLD with yesterday's (on the 2026-12-09 test data, also for example ALQGMO/2 from 3 Dec and ALQGMO/9 from 2 Dec). The sheet has `Order Channel`, `Payment Mode` and `Date Range`, subtitle `Narrow the list by channel and date range.` | High |
 | HIST-01-T06 | HIST-01 | Order History | AC3 | As in the shared setup above | `Live` | Pay T01's order in the app (BILL 02). Pull down on `Live`. | The order is gone from `Live` and is at the top of `History`. | High |
 
 ## HIST-02 — See past orders

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-09 both the History and Live APIs apply all four (HIST-D5, server; Live ignored dates and payment mode from 2026-12-07 to 2026-12-09). Since 2026-12-09 the app shows only the channel filter on Live (HIST-D2, app).
+Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-09 both the History and Live APIs apply all four (HIST-D5, server; Live ignored dates and payment mode from 2026-12-07 to 2026-12-09). Since 2026-12-09 the app shows the same chips and filter sheet on both tabs (HIST-D5, app). This replaced the channel-only Live filter of HIST-D2's app part, from the same day.
 
 ## Prerequisites
 
@@ -15,14 +15,14 @@ Staff narrow either tab by date range, channel and payment mode (filter sheet an
 
 ## Main flow
 
-1. **Date chips** under the search box: `Today`, `7 days`, `15 days`, `30 days`. The filter sheet adds `Custom` with a calendar; a custom range needs both ends (`Pick both a start and an end date.` otherwise). History only: on Live the label `All running orders` takes their place, and the date-range summary under the bar is hidden (HIST-D2, since 2026-12-09).
-2. **Filter sheet:** `Order Channel` (`All Channels` + each active channel), payment mode (`All`, `Cash`, `UPI`, one at a time), date range, a `Showing …` summary, `Reset`, `Apply`. The `Filters` button shows how many are on. `Reset` returns to Today / all channels / all modes. On Live (since 2026-12-09, HIST-D2) the sheet has only `Order Channel`, its subtitle is `Narrow the running orders by channel.`, the count covers the channel only, and `Reset` clears the channel and keeps History's dates and payment mode.
+1. **Date chips** under the search box: `Today`, `7 days`, `15 days`, `30 days`. The filter sheet adds `Custom` with a calendar; a custom range needs both ends (`Pick both a start and an end date.` otherwise). Both tabs (Live since 2026-12-09, HIST-D5).
+2. **Filter sheet:** `Order Channel` (`All Channels` + each active channel), payment mode (`All`, `Cash`, `UPI`, one at a time), date range, a `Showing …` summary, `Reset`, `Apply`. The `Filters` button shows how many are on. `Reset` returns to Today / all channels / all modes. The sheet is the same on both tabs, with the subtitle `Narrow the list by channel and date range.` (Live since 2026-12-09, HIST-D5).
 3. **Search:** `Search by order number or amount`; `#`, `₹` and `,` are removed and spaces collapsed before sending.
 4. Any change empties both tabs and reloads the visible one from page 1.
 5. The server applies:
    - **dates** — whole IST days, both tabs (Live since 2026-12-09, HIST-D5);
    - **channel** — the channel's code, both tabs;
-   - **payment mode** — History only: orders with a completed payment of that type;
+   - **payment mode** — both tabs (Live since 2026-12-09, HIST-D5): orders with a completed payment of that type. On Live this usually leaves nothing, since a running order has no completed payment yet;
    - **search** — both tabs (Live since 2026-12-07): `orderNumber LIKE %text%`, or `grandTotal = text` when numeric.
 
 ## Alternative flows
@@ -52,7 +52,7 @@ Read only.
 
 ### POS app
 
-`OrderHistoryFilterBar`, `OrderHistoryFilterSheet` (both take `isLive` — HIST-D2, since 2026-12-09), `orderHistory.filters.ts` (`channelFilterCode` — the channel's `channelCode`, `toOrderHistoryPayload`, `normalizeOrderSearch`), `DateRangeCalendar`.
+`OrderHistoryFilterBar`, `OrderHistoryFilterSheet` (the same on both tabs; their `isLive` prop was removed 2026-12-09, HIST-D5), `orderHistory.filters.ts` (`channelFilterCode` — the channel's `channelCode`, `toOrderHistoryPayload`, `normalizeOrderSearch`), `DateRangeCalendar`.
 
 ### Super-admin panel
 
@@ -72,4 +72,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (fixed).
+- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (fixed; replaced by HIST-D5), HIST-D5 (fixed).

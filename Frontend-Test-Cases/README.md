@@ -20,7 +20,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 09 | [Waiter dashboard & ready orders](./09-Waiter-Dashboard-and-Ready-Orders/) — [dev](./09-Waiter-Dashboard-and-Ready-Orders/Developer-Test-Cases.md) · [tester](./09-Waiter-Dashboard-and-Ready-Orders/Tester-UI-Test-Cases.md) | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/) — [dev](./10-Delivery-Board/Developer-Test-Cases.md) · [tester](./10-Delivery-Board/Tester-UI-Test-Cases.md) | 24 | 9 |
 | 11 | [Order History](./11-Order-History/) — [dev](./11-Order-History/Developer-Test-Cases.md) · [tester](./11-Order-History/Tester-UI-Test-Cases.md) | 31 | 18 |
-| 12 | [Owner Dashboard](./12-Owner-Dashboard-Reports/) — [dev](./12-Owner-Dashboard-Reports/Developer-Test-Cases.md) · [tester](./12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md) | 30 | 10 |
+| 12 | [Reports (Lite reports; replaced the Owner Dashboard 2026-12-09)](./12-Owner-Dashboard-Reports/) — [dev](./12-Owner-Dashboard-Reports/Developer-Test-Cases.md) · [tester](./12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md) | 40 | 53 |
 | 13 | [Profile](./13-Profile-Restaurant-Settings/) — [dev](./13-Profile-Restaurant-Settings/Developer-Test-Cases.md) · [tester](./13-Profile-Restaurant-Settings/Tester-UI-Test-Cases.md) | 40 | 32 |
 | 14 | [User Management](./14-User-Management/) — [dev](./14-User-Management/Developer-Test-Cases.md) · [tester](./14-User-Management/Tester-UI-Test-Cases.md) | 45 | 26 |
 | 15 | [Zone & Table Management](./15-Zone-and-Table-Management/) — [dev](./15-Zone-and-Table-Management/Developer-Test-Cases.md) · [tester](./15-Zone-and-Table-Management/Tester-UI-Test-Cases.md) | 37 | 21 |
@@ -28,7 +28,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/) — [dev](./17-Category-and-Item-Management/Developer-Test-Cases.md) · [tester](./17-Category-and-Item-Management/Tester-UI-Test-Cases.md) | 38 | 20 |
 | 18 | [Printer & printing](./18-Printer-and-Printing/) — [dev](./18-Printer-and-Printing/Developer-Test-Cases.md) · [tester](./18-Printer-and-Printing/Tester-UI-Test-Cases.md) | 0 (device only) | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/) — [dev](./19-How-to-Setup/Developer-Test-Cases.md) · [tester](./19-How-to-Setup/Tester-UI-Test-Cases.md) | 0 (no API) | 5 |
-| | **Total** (552 + 27 FE developer, 356 + 40 FE tester) | **579** | **396** |
+| | **Total** (562 + 27 FE developer, 399 + 40 FE tester) | **589** | **439** |
 
 Shared across features:
 
@@ -74,7 +74,7 @@ Fixtures (REST-A, OWN-A, WTR-A, CHF-A, …) are defined in each feature's `featu
 
 ## Where the cases come from
 
-- **Copied cases** (`AUTH-…`, `ORD-…`, `BILL-…` and the rest): copied from `features/<feature>/test-cases/` at spec commit `9b23b64` (branch `backend`, 2026-12-09; first copied at `71a27a7`, re-synced for the AUTH-D2 app fix, the app fixes of STAFF, TBL, MENU, ROOM and RST, the ORD-D3 app fix, the DLV, KITCH and WAIT app fixes and the HIST-D2 and RPT-D3 app fixes). The text is unchanged; only the columns are rearranged. **The feature files are the source of truth.**
+- **Copied cases** (`AUTH-…`, `ORD-…`, `BILL-…` and the rest): copied from `features/<feature>/test-cases/` at spec commit `9b23b64` (branch `backend`, 2026-12-09; first copied at `71a27a7`, re-synced for the AUTH-D2 app fix, the app fixes of STAFF, TBL, MENU, ROOM and RST, the ORD-D3 app fix, the DLV, KITCH and WAIT app fixes, the HIST-D2 and RPT-D3 app fixes, and HIST-D5 (server and app) in `11-Order-History` and the security index, at `2c834ed`). The text is unchanged; only the columns are rearranged. **The feature files are the source of truth.**
 - **New cases** (`FE-…`): written 2026-12-02 from the app code (branch `kot`, v1.0.7, commit `191faee`). They cover app behaviour no feature spec has yet: version check, connection banner, role navigation, How to Setup, error handling. They exist only here until moved into a feature folder (see [Open-Questions.md](../Frontend-Review/Open-Questions.md) FE-Q18).
 - **E2E cases** (`E2E-…`): new flows that chain the cases above. They add no behaviour.
 

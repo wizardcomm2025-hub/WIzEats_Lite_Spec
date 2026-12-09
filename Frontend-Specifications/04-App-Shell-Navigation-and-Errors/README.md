@@ -165,7 +165,7 @@ After sign-in, each role sees only its own part of the app. Owners get set-up, r
 
 | Role | Items, in order |
 |---|---|
-| Owner | `Home` · **`Setup`** (collapsed; tap to expand) → *Hospitality* (only when Room Service is on): `Floor Management`, `Room Management` · *Dine-in*: `Zone Management`, `Table Management` · *Menu*: `Category Management`, `Item Management` · *Guide*: `How to Setup` · **Account**: `Profile`, `User Management`, `Printer` · **`Analytics`** (collapsed; tap to expand) → `Dashboard`, `Order History` · Logout |
+| Owner | `Home` · **`Setup`** (collapsed; tap to expand) → *Hospitality* (only when Room Service is on): `Floor Management`, `Room Management` · *Dine-in*: `Zone Management`, `Table Management` · *Menu*: `Category Management`, `Item Management` · *Guide*: `How to Setup` · **Account**: `Profile`, `User Management`, `Printer` · **`Analytics`** (collapsed; tap to expand) → `Reports`, `Order History` (`Reports` replaced `Dashboard` 2026-12-09, LRP) · Logout |
 | Waiter | `Home` · **Operations**: `Dashboard`, `Ready Orders`, `Order History`, `Printer`, `User Management` · Logout |
 | Chef | **Kitchen**: `KOT`, `Dashboard` · Logout |
 | Unknown role | Logout only |
@@ -174,7 +174,7 @@ After sign-in, each role sees only its own part of the app. Owners get set-up, r
 
 | Role | Main | Bottom |
 |---|---|---|
-| Owner | `Home`, `Tables` (if Dine In is active), `Menu`, `Orders`, `Dashboard`, `Setup` | `Printer`, `Profile`, `Logout` |
+| Owner | `Home`, `Tables` (if Dine In is active), `Menu`, `Orders`, `Reports` (was `Dashboard` until 2026-12-09), `Setup` | `Printer`, `Profile`, `Logout` |
 | Waiter | `Home`, `Tables` (if Dine In is active), `Menu`, `Orders`, `Dashboard`, `Ready` | `Printer`, `Users`, `Logout` |
 | Chef | `KOT`, `Dashboard` | `Users`, `Logout` |
 | Unknown role | none | `Logout` |

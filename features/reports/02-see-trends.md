@@ -1,5 +1,7 @@
 # 02 — See revenue and order trends
 
+> **Replaced 2026-12-09.** The app no longer has the Dashboard: it was replaced by the Lite reports ([LRP](../lite-reports/README.md), `POS_APP` commit `25d6a1e`). This use case is kept as history; its tests can no longer be run in the app.
+
 ## Summary
 
 Under the stat cards, **Revenue Trend** (line chart) and **Order Trend** (bar chart) show paid orders over this week, this month or this year, picked with `Daily` / `Weekly` / `Monthly`. Since 2026-12-07 the windows are IST days and the daily trend lists Monday first (RPT-D2 fixed).

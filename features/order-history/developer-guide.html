@@ -48,16 +48,16 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): HIST-D1 is fixed in code (2026-11-18); HIST-D3 and HIST-D4 are fixed in code (2026-12-07); HIST-D2 is fixed on the server (2026-12-07) and in the app (2026-12-09).</p>
+    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): HIST-D1 is fixed in code (2026-11-18); HIST-D3 and HIST-D4 are fixed in code (2026-12-07); HIST-D2 is fixed on the server (2026-12-07) and in the app (2026-12-09); HIST-D5 (Live works like History) is fixed on the server and in the app (2026-12-09).</p>
 
     <h2>How it works end-to-end</h2>
-    <p>Each tab posts its endpoint (<code>orders/orderHistoryLive</code>, <code>orders/orderHistory</code>) with the same filter body. Live returns all running orders; History pages paid orders and adds payments, the bill and KOTs to each row.</p>
+    <p>Each tab posts its endpoint (<code>orders/orderHistoryLive</code>, <code>orders/orderHistory</code>) with the same filter body. Since 2026-12-09 (HIST-D5) both use the same filters, rows and paging: Live lists running orders and History paid orders, each row with payments, the bill and KOTs.</p>
 
     <h2>What matters where you sit</h2>
     <div class="card"><h3>POS API</h3><ul>
       <li>The channel filter is <code>channelCode</code>, validated against <code>order_channels.channelCode</code> and matched upper-cased (HIST-D1 fixed 2026-11-18).</li>
       <li>Both lists: <code>role:owner,waiter</code> (chef → 403, HIST-D3).</li>
-      <li>Live lists every running order, applies channel and search (shared <code>applySearch()</code>), ignores dates, payment type and paging, and adds <code>orderDateTime</code>; History uses IST days (HIST-D2, since 2026-12-07).</li>
+      <li>Live runs the same code as History for running orders: IST-day dates, channel, search, payment type and paging, with <code>pagination</code> and <code>orderDateTime</code> (HIST-D5, since 2026-12-09). From 2026-12-07 it ignored dates, payment type and paging (HIST-D2).</li>
       <li>Both sort by <code>created_at</code>, newest first (since 2026-11-18). History works out <code>Paid</code> / <code>Partial</code> / <code>Unpaid</code> from the payments.</li>
     </ul></div>
     <div class="card"><h3>Data — MySQL</h3><ul>
@@ -68,7 +68,7 @@
       <li>The filter sends the channel's <code>channelCode</code> (<code>orderHistory.filters.ts</code>).</li>
       <li>Live cards show <code>Sub Total</code> because Live rows carry no bill.</li>
       <li>The Live <code>Bill Payment</code> button opens Bill Payment (BILL-D2 fixed).</li>
-      <li>Live shows <code>All running orders</code> instead of the date chips, a channel-only filter sheet, sends no dates, and the card shows <code>orderDateTime</code> (HIST-D2, 2026-12-09).</li>
+      <li>Live shows the same date chips and filter sheet as History and sends the same body; it reads <code>pagination</code> and loads more on scroll. The card shows <code>orderDateTime</code> (HIST-D5 and HIST-D2, 2026-12-09).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None.</p></div>
@@ -83,6 +83,7 @@
     <div class="card"><h3>Fixed in code</h3><ul>
       <li>2026-12-07 (API commit <code>c3ad05f</code>): HIST-D3, HIST-D4 and the server part of HIST-D2.</li>
       <li>2026-12-09 (<code>POS_APP</code> <code>a5a9a11</code>): HIST-D2, app part: Live hides the date chips and payment mode, shows <code>All running orders</code>; the card shows <code>orderDateTime</code>. Test: 01-T05.</li>
+      <li>2026-12-09 (server, not committed yet; <code>POS_APP</code> <code>25d6a1e</code>): HIST-D5: Live works like History (dates, payment mode, paging). It replaced HIST-D2's hidden chips and channel-only sheet. Test: 01-T05 (rewritten).</li>
     </ul></div>
 
     <div class="meta">

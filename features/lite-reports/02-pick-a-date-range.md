@@ -19,7 +19,7 @@ Every report page works the same way. It has a header with the report name and a
 ## Main flow
 
 1. The report opens on `Today`. The header shows a back arrow, the report name and the download button.
-2. Under the chips, the range line reads `<from> – <to> · <n> orders`. For a single day it reads `<d Mon yyyy> · <n> orders` (for example `4 Nov 2026 · 8 orders`).
+2. Under the chips, the range line reads `<from> – <to> · <n> orders`. For a single day it reads `<d Mon yyyy> · <n> orders` (for example `4 Nov 2026 · 8 orders`). One order reads `1 order`.
 3. The owner taps `7 days`, `15 days` or `30 days`. The range becomes today and the 6, 14 or 29 days before it (IST), and the page reloads with the `Updating…` banner.
 4. The owner taps `Custom`. The date-range picker opens. A single day is picked as the same start and end date. The chosen range applies on confirm.
 5. The app sends `from` and `to` (IST dates) to the report's endpoint and shows the result.
@@ -28,12 +28,12 @@ Every report page works the same way. It has a header with the report name and a
 
 ## Alternative flows
 
-- **No counted orders.** The body shows the empty state `No paid orders in this period` with the range repeated, and the download button is disabled (40 % opacity).
+- **No counted orders.** The body shows the empty state `No paid orders in this period` with the range repeated, and the download button is disabled (40 % opacity). The empty state is centred in the space below the chips.
 - **Offline or server error.** The body shows `Couldn't load this report` with `Retry`. Pull to refresh still works.
 - **Only live orders in the range.** These are not counted, so the empty state shows.
 - **A half-picked Custom range.** As in Order History: the toast `Pick both a start and an end date.`
 - **Dates after today, `from` after `to`, a range longer than 366 days.** Decided 2026-12-09 (LRP-Q7): the picker doesn't allow them, and the API returns 422.
-- **Switching reports (tablet).** The document doesn't say whether the chosen range is kept across reports. *Assumed:* each report opens on `Today`, the stated default.
+- **Switching reports (tablet).** The document doesn't say whether the chosen range is kept across reports. *Assumed:* each report opens on `Today`, the stated default. *Built (2026-12-09):* each report opens on `Today`, with one request. A `View report ›` link keeps the current range.
 - **Waiter, chef, no token.** The API refuses with 403 or 401 ([api-contract.md](./api-contract.md#common-parameters)).
 
 ## Acceptance criteria
@@ -60,7 +60,7 @@ IST days are converted to UTC bounds on `orders.created_at` (LRP-D3).
 
 ### POS app
 
-One shared page template: the header, chips, range line and states ([ui-ux.md §3–§4](./ui-ux.md#3-report-page-template)). Number formatting in one helper (LRP-D9).
+One shared page template: the header, chips, range line and states ([ui-ux.md §3–§4](./ui-ux.md#3-report-page-template)), built in `reports/components/ReportView.tsx`. The first load shows skeleton bars. Number formatting in one helper (LRP-D9).
 
 ### Super-admin panel
 

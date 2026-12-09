@@ -24,13 +24,13 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-ORD-05 | Order history: `Live` (running) and `History` (settled) tabs, channel filter, date range, search by number or amount; open a live order's bill; reprint a past bill. | O, W | In app (HIST-D2 … D4 fixed; Live without date chips since 2026-12-09) | [HIST](../../features/order-history/) |
+| FR-ORD-05 | Order history: `Live` (running) and `History` (settled) tabs, channel filter, date range, search by number or amount; open a live order's bill; reprint a past bill. | O, W | In app (HIST-D2 … D5 fixed; since 2026-12-09 Live has the same date chips, filter sheet and paging as History — HIST-D5) | [HIST](../../features/order-history/) |
 
 ## 4. Workflow
 
 ### W10. Order history and reprint
 
-Order History → `Live` (running orders, open a bill) or `History` (settled) → filter by channel or date range, search → open an order → `Print Bill No. <n>`. Spec: [HIST](../../features/order-history/), [PRN-03](../../features/printer/03-print-bill-or-kot.md).
+Order History → `Live` (running orders, open a bill) or `History` (settled) → filter by channel, payment mode or date range (both tabs, default `Today`), search → open an order → `Print Bill No. <n>`. Spec: [HIST](../../features/order-history/), [PRN-03](../../features/printer/03-print-bill-or-kot.md).
 
 ## 5. Field validation
 
@@ -42,7 +42,7 @@ Order History → `Live` (running orders, open a bill) or `History` (settled) �
 
 | Screen | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
-| Order History — Live | `POST /api/orders/orderHistoryLive` | T | Open, tab switch, focus, pull | owner, waiter | [HIST](../../features/order-history/api-contract.md) |
+| Order History — Live | `POST /api/orders/orderHistoryLive` (the same body as History, paged — HIST-D5) | T | Open, tab switch, focus, pull, scroll to the end | owner, waiter | [HIST](../../features/order-history/api-contract.md) |
 | Order History — History | `POST /api/orders/orderHistory` | T | Open, tab switch, filter, search, pull | owner, waiter | HIST |
 
 ## 7. Waiting on the server

@@ -28,7 +28,7 @@ The **Item-wise Sales Report** lists every item sold in the period, best sellers
 
 **Category-wise Sales Report:**
 
-6. **Columns:** `Category | Items sold | Qty sold | Revenue | % of revenue`. Items sold = the number of different items that sold at least once.
+6. **Columns:** `Category | Items sold | Qty sold | Revenue | % of revenue`. Items sold = the number of different items that sold at least once. *Built (LRP-D16, accepted):* a list of expandable two-line rows instead: the category and its revenue, then `<n> items sold · <n> qty sold · <x>% of revenue`.
 7. Sorted by revenue, highest first, with a `Total` row.
 8. Tapping a category expands its items (`Item | Qty sold | Revenue`), sorted by quantity. The chevron rotates 90° in 200 ms.
 

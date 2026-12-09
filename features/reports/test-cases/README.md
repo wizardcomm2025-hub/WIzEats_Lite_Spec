@@ -2,6 +2,8 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/reports/test-results.md`, never here.
 
+> **Replaced 2026-12-09.** The app's Dashboard was replaced by the Lite reports ([LRP](../../lite-reports/test-cases/README.md)). These cases are kept as history; the tester cases can no longer be run in the app, and the developer cases only while the six endpoints exist.
+
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - The 2026-11-18 / 19 code changes (collected revenue, paid-only Top Selling, a working orders export) and the BILL-D2 / ORD-D2 fixes are asserted as working and pass today.

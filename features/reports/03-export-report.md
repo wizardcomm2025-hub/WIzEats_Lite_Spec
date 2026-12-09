@@ -1,5 +1,7 @@
 # 03 — Export the report
 
+> **Replaced 2026-12-09.** The app no longer has the Dashboard: it was replaced by the Lite reports ([LRP](../lite-reports/README.md), `POS_APP` commit `25d6a1e`). This use case is kept as history; its tests can no longer be run in the app.
+
 ## Summary
 
 `Export Report (CSV)` saves two files to the device's Downloads folder: today's items sold, and today's orders. Since 2026-11-18/19 the orders file is written too. Since 2026-12-07 the items file counts fully paid orders only (RPT-D1) and totals have no thousands comma (RPT-D3, server). Since 2026-12-09 both files are fully quoted (RFC 4180) and formula-safe (RPT-D3, app).
@@ -50,7 +52,7 @@ Read only.
 
 ### POS app
 
-`analyticsScreen.handleReportExport`, `reportItemsCsv` / `reportOrdersCsv` in `analytics/csv.ts` (quoted, formula-safe — since 2026-12-09), `react-native-blob-util` (Downloads, MediaStore on Android).
+`analyticsScreen.handleReportExport`, `reportItemsCsv` / `reportOrdersCsv` in `analytics/csv.ts` (quoted, formula-safe — since 2026-12-09), `react-native-blob-util` (Downloads, MediaStore on Android). Since 2026-12-09 the quoting rule (`csvCell`, `toCsv`) is in `reports/reports.csv.ts` (LRP, `POS_APP` commit `25d6a1e`); the Dashboard and this export were removed from the app.
 
 ### Super-admin panel
 

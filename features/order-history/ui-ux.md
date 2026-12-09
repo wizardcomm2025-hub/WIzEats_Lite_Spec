@@ -9,12 +9,12 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Entry | Phone drawer `Order History`; tablet rail `Orders` (owner, waiter) |
 | Tabs | `Live` · `History`, each with the server's count |
 | Search | `Search by order number or amount` |
-| Date chips | History: `Today` · `7 days` · `15 days` · `30 days`; `Reset` when filters are on. Live: the label `All running orders` instead, no date-range summary; `Reset` clears the channel only (HIST-D2, since 2026-12-09) |
+| Date chips | Both tabs: `Today` · `7 days` · `15 days` · `30 days`. When a filter is on, a row under the bar shows `<n> order(s) ·`, the range pill (and channel and payment pills when set) and `Reset`, which returns to `Today` with no channel and no payment mode (Live since 2026-12-09, HIST-D5; it replaced HIST-D2's `All running orders` label) |
 | Filters button | badge with the number of active filters |
 | Errors | Toast with the server's message, or `Failed to fetch orders` |
 | Empty Live | `No Live Orders` · `Orders still awaiting payment will show up here. Pull down to refresh.` |
 | Empty History | `No Past Orders` · `Settled and closed orders will appear here. Pull down to refresh.` |
-| Paging | `Load More` / automatic at the end of the list (History) |
+| Paging | `Load More` / automatic at the end of the list (both tabs; Live since 2026-12-09) |
 | Tablet | List on the left, the selected order's details beside it |
 
 ## 2. Order card
@@ -32,8 +32,8 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Part | Content |
 |---|---|
 | Channel | `Order Channel`: `All Channels`, then each active channel |
-| Payment | `All`, `Cash`, `UPI` (one at a time); History only |
-| Dates | `Today`, `Last 7 days`, `Last 15 days`, `Last 30 days`, `Custom` (calendar); History only |
-| On Live | Only `Order Channel`; subtitle `Narrow the running orders by channel.`; `Reset` clears the channel only (HIST-D2, since 2026-12-09) |
+| Payment | `Payment Mode`: `All`, `Cash`, `UPI` (one at a time); both tabs (Live since 2026-12-09) |
+| Dates | `Today`, `Last 7 days`, `Last 15 days`, `Last 30 days`, `Custom` (calendar); both tabs (Live since 2026-12-09) |
+| On Live | The same sheet as History, subtitle `Narrow the list by channel and date range.` (since 2026-12-09, HIST-D5). HIST-D2's channel-only sheet (`Narrow the running orders by channel.`) was removed |
 | Footer | `Showing <summary>` · `Reset` · `Apply` |
 | Half-picked custom range | Toast `Pick both a start and an end date.` |

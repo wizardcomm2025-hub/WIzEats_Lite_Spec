@@ -60,7 +60,7 @@ Checked and found **consistent** with the app: printer kinds (Wi-Fi, Sunmi, USB)
 | KOT status | Yes (kitchen stages) | KITCH | Empty until KITCH-D1 |
 | Bill preview, payment methods, confirmation, receipt | Yes | BILL, PRN | — |
 | Printer selection, connection status, failure, reprint | Yes | PRN-01 … 03 | PRN-D1 / D2 / D4 |
-| Dashboard / analytics / reports | Yes (owner) | RPT | RPT-D1 … D3 |
+| Reports (Lite reports; replaced the Dashboard 2026-12-09) | Yes (owner) | LRP | LRP-D1 … D13 fixed; D14 … D18 accepted |
 | Inventory | **No** | — | §4 |
 | Staff management | Yes | STAFF | — |
 | Table management | Yes | TBL, ROOM | — |
@@ -115,7 +115,7 @@ Frontend testers will see these screens empty or not working, through no fault o
 | Waiter pick-up | Ready Orders | WAIT-D1 (with KITCH-D1) | Depends on KITCH-D1 |
 | Delivery board | Delivery Orders | DLV-D1 / D2 / D3 | Not checked in code; spec says empty |
 | Chef / waiter dashboards | Dashboards | KITCH-D3 / WAIT-D3 | Figures wrong |
-| Reports | Owner Dashboard | RPT-D1 … D3 | Partly fixed |
+| Reports | Reports (was the Owner Dashboard) | LRP-D1 … D13 (RPT-D1 … D3 before) | Fixed 2026-12-09 |
 
 ## 7. Test coverage gaps found
 

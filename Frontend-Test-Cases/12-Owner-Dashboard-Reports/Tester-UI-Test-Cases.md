@@ -1,51 +1,166 @@
-# 12 — Owner Dashboard (reports): tester UI test cases
+# 12 — Reports (Lite reports): tester UI test cases
 
-**Screens:** Dashboard (Analytics). · **Spec:** [12-Owner-Dashboard-Reports](../../Frontend-Specifications/12-Owner-Dashboard-Reports/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **10 cases**
+**Screens:** Reports list, the 9 report pages, Download as and order-detail sheets. · **Spec:** [12-Owner-Dashboard-Reports](../../Frontend-Specifications/12-Owner-Dashboard-Reports/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **53 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `2c834ed`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes and HIST-D5 (server and app); since 2026-12-09 this folder holds the Lite reports (LRP) cases, which replaced the Owner Dashboard (RPT) (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
-## RPT-01 — View the dashboard
+## LRP-01 — Open the Reports list
 
-Use case: [01-view-dashboard.md](../../features/reports/01-view-dashboard.md) · Source of these rows: [01-view-dashboard.tester.md](../../features/reports/test-cases/01-view-dashboard.tester.md)
-
-**Shared setup (copied from the source file):**
-
-> Use case: [01-view-dashboard.md](../../features/reports/01-view-dashboard.md). Screen text: [ui-ux.md §1](../../features/reports/ui-ux.md#1-dashboard). Fixtures: [README.md](../../features/reports/test-cases/README.md#fixtures).
-> Signed in as OWN-A; drawer `Analytics` → `Dashboard` (phone) or rail `Dashboard` (tablet).
-
-| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
-|---|---|---|---|---|---|---|---|---|
-| RPT-01-T01 | RPT-01 | Owner Dashboard (reports) | AC1 | As in the shared setup above | `Paneer Tikka`, `Today` | Send a Takeaway KOT `Paneer Tikka` × 2 from the app (don't pay). Open the Dashboard (`Today`). | `Total Revenue ₹0`, `Total Orders 0`, `Avg Order Value ₹0.00`, `Table Turnover Rate 0.0x`; `No Payments Yet`; `No Channel Data`; Top Selling `No Sales Data`. | High |
-| RPT-01-T02 | RPT-01 | Owner Dashboard (reports) | AC3 | As in the shared setup above | `Yesterday`, `Today` | Tap `Yesterday`, then `Today`. | `Yesterday`: `Loading analytics data...`, then Top Selling `No Sales Data` (no orders yesterday). Back on `Today`: T01's figures again. | High |
-| RPT-01-T03 | RPT-01 | Owner Dashboard (reports) | AC2 | As in the shared setup above | Fixtures in the shared setup | Pay T01's order in the app (BILL 02): CASH, received ₹600. Pull down on the Dashboard. | `Total Revenue ₹525.00`, `Total Orders 1`, `Avg Order Value ₹525.00`; Revenue Breakdown Cash 525 (100 %), UPI 0; Top Selling `Paneer Tikka` `2 units sold`; Order Channels: Takeaway 100 %. | High |
-| RPT-01-T04 | RPT-01 | Owner Dashboard (reports) | Owner only | As in the shared setup above | Fixtures in the shared setup | Sign in as WTR-A; open the drawer (phone) / look at the rail (tablet). | No `Analytics` group, and the waiter `Dashboard` opens the waiter dashboard (WAIT), not this one. (The API refusal is RPT-01-D09.) | Medium |
-
-## RPT-02 — See revenue and order trends
-
-Use case: [02-see-trends.md](../../features/reports/02-see-trends.md) · Source of these rows: [02-see-trends.tester.md](../../features/reports/test-cases/02-see-trends.tester.md)
+Use case: [01-open-reports-list.md](../../features/lite-reports/01-open-reports-list.md) · Source of these rows: [01-open-reports-list.tester.md](../../features/lite-reports/test-cases/01-open-reports-list.tester.md)
 
 **Shared setup (copied from the source file):**
 
-> Use case: [02-see-trends.md](../../features/reports/02-see-trends.md). Screen text: [ui-ux.md §1](../../features/reports/ui-ux.md#1-dashboard). Fixtures: [README.md](../../features/reports/test-cases/README.md#fixtures).
-> Signed in as OWN-A on the Dashboard.
+> Use case: [01-open-reports-list.md](../../features/lite-reports/01-open-reports-list.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
 
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|
-| RPT-02-T01 | RPT-02 | Owner Dashboard (reports) | AC1 | As in the shared setup above | `Daily`, `Weekly`, `Monthly` | No paid orders this year. Scroll to the trends; tap `Daily`, `Weekly`, `Monthly`. | Revenue Trend: `No Data Available` · `Transactions will appear here once recorded.`; Order Trend: `No Order Data` · `Order trends will appear here once orders are placed.` — for all three. | High |
-| RPT-02-T02 | RPT-02 | Owner Dashboard (reports) | AC2 / AC3 | As in the shared setup above | `Daily`, `Weekly`, `Monthly` | Pay one order today in the app. Pull down; tap `Daily`, `Weekly`, `Monthly`. | `Daily`: one point for today's day name; `Weekly`: one point `Week <CEIL(day/7)>`; `Monthly`: one point for this month; each with the order's revenue and 1 order. | High |
+| LRP-01-T01 | LRP-01 | Reports (Lite reports) | AC1 | Phone | `Analytics` | Open the drawer, expand `Analytics`. | `Reports` and `Order History`; no `Dashboard`. | High |
+| LRP-01-T02 | LRP-01 | Reports (Lite reports) | AC2 | Tablet | Fixtures in the shared setup | Look at the left rail. | `Orders` and `Reports`; no `Dashboard`. | High |
+| LRP-01-T03 | LRP-01 | Reports (Lite reports) | AC3 | Phone | `Reports` | Open `Reports`. | Sections `SALES`, `PAYMENTS AND CHANNELS`, `MENU`, `TAX AND DISCOUNTS` with the 9 rows, names and descriptions of ui-ux §2, in order, each with a chevron. | High |
+| LRP-01-T04 | LRP-01 | Reports (Lite reports) | AC4 | Phone | `Tax Report` | Tap `Tax Report`, then back. | The Tax Report opens full screen; back returns to the list. | High |
+| LRP-01-T05 | LRP-01 | Reports (Lite reports) | AC5 | Tablet | `Tax Report` | Tap `Tax Report`. | It opens on the right; the list stays; the row has the soft orange fill and a bar on its left. | High |
+| LRP-01-T06 | LRP-01 | Reports (Lite reports) | AC6 | Sign in as WTR-A, then as CHEF-A | Fixtures in the shared setup | Look through every menu. | No `Reports` entry. | High |
+| LRP-01-T07 | LRP-01 | Reports (Lite reports) | Alt: first selection | Tablet | `Reports` | Open `Reports`. | Decided 2026-12-09 (LRP-Q8): Sales Summary is selected and shown. | Medium |
+| LRP-01-T08 | LRP-01 | Reports (Lite reports) | AC7 (regression) | Tablet; DAY-A; the app's requests visible (API log or a proxy) | `Order Channel Report`, `30 days`, `Tax Report` | Open `Order Channel Report`, tap `30 days`. Then tap `Tax Report`. | Exactly one request after the tap: `POST /api/reports/tax` with today as `from` and `to`; none for the Tax Report with the 30-day range. The Tax Report shows `Today`. | High |
 
-## RPT-03 — Export the report
+## LRP-02 — Pick a date range (common report page)
 
-Use case: [03-export-report.md](../../features/reports/03-export-report.md) · Source of these rows: [03-export-report.tester.md](../../features/reports/test-cases/03-export-report.tester.md)
+Use case: [02-pick-a-date-range.md](../../features/lite-reports/02-pick-a-date-range.md) · Source of these rows: [02-pick-a-date-range.tester.md](../../features/lite-reports/test-cases/02-pick-a-date-range.tester.md)
 
 **Shared setup (copied from the source file):**
 
-> Use case: [03-export-report.md](../../features/reports/03-export-report.md). Screen text: [ui-ux.md §2](../../features/reports/ui-ux.md#2-export-toasts). Fixtures: [README.md](../../features/reports/test-cases/README.md#fixtures).
-> Signed in as OWN-A on an Android device; Dashboard → `Export Report (CSV)` at the bottom. Open the files from the device's Downloads folder.
+> Use case: [02-pick-a-date-range.md](../../features/lite-reports/02-pick-a-date-range.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
 
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|
-| RPT-03-T01 | RPT-03 | Owner Dashboard (reports) | AC1, AC3 | As in the shared setup above | `Paneer Tikka`, `Export Report (CSV)` | Today: send a Takeaway KOT `Paneer Tikka` × 2 (don't pay); send and pay another (CASH). Tap `Export Report (CSV)`. | Toast `Files saved to Downloads folder`. `reports_<n>.csv`: `"Item Name","Quantity","Total"` and `"Paneer Tikka","2","500.00"`. `orders_<n>.csv`: two rows (paid and unpaid), with hex order IDs and IST times. | High |
-| RPT-03-T02 | RPT-03 | Owner Dashboard (reports) | AC2 | As in the shared setup above | `Export Report (CSV)` | On a restaurant with no orders today, tap `Export Report (CSV)`. | Toast `No data available`; no new file. | High |
-| RPT-03-T03 | RPT-03 | Owner Dashboard (reports) | Alt (RPT-D3 fixed 2026-12-09) | As in the shared setup above | Fixtures in the shared setup | Sell and pay ITEM-COMMA and ITEM-FORMULA today. Export; open both CSVs in a spreadsheet. | `Tikka, Paneer` stays in one cell; `=1+1` shows as text (with a leading apostrophe), not 2. | Medium |
-| RPT-03-T04 | RPT-03 | Owner Dashboard (reports) | AC4 | As in the shared setup above | `orders_<n>.csv` | Pay ORDER-1050 in the app today. Export; open `orders_<n>.csv` in a spreadsheet. | ORDER-1050's row has 5 columns, `Grand Total` 1050.00. | High |
+| LRP-02-T01 | LRP-02 | Reports (Lite reports) | AC1, AC2 | DAY-A | Fixtures in the shared setup | Open Sales Summary. | Chips `Today` (active), `7 days`, `15 days`, `30 days`, `Custom`; no `Yesterday`. Range line `8 Dec 2026 · 3 orders`. | High |
+| LRP-02-T02 | LRP-02 | Reports (Lite reports) | AC3 | DAY-A | `7 days` | Tap `7 days`. | `Updating…` shows; range line `2 Dec – 8 Dec 2026 · 3 orders`. | High |
+| LRP-02-T03 | LRP-02 | Reports (Lite reports) | AC4 | DAY-A and two paid orders on 7 Dec | `Custom` | `Custom`, pick 7 Dec as start and end, confirm. | Range line `7 Dec 2026 · 2 orders`; DAY-A's orders are not counted. | High |
+| LRP-02-T04 | LRP-02 | Reports (Lite reports) | AC5 | DAY-A (has ORDER-LIVE) | `Today` | Read the range line on `Today`. | `3 orders`; the live order is not counted. | High |
+| LRP-02-T05 | LRP-02 | Reports (Lite reports) | AC6 | No paid orders today | Fixtures in the shared setup | Open the Tax Report. | `No paid orders in this period` with today's date; the download button is faded and does nothing. | High |
+| LRP-02-T06 | LRP-02 | Reports (Lite reports) | AC7 | DAY-A | `7 days`, `Retry` | Turn on airplane mode, tap `7 days`; turn it off, tap `Retry`. | `Couldn't load this report` with `Retry`; then the report loads. | High |
+| LRP-02-T07 | LRP-02 | Reports (Lite reports) | AC8 | Paid orders totalling ₹1,23,456 today (by SQL) | Fixtures in the shared setup | Open Sales Summary. | `₹1,23,456.00`. | High |
+
+## LRP-03 — View the Sales Summary (End Day Report)
+
+Use case: [03-sales-summary.md](../../features/lite-reports/03-sales-summary.md) · Source of these rows: [03-sales-summary.tester.md](../../features/lite-reports/test-cases/03-sales-summary.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [03-sales-summary.md](../../features/lite-reports/03-sales-summary.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-03-T01 | LRP-03 | Reports (Lite reports) | AC1, AC2 | DAY-A | `Today` | Open Sales Summary on `Today`. | KPI cards `₹1,928.00`, `3`, `₹642.67`, `0.5x` (`Dine In only`). Revenue Breakdown `Cash ₹1,350.00`, `UPI ₹578.00`, `Total collected ₹1,928.00`, `Includes 1 split-payment order`. | High |
+| LRP-03-T02 | LRP-03 | Reports (Lite reports) | AC3, AC4 | DAY-A | Fixtures in the shared setup | Scroll to Order Channels and Tax and Discount. | Dine In 2 (66.67 %) in orange, Takeaway 1 (33.33 %) in dark navy, `Most popular Dine In`. `Gross sales ₹1,880.00`, `Discount −₹40.00`, `Taxable value ₹1,840.00`, `CGST ₹46.00`, `SGST ₹46.00`, `Rounding −₹4.00`, `Total Revenue ₹1,928.00`. | High |
+| LRP-03-T03 | LRP-03 | Reports (Lite reports) | AC5 | DAY-A | Fixtures in the shared setup | Scroll to Top Selling. | `#1 Best seller` Paneer Tikka, 5 sold, ₹1,250.00; then Masala Dosa 3 (₹600.00), Lassi 1 (₹30.00). | High |
+| LRP-03-T04 | LRP-03 | Reports (Lite reports) | AC6 (accepted LRP-D15) | DAY-A, `7 days` | `7 days`, `View report ›`, `Tax report ›`, `Discount report ›` | Tap each link: the `View report ›` links, `Tax report ›` and `Discount report ›`. | Payment Mode, Order Channel, Tax, Discount, Item-wise and Sales Trend open; each shows `7 days`' range. | High |
+| LRP-03-T05 | LRP-03 | Reports (Lite reports) | AC7 | DAY-A | `Today` | Look at the trend cards on `Today`. | No toggle; each chart shows one value with today's date. | High |
+| LRP-03-T06 | LRP-03 | Reports (Lite reports) | AC8 | CH-ALL | Fixtures in the shared setup | Look at Order Channels. | Four channels in four colours; counts add up to Total Orders. | High |
+| LRP-03-T07 | LRP-03 | Reports (Lite reports) | Alt: no Dine In | NO-DINEIN | Fixtures in the shared setup | Look at the turnover card. | Decided 2026-12-09 (LRP-Q8): `—`. | Medium |
+
+## LRP-04 — View the Sales Trend Report
+
+Use case: [04-sales-trend.md](../../features/lite-reports/04-sales-trend.md) · Source of these rows: [04-sales-trend.tester.md](../../features/lite-reports/test-cases/04-sales-trend.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [04-sales-trend.md](../../features/lite-reports/04-sales-trend.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-04-T01 | LRP-04 | Reports (Lite reports) | AC1 | DAY-A | `7 days` | Open Sales Trend, tap `7 days`. | `Daily` active; `Monthly` faded and not tappable. `Weekly` is also faded (it needs 8 days; LRP-Q7, decided 2026-12-09). | High |
+| LRP-04-T02 | LRP-04 | Reports (Lite reports) | AC2 | DAY-A | `15 days` | Tap `15 days`. | `Monthly` faded; `Weekly` tappable. | High |
+| LRP-04-T03 | LRP-04 | Reports (Lite reports) | AC3 | DAY-A | `Today` | `Today`. | No toggle; both charts show one centred value (`₹1,928.00`, `3`) with `8 Dec 2026` under it, no axes. | High |
+| LRP-04-T04 | LRP-04 | Reports (Lite reports) | AC4 | Paid orders on 31 Oct, 5 Nov and 12 Nov 2026 | `Weekly` | Custom 31 Oct – 14 Nov, `Weekly`. | Periods `31 Oct–1 Nov`, `2–8 Nov`, `9–14 Nov`, one order each. | High |
+| LRP-04-T05 | LRP-04 | Reports (Lite reports) | AC5, AC8 | DAY-A, `7 days`, `Daily` | `7 days`, `Daily` | Read the table. | 7 rows `Wed 2` … `Tue 8`; Orders sum to 3 and Revenue to ₹1,928.00, matching the totals above the charts; today's AOV ₹642.67. | High |
+| LRP-04-T06 | LRP-04 | Reports (Lite reports) | AC6, AC7 | DAY-A, `7 days` | `7 days` | Tap today's dot, then today's bar, then outside. | Tooltip `Tue 8` `₹1,928.00` and the dot fills blue; then `Tue 8` `3` and the bar turns solid orange (the first tooltip closes); tapping outside closes it. | High |
+
+## LRP-05 — View the Payment Mode and Order Channel reports
+
+Use case: [05-payments-and-channels.md](../../features/lite-reports/05-payments-and-channels.md) · Source of these rows: [05-payments-and-channels.tester.md](../../features/lite-reports/test-cases/05-payments-and-channels.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [05-payments-and-channels.md](../../features/lite-reports/05-payments-and-channels.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-05-T01 | LRP-05 | Reports (Lite reports) | AC1, AC2 | DAY-A | `Today` | Open Payment Mode on `Today`. | Tiles `Cash ₹1,350.00`, `UPI ₹578.00`, total `₹1,928.00`. Table: `Cash only` 1 · ₹1,050.00 · 54.46 %; `UPI only` 1 · ₹378.00 · 19.61 %; `Split` 1 · ₹500.00 (cash ₹300.00, UPI ₹200.00) · 25.93 %; `Total` 3 · ₹1,928.00 · 100.00 %. | High |
+| LRP-05-T02 | LRP-05 | Reports (Lite reports) | AC3 | DAY-A plus paid orders on other days | `30 days` | `30 days`; compare with Sales Summary on `30 days`. | Total row Orders = Total Orders; Amount = Total Revenue. | High |
+| LRP-05-T03 | LRP-05 | Reports (Lite reports) | AC4 | DAY-A | `Today` | Open Order Channel on `Today`. | Dine In 2 · 66.67 % · ₹1,550.00 · 80.39 % · ₹775.00 · `0.5x`; Takeaway 1 · 33.33 % · ₹378.00 · 19.61 % · ₹378.00 · blank; Total 3 · ₹1,928.00. | High |
+| LRP-05-T04 | LRP-05 | Reports (Lite reports) | AC5, AC6 | CH-ALL; then CH-OFF | Fixtures in the shared setup | Open Order Channel. | Four rows; only Dine In has a turnover value. Under CH-OFF, Delivery still shows its order. | High |
+| LRP-05-T05 | LRP-05 | Reports (Lite reports) | AC7 | CH-ALL | Fixtures in the shared setup | Look at the donut; tap the Delivery slice, then the Takeaway legend item. | Orange, dark navy, blue and purple slices; `Most popular` named; the tapped slice is highlighted each time. | High |
+
+## LRP-06 — View the Day-wise Sales and Tax reports
+
+Use case: [06-day-wise-and-tax.md](../../features/lite-reports/06-day-wise-and-tax.md) · Source of these rows: [06-day-wise-and-tax.tester.md](../../features/lite-reports/test-cases/06-day-wise-and-tax.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [06-day-wise-and-tax.md](../../features/lite-reports/06-day-wise-and-tax.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-06-T01 | LRP-06 | Reports (Lite reports) | AC1 | DAY-A, tablet | `Today` | Open Day-wise on `Today`. | One row: 3 · ₹1,880.00 · ₹40.00 · ₹1,840.00 · ₹46.00 · ₹46.00 · −₹4.00 · ₹1,928.00 · ₹1,350.00 · ₹578.00; Total row the same. | High |
+| LRP-06-T02 | LRP-06 | Reports (Lite reports) | AC2 | DAY-A only, tablet | `7 days` | `7 days`. | 7 rows `Wed 2` … `Tue 8`; 6 rows of zeros. | High |
+| LRP-06-T03 | LRP-06 | Reports (Lite reports) | AC3 | DAY-A, phone | Fixtures in the shared setup | Open Day-wise; tap today's card. | Each card shows Date, Orders, Total Revenue; the tap expands the other columns. | High |
+| LRP-06-T04 | LRP-06 | Reports (Lite reports) | AC4, AC7 | DAY-A | `Today` | Open the Tax Report on `Today`. | Cards `₹1,840.00`, `₹46.00`, `₹46.00`, `₹92.00`; no By tax rate block; `Tax by day` Total equals the cards. | High |
+| LRP-06-T05 | LRP-06 | Reports (Lite reports) | AC5, AC6 | RATES-2 | `7 days` | Tax Report, `7 days`. | By tax rate rows `0%` (1 order, CGST / SGST ₹0.00) and `5%` (headings `2.5%`); the 0 % order counts in Orders and Taxable value. | High |
+
+## LRP-07 — View the Item-wise and Category-wise Sales reports
+
+Use case: [07-items-and-categories.md](../../features/lite-reports/07-items-and-categories.md) · Source of these rows: [07-items-and-categories.tester.md](../../features/lite-reports/test-cases/07-items-and-categories.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [07-items-and-categories.md](../../features/lite-reports/07-items-and-categories.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-07-T01 | LRP-07 | Reports (Lite reports) | AC1–AC3 | DAY-A | `Today` | Open Item-wise on `Today`. | 1 Paneer Tikka · Starters · 5 · ₹1,250.00 · 66.49 %; 2 Masala Dosa · Mains · 3 · ₹600.00 · 31.91 %; 3 Lassi · Drinks · 1 · ₹30.00 · 1.60 %. Revenues add up to Gross sales ₹1,880.00. | High |
+| LRP-07-T02 | LRP-07 | Reports (Lite reports) | AC4 | ITEMS-25 | `Load More` | Scroll to the end; tap `Load More`. | Decided 2026-12-09 (LRP-Q8): 20 rows, then 5 more. | High |
+| LRP-07-T03 | LRP-07 | Reports (Lite reports) | AC5, AC6 (accepted LRP-D16) | DAY-A | Fixtures in the shared setup | Open Category-wise; tap Starters. | Two-line rows: Starters ₹1,250.00 `1 item sold · 5 qty sold · 66.49% of revenue`; Mains ₹600.00 `1 item sold · 3 qty sold · 31.91% of revenue`; Drinks ₹30.00 `1 item sold · 1 qty sold · 1.60% of revenue`; Total ₹1,880.00 `3 items sold · 9 qty sold`. Starters expands to Paneer Tikka 5 · ₹1,250.00, the chevron rotates. | High |
+| LRP-07-T04 | LRP-07 | Reports (Lite reports) | AC7 | ITEM-MOVED | Fixtures in the shared setup | Category-wise for yesterday. | Paneer Tikka is under Mains, its current category (LRP-Q3, decided 2026-12-09). | High |
+
+## LRP-08 — View the Discount Report
+
+Use case: [08-discount-report.md](../../features/lite-reports/08-discount-report.md) · Source of these rows: [08-discount-report.tester.md](../../features/lite-reports/test-cases/08-discount-report.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [08-discount-report.md](../../features/lite-reports/08-discount-report.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-08-T01 | LRP-08 | Reports (Lite reports) | AC1, AC2 | DAY-A | `Today` | Open the Discount Report on `Today`. | Cards `₹40.00`, `1 of 3 orders`, `₹40.00`, `2.13%`. One row: PAID-T1's number, today's date and time, `Takeaway`, ₹400.00, ₹40.00, 10.00 %, ₹360.00. | High |
+| LRP-08-T02 | LRP-08 | Reports (Lite reports) | AC3 | DISC-25 | `Load More` | Scroll; tap `Load More`. | Newest first; 20 rows, then 5 more (page size 20, LRP-Q8 decided 2026-12-09). | High |
+| LRP-08-T03 | LRP-08 | Reports (Lite reports) | AC4 (accepted LRP-D18) | DAY-A | `✕` | Tap the row; then tap `✕`. | A bottom sheet shows PAID-T1's Order History card, expanded; `✕` closes it and the report stays. On a phone, the Android back button doesn't close the sheet. | High |
+| LRP-08-T04 | LRP-08 | Reports (Lite reports) | AC5 | PAID-D1 only | Fixtures in the shared setup | Open the report. | Cards `₹0.00`, `0 of 1 order`, `₹0.00`, `0.00%`; the list shows `No discounts in this period` (proposed). | High |
+
+## LRP-09 — Download a report
+
+Use case: [09-download-a-report.md](../../features/lite-reports/09-download-a-report.md) · Source of these rows: [09-download-a-report.tester.md](../../features/lite-reports/test-cases/09-download-a-report.tester.md)
+
+**Shared setup (copied from the source file):**
+
+> Use case: [09-download-a-report.md](../../features/lite-reports/09-download-a-report.md). Screen text: [ui-ux.md](../../features/lite-reports/ui-ux.md). Fixtures: [README.md](../../features/lite-reports/test-cases/README.md#fixtures).
+> Signed in as OWN-A on REST-A unless stated.
+
+| Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
+|---|---|---|---|---|---|---|---|---|
+| LRP-09-T01 | LRP-09 | Reports (Lite reports) | AC1, AC2 | Paid orders 1–4 Nov 2026; DAY-A | `CSV`, `Today` | Tax Report, Custom 1–4 Nov, download → `CSV`; then Sales Summary on `Today` → download. | `tax_report_2026-11-01_2026-11-04.csv` and `sales_summary_2026-12-08_2026-12-08.pdf` in Downloads. | High |
+| LRP-09-T02 | LRP-09 | Reports (Lite reports) | AC3, AC4 | DAY-A | Fixtures in the shared setup | Tap download on each report. | Sales Summary: a PDF at once. Sales Trend, Day-wise, Item-wise, Category-wise, Discount: a CSV at once. Payment Mode, Order Channel, Tax: the sheet `Download as` with `PDF`, `CSV`, `Cancel`. | High |
+| LRP-09-T03 | LRP-09 | Reports (Lite reports) | AC5, AC7 | DAY-A | Fixtures in the shared setup | Download the Sales Summary PDF and open it. | A4; header with REST-A's name, `Sales Summary`, the range and the generated date and time; all six sections with the charts (inline SVG, accepted LRP-D17). | High |
+| LRP-09-T04 | LRP-09 | Reports (Lite reports) | AC6 | DAY-A | Fixtures in the shared setup | Download the Day-wise CSV; open it in a spreadsheet. | One header row; `1928.00`-style numbers, no `₹`, no grouping commas; one row per day plus Total. | High |
+| LRP-09-T05 | LRP-09 | Reports (Lite reports) | AC8 | DAY-A; then fill the device storage or revoke file access | Fixtures in the shared setup | Download any CSV; then download again. | Green `File saved to Downloads folder` at the top of the screen (accepted LRP-D14), gone after about 3 s; then red `Couldn't save the file. Try again.` | High |
+| LRP-09-T06 | LRP-09 | Reports (Lite reports) | AC9 | No paid orders today | Fixtures in the shared setup | Tap download. | Disabled (faded); nothing happens. | High |
+| LRP-09-T07 | LRP-09 | Reports (Lite reports) | AC10; alt comma | ITEM-LINK and ITEM-COMMA | Fixtures in the shared setup | Download the Item-wise CSV; open it in a spreadsheet. | `=HYPERLINK("x")` shows as text (no link); `Tikka, Paneer` stays in one cell, columns aligned. | High |

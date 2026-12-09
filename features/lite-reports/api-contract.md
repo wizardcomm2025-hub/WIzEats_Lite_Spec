@@ -1,6 +1,6 @@
 # WhizEats Lite reports — API contract
 
-**Built 2026-12-08 (API, not committed yet), on the LRP-Q6 proposal.** The code is `LiteReportController`, `LiteReportRequest` and `LiteReportService`, which takes its figures from the panel's `ProfileReports` (one source, ARP-D4). Today's six RPT endpoints ([RPT api-contract](../reports/api-contract.md)) stay until the app has switched to these, and are then removed. `{report}` accepts only the nine slugs. Any other value gives 404.
+**Built 2026-12-08 (API, not committed yet), on the LRP-Q6 proposal.** The code is `LiteReportController`, `LiteReportRequest` and `LiteReportService`, which takes its figures from the panel's `ProfileReports` (one source, ARP-D4). Today's six RPT endpoints ([RPT api-contract](../reports/api-contract.md)) stay until the app has switched to these, and are then removed. The app switched on 2026-12-09 (`POS_APP` commit `25d6a1e`) and no longer calls them, so they can be removed. `{report}` accepts only the nine slugs. Any other value gives 404.
 
 Shared shapes: [project-overview.md → API conventions](../../project-overview.md#api-conventions). Figures: [data-model.md](./data-model.md).
 
@@ -145,7 +145,7 @@ Extra fields: `page`, and `all` as for item-wise.
 
 ## Downloads
 
-Proposed: the app builds the files from the responses above (LRP-Q6).
+The app builds the files from the responses above (built 2026-12-09; LRP-Q6 still open).
 
 | Report | Formats | File key |
 |---|---|---|
@@ -164,7 +164,7 @@ Proposed: the app builds the files from the responses above (LRP-Q6).
 | File name | `<file key>_<from>_<to>.<pdf/csv>`, the IST dates of the range |
 | CSV | UTF-8; one header row; plain numbers (`1928.00`); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe |
 | CSV contents | Sales Trend: the table rows of the selected grouping. Day-wise: all columns, one row per day, then Total. Item-wise: all items, all columns. Category-wise: one row per category, then Total. Payment Mode: the collected block, then the by-type table. Order Channel: the table. Tax: the summary, the by-rate block (if shown) and by day. Discount: the summary rows, then one row per discounted order |
-| PDF | A4. Header: restaurant name, report name, date range, generated date and time (IST). Charts as static images with the period total above. Sales Summary: all six sections |
+| PDF | A4. Header: restaurant name, report name, date range, generated date and time (IST). Charts as inline SVG with the period total above (LRP-D17). Sales Summary: all six sections |
 | Where | The device's Downloads folder |
 | Empty range | Not offered (button disabled) |
 

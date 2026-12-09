@@ -1,5 +1,7 @@
 # 01 — View the dashboard
 
+> **Replaced 2026-12-09.** The app no longer has the Dashboard: it was replaced by the Lite reports ([LRP](../lite-reports/README.md), `POS_APP` commit `25d6a1e`). This use case is kept as history; its tests can no longer be run in the app.
+
 ## Summary
 
 The owner opens the Dashboard and picks a period. The stat cards, the revenue breakdown, Top Selling and Order Channels load for that period, from the orders paid in the app (BILL-D2 fixed). Revenue is the money actually collected (since 2026-11-18). Since 2026-12-07 the periods are IST days and `30 Days` is today and the 29 days before (RPT-D2 fixed).

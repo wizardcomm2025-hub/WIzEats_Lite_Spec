@@ -2,10 +2,10 @@
 
 Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-cases). Results go in `laravel-pos-api/api/specs/lite-reports/test-results.md`, never here.
 
-**Status: designed, not built (2026-12-08).**
+**Status: API built 2026-12-08; app built 2026-12-09 (`POS_APP` commit `25d6a1e`).**
 
 - **Since 2026-12-08 the API is built:** the developer cases are automated in `laravel-pos-api/api/tests/Feature/LiteReports/LiteReportsTest.php` and pass (results in `laravel-pos-api/api/specs/lite-reports/test-results.md`). Cases marked Blocked behave as the open question's proposal.
-- **The tester cases (and 09-D01 / D02, app tests) fail until the app is built.** This feature-wide note replaces per-case `Fails until` tags ([README](../README.md)).
+- **The tester cases can be run** (app built 2026-12-09). 09-D01 and 09-D02 are app unit tests; `__tests__/liteReports.test.tsx` has the CSV tests (quoting, plain numbers, `=HYPERLINK`). Cases that check an accepted difference from the design cite it (LRP-D14 to LRP-D18).
 - No case is blocked now: LRP-Q1–Q4 and Q7–Q9 were decided on 2026-12-09. LRP-Q5 (80 mm print) and LRP-Q6 (where files are made) are open, to be addressed later, and no case depends on them.
 - Tester cases run on an Android phone and a tablet with the owner signed in.
 - Developer cases send HTTP requests with a Sanctum token. Endpoints are as proposed in [api-contract.md](../api-contract.md) (LRP-Q6).
@@ -53,6 +53,7 @@ Additional fixtures:
 | 01 | AC3 list | T03 | — |
 | 01 | AC4 / AC5 phone and tablet open | T04, T05 | — |
 | 01 | AC6 roles; alt tablet first selection | T06, T07 | D01 |
+| 01 | AC7 tablet: one request per report choice (regression) | T08 | — |
 | 02 | AC1 / AC2 chips, default | T01 | D01 |
 | 02 | AC3 / AC4 presets, Custom one day | T02, T03 | D02 |
 | 02 | AC5 paid only | T04 | D03 |

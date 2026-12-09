@@ -1,6 +1,6 @@
 # WhizEats Lite reports — UI / UX
 
-Texts are copied from the design document of 4 Nov 2026 ([assets/reports-spec-2026-11-04.pdf](./assets/reports-spec-2026-11-04.pdf)). Texts marked *(proposed)* are not in the document (LRP-Q8). The app is English only. Designed, not built.
+Texts are copied from the design document of 4 Nov 2026 ([assets/reports-spec-2026-11-04.pdf](./assets/reports-spec-2026-11-04.pdf)). Texts marked *(proposed)* are not in the document (LRP-Q8). The app is English only. Built in the app 2026-12-09 (`POS_APP` commit `25d6a1e`, `src/app/main/reports/`). The accepted differences from the document are LRP-D14 to LRP-D18 ([README](./README.md#decisions)).
 
 ## 1. Navigation
 
@@ -29,7 +29,7 @@ Title `Reports`. Each row: the name (body strong), the description (caption, ink
 The descriptions are as on the phone mock-up. The document's table words Sales Summary as `Your day or period at a glance (End Day Report)`.
 
 - **Phone:** a tap opens the report full screen.
-- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left.
+- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left. Sales Summary is selected first. Each choice loads the report once, on `Today`.
 
 ## 3. Report page template
 
@@ -37,9 +37,10 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 
 | Part | Content |
 |---|---|
-| Header | `←` back arrow, the report name (page title), and the download icon at the right |
-| Chips | `Today` · `7 days` · `15 days` · `30 days` · `Custom`. 36 tall, scroll sideways if needed. Active: primary fill (LRP-Q9) |
-| Range line | `1 Nov – 4 Nov 2026 · 51 orders`; one day: `4 Nov 2026 · 8 orders` |
+| Header | `←` back arrow, the report name (page title), and the download icon at the right; 40 % opacity when there is nothing to download |
+| Chips | `Today` · `7 days` · `15 days` · `30 days` · `Custom`. 36 tall, scroll sideways if needed. Active: primary fill, white text (LRP-Q9, decided 2026-12-09) |
+| Range line | `1 Nov – 4 Nov 2026 · 51 orders`; one day: `4 Nov 2026 · 8 orders`; one order: `1 order` |
+| Opening range | `Today` on every report; a `View report ›` link keeps the current range |
 | Custom | The date-range picker of Order History. Half-picked: `Pick both a start and an end date.` |
 
 ## 4. States, download and toasts
@@ -47,11 +48,11 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | State | Content |
 |---|---|
 | First load | Skeleton bars in the KPI values *(proposed: no full-screen text, LRP-Q8)* |
-| Refresh | Pull down; the `Updating…` banner |
-| Empty | Centred icon (48), `No paid orders in this period`, then the range. Download disabled (40 % opacity) |
-| Error / offline | Centred icon, `Couldn't load this report`, `Retry` (primary, outlined). Pull to refresh still works |
+| Refresh | Pull down. When a report already on screen reloads (another chip), the `Updating…` banner shows |
+| Empty | Icon (48), `No paid orders in this period`, then the range, centred in the space below the chips (phone and tablet). Download disabled (40 % opacity) |
+| Error / offline | Icon, `Couldn't load this report`, `Retry` (primary, outlined), centred below the chips like Empty. Pull to refresh still works |
 | Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Payment Mode, Order Channel, Tax only) |
-| Saved | Green toast at the bottom: `File saved to Downloads folder` (3 s) |
+| Saved | Green toast at the top (LRP-D14; the design has the bottom): `File saved to Downloads folder` (3 s) |
 | Save failed | Red toast: `Couldn't save the file. Try again.` (3 s) |
 | Permission refused | `Storage permission denied` *(proposed: today's text, LRP-Q8)* |
 
@@ -60,9 +61,9 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | Card (eyebrow / title) | Content | Link |
 |---|---|---|
 | KPI cards | `TOTAL REVENUE`, `TOTAL ORDERS`, `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
-| `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` | `View report ›` → Payment Mode |
+| `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one) | `View report ›` → Payment Mode |
 | `DISTRIBUTION` / `Order Channels` | Donut, legend with counts and %, `Most popular <channel>` | `View report ›` → Order Channel |
-| `BILL BREAKDOWN` / `Tax and Discount` | `Gross sales`, `Discount` (`−₹…`), `Taxable value`, `CGST`, `SGST`, `Rounding`, `Total Revenue` | `View report ›` → Tax; `View report ›` → Discount |
+| `BILL BREAKDOWN` / `Tax and Discount` | `Gross sales`, `Discount` (`−₹…`), `Taxable value`, `CGST`, `SGST`, `Rounding`, `Total Revenue` | `Tax report ›` → Tax; `Discount report ›` → Discount (LRP-D15) |
 | `LEADERBOARD` / `Top Selling` | `#1 Best seller · <n> sold` card (ink fill, amber badge), then ranks 2–5 `<item> · <n> sold` with revenue | `View report ›` → Item-wise |
 | `PERFORMANCE` / `Revenue Trend` and `Order Trend` | As §6 | `View report ›` → Sales Trend |
 
@@ -113,7 +114,7 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | Report | Content |
 |---|---|
 | Item-wise | `Rank` \| `Item` \| `Category` \| `Qty sold` \| `Revenue` \| `% of revenue`; `Load More` |
-| Category-wise | `Category` \| `Items sold` \| `Qty sold` \| `Revenue` \| `% of revenue`, `Total`; a tap expands `Item` \| `Qty sold` \| `Revenue` (indented 16) |
+| Category-wise | Design: `Category` \| `Items sold` \| `Qty sold` \| `Revenue` \| `% of revenue`, `Total`. Built (LRP-D16): expandable two-line rows, the category and its revenue, then `<n> items sold · <n> qty sold · <x>% of revenue` (`1 item sold` for one), and a `Total` row (`<n> items sold · <n> qty sold`, revenue). A tap expands `Item` \| `Qty sold` \| `Revenue` (indented 16) |
 | No category | `Uncategorised` *(proposed; the API returns `null`)* |
 
 ## 12. Discount Report
@@ -123,7 +124,7 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | Cards | `TOTAL DISCOUNT`, `DISCOUNTED ORDERS` (`12 of 51 orders`), `AVG DISCOUNT PER DISCOUNTED ORDER`, `DISCOUNT AS % OF GROSS SALES` |
 | List | `Order no.` \| `Date and time` \| `Channel` \| `Gross bill` \| `Discount (₹)` \| `Discount (%)` \| `Bill after discount`; newest first; `Load More` |
 | No discounts | `No discounts in this period` *(proposed)* |
-| Tap | Opens the Order History order detail |
+| Tap | Opens the order in a bottom sheet: its Order History card, expanded. Not found: `Couldn't load this order. Try again.` Closed with `✕` (LRP-D18) |
 
 ## 13. Design tokens
 
@@ -181,10 +182,10 @@ The colours were sampled from the User Guide screenshots. The document marks thr
 | Section card | Eyebrow + card title left, icon tile right, content, optional `View report ›` | — | All reports |
 | Breakdown tile | Tinted tile: icon, label, amount; total row under a divider | — | Revenue Breakdown, Collected by method |
 | Segmented toggle | `Daily` \| `Weekly` \| `Monthly`, full width, 36 tall | Active: primary. Unavailable: 40 %, not tappable. Hidden for one day | Sales Trend, Sales Summary trends |
-| Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | Wider than the screen: first column sticks | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
-| Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise, Day-wise phone cards |
+| Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | The first column stays fixed while the others scroll sideways; on a wide tablet pane the columns stretch to fill the card | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
+| Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise (phone and tablet, LRP-D16), Day-wise phone cards |
 | Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel` | Two-format reports only | Payment Mode, Order Channel, Tax |
-| Toast | Bottom; green / red | Hides after 3 s | Every report |
+| Toast | Top (LRP-D14); green / red | Hides after 3 s | Every report |
 | Empty and error states | Icon 48, title (body strong), one line (body, ink-muted); error adds `Retry` | Pull to refresh works | Every report |
 
 `Load More` reuses the Order History button and paging (Item-wise, Discount).
@@ -209,4 +210,4 @@ The colours were sampled from the User Guide screenshots. The document marks thr
   They thin out automatically for 30 points.
 - **Single day:** a centred value with the date under it, and no axes.
 - **Tooltips:** one at a time; tapping outside the chart closes it.
-- **PDF:** charts are static images, with the period total printed above.
+- **PDF:** charts are inline SVG (LRP-D17; the document says static images), with the period total printed above.

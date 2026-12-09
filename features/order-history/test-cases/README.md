@@ -5,7 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - HIST-D1 (fixed in code 2026-11-18) and BILL-D2 (fixed in the app): the channel filter, the `Bill Payment` button and a filling History tab are asserted as working and pass today.
-- HIST-D3, HIST-D4 and HIST-D2 (fixed in code 2026-12-07, API commit `c3ad05f`; HIST-D2's app part 2026-12-09): asserted as working. Payment rows the API refuses since BILL-D1 (`UP:I`, partial, 40 legs) are set by SQL.
+- HIST-D3, HIST-D4 and HIST-D2 (fixed in code 2026-12-07, API commit `c3ad05f`; HIST-D2's app part 2026-12-09, replaced by HIST-D5 the same day) and HIST-D5 (server and app, 2026-12-09): asserted as working. Payment rows the API refuses since BILL-D1 (`UP:I`, partial, 40 legs) are set by SQL.
 
 No case is blocked.
 

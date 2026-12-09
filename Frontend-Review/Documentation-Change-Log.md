@@ -6,7 +6,35 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-09 (latest) — HIST-D2 and RPT-D3 fixed in the app
+## 2026-12-09 (latest) — Lite reports and HIST-D5 built in the app
+
+**Why.** On 2026-12-09 the frontend developer built the Lite reports (LRP) and HIST-D5's app part, in `POS_APP` commit `25d6a1e` (branch `dev_spec`). Checked against the commit diff. The feature specs were updated first (`features/lite-reports/`, `features/order-history/`, and the RPT CSV path); this entry covers the frontend documents.
+
+- LRP: the Dashboard is replaced by a Reports list with 9 reports (drawer `Analytics` → `Reports` | `Order History`; tablet rail `Reports`). LRP-D1 to D13 are *Fixed in code 2026-12-09*; five differences from the design are *Accepted* (LRP-D14 to D18). The app no longer calls the six old `/api/reports/*` endpoints.
+- HIST-D5 (app part): the Live tab works like History (date chips, full filter sheet, same request body, paging). It replaced HIST-D2's app part (`All running orders`, channel-only sheet).
+
+**What changed.**
+
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: rewritten for Reports (LRP-01 to LRP-09, FR-RPT-01, W11, the `POST /api/reports/{report}` call). The folder keeps its name so links stay valid; a note says it described the Owner Dashboard until 2026-12-09.
+- `Frontend-Specifications/11-Order-History/README.md`: FR-ORD-05 status and the Live call (HIST-D5).
+- `Frontend-Specifications/00-Frontend-Architecture/README.md` (chart library, the `reports` module, the screens kept mounted on a tablet), `04-App-Shell-Navigation-and-Errors/README.md` (owner drawer and rail: `Reports`), `README.md` (row 12).
+- `Frontend-Review/Existing-vs-Required-Specifications.md` (Order history and Reports rows) and `Frontend-Gap-Analysis.md` (the two Reports rows).
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/`: the RPT copies were replaced by copies of LRP's cases (40 developer, 53 tester), built with the copy generator. `README.md`: row 12 and the totals (589 developer, 439 tester).
+- `Frontend-Test-Cases/11-Order-History/`: re-synced from base `b4cd614`: HIST-01-D01 to D03 (HIST-D5 server, spec commit `2c834ed`) and HIST-01-T05 (rewritten for HIST-D5).
+- `Frontend-Test-Cases/Security-and-Negative-Test-Cases.md`: rebuilt by the generator. The RPT rows became LRP rows, and HIST-01-D03 left the index (its category is now *Business rule*). The category counts changed with them.
+- `Frontend-Test-Cases/End-to-End-Test-Cases.md`: E2E-09 steps 1–3 now use Reports (Sales Summary, `7 days`, PDF download).
+- Header markers in the changed copies now say spec commit `2c834ed`.
+- Also: RPT marked replaced (`features/reports/`), `project-overview.md` (feature list, bug-fix index), `GETTING-STARTED.md` item 26.
+
+**Breaking / additive.** Breaking for folder 12 and E2E-09: the Dashboard cases are gone from the copies (they remain in `features/reports/` as history). Additive elsewhere.
+
+**Test cases.** Folder 12 now holds LRP's cases, with the new regression case LRP-01-T08. HIST-01-T05 rewritten. No FE case changed.
+
+**Still to do.** Run the LRP tester cases and HIST-01-T05 on a phone and a tablet; export a PDF and a CSV on a device.
+
+---
+
+## 2026-12-09 (earlier) — HIST-D2 and RPT-D3 fixed in the app
 
 **Why.** The frontend developer fixed the two app parts left open by GETTING-STARTED item 22, in `POS_APP` commit `a5a9a11` (branch `dev_spec`). Checked against the commit diff. `__tests__/historyReportSpecFixes.test.tsx` passes (7 tests); the full jest suite has 195 passing tests and 8 failures in 4 suites that were already failing (apiLogContext, freshTakeaway, kotBillLabel, orderHistoryFilters), not caused by these fixes. HIST-01-T05 was checked on the emulator (owner, phone). A real CSV export on a device was not checked (no paid orders that day).
 

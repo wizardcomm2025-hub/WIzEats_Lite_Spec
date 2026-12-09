@@ -15,7 +15,7 @@ What the POS app is built from and how its parts fit together, for developers an
 | Forms | react-hook-form (`Controller` + `rules`). |
 | HTTP | axios, one instance (`src/shared/utils/services/axiosInstance.ts`). |
 | Device storage | AsyncStorage. |
-| Other libraries | NetInfo (connection banner), react-native-chart-kit (Dashboard), react-native-qrcode-svg (UPI QR), react-native-html-to-pdf + native print modules (receipts and KOTs), react-native-share (share sheet), react-native-blob-util (CSV export), document picker (import, disabled), image picker + resizer (item images). |
+| Other libraries | NetInfo (connection banner), react-native-chart-kit and react-native-svg (Reports), react-native-qrcode-svg (UPI QR), react-native-html-to-pdf + native print modules (receipts and KOTs), react-native-share (share sheet), react-native-blob-util (report files to Downloads), document picker (import, disabled), image picker + resizer (item images). |
 | Native modules (Android) | `AppInfo` (installed version), `WifiPrinter`, `SunmiPrinter`, `UsbPrinter`, `PdfPrint`, `CustomerDisplay` |
 | Languages | English only. All texts are in the code; there is no translation library (decided 2026-11-13). Amounts in ₹. |
 
@@ -55,7 +55,7 @@ Modules under `src/app/main/`, and the feature spec that owns each:
 | `waiterDashboard` | Waiter / Chef Dashboard, Ready Orders | [WAIT](../../features/waiter/), [KITCH](../../features/kitchen/) |
 | `delivery` | Delivery board | [DLV](../../features/delivery/) |
 | `orderHistory` | Order History (Live, History) | [HIST](../../features/order-history/) |
-| `analytics` | Owner Dashboard (reports, CSV export) | [RPT](../../features/reports/) |
+| `reports` | Reports: 9 Lite reports, PDF and CSV downloads (replaced `analytics`, the Owner Dashboard, 2026-12-09) | [LRP](../../features/lite-reports/) |
 | `zone`, `table` | Zone Management, Table Management | [TBL](../../features/tables/) |
 | `floor`, `room` | Floor Management, Room Management | [ROOM](../../features/rooms/) |
 | `menuCategory`, `menuItem` | Category Management, Item Management | [MENU](../../features/menu/) |
@@ -92,7 +92,7 @@ Start-up sequence (`appInitializer.ts`):
 | Phone | Anything that is not "tablet" (all portrait screens) | `MainLayout`: header (menu button, restaurant name), screen, footer; drawer menu |
 | Tablet | Landscape **and** short side ≥ 550 **and** width ≥ 900 (`useTabletLayout`) | Left nav rail; workspace; on POS screens (Home, Dine In grid, Room grid, Menu) a right **order panel** with the cart; Cart, Bill Breakdown and Bill Payment open **inside** the panel; setup screens get the settings list beside them |
 
-Rotating a tablet switches between the two at once. Some tablet screens are kept mounted when you leave them (Home, Menu, Dine In grid, Room grid, Order History, Dashboard), so returning to them is instant. Menus by role: [FE-03](../04-App-Shell-Navigation-and-Errors/README.md#fe-03--open-the-right-screens-for-the-role).
+Rotating a tablet switches between the two at once. Some tablet screens are kept mounted when you leave them (Home, Menu, Dine In grid, Room grid, Order History, Reports), so returning to them is instant. Menus by role: [FE-03](../04-App-Shell-Navigation-and-Errors/README.md#fe-03--open-the-right-screens-for-the-role).
 
 ## 5. Talking to the API
 

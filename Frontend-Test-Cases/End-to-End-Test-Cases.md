@@ -179,15 +179,15 @@ Record results as for the tester cases (see [README.md](./README.md#recording-re
 
 | Field | Value |
 |---|---|
-| Use cases | RPT-01, RPT-02, RPT-03, HIST-01, HIST-02, HIST-03 |
+| Use cases | LRP-02, LRP-03, LRP-09, HIST-01, HIST-02, HIST-03 (LRP replaced RPT on 2026-12-09) |
 | Preconditions | E2E-03 to E2E-05 run today. One more Takeaway KOT sent and **not** paid. OWN-A signed in. |
 | Test data | — |
 
 | Step | Action | Expected result | Source |
 |---|---|---|---|
-| 1 | Drawer → `Analytics` → `Dashboard` (`Today`). | Revenue and order counts include only paid orders (RPT rules); channel and top-selling sections fill in. | RPT-01-T01 (rules) |
-| 2 | Tap `Yesterday`, then `Today`. | `Loading analytics data...`; yesterday's figures; today's again. | RPT-01-T02 |
-| 3 | `Export Report (CSV)`. | Toast `Files saved to Downloads folder`; the CSV lists the items and totals. | RPT-03-T01 |
+| 1 | Drawer → `Analytics` → `Reports` → `Sales Summary` (`Today`). | Revenue and order counts include only paid orders; the unpaid Takeaway is not counted. The Order Channels and Top Selling cards fill in. | LRP-03-T01, LRP-02-T04 (rules) |
+| 2 | Tap `7 days`, then `Today`. | `Updating…`; the range line shows the 7-day range, then today again. | LRP-02-T02 |
+| 3 | Tap the download button. | `sales_summary_<today>_<today>.pdf` in Downloads; toast `File saved to Downloads folder` at the top. | LRP-09-T01, LRP-09-T05 |
 | 4 | Order History → `Live`. | The unpaid Takeaway is listed with a bill button. | HIST-01, BILL-01-T03 |
 | 5 | `History`: search by the last digits of a paid order's number; then `₹525`. | Matching orders listed. | HIST-03-T01 |
 

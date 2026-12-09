@@ -2,7 +2,7 @@
 
 ## Summary
 
-The Sales Summary is today's Dashboard, kept as the owner's one-screen view of the period and used as the restaurant's End Day Report. It has six sections, and each ends with a `View report ›` link to the detailed report. It downloads as an A4 PDF with all six sections and the charts.
+The Sales Summary is today's Dashboard, kept as the owner's one-screen view of the period and used as the restaurant's End Day Report. It has six sections, and each ends with a link to the detailed report: `View report ›`, or on Tax and Discount `Tax report ›` and `Discount report ›` (LRP-D15). It downloads as an A4 PDF with all six sections and the charts.
 
 ## Prerequisites
 
@@ -25,14 +25,14 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
    - `Table Turnover Rate`, labelled `Dine In only` (LRP-D7).
 2. **Revenue Breakdown** (`COLLECTIONS`):
    - `Cash`, `UPI`, and `Total collected` under a divider.
-   - Split parts add to their own method. When the range has split orders, a note reads `Includes <n> split-payment orders`.
+   - Split parts add to their own method. When the range has split orders, a note reads `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one).
    - Link → Payment Mode Report.
 3. **Order Channels** (`DISTRIBUTION`):
    - A donut of orders by channel, one row per channel shown (LRP-D5), with orders and %, and `Most popular <channel>`.
    - Link → Order Channel Report.
 4. **Tax and Discount** (`BILL BREAKDOWN`):
    - `Gross sales`, `Discount` (shown negative), `Taxable value`, `CGST`, `SGST`, `Rounding` (signed) and `Total Revenue`.
-   - Links → Tax Report, Discount Report.
+   - Links `Tax report ›` → Tax Report and `Discount report ›` → Discount Report (LRP-D15).
 5. **Top Selling** (`LEADERBOARD`):
    - The best seller card (`#1 Best seller`, units, revenue), then the next 4 with units and revenue.
    - Ranked by quantity, ties broken by revenue (LRP-D8).
@@ -53,11 +53,11 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 Fixture DAY-A ([test-cases/README.md](./test-cases/README.md#fixtures)), range `Today`:
 
 1. KPI cards: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Avg Order Value ₹642.67`, `Table Turnover Rate 0.5x` labelled `Dine In only`.
-2. Revenue Breakdown: `Cash ₹1,350.00`, `UPI ₹578.00`, `Total collected ₹1,928.00`, and the note `Includes 1 split-payment orders`.
+2. Revenue Breakdown: `Cash ₹1,350.00`, `UPI ₹578.00`, `Total collected ₹1,928.00`, and the note `Includes 1 split-payment order`.
 3. Order Channels: Dine In 2 (66.67 %), Takeaway 1 (33.33 %), `Most popular Dine In`. The slices are `#F8A94C` and `#0F172A`.
 4. Tax and Discount: `Gross sales ₹1,880.00`, `Discount −₹40.00`, `Taxable value ₹1,840.00`, `CGST ₹46.00`, `SGST ₹46.00`, `Rounding −₹4.00`, `Total Revenue ₹1,928.00`.
 5. Top Selling: `#1 Best seller` Paneer Tikka, 5 sold, ₹1,250.00. Then Masala Dosa (3, ₹600.00) and Lassi (1, ₹30.00).
-6. Each section's `View report ›` opens the report named in the main flow, with the same range.
+6. Each section's link (`View report ›`, or `Tax report ›` / `Discount report ›`) opens the report named in the main flow, with the same range.
 7. Given today only (one day), then the trend cards show a single labelled value each, with no toggle.
 8. Given CH-ALL, then Order Channels lists Dine In, Takeaway, Delivery and Room Service, and their counts add up to Total Orders.
 
