@@ -74,7 +74,7 @@ Fixtures (REST-A, OWN-A, WTR-A, CHF-A, …) are defined in each feature's `featu
 
 ## Where the cases come from
 
-- **Copied cases** (`AUTH-…`, `ORD-…`, `BILL-…` and the rest): copied from `features/<feature>/test-cases/` at spec commit `404f820` (branch `backend`, 2026-12-04; first copied at `71a27a7`, re-synced for the AUTH-D2 app fix, the app fixes of STAFF, TBL, MENU, ROOM and RST, the ORD-D3 app fix and the DLV, KITCH and WAIT app fixes). The text is unchanged; only the columns are rearranged. **The feature files are the source of truth.**
+- **Copied cases** (`AUTH-…`, `ORD-…`, `BILL-…` and the rest): copied from `features/<feature>/test-cases/` at spec commit `9b23b64` (branch `backend`, 2026-12-09; first copied at `71a27a7`, re-synced for the AUTH-D2 app fix, the app fixes of STAFF, TBL, MENU, ROOM and RST, the ORD-D3 app fix, the DLV, KITCH and WAIT app fixes and the HIST-D2 and RPT-D3 app fixes). The text is unchanged; only the columns are rearranged. **The feature files are the source of truth.**
 - **New cases** (`FE-…`): written 2026-12-02 from the app code (branch `kot`, v1.0.7, commit `191faee`). They cover app behaviour no feature spec has yet: version check, connection banner, role navigation, How to Setup, error handling. They exist only here until moved into a feature folder (see [Open-Questions.md](../Frontend-Review/Open-Questions.md) FE-Q18).
 - **E2E cases** (`E2E-…`): new flows that chain the cases above. They add no behaviour.
 

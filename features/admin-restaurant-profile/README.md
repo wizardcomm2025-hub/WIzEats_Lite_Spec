@@ -119,7 +119,7 @@ Design decisions were confirmed on 2026-12-08 in the design document. Status **T
   - Chip text is darkened: success `#15803D`, amber `#B45309`.
   - The design says the same token change applies to the WhizEats Lite Reports Spec. That is outside this folder (ARP-Q1).
 
-**Inherited:** ADM-D1 (accounts, sessions and roles of super admins: unchanged); ONB-D2 (approve / reject rules); BILL-D1 / BILL-D3 schema parts (open: the `payments.amount` column, needed for split figures, ARP-Q2); RPT-D3 app part (CSV quoting — ARP's CSVs follow the same rule, [api-contract.md → Downloads](./api-contract.md#downloads)).
+**Inherited:** ADM-D1 (accounts, sessions and roles of super admins: unchanged); ONB-D2 (approve / reject rules); BILL-D1 / BILL-D3 schema parts (open: the `payments.amount` column, needed for split figures, ARP-Q2); RPT-D3 app part (CSV quoting, fixed in the app 2026-12-09 — ARP's CSVs follow the same rule, [api-contract.md → Downloads](./api-contract.md#downloads)).
 
 ## Cross-cutting open questions
 

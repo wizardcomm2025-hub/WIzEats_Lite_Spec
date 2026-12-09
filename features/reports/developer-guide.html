@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: view the dashboard, see trends, export the report. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): revenue, Top Selling and the orders export were fixed in code on 2026-11-18 / 19; RPT-D1, RPT-D2 and the server part of RPT-D3 on 2026-12-07. The app's CSV quoting (RPT-D3 app part) is <em>To fix</em>.</p>
+    <p>Three use cases: view the dashboard, see trends, export the report. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): revenue, Top Selling and the orders export were fixed in code on 2026-11-18 / 19; RPT-D1, RPT-D2 and the server part of RPT-D3 on 2026-12-07. The app's CSV quoting (RPT-D3 app part) on 2026-12-09.</p>
 
     <h2>How it works end-to-end</h2>
     <p>The screen posts three period reports with <code>filter_type</code> and the trend with <code>trend_type</code> on every focus. Export posts <code>get-all-items</code> and <code>get-all-orders</code> for today and writes CSV files to Downloads.</p>
@@ -66,7 +66,7 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>Only owners see the Dashboard.</li>
-      <li>The export reports success even when a file wasn't written; CSV values aren't quoted (target: quoted, formulas neutralised — RPT-D3).</li>
+      <li>The export reports success even when a file wasn't written; CSV fields are quoted (RFC 4180) and a leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> gets an apostrophe (<code>analytics/csv.ts</code>, RPT-D3, 2026-12-09).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None (its own statistics are ADM).</p></div>
     <div class="card"><h3>Integrations</h3><p>None.</p></div>
@@ -78,8 +78,11 @@
 
     <div class="card"><h3>Done in code 2026-11-18 / 19</h3><p>Revenue = money collected (received − change); Top Selling counts fully paid orders only; <code>get-all-orders</code> returns hex IDs, IST dates and IST <code>created_at</code> (its <code>en_IN</code>-formatted total was undone 2026-12-07 — RPT-D3).</p></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>RPT-D3 (app part): the app quotes CSV fields and neutralises formulas. Tests: 03-T01, 03-T03.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-07 (API commit <code>c3ad05f</code>): RPT-D1, RPT-D2 and the server part of RPT-D3.</li>
+      <li>2026-12-09 (<code>POS_APP</code> <code>a5a9a11</code>): RPT-D3, app part: CSV quoting and formula neutralising. Tests: 03-T01, 03-T03.</li>
     </ul></div>
 
     <div class="meta">

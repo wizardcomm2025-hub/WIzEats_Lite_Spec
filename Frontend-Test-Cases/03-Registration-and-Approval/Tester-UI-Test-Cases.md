@@ -2,7 +2,7 @@
 
 **Screens:** Restaurant Profile (onboarding), Registration Submitted, Pending approval / Rejected. · **Spec:** [03-Registration-and-Approval](../../Frontend-Specifications/03-Registration-and-Approval/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **30 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `404f820`, re-synced 2026-12-04 for the ORD-D3 app fix and the DLV, KITCH and WAIT app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## ONB-01 — Register a new restaurant
 

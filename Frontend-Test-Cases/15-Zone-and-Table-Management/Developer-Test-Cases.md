@@ -2,7 +2,7 @@
 
 **Screens:** Zone Management, Table Management. · **Spec:** [15-Zone-and-Table-Management](../../Frontend-Specifications/15-Zone-and-Table-Management/README.md) · **Other set:** [tester cases](./Tester-UI-Test-Cases.md) · **37 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `404f820`, re-synced 2026-12-04 for the ORD-D3 app fix and the DLV, KITCH and WAIT app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## TBL-01 — Manage zones in the app
 

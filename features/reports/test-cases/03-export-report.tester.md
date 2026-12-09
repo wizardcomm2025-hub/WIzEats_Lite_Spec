@@ -6,7 +6,7 @@ Signed in as OWN-A on an Android device; Dashboard → `Export Report (CSV)` at 
 
 | ID | Covers | Steps | Expected |
 |---|---|---|---|
-| RPT-03-T01 | AC1, AC3 — quoting part *Fails until RPT-D3 is fixed* | Today: send a Takeaway KOT `Paneer Tikka` × 2 (don't pay); send and pay another (CASH). Tap `Export Report (CSV)`. | Toast `Files saved to Downloads folder`. `reports_<n>.csv`: `"Item Name","Quantity","Total"` and `"Paneer Tikka","2","500.00"`. `orders_<n>.csv`: two rows (paid and unpaid), with hex order IDs and IST times. (Today: unquoted — `Paneer Tikka,2,500.00` since 2026-12-07.) |
+| RPT-03-T01 | AC1, AC3 | Today: send a Takeaway KOT `Paneer Tikka` × 2 (don't pay); send and pay another (CASH). Tap `Export Report (CSV)`. | Toast `Files saved to Downloads folder`. `reports_<n>.csv`: `"Item Name","Quantity","Total"` and `"Paneer Tikka","2","500.00"`. `orders_<n>.csv`: two rows (paid and unpaid), with hex order IDs and IST times. |
 | RPT-03-T02 | AC2 | On a restaurant with no orders today, tap `Export Report (CSV)`. | Toast `No data available`; no new file. |
-| RPT-03-T03 | Alt — *Fails until RPT-D3 is fixed* | Sell and pay ITEM-COMMA and ITEM-FORMULA today. Export; open both CSVs in a spreadsheet. | `Tikka, Paneer` stays in one cell; `=1+1` shows as text (with a leading apostrophe), not 2. (Today: the comma row splits into four columns; `=1+1` shows 2.) |
+| RPT-03-T03 | Alt (RPT-D3 fixed 2026-12-09) | Sell and pay ITEM-COMMA and ITEM-FORMULA today. Export; open both CSVs in a spreadsheet. | `Tikka, Paneer` stays in one cell; `=1+1` shows as text (with a leading apostrophe), not 2. |
 | RPT-03-T04 | AC4 | Pay ORDER-1050 in the app today. Export; open `orders_<n>.csv` in a spreadsheet. | ORDER-1050's row has 5 columns, `Grand Total` 1050.00. |

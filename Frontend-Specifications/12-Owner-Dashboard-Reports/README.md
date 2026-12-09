@@ -24,7 +24,7 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-RPT-01 | Owner Dashboard: `Today` / `Yesterday` / `7 Days` / `15 Days` / `30 Days`; revenue, orders, average value, table turnover; payments, channel split, top-selling items; trend chart; CSV export to Downloads. | O | In app; figures *To fix* RPT-D1 … D3 (partly fixed) | [RPT](../../features/reports/) |
+| FR-RPT-01 | Owner Dashboard: `Today` / `Yesterday` / `7 Days` / `15 Days` / `30 Days`; revenue, orders, average value, table turnover; payments, channel split, top-selling items; trend chart; CSV export to Downloads. | O | In app (RPT-D1 … D3 fixed; CSV quoted since 2026-12-09) | [RPT](../../features/reports/) |
 
 ## 4. Workflow
 

@@ -2,7 +2,7 @@
 
 **Screens:** Order History (Live, History), filter sheet, date range. · **Spec:** [11-Order-History](../../Frontend-Specifications/11-Order-History/README.md) · **Other set:** [developer cases](./Developer-Test-Cases.md) · **18 cases**
 
-> Copied from `features/*/test-cases/` at spec commit `404f820`, re-synced 2026-12-04 for the ORD-D3 app fix and the DLV, KITCH and WAIT app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
+> Copied from `features/*/test-cases/` at spec commit `9b23b64`, re-synced 2026-12-09 for the HIST-D2 and RPT-D3 app fixes (feature files win if they differ); `FE-…` cases are new and live only here. Columns, statuses, the priority rule and where to record results: [README.md](../README.md).
 
 ## HIST-01 — See live orders
 
@@ -19,7 +19,7 @@ Use case: [01-see-live-orders.md](../../features/order-history/01-see-live-order
 | HIST-01-T02 | HIST-01 | Order History | AC1 | As in the shared setup above | Fixtures in the shared setup | Tap the card. | Expands: `Paneer Tikka`, `₹250.00 × 2`, `₹500.00`; `Sub Total ₹500.00`; note `Tax and round-off are added when the bill is generated.` | High |
 | HIST-01-T03 | HIST-01 | Order History | AC2 | As in the shared setup above | Fixtures in the shared setup | Generate the bill for that order (share it from Bill Payment, BILL 01). Back in Order History, pull down. | Card shows `Bill generated` next to `Pending`, and still `₹500.00` `SUB TOTAL` (accepted). | High |
 | HIST-01-T04 | HIST-01 | Order History | AC6 (BILL-D2 fixed) | As in the shared setup above | `Bill Payment` | Tap `Bill Payment`. | Button shows `Loading Bill…`, then Bill Payment opens for that order. | High |
-| HIST-01-T05 | HIST-01 | Order History | AC5 | As in the shared setup above<br>**Fails until HIST-D2 is fixed** — expected result is the target | `Live` | With ORDER-OLD prepared, open `Live`. | ORDER-OLD is listed with yesterday's date and time; no date chips on the Live tab. (Today: hidden under `Today`; shown under `7 days`.) | High |
+| HIST-01-T05 | HIST-01 | Order History | AC5 (HIST-D2 fixed 2026-12-09) | As in the shared setup above | `Live` | With ORDER-OLD prepared, open `Live`. | ORDER-OLD is listed with yesterday's date and time; no date chips on the Live tab (`All running orders` instead). | High |
 | HIST-01-T06 | HIST-01 | Order History | AC3 | As in the shared setup above | `Live` | Pay T01's order in the app (BILL 02). Pull down on `Live`. | The order is gone from `Live` and is at the top of `History`. | High |
 
 ## HIST-02 — See past orders
@@ -51,7 +51,7 @@ Use case: [03-filter-and-search.md](../../features/order-history/03-filter-and-s
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|
 | HIST-03-T01 | HIST-03 | Order History | AC1 | As in the shared setup above | `History`, `#<ORDER-PAID number's last digits>`, `₹525`, `CODE-B` | `History`: search `#<ORDER-PAID number's last digits>`; then `₹525`; then `CODE-B`. | First two: ORDER-PAID listed (others whose number contains those digits may show too); `CODE-B`: `No Past Orders`. | High |
-| HIST-03-T02 | HIST-03 | Order History | AC2 | As in the shared setup above<br>**Fails until HIST-D2 is fixed** — expected result is the target | `Live`, `zzz` | `Live`: search `zzz`. | `No Live Orders`. (Today: the running order is still listed.) | High |
+| HIST-03-T02 | HIST-03 | Order History | AC2 | As in the shared setup above | `Live`, `zzz` | `Live`: search `zzz`. | `No Live Orders`. | High |
 | HIST-03-T03 | HIST-03 | Order History | AC3 (HIST-D1 fixed) | As in the shared setup above | `Filters`, `Order Channel`, `Takeaway`, `Apply`, `Live`, `History`, `Reset` | `Filters` → `Order Channel` → `Takeaway` → `Apply`, on `Live` and on `History`. Then tap `Reset`. | Only Takeaway orders on each tab; no error toast. After `Reset` all orders return. | High |
 | HIST-03-T04 | HIST-03 | Order History | AC3 (HIST-D1 fixed) | As in the shared setup above | `History`, `Filters`, `Dine In`, `Apply` | With a Dine In order paid today: `History` → `Filters` → `Dine In` → `Apply`. | Only the Dine In order. | High |
 | HIST-03-T05 | HIST-03 | Order History | AC4 | As in the shared setup above | `History`, `Filters`, `UPI`, `Apply` | `History`: `Filters` → `UPI` → `Apply`. | ORDER-UPI listed; ORDER-PAID (cash) not. | High |

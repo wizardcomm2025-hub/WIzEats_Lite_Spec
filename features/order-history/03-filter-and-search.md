@@ -2,7 +2,7 @@
 
 ## Summary
 
-Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-07 History applies all four, Live only channel and search (HIST-D2, server); target: the app hides the date and payment filters on Live (HIST-D2 app part, to fix).
+Staff narrow either tab by date range, channel and payment mode (filter sheet and quick date chips) and search by order number or amount. Since 2026-11-18 the channel filter works (HIST-D1 fixed). Since 2026-12-07 History applies all four, Live only channel and search (HIST-D2, server). Since 2026-12-09 the app shows only the channel filter on Live (HIST-D2, app).
 
 ## Prerequisites
 
@@ -15,8 +15,8 @@ Staff narrow either tab by date range, channel and payment mode (filter sheet an
 
 ## Main flow
 
-1. **Date chips** under the search box: `Today`, `7 days`, `15 days`, `30 days`. The filter sheet adds `Custom` with a calendar; a custom range needs both ends (`Pick both a start and an end date.` otherwise). *Target:* shown on History only (HIST-D2 app part).
-2. **Filter sheet:** `Order Channel` (`All Channels` + each active channel), payment mode (`All`, `Cash`, `UPI`, one at a time — target History only, HIST-D2 app part), date range, a `Showing …` summary, `Reset`, `Apply`. The `Filters` button shows how many are on. `Reset` returns to Today / all channels / all modes.
+1. **Date chips** under the search box: `Today`, `7 days`, `15 days`, `30 days`. The filter sheet adds `Custom` with a calendar; a custom range needs both ends (`Pick both a start and an end date.` otherwise). History only: on Live the label `All running orders` takes their place, and the date-range summary under the bar is hidden (HIST-D2, since 2026-12-09).
+2. **Filter sheet:** `Order Channel` (`All Channels` + each active channel), payment mode (`All`, `Cash`, `UPI`, one at a time), date range, a `Showing …` summary, `Reset`, `Apply`. The `Filters` button shows how many are on. `Reset` returns to Today / all channels / all modes. On Live (since 2026-12-09, HIST-D2) the sheet has only `Order Channel`, its subtitle is `Narrow the running orders by channel.`, the count covers the channel only, and `Reset` clears the channel and keeps History's dates and payment mode.
 3. **Search:** `Search by order number or amount`; `#`, `₹` and `,` are removed and spaces collapsed before sending.
 4. Any change empties both tabs and reloads the visible one from page 1.
 5. The server applies:
@@ -52,7 +52,7 @@ Read only.
 
 ### POS app
 
-`OrderHistoryFilterBar`, `OrderHistoryFilterSheet`, `orderHistory.filters.ts` (`channelFilterCode` — the channel's `channelCode`, `toOrderHistoryPayload`, `normalizeOrderSearch`), `DateRangeCalendar`.
+`OrderHistoryFilterBar`, `OrderHistoryFilterSheet` (both take `isLive` — HIST-D2, since 2026-12-09), `orderHistory.filters.ts` (`channelFilterCode` — the channel's `channelCode`, `toOrderHistoryPayload`, `normalizeOrderSearch`), `DateRangeCalendar`.
 
 ### Super-admin panel
 
@@ -72,4 +72,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (server fixed, app part open).
+- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (fixed).

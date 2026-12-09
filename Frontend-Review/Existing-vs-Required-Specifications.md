@@ -22,8 +22,8 @@ Module by module: what the existing specs already give the frontend, how they co
 | Waiter pick-up | WAIT-01 … 03 | ✓ | No | — | — | WAIT-D1 … D3 | — | Copied |
 | Delivery | DLV-01, 02 | ✓ | No | — | — | DLV-D1 … D3 | — | Copied |
 | Billing and payment | BILL-01 … 03 | ✓ | No | — | — | BILL-D1, D3 | — | Copied |
-| Order history | HIST-01 … 03 | ✓ | No | — | — | HIST-D2 … D4 | — | Copied |
-| Reports | RPT-01 … 03 | ✓ | No | — | — | RPT-D1 … D3 | — | Copied |
+| Order history | HIST-01 … 03 | ✓ | No | — | — | HIST-D2 … D4 (fixed 2026-12-07; HIST-D2 app 2026-12-09) | — | Copied |
+| Reports | RPT-01 … 03 | ✓ | No | — | — | RPT-D1 … D3 (fixed 2026-12-07; RPT-D3 app 2026-12-09) | — | Copied |
 | Printing | PRN-01 … 03 | ✓ (Wi-Fi, Sunmi, USB) | No | — | — | none (device only) | — | Copied |
 | Public QR order | PUB-01 … 03 | n/a: no app screen | No | — | — | X-D10 | — | Not copied |
 | Super-admin panel | ADM + panel use cases | n/a: web panel | No | — | — | ADM-D2 | — | Not copied |

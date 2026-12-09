@@ -2,7 +2,7 @@
 
 ## Summary
 
-The `Live` tab lists the restaurant's running orders (in progress or billed, not paid), with their items and running total, and a `Bill Payment` button on each that opens the bill (BILL-D2 fixed). Since 2026-12-07 every running order is listed, whatever dates are sent (HIST-D2, server).
+The `Live` tab lists the restaurant's running orders (in progress or billed, not paid), with their items and running total, and a `Bill Payment` button on each that opens the bill (BILL-D2 fixed). Since 2026-12-07 every running order is listed, whatever dates are sent (HIST-D2, server). Since 2026-12-09 the app shows `All running orders` instead of the date chips, and each card shows the order's date and time (HIST-D2, app).
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ The `Live` tab lists the restaurant's running orders (in progress or billed, not
 1. Staff open Order History (drawer `Order History`, tablet rail `Orders`). The `Live` tab is selected.
 2. The app posts the filters: `page` 1, `perPage` 10, `search` (or null), `paymentType` (or null), today's `startDate` / `endDate` (device date), and `channelCode` if one is picked.
 3. The server lists the restaurant's orders with status 0 or 1 — all of them, whatever the dates (since 2026-12-07) — newest first, each with `orderDateTime`. Each order comes with its lines grouped by name and price.
-4. Each card shows `Order No. <number>`, the status tag `Pending` (and `Bill generated` for status 1), `<channel> · <n> items` (target: plus the date and time — HIST-D2 app part, to fix), and the total labelled `Sub Total`. Tapping a card expands its lines and the note `Tax and round-off are added when the bill is generated.`
+4. Each card shows `Order No. <number>`, the status tag `Pending` (and `Bill generated` for status 1), `<channel> · <n> items · <dd/Mon/yyyy hh:mm AM/PM>` (the date and time from `orderDateTime` — HIST-D2), and the total labelled `Sub Total`. Tapping a card expands its lines and the note `Tax and round-off are added when the bill is generated.`
 5. The tab header counts the orders. Pull down refreshes. `Bill Payment` opens Bill Payment for that order (`Loading Bill…` while the order loads).
 
 ## Alternative flows
@@ -37,7 +37,7 @@ The `Live` tab lists the restaurant's running orders (in progress or billed, not
 2. Given that order's bill was generated, then the card also shows `Bill generated`, still with `₹500.00` `Sub Total` (accepted).
 3. Given the order was paid, then it leaves Live.
 4. Given REST-B's running orders, then REST-A's Live list doesn't include them.
-5. Given a running order from yesterday, when Live opens on its default, then it is listed (since 2026-12-07); *(target, HIST-D2 app part)* with its date and time, and no date chips on Live.
+5. Given a running order from yesterday, when Live opens on its default, then it is listed with its date and time, and Live shows `All running orders` instead of date chips (HIST-D2, fixed 2026-12-07 / 2026-12-09).
 6. Given `Bill Payment` is tapped on a card, then Bill Payment opens for that order (BILL-D2 fixed).
 
 ## Platform notes
@@ -52,7 +52,7 @@ Read only.
 
 ### POS app
 
-`orderHistory/OrderHistory.tsx`, `useOrderHistory`, `fetchOrderHistory` (`orders/orderHistoryLive`), `OrderHistoryCard`; `openBillForOrder` opens Bill Payment.
+`orderHistory/OrderHistory.tsx`, `useOrderHistory`, `fetchOrderHistory` (`orders/orderHistoryLive`; on Live it sends `page`, `perPage`, `search`, `paymentType: null` and `channelCode` when chosen, no dates — since 2026-12-09), `OrderHistoryCard` (`orderDateTime`); `openBillForOrder` opens Bill Payment.
 
 ### Super-admin panel
 
@@ -72,4 +72,4 @@ Server timezone UTC (`config/app.php`).
 
 ## Open questions
 
-- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (server fixed, app part open), HIST-D3 (fixed).
+- None open. Related decisions: HIST-D1 (fixed), HIST-D2 (fixed), HIST-D3 (fixed).

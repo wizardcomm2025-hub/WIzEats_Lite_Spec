@@ -170,7 +170,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 
 **Inherited:**
 
-- RPT-D3's app part: CSV quoting, which LRP-D10 includes.
+- RPT-D3's app part: CSV quoting (fixed in the app 2026-12-09, `analytics/csv.ts`), which LRP-D10 includes.
 - BILL-D1 / BILL-D3 schema parts: the `payments.amount` column (LRP-D6).
 - X-D1: owner only.
 - X-D5: no exception text.

@@ -5,8 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - The 2026-11-18 / 19 code changes (collected revenue, paid-only Top Selling, a working orders export) and the BILL-D2 / ORD-D2 fixes are asserted as working and pass today.
-- RPT-D1, RPT-D2 and the server part of RPT-D3 (fixed in code 2026-12-07, API commit `c3ad05f`): asserted as working. Payments the API refuses since BILL-D1 (01-D04, 01-D14, 03-D08) are set by SQL.
-- The RPT-D3 app part (CSV quoting, formula neutralising) stays *To fix*: 03-T01 (quoting part) and 03-T03 assert the **target** and are tagged `Fails until RPT-D3 is fixed`; today's result is in brackets.
+- RPT-D1, RPT-D2 and RPT-D3 (fixed in code 2026-12-07, API commit `c3ad05f`; RPT-D3's app part 2026-12-09): asserted as working. Payments the API refuses since BILL-D1 (01-D04, 01-D14, 03-D08) are set by SQL.
 
 No case is blocked.
 
@@ -44,7 +43,7 @@ Dates below assume today is 12 Nov 2026 (a Thursday); adjust to the test day.
 | 03 | AC1 items CSV paid-only (RPT-D1) | T01 | D01, D08 |
 | 03 | AC2 nothing to export | T02 | D02 |
 | 03 | AC3 orders CSV written (fixed 2026-11-18/19) | T01 | D02 |
-| 03 | AC4 quoted CSV (target, RPT-D3 app part), plain totals (RPT-D3) | T03, T04 | D09 |
+| 03 | AC4 quoted CSV and plain totals (RPT-D3 fixed) | T03, T04 | D09 |
 | 03 | Alt: validation, grouping, isolation, role, auth, injection, IST day | — | D03–D07, D09 |
 
 ## Developer endpoint checklist

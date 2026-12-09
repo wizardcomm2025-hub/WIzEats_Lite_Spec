@@ -48,7 +48,7 @@
     </header>
 
     <h2>v1 scope</h2>
-    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): HIST-D1 is fixed in code (2026-11-18); HIST-D3 and HIST-D4 are fixed in code (2026-12-07); HIST-D2 is fixed on the server, its app part is <em>To fix</em>.</p>
+    <p>Three use cases: see live orders, see past orders, filter and search. See the <a href="./README.md">README</a>. The spec records <strong>today's behaviour plus targets</strong> (re-synced 2026-11-24; updated 2026-12-07): HIST-D1 is fixed in code (2026-11-18); HIST-D3 and HIST-D4 are fixed in code (2026-12-07); HIST-D2 is fixed on the server (2026-12-07) and in the app (2026-12-09).</p>
 
     <h2>How it works end-to-end</h2>
     <p>Each tab posts its endpoint (<code>orders/orderHistoryLive</code>, <code>orders/orderHistory</code>) with the same filter body. Live returns all running orders; History pages paid orders and adds payments, the bill and KOTs to each row.</p>
@@ -67,7 +67,8 @@
     <div class="card"><h3>POS app</h3><ul>
       <li>The filter sends the channel's <code>channelCode</code> (<code>orderHistory.filters.ts</code>).</li>
       <li>Live cards show <code>Sub Total</code> because Live rows carry no bill.</li>
-      <li>The Live <code>Bill Payment</code> button opens Bill Payment (BILL-D2 fixed). Target: Live hides the date chips and the payment-mode filter and shows the order's date and time (HIST-D2 app part).</li>
+      <li>The Live <code>Bill Payment</code> button opens Bill Payment (BILL-D2 fixed).</li>
+      <li>Live shows <code>All running orders</code> instead of the date chips, a channel-only filter sheet, sends no dates, and the card shows <code>orderDateTime</code> (HIST-D2, 2026-12-09).</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None.</p></div>
@@ -77,8 +78,11 @@
       <li>HIST-D3 (part): loose search (<code>LIKE</code>, wildcards not escaped); a bill and a KOT query per History row.</li>
     </ul></div>
 
-    <div class="card"><h3>To fix (work list)</h3><ul>
-      <li>HIST-D2 (app part): Live hides the date chips and the payment-mode filter; the Live card shows the date and time from <code>orderDateTime</code>. Tests: 01-T05.</li>
+    <div class="card"><h3>Work list</h3><p>None.</p></div>
+
+    <div class="card"><h3>Fixed in code</h3><ul>
+      <li>2026-12-07 (API commit <code>c3ad05f</code>): HIST-D3, HIST-D4 and the server part of HIST-D2.</li>
+      <li>2026-12-09 (<code>POS_APP</code> <code>a5a9a11</code>): HIST-D2, app part: Live hides the date chips and payment mode, shows <code>All running orders</code>; the card shows <code>orderDateTime</code>. Test: 01-T05.</li>
     </ul></div>
 
     <div class="meta">

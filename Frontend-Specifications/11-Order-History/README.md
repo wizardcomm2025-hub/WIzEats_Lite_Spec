@@ -24,7 +24,7 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-ORD-05 | Order history: `Live` (running) and `History` (settled) tabs, channel filter, date range, search by number or amount; open a live order's bill; reprint a past bill. | O, W | In app; *To fix* HIST-D2 … D4 | [HIST](../../features/order-history/) |
+| FR-ORD-05 | Order history: `Live` (running) and `History` (settled) tabs, channel filter, date range, search by number or amount; open a live order's bill; reprint a past bill. | O, W | In app (HIST-D2 … D4 fixed; Live without date chips since 2026-12-09) | [HIST](../../features/order-history/) |
 
 ## 4. Workflow
 

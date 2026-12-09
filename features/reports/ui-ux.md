@@ -28,4 +28,4 @@ Screen text exactly as in the code on 2026-11-12; re-checked in `POS_APP-kot` 20
 | Permission refused (Android ≤ 9) | `Storage permission denied` |
 | Unexpected error | `Export failed!` |
 
-Files: `reports_<timestamp>.csv` (`Item Name,Quantity,Total`), `orders_<timestamp>.csv` (`Order ID,Channel,[Table ID],[Room ID],Grand Total,Payment Status,Created At`). Today unquoted; target every field quoted, formula-leading cells prefixed with `'` (RPT-D3 app part, to fix).
+Files: `reports_<timestamp>.csv` (`"Item Name","Quantity","Total"`, e.g. `"Paneer Tikka","2","500.00"`), `orders_<timestamp>.csv` (`"Order ID","Channel","Grand Total","Payment Status","Created At"`, with `"Table ID"` / `"Room ID"` only when some row has them). Fully quoted (RFC 4180, inner quotes doubled) and formula-safe: a cell starting with `=`, `+`, `-` or `@` gets a leading `'` (e.g. `"'=1+1"`) (RPT-D3, since 2026-12-09).

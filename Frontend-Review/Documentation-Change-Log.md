@@ -6,7 +6,31 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-04 (latest) — DLV, KITCH and WAIT fixed in the app
+## 2026-12-09 (latest) — HIST-D2 and RPT-D3 fixed in the app
+
+**Why.** The frontend developer fixed the two app parts left open by GETTING-STARTED item 22, in `POS_APP` commit `a5a9a11` (branch `dev_spec`). Checked against the commit diff. `__tests__/historyReportSpecFixes.test.tsx` passes (7 tests); the full jest suite has 195 passing tests and 8 failures in 4 suites that were already failing (apiLogContext, freshTakeaway, kotBillLabel, orderHistoryFilters), not caused by these fixes. HIST-01-T05 was checked on the emulator (owner, phone). A real CSV export on a device was not checked (no paid orders that day).
+
+- HIST-D2 (app part): Live shows `All running orders` instead of the date chips and hides the date-range summary. Its filter sheet has only `Order Channel` (subtitle `Narrow the running orders by channel.`); the count and `Reset` cover the channel only. The Live request sends no dates. The card shows the date and time from `orderDateTime` (the app already read it). History is unchanged.
+- RPT-D3 (app part): both CSV files are fully quoted (RFC 4180) and a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe. The converters moved to `analytics/csv.ts`.
+
+**What changed.**
+
+- `features/order-history/`: `README.md` (intro, filters bullet, HIST-D2 row and entry now *Fixed in code 2026-12-07 (server) / 2026-12-09 (app)* with *Now (app)*; a 2026-12-07 history line), `01-see-live-orders.md`, `03-filter-and-search.md`, `ui-ux.md` (date chips, card subtitle, filter sheet on Live), `developer-guide.html` (work list *None*, "Fixed in code" card), `test-cases/README.md`, `test-cases/01-see-live-orders.tester.md`.
+- `features/reports/`: `README.md` (intro, RPT-D3 row and entry; a 2026-12-07 history line), `03-export-report.md` (quoted headers and rows, the comma / formula case, AC1 and AC4), `01-view-dashboard.md` (open questions), `ui-ux.md` (files), `developer-guide.html`, `test-cases/README.md`, `test-cases/03-export-report.tester.md`.
+- Inherited RPT-D3 mentions in `features/admin-restaurant-profile/README.md` and `features/lite-reports/README.md`.
+- `project-overview.md`: the "Updated" line and the HIST and RPT rows of the bug-fix index (no *To fix* left). `GETTING-STARTED.md`: item 22 points to item 25; item 25 added.
+- `Frontend-Specifications/11-Order-History/README.md` (FR-ORD-05) and `12-Owner-Dashboard-Reports/README.md` (FR-RPT-01): *In app*. `Frontend-Review/Existing-vs-Required-Specifications.md`: the Order history and Reports rows.
+- Copies in `Frontend-Test-Cases/` were re-synced from base `4b64028`. That covers today's change and the server re-sync `250f21a` (HIST, RPT), which the copies had not picked up: 28 developer / tester copy rows (11, 12) and 20 rows of the security index. PUB, ADM, ARP and LRP have no copies. Header markers now say spec commit `9b23b64`.
+
+**Breaking / additive.** Additive: status and wording only. Exact UI and API texts are unchanged.
+
+**Test cases.** No case added or removed. Tags and "(Today: …)" notes removed from HIST-01-T05, RPT-03-T01 and RPT-03-T03. The re-sync carried over to the copies the tags the server re-sync had already removed (HIST-D2, HIST-D3, HIST-D4, RPT-D1, RPT-D2, RPT-D3), including RPT-03-T01's RPT-D1 tag and RPT-03-T04's RPT-D3 tag.
+
+**Still to do.** Export a CSV on a device on a day with paid orders (RPT-03-T01, T03, T04).
+
+---
+
+## 2026-12-04 (later) — DLV, KITCH and WAIT fixed in the app
 
 **Why.** The frontend developer fixed the app parts left open by GETTING-STARTED item 20, in `POS_APP` commit `ff458df` (branch `dev_spec`; the same commit holds the ORD-D3 app fix). Checked against the commit diff. The unit and screen tests `__tests__/kitchenWaiterSpecFixes.test.ts` and `__tests__/kitchenWaiterScreens.test.tsx` pass. The fixes have not been run on a device with chef / waiter logins yet.
 

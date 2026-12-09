@@ -71,4 +71,4 @@ Server timezone UTC; reports convert to IST days (since 2026-12-07).
 
 ## Open questions
 
-- None open. Related decisions: RPT-D1, RPT-D2 (fixed 2026-12-07), RPT-D3 (server fixed, app part open).
+- None open. Related decisions: RPT-D1, RPT-D2 (fixed 2026-12-07), RPT-D3 (fixed).

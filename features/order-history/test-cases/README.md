@@ -5,8 +5,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 **Expected results follow the decision statuses** in the [README](../README.md#decisions) (re-synced 2026-11-24, rules in [conventions.md → Decision status](../../../conventions.md#decision-status)):
 
 - HIST-D1 (fixed in code 2026-11-18) and BILL-D2 (fixed in the app): the channel filter, the `Bill Payment` button and a filling History tab are asserted as working and pass today.
-- HIST-D3, HIST-D4 and the server part of HIST-D2 (fixed in code 2026-12-07, API commit `c3ad05f`): asserted as working. Payment rows the API refuses since BILL-D1 (`UP:I`, partial, 40 legs) are set by SQL.
-- The HIST-D2 app part (date chips and payment mode hidden on Live, date and time on the Live card) stays *To fix*: 01-T05 asserts the **target** and is tagged `Fails until HIST-D2 is fixed`; today's result is in brackets.
+- HIST-D3, HIST-D4 and HIST-D2 (fixed in code 2026-12-07, API commit `c3ad05f`; HIST-D2's app part 2026-12-09): asserted as working. Payment rows the API refuses since BILL-D1 (`UP:I`, partial, 40 legs) are set by SQL.
 
 No case is blocked.
 
@@ -35,7 +34,7 @@ The AUTH, ORD and BILL fixtures apply ([AUTH](../../auth/test-cases/README.md#fi
 | 01 | AC2 billed still `Sub Total` (accepted) | T03 | D01 |
 | 01 | AC3 paid leaves Live | T06 | D01 |
 | 01 | AC4 isolation | — | D04 |
-| 01 | AC5 every running order, any date (HIST-D2 server fixed; app part target) | T05 | D02 |
+| 01 | AC5 every running order, any date (HIST-D2 fixed) | T05 | D02 |
 | 01 | AC6 `Bill Payment` opens the bill (BILL-D2 fixed) | T04 | — |
 | 01 | Alt: search and ignored filters (HIST-D2), channel, role, auth | — | D03, D05–D10 |
 | 02 | AC1 paid order details | T02, T03 | D01 |
