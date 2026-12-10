@@ -36,8 +36,8 @@ Every report is **read only**. No table is written (LRP-Q3: no new column on `or
 | Discount | Σ `discountAmount` |
 | Taxable value | Gross sales − Discount |
 | Total GST | Σ `taxAmount` |
-| CGST | round(Total GST ÷ 2, 2), worked out on the group's total (the whole range, a day or a rate), as built 2026-12-08 |
-| SGST | Total GST − CGST |
+| CGST | round(Total GST ÷ 2, 2), worked out on the group's total (the whole range, a day or a rate) |
+| SGST | equal to CGST (since 2026-12-10, as the admin panel — ARP-D13); before: Total GST − CGST. Together they can be a paisa more than Total GST |
 | Rounding | Σ `roundOff` (signed) |
 | Total Revenue | Σ `grandTotal` = Taxable value + Total GST + Rounding (LRP-D4, LRP-Q2 decided 2026-12-09) |
 | Total collected | Σ(`receivedAmount` − `changeAmount`) of the completed payments; equals Total Revenue when every order was paid in full |

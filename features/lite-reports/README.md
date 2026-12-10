@@ -170,7 +170,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - An option is selectable only if it gives at least two points. The document's examples: Weekly is off for 7 days, and Monthly is off for 7 and 15 days. The exact rule is LRP-Q7.
   - A one-day range hides the toggle, and each chart shows that day's total as one labelled value.
 - **LRP-D12: Fixed in code 2026-12-09 (API 2026-12-08, app 2026-12-09).** The Tax Report uses each order's saved `taxPercent` and `taxAmount`. A change of rate in setup affects new orders only.
-  - CGST = SGST = `taxAmount` ÷ 2.
+  - CGST = SGST = `taxAmount` ÷ 2, each rounded to 2 places and **equal** (since 2026-12-10, as the admin panel — ARP-D13; before, SGST was the remainder, so an odd paise gave 0.03 and 0.02).
   - The `By tax rate` block shows only when the range has more than one rate.
   - Orders billed at 0 % count in Orders and Taxable value, with zero tax.
 - **LRP-D13: Fixed in code 2026-12-09 (app).** The reports reuse the Dashboard's look ([ui-ux.md §13–§15](./ui-ux.md#13-design-tokens)): the colour tokens, the type scale, spacing, the 14 shared components and three chart types. There are two chart fixes: the channel donut gets distinct colours, and order bars become tappable like revenue dots. On a tablet, KPI cards sit four in a row and section cards pair up two per row.
