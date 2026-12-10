@@ -4,7 +4,7 @@
 
 **Use cases:** BILL-01, BILL-02, BILL-03, FE-06, FE-07, FE-08 · **Test cases:** [developer](../../Frontend-Test-Cases/07-Bill-and-Payment/Developer-Test-Cases.md) · [tester](../../Frontend-Test-Cases/07-Bill-and-Payment/Tester-UI-Test-Cases.md)
 
-> One folder per app screen feature (split 2026-12-02); its test cases are in the folder of the same name under `Frontend-Test-Cases/`. Exact screen texts, the API contract and the decisions stay in the linked `features/` specs, which win if this file disagrees. Status values and role letters are explained in [README.md](../README.md#status-values). Verified against `POS_APP` branch `kot`, v1.0.7; FE-06, FE-07 and FE-08 against branch `dev_spec` (2026-12-09, not committed yet).
+> One folder per app screen feature (split 2026-12-02); its test cases are in the folder of the same name under `Frontend-Test-Cases/`. Exact screen texts, the API contract and the decisions stay in the linked `features/` specs, which win if this file disagrees. Status values and role letters are explained in [README.md](../README.md#status-values). Verified against `POS_APP` branch `kot`, v1.0.7; FE-06, FE-07 and FE-08 against branch `dev_spec` (commit `fb3e6d2`, 2026-12-09).
 
 ## 1. Screens and who reaches them
 
@@ -28,16 +28,16 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-BILL-01 | Bill Breakdown: lines, subtotal, tax at the order's rate, discount entry (percent or ₹) when discount is on. Discount comes off the subtotal and is capped at it. Where Bill Payment opens without Bill Breakdown (tablet panel, takeaway `Collect Payment`, Order History → `Live`), the discount entry is on Bill Payment until the bill is saved (FE-08). | O, W | In app; the Order History path on a phone fixed in the app 2026-12-09 (FE-08, `dev_spec`, not committed yet) | [BILL-01](../../features/billing/01-generate-bill.md) |
+| FR-BILL-01 | Bill Breakdown: lines, subtotal, tax at the order's rate, discount entry (percent or ₹) when discount is on. Discount comes off the subtotal and is capped at it. Where Bill Payment opens without Bill Breakdown (tablet panel, takeaway `Collect Payment`, Order History → `Live`), the discount entry is on Bill Payment until the bill is saved (FE-08). | O, W | In app; the Order History path on a phone fixed in the app 2026-12-09 (FE-08, `dev_spec`, commit `fb3e6d2`) | [BILL-01](../../features/billing/01-generate-bill.md) |
 | FR-BILL-02 | Bill arithmetic: taxable = subtotal − discount; tax = taxable × rate ÷ 100 to paise; grand total rounded to the rupee (.50 up); round-off shown. | O, W | In app; server stores the figures as sent *To fix* BILL-D1 | [Bill arithmetic](../../project-overview.md#ordering-and-billing-rules-from-the-code-and-the-feature-specs-2026-11-13) |
 | FR-BILL-03 | Generate the bill: bill number per financial year; no further KOTs on that order. | O, W | In app; numbering lock *To fix* BILL-D3 | [BILL-01](../../features/billing/01-generate-bill.md) |
-| FR-BILL-04 | Bill Payment: `CASH` (amount received, quick amounts, change due), `UPI` (QR from the restaurant's UPI ID), or a split of both. For cash, the button `Take ₹<amount> by Cash` shows the cash received (FE-07). | O, W | In app; the cash button label fixed in the app 2026-12-09 (FE-07, `dev_spec`, not committed yet) | [BILL-02](../../features/billing/02-take-payment.md) |
+| FR-BILL-04 | Bill Payment: `CASH` (amount received, quick amounts, change due), `UPI` (QR from the restaurant's UPI ID), or a split of both. For cash, the button `Take ₹<amount> by Cash` shows the cash received (FE-07). | O, W | In app; the cash button label fixed in the app 2026-12-09 (FE-07, `dev_spec`, commit `fb3e6d2`) | [BILL-02](../../features/billing/02-take-payment.md) |
 | FR-BILL-05 | Payment confirmation: success dialog (`Done` / `Next Order`). The table or room is freed. | O, W | In app (BILL-D2 fixed) | BILL-02-T01, T02 |
 | FR-BILL-06 | Payment safety: no second payment on a retry (same key); after no reply, re-read the bill. Show `Already paid`, `Bill not up to date`, and the saved-amount mismatch message. | O, W | App side in app; server *To fix* BILL-D3 | [BILL ui-ux](../../features/billing/ui-ux.md), FE-05-D06 |
 | FR-BILL-07 | Receipt: print to the saved printer or share as PDF, with the bill number. | O, W | In app | [PRN-03](../../features/printer/03-print-bill-or-kot.md) |
 | FR-BILL-08 | Customer display (terminals that have one): amount due, change, blank on close. | O, W | In app | BILL-02-T03 |
 | FR-BILL-09 | Card or wallet payments, refunds, voids | — | Not in app (out of scope) | gap §4 |
-| FR-BILL-10 | GST on the receipt and the printed bill: `SGST <rate ÷ 2>%` and `CGST <rate ÷ 2>%`, both the same amount (half the tax to the paisa; an odd paisa rounds up in both, e.g. tax 24.51 → 12.26 and 12.26). Shown whenever the rate is above 0. | O, W | **New (FE-06)**. Fixed in the app 2026-12-09 (`dev_spec`, not committed yet); before, CGST took the odd paisa and the two differed | [FE-06](#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill) |
+| FR-BILL-10 | GST on the receipt and the printed bill: `SGST <rate ÷ 2>%` and `CGST <rate ÷ 2>%`, both the same amount (half the tax to the paisa; an odd paisa rounds up in both, e.g. tax 24.51 → 12.26 and 12.26). Shown whenever the rate is above 0. | O, W | **New (FE-06)**. Fixed in the app 2026-12-09 (`dev_spec`, commit `fb3e6d2`); before, CGST took the odd paisa and the two differed | [FE-06](#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill) |
 
 ## 4. Workflow
 
@@ -77,7 +77,7 @@ No separate workflow: see the use cases.
 
 The bill shows the order's one tax amount as two rows, `SGST <rate ÷ 2>%` and `CGST <rate ÷ 2>%`, and both rows always show **the same amount**: half the tax, rounded to the paisa. When the tax has an odd paisa, the half is rounded **up** in both rows, so SGST + CGST can be 1 paisa more than the tax charged. Example at 5 %: tax ₹24.51 → `SGST 2.5%` 12.26 and `CGST 2.5%` 12.26.
 
-**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, not committed yet). *Was* (since 2026-10-05, commit `7da94ec`): SGST was half the tax rounded and CGST was the tax minus SGST, so the two rows always added up to the tax but differed by 1 paisa when the tax had an odd paisa (e.g. SGST 12.26, CGST 12.25). *Now:* both rows show the same half. Also since 2026-12-09, the two rows show whenever the order has a tax rate above 0, even when the tax is 0.00 (a 100 % discount); before, they were hidden when the tax was 0.
+**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, commit `fb3e6d2`). *Was* (since 2026-10-05, commit `7da94ec`): SGST was half the tax rounded and CGST was the tax minus SGST, so the two rows always added up to the tax but differed by 1 paisa when the tax had an odd paisa (e.g. SGST 12.26, CGST 12.25). *Now:* both rows show the same half. Also since 2026-12-09, the two rows show whenever the order has a tax rate above 0, even when the tax is 0.00 (a 100 % discount); before, they were hidden when the tax was 0.
 
 ### Prerequisites
 
@@ -146,7 +146,7 @@ Per-item tax rates; IGST; CGST and SGST stored on the bill.
 
 On Bill Payment, when the cashier takes a cash leg, the button `Take ₹<amount> by Cash` shows the amount typed in `Cash Received` (what the customer hands over), not the part of the bill it settles. Example: bill ₹525, the customer gives ₹600 → `Take ₹600.00 by Cash`; `Settled by Cash` ₹525.00 and `Return to Customer` ₹75.00 show above it.
 
-**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, not committed yet). *Was:* the button always showed the settled amount, so with ₹600 received on a ₹525 bill it read `Take ₹525.00 by Cash`. *Now:* it reads `Take ₹600.00 by Cash`. What is recorded doesn't change: the leg settles ₹525.00 and keeps ₹600.00 as the cash received; the change is ₹75.00.
+**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, commit `fb3e6d2`). *Was:* the button always showed the settled amount, so with ₹600 received on a ₹525 bill it read `Take ₹525.00 by Cash`. *Now:* it reads `Take ₹600.00 by Cash`. What is recorded doesn't change: the leg settles ₹525.00 and keeps ₹600.00 as the cash received; the change is ₹75.00.
 
 ### Prerequisites
 
@@ -216,7 +216,7 @@ None.
 
 On a phone, Order History → `Live` → the bill button opens **Bill Payment** directly, with no Bill Breakdown step. When the restaurant's discount switch is on and the bill isn't saved yet, Bill Payment shows the discount row `Add a Discount` above the receipt, so staff can give a discount on this path too.
 
-**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, not committed yet). *Was:* on a phone, this path opened Bill Payment without the discount row, even with the discount switch on, so no discount could be given (the tablet order panel already had it). *Now:* the phone shows the row as the tablet and the takeaway `Collect Payment` path do.
+**Status: Fixed in the app 2026-12-09** (`POS_APP` branch `dev_spec`, commit `fb3e6d2`). *Was:* on a phone, this path opened Bill Payment without the discount row, even with the discount switch on, so no discount could be given (the tablet order panel already had it). *Now:* the phone shows the row as the tablet and the takeaway `Collect Payment` path do.
 
 ### Prerequisites
 

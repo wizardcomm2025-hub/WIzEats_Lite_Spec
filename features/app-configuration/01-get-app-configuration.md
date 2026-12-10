@@ -45,7 +45,7 @@ Read only. See [data-model.md](./data-model.md).
 
 ### POS app
 
-Not called yet (checked 2026-12-02). What the app does with the values is open (CFG-Q1).
+Not called yet (checked 2026-12-02). What the app does with the values is open (CFG-Q1). *Updated 2026-12-10:* the app calls it at start, on return and on `Retry` (since 2026-12-01; [FE-01](../../Frontend-Specifications/01-App-Start-and-Version-Check/README.md#fe-01--check-the-app-version-at-start-and-on-return)). `force_logout_timestamp` (epoch ms) is to sign out devices signed in before it: CFG-D3 *To fix*, [FE-09](../../Frontend-Specifications/01-App-Start-and-Version-Check/README.md#fe-09--sign-out-when-the-server-forces-a-logout).
 
 ### Super-admin panel
 

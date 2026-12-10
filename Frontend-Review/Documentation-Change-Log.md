@@ -6,7 +6,23 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-09 (latest) — Discount on Bill Payment opened from Order History on a phone (FE-08)
+## 2026-12-10 — Forced logout from the app configuration (CFG-D3, FE-09)
+
+**Why.** The product owner defined `force_logout_timestamp` (`GET /api/app-configuration`) on 2026-12-10: it is epoch milliseconds; the app stores its sign-in time on every successful sign-in, and each time it reads the configuration while signed in, it signs out if the server's value is later; otherwise it does nothing. The app doesn't do this yet (`POS_APP` commit `fb3e6d2`: the field is typed but unused), so it is a *To fix* decision, CFG-D3. This answers part of CFG-Q1; the remaining details are CFG-Q2.
+
+**Layers.** POS app (target). API: none (the field is already returned). Data: meaning and unit of an existing column. **Additive.**
+
+**What changed.**
+
+- `features/app-configuration/README.md`: CFG-D3 (*To fix* 2026-12-10) with *Today* / *Target*; key concept (epoch ms); Depends on; CFG-Q1 partly resolved; new CFG-Q2. `data-model.md`: meaning of the column. `01-get-app-configuration.md`: POS app note.
+- `features/auth/06-resume-or-end-session.md`: alternative flow for the forced logout.
+- `project-overview.md`: bug-fix index row CFG (D3 to fix).
+- `Frontend-Specifications/01-App-Start-and-Version-Check/README.md`: FE-09 specified in full; FR-AUTH-11 (**Target CFG-D3**); API call row; out of scope; open questions. `Frontend-Specifications/README.md`: row 01.
+- `Frontend-Test-Cases/01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md`: FE-09-T01 … T03, each `Fails until CFG-D3 is fixed`. 10 → 13 cases. `Frontend-Test-Cases/README.md`: row 01, totals (449 tester, 50 FE), FE note.
+
+**Test cases.** Added: FE-09-T01, T02, T03. Updated or removed: none.
+
+## 2026-12-09 — Discount on Bill Payment opened from Order History on a phone (FE-08)
 
 **Why.** On a phone, Order History → `Live` → the bill button opened Bill Payment without the discount row, even with the discount switch on; this path has no Bill Breakdown step, so no discount could be given. On 2026-12-09 the frontend developer fixed it (`useOrderBilling.ts` passes `showDiscount: true`; `POS_APP` branch `dev_spec`, not committed yet). No spec covered the discount on this path, so this is a new frontend use case, FE-08.
 

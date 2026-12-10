@@ -9,7 +9,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | # | Feature | Screens | Use cases | Dev | Tester |
 |---|---|---|---|---|---|
 | 00 | [Frontend architecture](./00-Frontend-Architecture/README.md) (all screens) | — | — | — | — |
-| 01 | [App start & version check](./01-App-Start-and-Version-Check/README.md) | Splash, Update Required / Unable to connect | CFG-01, FE-01 | 20 | 10 |
+| 01 | [App start & version check](./01-App-Start-and-Version-Check/README.md) | Splash, Update Required / Unable to connect | CFG-01, FE-01, FE-09 | 20 | 13 |
 | 02 | [Login, PIN & session](./02-Login-and-Session/README.md) | Login, Forgot PIN, Change PIN, Logout | AUTH-01 … 06 | 84 | 66 |
 | 03 | [Restaurant registration & approval](./03-Registration-and-Approval/README.md) | Restaurant Profile (onboarding), Pending approval | ONB-01, 02 | 23 | 30 |
 | 04 | [App shell: role menus, connection banner & errors](./04-App-Shell-Navigation-and-Errors/README.md) | Drawer, nav rail, order panel, banner, toasts | FE-02, FE-03, FE-05 | 14 | 25 |

@@ -38,6 +38,7 @@ When the app starts, it resumes the stored session without asking for the PIN ag
 - **Token of a user row that was removed.** Every protected call returns 403 `Restaurant context missing` (see [data-model.md → Rules](./data-model.md#rules)).
 - **Several 401s / 403s at once.** The app ends the session (or opens Pending-approval) once.
 - **Logout while blocked.** Logout always succeeds (exempt from X-D2) — [05](./05-log-out.md).
+- **Forced logout from the app configuration** *(target, CFG-D3 To fix, 2026-12-10)*. When `force_logout_timestamp` (epoch ms) is later than the device's last sign-in time, the app signs out on the device as in step 5 at its next start or return — [FE-09](../../Frontend-Specifications/01-App-Start-and-Version-Check/README.md#fe-09--sign-out-when-the-server-forces-a-logout).
 
 ## Acceptance criteria
 

@@ -2,7 +2,7 @@
 
 **Screens:** Splash, Force Update (`Update Required` / `Unable to connect`).
 
-**Use cases:** CFG-01, FE-01 · **Test cases:** [developer](../../Frontend-Test-Cases/01-App-Start-and-Version-Check/Developer-Test-Cases.md) · [tester](../../Frontend-Test-Cases/01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md)
+**Use cases:** CFG-01, FE-01, FE-09 · **Test cases:** [developer](../../Frontend-Test-Cases/01-App-Start-and-Version-Check/Developer-Test-Cases.md) · [tester](../../Frontend-Test-Cases/01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md)
 
 > One folder per app screen feature (split 2026-12-02); its test cases are in the folder of the same name under `Frontend-Test-Cases/`. Exact screen texts, the API contract and the decisions stay in the linked `features/` specs, which win if this file disagrees. Status values and role letters are explained in [README.md](../README.md#status-values). Verified against `POS_APP` branch `kot`, v1.0.7.
 
@@ -26,12 +26,14 @@ App start
 | [CFG-01](../../features/app-configuration/01-get-app-configuration.md) | Get the app configuration | any (no sign-in) | — (used by FE-01) | Anyone can read the app configuration (versions per platform, store links) without signing in. | 0 | 7 |
 
 - **FE-01**: specified in full below, in [FE-01](#fe-01--check-the-app-version-at-start-and-on-return).
+- **FE-09**: specified in full below, in [FE-09](#fe-09--sign-out-when-the-server-forces-a-logout) (target, CFG-D3).
 
 ## 3. Functional requirements
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
 | FR-AUTH-01 | Before sign-in or any other screen, check the installed version against the server's. Block an outdated app with `Update Required` and a store link. Block with `Unable to connect` if the first check fails. | all | **New (FE-01)** | [FE-01](../01-App-Start-and-Version-Check/README.md#fe-01--check-the-app-version-at-start-and-on-return) |
+| FR-AUTH-11 | Forced logout: store the sign-in time (epoch ms) on sign-in; on each configuration check while signed in, sign out if `force_logout_timestamp` is later; otherwise do nothing. | all | **Target CFG-D3** (*To fix* 2026-12-10) | [FE-09](#fe-09--sign-out-when-the-server-forces-a-logout) |
 
 ## 4. Workflow
 
@@ -45,7 +47,7 @@ No input fields on these screens.
 
 | Screen / trigger | Endpoint | Auth | When | Roles (target) | Contract |
 |---|---|---|---|---|---|
-| App start, return to the foreground | `GET /api/app-configuration` | P | Every launch and every return to the app | any | [CFG](../../features/app-configuration/api-contract.md) |
+| App start, return to the foreground | `GET /api/app-configuration` | P | Every launch and every return to the app; reads `android_p1`, `android_play_store` and (target, CFG-D3) `force_logout_timestamp` | any | [CFG](../../features/app-configuration/api-contract.md) |
 
 ## 7. Waiting on the server
 
@@ -61,6 +63,7 @@ No input fields on these screens.
 - [FE-Q3](../../Frontend-Review/Open-Questions.md#fe-q3--will-the-api-reject-old-builds-itself-h)
 - [FE-Q4](../../Frontend-Review/Open-Questions.md#fe-q4--ios-l)
 - [FE-Q5](../../Frontend-Review/Open-Questions.md#fe-q5--update-the-cfg-feature-spec-m)
+- [CFG-Q2](../../features/app-configuration/README.md#cross-cutting-open-questions) (FE-09)
 
 ---
 
@@ -132,7 +135,85 @@ Google Play Store (`market://details?id=com.whizeats.lite`, then `https://play.g
 Data-driven: the latest version and store link (`app_configuration`). Hard-coded: the package name, the comparison rule, the texts.
 
 ### Out of scope
-Optional ("soft") updates and the `p2` / `p3` tiers, `p2_frequency`, `force_logout_timestamp`, `last_updated_secrets_timestamp`: the app doesn't use them (CFG-Q1).
+Optional ("soft") updates and the `p2` / `p3` tiers, `p2_frequency`, `last_updated_secrets_timestamp`: the app doesn't use them (CFG-Q1). `force_logout_timestamp`: see [FE-09](#fe-09--sign-out-when-the-server-forces-a-logout).
 
 ### Open questions
 - FE-Q1, FE-Q2, FE-Q3, FE-Q4 in [Open-Questions.md](../../Frontend-Review/Open-Questions.md).
+
+---
+
+## FE-09 — Sign out when the server forces a logout
+
+### Summary
+
+The server can sign every device out at once by setting `force_logout_timestamp` in `app_configuration` (epoch milliseconds). The app keeps the time of its last sign-in on the device. Each time it reads the app configuration, a signed-in app compares the two: if the server's time is later than the sign-in time, the app signs out; otherwise it does nothing. Users who sign in after the server's time stay signed in.
+
+**Status: target, [CFG-D3](../../features/app-configuration/README.md#decisions) *To fix* (2026-12-10).** Today the app receives the field (`AppConfigRespose` in `src/models/auth.models.ts`) but doesn't use it, and stores no sign-in time (checked in `POS_APP` commit `fb3e6d2`, 2026-12-09).
+
+### Prerequisites
+
+- **Backend:** `GET /api/app-configuration` ([CFG-01](../../features/app-configuration/01-get-app-configuration.md)); no API change needed.
+- **Data:** `app_configuration.force_logout_timestamp`, epoch milliseconds, 0 = never ([CFG data-model](../../features/app-configuration/data-model.md)).
+- **Depends on:** [FE-01](#fe-01--check-the-app-version-at-start-and-on-return) (when the configuration is read), [AUTH-02](../../features/auth/02-sign-in-with-pin.md) (sign-in), [AUTH-06](../../features/auth/06-resume-or-end-session.md) (how a session ends on the device).
+
+### Actors & preconditions
+
+- **Actor:** system; the super admin or developer sets the value by SQL.
+- **Trigger:** the app reads the app configuration: at start, on each return to the foreground, and on `Retry` (FE-01).
+- **Preconditions:** a user is signed in on the device.
+
+### Main flow
+
+1. **Sign-in.** When a sign-in succeeds, the app stores the current time on the device as the last sign-in time, in epoch milliseconds (e.g. `1796877000000` for 2026-12-10 10:00 IST). Each new sign-in replaces it.
+2. **Sign-out.** Signing out (`Logout`, or a session ended as in AUTH-06) removes it with the rest of the session data.
+3. **Check.** Each time the configuration is read while a user is signed in, the app compares `force_logout_timestamp` with the stored sign-in time.
+4. **Server time later** (`force_logout_timestamp` > sign-in time): the app signs out on the device as in AUTH-06 step 5 (cancels other requests, wipes storage, resets data) and shows the Login phone step.
+5. **Otherwise** (equal, earlier, or 0): nothing happens.
+
+To force everyone out, the value is set to the current time in milliseconds, for example `UPDATE app_configuration SET force_logout_timestamp = ROUND(UNIX_TIMESTAMP(NOW(3)) * 1000);`. Devices signed in before that moment are signed out at their next start or return; anyone who signs in afterwards stays signed in.
+
+### Alternative flows
+
+- **Nobody signed in.** No comparison; Login shows as usual.
+- **`force_logout_timestamp` is 0** (the default). Nobody is signed out.
+- **The configuration can't be read.** No comparison; FE-01's rules apply (`Unable to connect` on the first check only).
+- **The app is outdated as well.** `Update Required` shows (FE-01); the sign-out still happens, so after updating the user sees Login.
+- **Signed in before this feature shipped** (no stored sign-in time). Open: CFG-Q2.
+- **The Login message, and whether the server token is deleted too.** Open: CFG-Q2.
+
+### Acceptance criteria
+
+*All fail until CFG-D3 is fixed.*
+
+1. Given a user signs in, then the device stores the sign-in time in epoch milliseconds.
+2. Given a signed-in user and `force_logout_timestamp` set later than their sign-in, when the app starts or returns to the foreground, then the user is signed out, the Login phone step shows, and no data of the session remains on the device.
+3. Given (2), when the user signs in again, then they stay signed in on later starts and returns (their sign-in is now later than the server's time).
+4. Given `force_logout_timestamp` earlier than the sign-in time, or equal to it, or 0, then nothing happens.
+5. Given nobody is signed in, then the value has no effect.
+6. Given the user signs out, then the stored sign-in time is removed.
+
+### Platform notes
+
+#### POS API
+Not touched: the field is already returned (CFG-01).
+
+#### Data — MySQL
+`app_configuration.force_logout_timestamp` (bigint), set by SQL. No panel page.
+
+#### POS app
+To build: store the sign-in time on a successful sign-in (and include its key in the keys wiped on sign-out); in `checkAppVersion` (or right after it), compare `config.force_logout_timestamp` with it and sign out on the device as `expireSession` does.
+
+#### Super-admin panel
+Not touched (no page for the configuration).
+
+#### Integrations
+None.
+
+### Configuration
+Data-driven: `force_logout_timestamp`.
+
+### Out of scope
+Signing out one user or one restaurant (the value applies to every device); a panel page to set it.
+
+### Open questions
+- [CFG-Q2](../../features/app-configuration/README.md#cross-cutting-open-questions): users signed in before the feature ships, the Login message, the server token, and the device clock.

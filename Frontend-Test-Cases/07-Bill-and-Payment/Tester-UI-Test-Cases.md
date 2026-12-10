@@ -42,7 +42,7 @@ No tester cases in the source: [03-get-saved-bill.md](../../features/billing/03-
 
 ## FE-06 (new frontend use case)
 
-Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A (tax 5 %, discount switch on) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill). Written from the app code (`POS_APP` branch `dev_spec`, commit `fb3e6d2`, 2026-12-09); these cases exist only here. Fixtures: REST-A (tax 5 %, discount switch on) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
 
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-P
 
 ## FE-07 (new frontend use case)
 
-Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-07--take-cash-the-button-shows-the-cash-the-customer-gives). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A and the ₹525 order (`Paneer Tikka` × 2, tax 5 %) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-07--take-cash-the-button-shows-the-cash-the-customer-gives). Written from the app code (`POS_APP` branch `dev_spec`, commit `fb3e6d2`, 2026-12-09); these cases exist only here. Fixtures: REST-A and the ₹525 order (`Paneer Tikka` × 2, tax 5 %) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
 
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|
@@ -61,7 +61,7 @@ Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-P
 
 ## FE-08 (new frontend use case)
 
-Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-08--discount-on-bill-payment-opened-from-order-history-phone). Written from the app code (`POS_APP` branch `dev_spec`, 2026-12-09, not committed yet); these cases exist only here. Fixtures: REST-A (discount switch on) and ORDER-RUN (`Paneer Tikka` × 2, ₹500, tax 5 %, bill not saved) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
+Use case: [07-Bill-and-Payment spec](../../Frontend-Specifications/07-Bill-and-Payment/README.md#fe-08--discount-on-bill-payment-opened-from-order-history-phone). Written from the app code (`POS_APP` branch `dev_spec`, commit `fb3e6d2`, 2026-12-09); these cases exist only here. Fixtures: REST-A (discount switch on) and ORDER-RUN (`Paneer Tikka` × 2, ₹500, tax 5 %, bill not saved) from the [BILL fixtures](../../features/billing/test-cases/README.md#fixtures).
 
 | Test Case ID | Use Case ID | Module | Test Scenario | Preconditions | Test Data | Execution Steps | Expected Result | Priority |
 |---|---|---|---|---|---|---|---|---|

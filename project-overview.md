@@ -207,7 +207,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [PUB](./features/public-order/README.md#decisions) | — | D1, D2 (X-D10), D3 (2026-12-07) | — |
 | [PRN](./features/printer/README.md#decisions) | D1, D2, D4 | — | D3 |
 | [ADM](./features/admin-panel/README.md#decisions) | — | D2 (2026-12-07; es / de / bn texts to be reviewed) | D1, D3 |
-| [CFG](./features/app-configuration/README.md#decisions) | — | — | D1, D2 (open question CFG-Q1) |
+| [CFG](./features/app-configuration/README.md#decisions) | D3 (2026-12-10; force logout in the app) | — | D1, D2 (open question CFG-Q1, partly answered 2026-12-10) |
 | [ARP](./features/admin-restaurant-profile/README.md#decisions) | D1–D12 — *To build*: a new feature, designed 2026-12-08, not built; 14 open questions ARP-Q1–Q14 | — | — |
 | [LRP](./features/lite-reports/README.md#decisions) | — | D1–D13 (2026-12-09; API 2026-12-08, not committed; app `POS_APP` `25d6a1e`) | D14–D18 (2026-12-09) |
 
