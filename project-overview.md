@@ -201,7 +201,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [KITCH](./features/kitchen/README.md#decisions) | — | D1, D2, D3 (D1 and D3 server and app, 2026-12-04) | — |
 | [WAIT](./features/waiter/README.md#decisions) | — | D1, D2, D3 (D1 and D2 server and app, 2026-12-04) | — |
 | [DLV](./features/delivery/README.md#decisions) | — | D1, D2, D3 (D3 server and app, 2026-12-04) | D4 |
-| [BILL](./features/billing/README.md#decisions) | D1 (`payments.amount` column), D3 (bill-number unique key) — schema | D2; D1, D3 except the schema parts (2026-12-04) | — |
+| [BILL](./features/billing/README.md#decisions) | D1 (`payments.amount` column), D3 (bill-number unique key) — schema; D4 (app, 2026-12-10: paying a bill generated earlier) | D2; D1, D3 except the schema parts (2026-12-04) | — |
 | [HIST](./features/order-history/README.md#decisions) | — | D1; D3, D4 (2026-12-07); D2 (server 2026-12-07, app 2026-12-09); D5 (server and app 2026-12-09; replaced most of D2) | — |
 | [RPT](./features/reports/README.md#decisions) | — | D1, D2 (2026-12-07); D3 (server 2026-12-07, app 2026-12-09). Replaced by LRP in the app 2026-12-09 | — |
 | [PUB](./features/public-order/README.md#decisions) | — | D1, D2 (X-D10), D3 (2026-12-07) | — |

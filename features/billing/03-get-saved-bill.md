@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reads an order's saved bill (for a reprint). The app has a call for it but no screen uses it; the same snapshot also comes back from `POST /api/orders/{id}` once an order is billed (ORD 04).
+Reads an order's saved bill (for a reprint). The app has a call for it but no screen uses it (target: Bill Payment uses it for every billed order — BILL-D4); the same snapshot also comes back from `POST /api/orders/{id}` once an order is billed (ORD 04).
 
 ## Prerequisites
 
@@ -29,6 +29,7 @@ Reads an order's saved bill (for a reprint). The app has a call for it but no sc
 1. Given ORDER-BILLED, then 200 with its `billNumber`, `billStatus` 0 and items.
 2. Given ORDER-RUN (not billed) or ORDER-B, then 404 `Bill not found`.
 3. *(BILL-D3)* Given `xyz`, then 404 `Bill not found`.
+4. Given ORDER-BILLED-10, then the reply carries the saved figures the app shows (BILL-D4): `isDiscountPercent` 1, `discountPercent` 10, `discountAmount` 50.00, `taxAmount` 22.50, `roundOff` 0.50, `grandTotal` 473.00, `billNumber`, items.
 
 ## Platform notes
 
@@ -42,7 +43,7 @@ Read only.
 
 ### POS app
 
-`cart.api.getBill` (treats 404 as "no bill"); used by Bill Payment for a reprint of a saved bill.
+`cart.api.getBill` (treats 404 as "no bill"); defined but not called (checked 2026-12-10, `POS_APP` commit `5d7d260`). *Target (BILL-D4):* Bill Payment calls it when the order is billed and shows the saved figures.
 
 ### Super-admin panel
 

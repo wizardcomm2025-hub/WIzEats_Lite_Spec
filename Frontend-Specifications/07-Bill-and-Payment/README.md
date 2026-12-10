@@ -18,8 +18,8 @@
 | Use Case ID | Use case | App role | Screen | What happens | T | D |
 |---|---|---|---|---|---|---|
 | [BILL-01](../../features/billing/01-generate-bill.md) | Generate the bill | O, W | Bill Breakdown, Bill Payment | Save the bill (with any discount) before payment. | 4 | 15 |
-| [BILL-02](../../features/billing/02-take-payment.md) | Take payment | O, W | Bill Payment | Cash, UPI or split. Closes the order and frees the table. | 4 | 19 |
-| [BILL-03](../../features/billing/03-get-saved-bill.md) | Get a saved bill | O, W | Bill Payment, History | Read a saved bill for a reprint. | 0 | 6 |
+| [BILL-02](../../features/billing/02-take-payment.md) | Take payment | O, W | Bill Payment | Cash, UPI or split. Closes the order and frees the table. Pays a bill generated earlier as saved (target BILL-D4). | 7 | 19 |
+| [BILL-03](../../features/billing/03-get-saved-bill.md) | Get a saved bill | O, W | Bill Payment, History | Read a saved bill (target: Bill Payment reads it for every billed order, BILL-D4). | 0 | 7 |
 | [FE-06](#fe-06--show-gst-as-equal-sgst-and-cgst-on-the-bill) | Show GST as equal SGST and CGST on the bill | O, W | Bill Payment, printed bill | Two rows of the same amount, half the tax; an odd paisa rounds up in both. | 3 | 0 |
 | [FE-07](#fe-07--take-cash-the-button-shows-the-cash-the-customer-gives) | Take cash: the button shows the cash the customer gives | O, W | Bill Payment | `Take ₹<cash received> by Cash`; the leg still settles only what is owed, the rest is change. | 2 | 0 |
 | [FE-08](#fe-08--discount-on-bill-payment-opened-from-order-history-phone) | Discount on Bill Payment opened from Order History (phone) | O, W | Bill Payment | `Add a Discount` shows when the discount switch is on and the bill isn't saved. | 2 | 0 |
@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | FR-BILL-01 | Bill Breakdown: lines, subtotal, tax at the order's rate, discount entry (percent or ₹) when discount is on. Discount comes off the subtotal and is capped at it. Where Bill Payment opens without Bill Breakdown (tablet panel, takeaway `Collect Payment`, Order History → `Live`), the discount entry is on Bill Payment until the bill is saved (FE-08). | O, W | In app; the Order History path on a phone fixed in the app 2026-12-09 (FE-08, `dev_spec`, commit `fb3e6d2`) | [BILL-01](../../features/billing/01-generate-bill.md) |
 | FR-BILL-02 | Bill arithmetic: taxable = subtotal − discount; tax = taxable × rate ÷ 100 to paise; grand total rounded to the rupee (.50 up); round-off shown. | O, W | In app; server stores the figures as sent *To fix* BILL-D1 | [Bill arithmetic](../../project-overview.md#ordering-and-billing-rules-from-the-code-and-the-feature-specs-2026-11-13) |
-| FR-BILL-03 | Generate the bill: bill number per financial year; no further KOTs on that order. | O, W | In app; numbering lock *To fix* BILL-D3 | [BILL-01](../../features/billing/01-generate-bill.md) |
+| FR-BILL-03 | Generate the bill: bill number per financial year; no further KOTs on that order. Once generated, Bill Payment on any path (cart, Order History → `Live`, another device; phone or tablet) shows the saved bill, offers no discount, and pays the saved total without generating again. | O, W | In app for the page where the bill was generated; reopening it *To fix* [BILL-D4](../../features/billing/README.md#decisions) (app, 2026-12-10): today paying fails with `Bill already generated for this order` and the discount is offered again; numbering lock *To fix* BILL-D3 | [BILL-01](../../features/billing/01-generate-bill.md) |
 | FR-BILL-04 | Bill Payment: `CASH` (amount received, quick amounts, change due), `UPI` (QR from the restaurant's UPI ID), or a split of both. For cash, the button `Take ₹<amount> by Cash` shows the cash received (FE-07). | O, W | In app; the cash button label fixed in the app 2026-12-09 (FE-07, `dev_spec`, commit `fb3e6d2`) | [BILL-02](../../features/billing/02-take-payment.md) |
 | FR-BILL-05 | Payment confirmation: success dialog (`Done` / `Next Order`). The table or room is freed. | O, W | In app (BILL-D2 fixed) | BILL-02-T01, T02 |
 | FR-BILL-06 | Payment safety: no second payment on a retry (same key); after no reply, re-read the bill. Show `Already paid`, `Bill not up to date`, and the saved-amount mismatch message. | O, W | App side in app; server *To fix* BILL-D3 | [BILL ui-ux](../../features/billing/ui-ux.md), FE-05-D06 |
@@ -63,6 +63,7 @@ No separate workflow: see the use cases.
 | App feature | Needs from the server | Decision | State on 2026-12-02 |
 |---|---|---|---|
 | No duplicate KOT / payment on retry | Honour `Idempotency-Key` | ORD-D4, BILL-D3 | Not fixed |
+| Pay a bill generated earlier | Nothing: `POST /api/payments/bill/{orderId}` already returns the saved bill. The fix is in the app | BILL-D4 | App *To fix* (2026-12-10) |
 | Trusted prices and totals | Price items from `menu_items`; recompute totals | ORD-D1, BILL-D1 | Not fixed |
 
 ## 8. Open questions
@@ -240,7 +241,7 @@ On a phone, Order History → `Live` → the bill button opens **Bill Payment** 
 ### Alternative flows
 
 - **Discount switch off.** No discount row.
-- **Bill already saved** (printed or shared, or saved earlier). No discount row; the saved discount is fixed.
+- **Bill already saved** (printed or shared, or saved earlier). No discount row; the saved discount is fixed. Today this holds only on the page where the bill was generated: opened again, the app doesn't see the saved bill and shows the row ([BILL-D4](../../features/billing/README.md#decisions), *To fix*).
 - **Tablet.** Unchanged: the order panel already showed the discount row.
 - **`Hide discount`.** Collapses the editor; an applied discount stays.
 

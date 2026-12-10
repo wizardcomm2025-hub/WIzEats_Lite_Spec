@@ -15,7 +15,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 04 | [App shell, banner & errors](./04-App-Shell-Navigation-and-Errors/) — [dev](./04-App-Shell-Navigation-and-Errors/Developer-Test-Cases.md) · [tester](./04-App-Shell-Navigation-and-Errors/Tester-UI-Test-Cases.md) | 14 | 25 |
 | 05 | [Home & table / room grids](./05-Home-and-Table-Room-Selection/) — [dev](./05-Home-and-Table-Room-Selection/Developer-Test-Cases.md) · [tester](./05-Home-and-Table-Room-Selection/Tester-UI-Test-Cases.md) | 9 | 8 |
 | 06 | [Menu, cart & KOT](./06-Menu-Cart-and-KOT/) — [dev](./06-Menu-Cart-and-KOT/Developer-Test-Cases.md) · [tester](./06-Menu-Cart-and-KOT/Tester-UI-Test-Cases.md) | 40 | 17 |
-| 07 | [Bill & payment](./07-Bill-and-Payment/) — [dev](./07-Bill-and-Payment/Developer-Test-Cases.md) · [tester](./07-Bill-and-Payment/Tester-UI-Test-Cases.md) | 40 | 15 |
+| 07 | [Bill & payment](./07-Bill-and-Payment/) — [dev](./07-Bill-and-Payment/Developer-Test-Cases.md) · [tester](./07-Bill-and-Payment/Tester-UI-Test-Cases.md) | 41 | 18 |
 | 08 | [Kitchen](./08-Kitchen/) — [dev](./08-Kitchen/Developer-Test-Cases.md) · [tester](./08-Kitchen/Tester-UI-Test-Cases.md) | 36 | 16 |
 | 09 | [Waiter dashboard & ready orders](./09-Waiter-Dashboard-and-Ready-Orders/) — [dev](./09-Waiter-Dashboard-and-Ready-Orders/Developer-Test-Cases.md) · [tester](./09-Waiter-Dashboard-and-Ready-Orders/Tester-UI-Test-Cases.md) | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/) — [dev](./10-Delivery-Board/Developer-Test-Cases.md) · [tester](./10-Delivery-Board/Tester-UI-Test-Cases.md) | 24 | 9 |
@@ -28,7 +28,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/) — [dev](./17-Category-and-Item-Management/Developer-Test-Cases.md) · [tester](./17-Category-and-Item-Management/Tester-UI-Test-Cases.md) | 38 | 20 |
 | 18 | [Printer & printing](./18-Printer-and-Printing/) — [dev](./18-Printer-and-Printing/Developer-Test-Cases.md) · [tester](./18-Printer-and-Printing/Tester-UI-Test-Cases.md) | 0 (device only) | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/) — [dev](./19-How-to-Setup/Developer-Test-Cases.md) · [tester](./19-How-to-Setup/Tester-UI-Test-Cases.md) | 0 (no API) | 5 |
-| | **Total** (562 + 27 FE developer, 399 + 50 FE tester) | **589** | **449** |
+| | **Total** (563 + 27 FE developer, 402 + 50 FE tester) | **590** | **452** |
 
 Shared across features:
 

@@ -66,7 +66,7 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>The bill pages open from the cart (<code>View Bill</code>, <code>Collect Payment</code>) and Order History → Live (BILL-D2 fixed with ORD-D2).</li>
-      <li>It bills first, checks the saved total equals its own, then pays all legs in one request. <code>useCustomerDisplay</code> mirrors the total and the change on terminals with a customer display; Bill Breakdown plays a <code>Discount Applied!</code> animation.</li>
+      <li>It bills first, checks the saved total equals its own, then pays all legs in one request. A bill generated earlier is not seen when the page is opened again (BILL-D4, to fix). <code>useCustomerDisplay</code> mirrors the total and the change on terminals with a customer display; Bill Breakdown plays a <code>Discount Applied!</code> animation.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None. UPI is only recorded.</p></div>
@@ -78,6 +78,7 @@
     <div class="card"><h3>To fix (work list)</h3><ul>
       <li>BILL-D1 (rest): store each leg's <code>amount</code> in a new <code>payments.amount</code> column (migration). Tests: the <code>amount</code> parts of 02-D01, D19.</li>
       <li>BILL-D3 (rest): unique key (<code>restaurantId</code>, <code>financialYear</code>, <code>billNumber</code>) (migration).</li>
+      <li>BILL-D4 (app, 2026-12-10): for a billed order, Bill Payment reads the saved bill (<code>POST /api/payments/bill/{orderId}</code>), shows its figures, offers no discount, and pays without calling <code>generateBill</code> again. Tests: 02-T05–T07.</li>
       <li>Fixed in code 2026-12-04 (API commit <code>f55c63a</code>): the rest of BILL-D1 and BILL-D3, and DLV-D3's server part (paying a delivery order completes its KOTs).</li>
     </ul></div>
 

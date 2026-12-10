@@ -7,6 +7,8 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 - BILL-D2 is *fixed in the app*: the app paths into the bill pages and the freeing of the table are asserted as working and pass today.
 - BILL-D1 and BILL-D3 are *fixed in code* (2026-12-04) except their schema parts: their cases are untagged and pass today. Only the storing of the leg `amount` (BILL-D1) is still *To fix*: the `amount` parts of 02-D01 and 02-D19 are tagged `Fails until BILL-D1 is fixed`. The bill-number unique key (BILL-D3) has no case of its own (01-D09 passes through the lock).
 
+- BILL-D4 is *To fix* (2026-12-10, app only): 02-T05, 02-T06 and 02-T07 assert the target and are tagged `Fails until BILL-D4 is fixed`. 03-D07 checks the saved-bill reply the app will use; it passes today.
+
 No case is blocked.
 
 ## Fixtures
@@ -17,6 +19,7 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 |---|---|
 | ORDER-RUN | REST-A order created through the API with the ORD basic body: `Paneer Tikka` × 2 at 250.00; status 0; tax 5.00 % |
 | ORDER-BILLED | ORDER-RUN after `generateBill` with TOT-525: status 1, bill `grandTotal` 525.00, `billStatus` 0 |
+| ORDER-BILLED-10 | Another ORDER-RUN after `generateBill` with DISC-10: status 1, bill `discountAmount` 50.00, `taxAmount` 22.50, `roundOff` 0.50, `grandTotal` 473.00, `billStatus` 0 |
 | ORDER-T1 | REST-A order on Dine In, Table 1 (created in the app or through the API with Table 1's hex); Table 1 `status` 2 |
 | ORDER-NONAME | REST-A order created through the API whose line has `menuItemName: null` (possible only until ORD-D1 is fixed) |
 | ORDER-B / ORDER-B-BILLED | REST-B running order / REST-B billed order |
@@ -40,7 +43,10 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | 02 | AC4 pay-and-bill | — | D04, D05 |
 | 02 | AC5 table freed (BILL-D2 fixed) | T02 | D10 |
 | 02 | Alt: isolation, validation, role, over-posting, auth, legacy, rate, injection, customer display | T03 | D07–D09, D11, D13–D17 |
+| 02 | AC6 pay a bill generated earlier (BILL-D4) | T05, T06 | — (01-D02, 02-D01 cover the server) |
+| 02 | AC7 saved figures, no discount after the bill (BILL-D4) | T07 | 03-D07 |
 | 03 | AC1–AC3 | — | D01–D06 |
+| 03 | AC4 saved figures (BILL-D4) | — | D07 |
 
 ## Developer endpoint checklist
 

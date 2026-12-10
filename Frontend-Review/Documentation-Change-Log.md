@@ -6,6 +6,22 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
+## 2026-12-10 (latest) — Paying a bill generated earlier (BILL-D4)
+
+**Why.** Reported 2026-12-10: after `Print Bill` → `Generate` on Bill Payment, the order can't be paid from Order History → `Live` (or from the cart after leaving the page, or on another device): `Bill already generated for this order`; and the discount is offered again. Cause, checked in `POS_APP` commit `5d7d260` and the local API: for a billed order `POST /api/orders/{id}` returns the bill's fields at the top level, the app looks only for `data.bill`, so it sees no saved bill and calls `generateBill` again before paying. Decided with the product owner: the app reads the saved bill (`POST /api/payments/bill/{orderId}`) and pays it as saved; once generated, the discount is fixed everywhere; cancelling or regenerating a bill is out of scope.
+
+**Layers.** POS app (target). API, data: none. **Additive** (new decision and cases); spec text for today's behaviour unchanged.
+
+**What changed.**
+
+- `features/billing/`: README (BILL-D4 *To fix* 2026-12-10, table and entry; ORD dependency note), `01` step 2, `02` (step 2, alternative flow, AC6, AC7, POS app note), `03` (summary, AC4, POS app note), `ui-ux.md` §3 row, `developer-guide.html`, `test-cases/README.md` (status, fixture ORDER-BILLED-10, coverage), new BILL-02-T05–T07 (tagged `Fails until BILL-D4 is fixed`) and BILL-03-D07 (passes today).
+- `features/orders/api-contract.md`: note on the billed-order reply (flat bill fields, no discount, tax or round-off).
+- `project-overview.md`: bug-fix index row BILL (D4 to fix).
+- `Frontend-Specifications/07-Bill-and-Payment/README.md`: FR-BILL-03 text and status, use-case counts, "Waiting on the server" row (nothing needed), FE-08 alternative flow. `Frontend-Specifications/README.md`: row 07.
+- `Frontend-Test-Cases/07-Bill-and-Payment/`: copies of BILL-02-T05–T07 and BILL-03-D07 (18 tester, 41 developer); FE-08-T02 part (2) marked as failing until BILL-D4 is fixed. `Frontend-Test-Cases/README.md`: row 07 and totals (590 developer, 452 tester).
+
+**Test cases.** Added: BILL-02-T05, T06, T07; BILL-03-D07. Updated: FE-08-T02 (scenario note). Removed: none.
+
 ## 2026-12-10 — Forced logout from the app configuration (CFG-D3, FE-09)
 
 **Why.** The product owner defined `force_logout_timestamp` (`GET /api/app-configuration`) on 2026-12-10: it is epoch milliseconds; the app stores its sign-in time on every successful sign-in, and each time it reads the configuration while signed in, it signs out if the server's value is later; otherwise it does nothing. The app doesn't do this yet (`POS_APP` commit `fb3e6d2`: the field is typed but unused), so it is a *To fix* decision, CFG-D3. This answers part of CFG-Q1; the remaining details are CFG-Q2.

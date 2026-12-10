@@ -75,7 +75,7 @@ IDs are 32 hex characters (dashes allowed); a malformed ID gives the field's 422
 |---|---|---|
 | Status 0 | 200 | `{ "status": true, "data": { "source": "live", orderId, orderNumber, orderStatus: 0, subTotal, taxPercent, tableName, zoneName, roomName, floorName, orderChannelName, "kots": [ { kotId, kotNumber, items: [ { menuItemId, menuItemName (current menu name), totalQuantity, price, total, taxPercent, taxAmount } ] } ] } }` |
 | Order of `kots` | — | oldest first by KOT `created_at`, then KOT number (shorter first), on every channel (ORD-D6, since 2026-12-09) |
-| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, tableName, zoneName, roomName, floorName, orderChannelName, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` |
+| Status ≥ 1 with a bill | 200 | `data: { source: "bill", orderId, orderNumber, orderStatus, subTotal, taxPercent, tableName, zoneName, roomName, floorName, orderChannelName, billId, billNumber, billStatus, grandTotal, items: [ { menuItemName, quantity, price, total, taxPercent, taxAmount } ] }` — the bill fields are at the top level (no `bill` object) and the discount, tax amount and round-off are not included; Bill Payment reads the full bill from `POST /api/payments/bill/{orderId}` (target, BILL-D4) |
 | Not found / another restaurant / malformed ID | 404 | `{ "status": false, "message": "Order not found", "data": null }` (since 2026-12-04; before, no `data` key, and a bad hex gave the PHP warning text) |
 | Unexpected error | 500 | `{ "status": false, "message": "Something went wrong", "data": null }` |
 

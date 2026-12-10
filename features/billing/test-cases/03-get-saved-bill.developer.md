@@ -12,3 +12,4 @@ Use case: [03-get-saved-bill.md](../03-get-saved-bill.md). Contract: [api-contra
 | BILL-03-D04 | Role / Authentication / Account state / Super-admin | CHF-A → 403 `{ status: false, message: "You do not have permission to perform this action", data: null }`; WTR-A → 200; no token → 401; panel cookie only → 401; `GET` → 405; NOREST → 403 | as listed |
 | BILL-03-D05 | Business rule | ORDER-BILLED after BILL-02-D01 | 200, `billStatus` 1 |
 | BILL-03-D06 | Rate limiting | 60 calls in a minute | all 200; no 429 |
+| BILL-03-D07 | Business rule | ORDER-BILLED-10 (the figures Bill Payment shows for a saved bill — BILL-D4) | 200; `data` has `isDiscountPercent` 1, `discountPercent` `"10.00"`, `discountAmount` `"50.00"`, `taxAmount` `"22.50"`, `roundOff` `"0.50"`, `grandTotal` `"473.00"`, `billStatus` 0, a `billNumber`, 1 item |

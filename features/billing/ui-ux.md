@@ -20,6 +20,7 @@ The order's lines, subtotal, tax at the order's rate, and the discount entry (wh
 | Part | Content |
 |---|---|
 | Receipt | Lines, subtotal, discount, tax, round-off, grand total; bill number once saved; UPI QR while money is owed or a UPI leg was used |
+| Bill saved earlier (BILL-D4, target) | Opened again (Order History → `Live`, the cart, another device): the saved bill's figures and number, no discount entry, payment of the saved total only. Saved bill not readable → `Bill not up to date` with `Retry`. *Today:* the totals are worked out again, the discount is offered, and `Confirm Payment` fails with `Bill already generated for this order`. |
 | Payment dock | Methods `CASH`, `UPI`; amount pre-filled with what is owed; quick-cash amounts; change due for cash; split legs list |
 | States | `Already paid`, `Bill not up to date` (`Retry`), `Bill has no items`, `Bill not ready` |
 | Save mismatch | `The bill was saved at ₹<x>, not ₹<y>. Check the amount and confirm again.` |
