@@ -31,7 +31,7 @@ These are the rules the shared report endpoints follow. The figures of each repo
 | Total Orders | count of counted orders (₹0 orders included, ARP-Q3) |
 | Items Sold | Σ `order_items.quantity` of the counted orders' lines |
 | Avg Order Value | Total Revenue ÷ Total Orders, 2 decimals; `0.00` when there are no orders |
-| Gross sales / Discount / Taxable value / CGST / SGST / Rounding | from `orders.subTotal`, `discountAmount`, `taxAmount` (CGST = SGST = half, as the Lite spec defines), `roundOff` (ARP-Q2) |
+| Gross sales / Discount / Taxable value / CGST / SGST / Rounding | from `orders.subTotal`, `discountAmount`, `taxAmount` (CGST = SGST = `round(taxAmount ÷ 2, 2)`, both equal — ARP-D13, since 2026-12-10), `roundOff` (ARP-Q2) |
 | Payment mode | per order: `Cash` (only CASH legs), `UPI` (only UPI legs), `Split` (both). The CASH / UPI parts need the per-leg amount (BILL-D1 schema part, ARP-Q2) |
 | Channel | the order's `orderChannelId` → `order_channels`; a channel is listed if enabled or if it has counted orders in the range (ARP-D3) |
 | Table Turnover | Dine In counted orders ÷ the restaurant's tables (`isDelete` = 0), 2 decimals; Dine In only |

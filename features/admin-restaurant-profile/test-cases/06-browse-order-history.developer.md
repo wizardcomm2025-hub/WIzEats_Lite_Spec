@@ -10,4 +10,5 @@ Use case: [06-browse-order-history.md](../06-browse-order-history.md). Contract:
 | ARP-06-D04 | Auth; super-admin boundary | none; TOKEN-OWN-A | `GET …/orders/history` and `…/history/download` | 302 → `/` | no download row |
 | ARP-06-D05 | Input validation | SESS | `?status=cancelled`; `?status=all`; `?status=xyz`; `?page=abc` | `cancelled` / `all`: Blocked: ARP-Q11. `xyz` → treated as `paid`; `abc` → page 1 | unchanged |
 | ARP-06-D06 | Restaurant isolation | SESS | REST-B paid order today; REST-A history `?q=<its number>`; `GET …/<REST-A>/orders/<REST-B order hex>` | No row; detail Blocked: ARP-Q12 (proposed: 404, no data) | unchanged |
+| ARP-06-D08 | Business rule (ARP-D13 fixed) | SESS; a paid order with `taxAmount` 5.01 (odd paise); open its order detail (also the Tax report and CSV for the range) | CGST `₹2.51` and SGST `₹2.51` — equal; never `₹2.51` and `₹2.50` |
 | ARP-06-D07 | Injection; error hygiene | SESS | `?q=' OR 1=1 --`; `/history/download?q=' OR 1=1 --` | 200, no rows; a header-only CSV (Blocked: ARP-Q12 for an empty download); no SQL text | at most one download row |

@@ -75,6 +75,7 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | 06 | AC9 / AC10 range, Esc | T09 | — |
 | 06 | Alt: Cancelled / All | T10 | D05 |
 | 06 | Alt: other restaurant's order, injection | — | D06, D07 |
+| 06 | CGST = SGST on an odd-paise tax (ARP-D13 fixed) | — | D08 |
 | 07 | AC1 / AC2 menu counts, filter | T01, T02 | D01 |
 | 07 | AC3 / AC4 tables by zone | T03, T04 | — |
 | 07 | AC5 / AC6 users, owner pinned | T05, T06 | D02 |
