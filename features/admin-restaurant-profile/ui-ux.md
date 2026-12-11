@@ -11,7 +11,7 @@
 
 ## 2. Top bar (every page)
 
-`WizardComm` on the left, then the **restaurant dropdown** (a store icon and the restaurant's name; first option `All restaurants`, then every onboarded restaurant A–Z — ARP-D14, since 2026-12-11; it replaced the `Super Admin` badge). The language menu (`English` …) and `Logout` are on the right. It uses the gradient of ARP-D12. There is no date dropdown, bell or `Export Report` (ARP-D7).
+`WhizEats Lite Admin` on the left (it was `WizardComm`), then the **restaurant dropdown** — a 340 px pill (store icon, label `Restaurant`, the open restaurant's name) that opens a 460 px card: a search box, `All restaurants`, then every onboarded restaurant A–Z with its name in bold and its address below (ARP-D14, since 2026-12-11; it replaced the `Super Admin` badge). The language menu (`English` …) and `Logout` are on the right. It uses the gradient of ARP-D12. There is no date dropdown, bell or `Export Report` (ARP-D7).
 
 ## 3. Restaurant Directory
 
