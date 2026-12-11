@@ -50,7 +50,7 @@ A missing value shows `Not added` in ink-muted, never an empty gap. A missing GS
 
 ## 6. Reports tab
 
-**Report list (left, 280 px).** It has the section headings `SALES`, `PAYMENTS AND CHANNELS`, `MENU` and `TAX AND DISCOUNTS`. Each row shows a name and a one-line description:
+**Report list (left, 280 px).** It has the section headings `SALES`, `PAYMENTS AND CHANNELS`, `MENU`, `KITCHEN` and `TAX AND DISCOUNTS` (twelve reports, ARP-D17). Each row shows a name and a one-line description:
 
 | Section | Name | Description |
 |---|---|---|
@@ -58,9 +58,12 @@ A missing value shows `Not added` in ink-muted, never an empty gap. A missing GS
 | SALES | `Sales Trend Report` | `Revenue and order charts by day, week or month` |
 | SALES | `Day-wise Sales Report` | `Sales, tax and collections for each day` |
 | PAYMENTS AND CHANNELS | `Payment Mode Report` | `Cash, UPI and split payments` |
+| PAYMENTS AND CHANNELS | `Cash Report` | `Cash received, change given and net cash` |
 | PAYMENTS AND CHANNELS | `Order Channel Report` | `Orders and revenue by channel` |
+| PAYMENTS AND CHANNELS | `Zone/Table Wise Report` | `Dine In sales by zone and table` |
 | MENU | `Item-wise Sales Report` | `Every item sold, best sellers first` |
 | MENU | `Category-wise Sales Report` | `Sales by menu category` |
+| KITCHEN | `KOT Report` | `Every kitchen ticket, ready to download` |
 | TAX AND DISCOUNTS | `Tax Report` | `GST collected, split into CGST and SGST` |
 | TAX AND DISCOUNTS | `Discount Report` | `Discounts given and on which orders` |
 
@@ -76,7 +79,7 @@ The selected row has a primary-soft fill and a 3 px primary bar on the left.
 
 | Report | Admin difference |
 |---|---|
-| Sales Summary | 5 KPI cards in one row: `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD`, `AVG ORDER VALUE`, `TABLE TURNOVER` (sub-line `Dine In · 20 orders, 7 tables`). Order Channels lists every channel shown (ARP-D3), with `Most popular: Takeaway`. Top Selling shows a `BEST SELLER` card plus ranks `02`–`10`. Cards: `Revenue Breakdown` (`Cash`, `UPI`, `Total Collected`, `Includes 4 split-payment orders`), `Order Channels`, `Tax and Discount`, `Top Selling`, `Revenue and Order Trend`, each with a link to its full report (`Payment Mode Report ›` …) |
+| Sales Summary | 5 KPI cards in one row: `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD`, `AVG ORDER VALUE`, `TABLE TURNOVER` (sub-line `Dine In · 20 orders, 7 tables`). Order Channels lists every channel shown (ARP-D3), with `Most popular: Takeaway`. Top Selling shows a `BEST SELLER` card plus ranks `02`–`10`. Cards: `Revenue Breakdown` (`Cash`, `UPI`, `Total Collected`, `Includes 4 split-payment orders`), `Order Channels`, `Tax and Discount`, `Top Selling`, `Revenue and Order Trend`, each with a link to its full report (`Payment Mode Report ›` …) Revenue Breakdown is followed by a `Cash box` card: `Cash received` (green), `Change given` (amber), `Net cash` (outlined), `N cash payments. Net cash matches Cash in Revenue Breakdown.` and a `Cash Report ›` link (ARP-D17) |
 | Sales Trend Report | Toggle `Daily` / `Weekly` / `Monthly`. The revenue line chart and the order bar chart are each 280 px tall at full width. Hovering a point shows a tooltip (`Fri 20 Nov` / `₹10,029.00`, `25 orders`). Table `By day` (`Period`, `Orders`, `Revenue`, `Avg Order Value`, `Total`) lists only days with orders, with the note `20 days with no orders are hidden here and listed with zeros in the CSV.` |
 | Day-wise Sales Report | Always the full table: `Date`, `Orders`, `Gross sales`, `Discount`, `Taxable value`, `CGST`, `SGST`, `Rounding`, `Total Revenue`, `Cash`, `UPI`, and a `Total` row. One row per day, zeros included (`30 rows for 30 days; days without orders show zeros.`). The date column stays fixed when the table scrolls sideways |
 | Payment Mode Report | `Collected by method` (`Cash (split parts included)`, `UPI (split parts included)`, `Total Collected`). `Orders by payment mode` rows `Cash only`, `UPI only`, `Split · cash ₹438.00 + UPI ₹660.00`, `Total`, then the check line `Total orders = 62 and total amount = ₹39,887.00, matching Sales Summary.` |
@@ -84,6 +87,9 @@ The selected row has a primary-soft fill and a 3 px primary bar on the left.
 | Item-wise Sales Report | Search `Search items`. Columns `Rank`, `Item`, `Category`, `Qty sold`, `Revenue`, `% of revenue`. 50 rows a page with page numbers (`Showing <a> to <b> of <n> items`) instead of Load More |
 | Category-wise Sales Report | `Category`, `Items sold`, `Qty sold`, `Revenue`, `% of revenue`, `Total`. Clicking a category expands its items under it (chevron) |
 | Tax Report | Cards `TAXABLE VALUE`, `CGST`, `SGST`, `TOTAL GST`. `By tax rate` (only when the range has more than one rate: `Shown because the range has two rates.`), and `Tax by day` (days without orders left out: `Days with no orders are left out of this table.`). The PDF header has the GST number |
+| KOT Report | The range line counts KOTs (`3 KOTs`; empty: `No KOTs in this period`). Cards `KOTS SENT`, `ORDERS WITH KOTS` (`2 paid · 1 open`), `ITEMS SENT` (`8 qty`), `AVG KOTS PER ORDER`. Table `KOTs sent`: `KOT No.`, `Order No.` (with the order date and an amber `Open` tag when unpaid), `Sent`, `For` (`Main Hall · Table 2` or the channel), `Items` (`3 items · 5 qty`); no status column. 50 rows a page with page numbers. A row opens the 420 px ticket dialog (restaurant, KOT, order, time, for, items, note; closed with ×, Esc or a click outside; no Print button) |
+| Zone/Table Wise Report | Cards `DINE IN REVENUE`, `DINE IN ORDERS`, `AVG ORDER VALUE`, `AVG TIME OCCUPIED` (`—`, `Not recorded yet`). Table `Sales by zone and table`: `Zone / Table`, `Tables`, `Orders`, `Revenue`, `% of Dine In revenue`, `Avg order value`, `Table turnover`, and a `Total` row. A zone row opens and closes its tables (indented, `4 seats`); the first zone is open; idle tables are greyed with `idle` |
+| Cash Report | Cards `CASH RECEIVED`, `CHANGE GIVEN`, `NET CASH`, `CASH PAYMENTS`. The check line: green `✓ Net cash matches Cash in Payment Mode Report (₹…)`, or red with both amounts and a `Payment Mode Report ›` link. `Cash by day` (`Date`, `Cash payments`, `Cash received`, `Change given`, `Net cash`, `Total`; hidden for a one-day range). `Cash payments`: `Bill No.` (a link to the order panel, with a blue `Split` tag), `Time`, `Channel`, `Bill total`, `Cash part`, `Cash received`, `Change given`; 50 a page |
 | Discount Report | Cards `TOTAL DISCOUNT`, `DISCOUNTED ORDERS` (`9 of 62`), `AVG PER DISCOUNTED ORDER`, `% OF GROSS SALES`. Table `Discounted orders`: `Order no.` (a link), `Date and time`, `Channel`, `Gross bill`, `Discount (₹)`, `Discount (%)`, `Bill after discount`, newest first. Note `Newest first. Click an order number to open its detail. Bill after discount is before tax.` Clicking an order opens the History detail panel (§7) |
 
 ## 7. Order History tab

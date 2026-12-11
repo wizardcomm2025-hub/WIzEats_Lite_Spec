@@ -2,7 +2,7 @@
 
 ## Summary
 
-On the Reports tab, a super admin picks one of the 9 WhizEats Lite reports and a date range, and sees the same figures the owner sees for that range. The report list stays on the left, and the selected report fills the right. The range is kept in the URL across reports and tabs. Admin reports show every channel the restaurant uses, add `Yesterday` and `Custom` to the date filter, and apply the admin differences listed in [ui-ux.md §6](./ui-ux.md#6-reports-tab).
+On the Reports tab, a super admin picks one of the 12 WhizEats Lite reports (the nine, plus the KOT, Zone/Table Wise and Cash reports, ARP-D17) and a date range, and sees the same figures the owner sees for that range. The report list stays on the left, and the selected report fills the right. The range is kept in the URL across reports and tabs. Admin reports show every channel the restaurant uses, add `Yesterday` and `Custom` to the date filter, and apply the admin differences listed in [ui-ux.md §6](./ui-ux.md#6-reports-tab).
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ On the Reports tab, a super admin picks one of the 9 WhizEats Lite reports and a
 ## Main flow
 
 1. The Reports tab opens on Sales Summary with the range from the URL. With none, the range is `Today`.
-2. The report list shows the four sections and nine reports ([ui-ux.md §6](./ui-ux.md#6-reports-tab)), with the selected one highlighted.
+2. The report list shows the five sections (`SALES`, `PAYMENTS AND CHANNELS`, `MENU`, `KITCHEN`, `TAX AND DISCOUNTS`) and twelve reports, with `KOT Report` above `Tax Report` ([ui-ux.md §6](./ui-ux.md#6-reports-tab)), with the selected one highlighted.
 3. The report header shows the name, the description and the Download control ([04](./04-download-a-report.md)).
 4. The date filter shows the chips, with the active one filled. The line under them states the range and the number of counted orders (`9 Nov – 8 Dec 2026 · 62 paid orders`).
 5. The report shows its figures for the range, as the Lite Reports Spec defines them, with the admin differences.
@@ -40,7 +40,11 @@ On the Reports tab, a super admin picks one of the 9 WhizEats Lite reports and a
 - **Single day in Custom.** Clicking a date twice gives `from` = `to`, and the line reads e.g. `Tue 8 Dec 2026 · 0 paid orders`.
 - **Bad range in the URL.** Blocked: ARP-Q12 (proposed: treated as Today).
 - **Unknown report slug.** Blocked: ARP-Q12 (proposed: 404).
-- **Order number in the Discount Report.** Opens the order detail panel ([06](./06-browse-order-history.md)).
+- **Order number in the Discount Report or the Cash Report.** Opens the order detail panel ([06](./06-browse-order-history.md)).
+- **KOT Report.** Counts KOTs, not paid orders: the line reads `<n> KOTs`, unpaid orders' KOTs show with an `Open` tag, and an empty range reads `No KOTs in this period`. A click on a row opens the ticket (no Status, no Print).
+- **Cash Report.** One-day range: no `Cash by day`. A mismatch with the Payment Mode Report turns the check line red with a link to it.
+- **Zone/Table Wise Report.** Click a zone to show or hide its tables; the first zone is open; idle tables are greyed and tagged `idle`.
+- **Sales Summary.** Shows a `Cash box` card after Revenue Breakdown (Cash received, Change given, Net cash, `Cash Report ›`).
 
 ## Acceptance criteria
 
@@ -56,6 +60,9 @@ On the Reports tab, a super admin picks one of the 9 WhizEats Lite reports and a
 10. Given a range with no counted orders, then the empty state shows and Download is disabled.
 11. Given REST-P, then the Reports tab shows `No reports yet` and the pending text.
 12. Given any money figure of 123456, then it shows `₹1,23,456.00`.
+13. Given 4 KOTs today (3 on paid orders, 1 unpaid), then the KOT Report reads `4 KOTs`, lists the unpaid one with `Open`, has no Status column and no Print button, and its CSV has no Status column (ARP-D17).
+14. Given two paid Dine In orders at one table and a split order, then the Zone/Table Wise Report shows the zone with its orders and revenue, the idle tables greyed, and the Cash Report shows received, change and net cash, with Net cash equal to Cash in the Payment Mode Report.
+15. Then the Sales Summary's Cash box card shows the same three figures as the Cash Report.
 
 ## Platform notes
 

@@ -126,6 +126,16 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | No discounts | `No discounts in this period` *(proposed)* |
 | Tap | Opens the order in a bottom sheet: its Order History card, expanded. Not found: `Couldn't load this order. Try again.` Closed with `✕` (LRP-D18) |
 
+## 12a. KOT, Zone/Table and Cash reports (API built 2026-12-11, app screens to follow, LRP-D19)
+
+The app screens are not built; the panel shows the same figures ([ARP ui-ux §6](../admin-restaurant-profile/ui-ux.md#6-reports-tab)). Proposed for the app, on the page template of §3:
+
+| Report | Content |
+|---|---|
+| KOT Report | Cards `KOTs sent`, `Orders with KOTs`, `Items sent`, `Avg KOTs per order`; list of KOT cards (`KOT number`, order number with an `Open` tag when unpaid, time, `For`, `3 items · 5 qty`), newest first, `Load More`; a tap opens the ticket (items, note). No status |
+| Zone/Table Wise Report | Cards `Dine In revenue`, `Dine In orders`, `Avg order value`; expandable zone rows with their tables (idle tables greyed) and a total; no `time occupied` while it is not recorded |
+| Cash Report | Cards `Cash received`, `Change given`, `Net cash`, `Cash payments`; a check line (matches or not); `Cash by day` (not for a one-day range); the list of cash payments with a `Split` tag, `Load More` |
+
 ## 13. Design tokens
 
 The colours were sampled from the User Guide screenshots. The document marks three of them "confirm".

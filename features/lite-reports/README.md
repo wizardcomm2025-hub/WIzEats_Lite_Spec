@@ -32,6 +32,9 @@ Every report page has the same layout: a header with a download button, the date
 | 07 | [View the Item-wise and Category-wise Sales reports](./07-items-and-categories.md) | Owner | [tester](./test-cases/07-items-and-categories.tester.md) | [developer](./test-cases/07-items-and-categories.developer.md) |
 | 08 | [View the Discount Report](./08-discount-report.md) | Owner | [tester](./test-cases/08-discount-report.tester.md) | [developer](./test-cases/08-discount-report.developer.md) |
 | 09 | [Download a report](./09-download-a-report.md) | Owner | [tester](./test-cases/09-download-a-report.tester.md) | [developer](./test-cases/09-download-a-report.developer.md) |
+| 10 | [View the KOT Report](./10-kot-report.md) | Owner (API; app screen to follow) | [tester](./test-cases/10-kot-report.tester.md) | [developer](./test-cases/10-kot-report.developer.md) |
+| 11 | [View the Zone/Table Wise Report](./11-zone-table-report.md) | Owner (API; app screen to follow) | [tester](./test-cases/11-zone-table-report.tester.md) | [developer](./test-cases/11-zone-table-report.developer.md) |
+| 12 | [View the Cash Report](./12-cash-report.md) | Owner (API; app screen to follow) | [tester](./test-cases/12-cash-report.tester.md) | [developer](./test-cases/12-cash-report.developer.md) |
 
 ## Key concepts
 
@@ -102,12 +105,12 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D11 | **Fixed in code 2026-12-09** (API and app) | Sales Trend follows the selected range, with Monday–Sunday weeks, edge labels and a single-day view |
 | LRP-D12 | **Fixed in code 2026-12-09** (API and app) | Tax at the rate each order was billed at; CGST = SGST = half; by-rate block only when there is more than one rate |
 | LRP-D13 | **Fixed in code 2026-12-09** (app) | The Dashboard's look is reused: tokens, type scale, 14 shared components, three chart types |
-| LRP-D14 | **Fixed in code 2026-12-11** (API; app screens to follow) | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
 | LRP-D14 | Accepted (2026-12-09) | The save toasts show at the top, not the bottom |
 | LRP-D15 | Accepted (2026-12-09) | Sales Summary's Tax and Discount links read `Tax report` and `Discount report` |
 | LRP-D16 | Accepted (2026-12-09) | Category-wise is a list of expandable two-line rows, not a 5-column table |
 | LRP-D17 | Accepted (2026-12-09) | PDF charts are inline SVG |
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
+| LRP-D19 | **Fixed in code 2026-12-11** (API; app screens to follow) | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
 
 - **LRP-D1: Fixed in code 2026-12-09 (app).** The Reports page lists the 9 reports in four sections, with the names and one-line descriptions of [ui-ux.md §2](./ui-ux.md#2-reports-list).
   - **Phone:** drawer `Analytics` → `Reports` | `Order History`. Tapping a row opens the report full screen.
@@ -171,7 +174,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - An option is selectable only if it gives at least two points. The document's examples: Weekly is off for 7 days, and Monthly is off for 7 and 15 days. The exact rule is LRP-Q7.
   - A one-day range hides the toggle, and each chart shows that day's total as one labelled value.
 - **LRP-D12: Fixed in code 2026-12-09 (API 2026-12-08, app 2026-12-09).** The Tax Report uses each order's saved `taxPercent` and `taxAmount`. A change of rate in setup affects new orders only.
-- **LRP-D14: Fixed in code 2026-12-11 (API, not committed yet; new 2026-12-11, asked by the product owner; from the KOT, Zone/Table and Cash reports spec of 11 Dec 2026).** `POST /api/reports/kot`, `/zone-table` and `/cash` (owner only, same range parameters, same figures as the panel: ARP-D17). **KOT:** every KOT sent in the range (by the time it was sent), paid order or not, newest first, 20 a page (`page` / `all`); each row carries its slip (items, quantities, note). **Zone/Table wise:** paid Dine In orders by zone and table, with table turnover = orders ÷ (tables × days in range); idle tables show zeros; zones with no active tables are left out; Dine In orders without a table sit under `No table`. **Cash:** one row per COMPLETED cash payment that moved money; cash part = received − change; net cash equals the Payment mode report's Cash, and `check.matches` says so. Limits: *time occupied* is not recorded anywhere, so `avg_time_occupied_minutes` is always `null`; zone and table names are today's names (no history); the Cash report is dated by the order's day, like every other report, not the payment time; PDF files (one KOT, all KOT slips, Cash) and the Cash box card on Sales Summary are not built.
+- **LRP-D19: Fixed in code 2026-12-11 (API, not committed yet; new 2026-12-11, asked by the product owner; from the KOT, Zone/Table and Cash reports spec of 11 Dec 2026).** `POST /api/reports/kot`, `/zone-table` and `/cash` (owner only, same range parameters, same figures as the panel: ARP-D17). **KOT:** every KOT sent in the range (by the time it was sent), paid order or not, newest first, 20 a page (`page` / `all`); each row carries its slip (items, quantities, note); there is no KOT status field (removed the same day). **Zone/Table wise:** paid Dine In orders by zone and table, with table turnover = orders ÷ (tables × days in range); idle tables show zeros; zones with no active tables are left out; Dine In orders without a table sit under `No table`. **Cash:** one row per COMPLETED cash payment that moved money; cash part = received − change; net cash equals the Payment mode report's Cash, and `check.matches` says so. Limits: *time occupied* is not recorded anywhere, so `avg_time_occupied_minutes` is always `null`; zone and table names are today's names (no history); the Cash report is dated by the order's day, like every other report, not the payment time; PDF files (one KOT, all KOT slips, Cash) and the Cash box card on Sales Summary are not built.
   - CGST = SGST = `taxAmount` ÷ 2, each rounded to 2 places and **equal** (since 2026-12-10, as the admin panel — ARP-D13; before, SGST was the remainder, so an odd paise gave 0.03 and 0.02).
   - The `By tax rate` block shows only when the range has more than one rate.
   - Orders billed at 0 % count in Orders and Taxable value, with zero tax.

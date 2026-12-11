@@ -55,6 +55,7 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | 03 | AC10 / AC11 empty, pending; alt loading / error | T09, T10, T11 | — |
 | 03 | Alt: bad range, unknown slug | — | D05, D06 |
 | 03 | Restaurant dropdown (ARP-D14), day-wise date → Item-wise (ARP-D15), sign-in page (ARP-D16) | — | D07, D08, D09 |
+| 03 | AC13 / AC14 / AC15 KOT, Zone/Table, Cash reports and the Cash box card (ARP-D17) | T12, T13, T14 | D10, D11 |
 | 04 | AC1 / AC2 file name | T01, T02 | D01 |
 | 04 | AC3 / AC4 formats | T03 | D02, D03 |
 | 04 | AC5 / AC10 CSV content | — | D04, D05 |

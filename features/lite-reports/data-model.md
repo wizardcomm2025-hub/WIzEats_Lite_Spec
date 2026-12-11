@@ -101,6 +101,14 @@ For each counted order, take its completed legs. A leg's amount is `receivedAmou
 - **Discount as % of gross sales:** Σ `discountAmount` ÷ Σ `subTotal` × 100 (all counted orders).
 - **Discount (%) of an order:** proposed `discountAmount` ÷ `subTotal` × 100 (LRP-Q8).
 
+## KOT, Zone/Table and Cash (LRP-D19)
+
+Read only, from the same service as the panel (`ProfileReports`):
+
+- **KOT report:** every `kots` row created in the range (IST days), paid order or not. A KOT has no `restaurantId` or `orderId`; it reaches its order through `order_items.kotId`. `item_count` = lines with that `kotId`, `qty` = Σ `quantity`, `order_paid` = the order's `orderStatus` is 2. There is no status field in the response.
+- **Zone/Table:** counted Dine In orders by `orders.tableId` → `tables.zoneId` → `zones`; active tables and any table with orders; Dine In orders without a table under `No table`. Turnover = orders ÷ (tables × days). Time occupied is not stored, so it is `null`.
+- **Cash:** COMPLETED CASH `payments` with `receivedAmount` > 0 of the counted orders; cash part = received − change; net cash = Σ cash parts = Cash in the Payment mode report. A payment is split when its order also has a UPI leg.
+
 ## Indexes
 
 The existing indexes on `orders` (`restaurantId`) serve the queries. *Proposed when built:* an index on `orders (restaurantId, orderStatus, created_at)`, the range filter used by every report.

@@ -150,7 +150,7 @@ Extra fields: `page`, `all` (20 a page).
 `data`:
 
 - `summary`: { `kots_sent`, `orders_with_kots`, `paid_orders`, `open_orders`, `items_sent` (total quantity), `avg_kots_per_order` }.
-- `kots`: [ { `kotId` (hex), `kot_number`, `orderId` (hex), `order_number`, `sent_at` (IST), `channel`, `zone`, `table`, `for` (`Main Hall · Table 2` or the channel name), `item_count`, `qty`, `status` (`New`, `Preparing`, `Rejected`, `Completed`, `Ready`, `Delivered`), `order_paid`, `note`, `items`: [ { `name`, `qty` } ] } ], newest first.
+- `kots`: [ { `kotId` (hex), `kot_number`, `orderId` (hex), `order_number`, `sent_at` (IST), `channel`, `zone`, `table`, `for` (`Main Hall · Table 2` or the channel name), `item_count`, `qty`, `order_paid`, `note`, `items`: [ { `name`, `qty` } ] } ], newest first.
 - `page`, `per_page`, `total_kots`, `has_more`.
 
 ## `POST /api/reports/zone-table`

@@ -88,6 +88,9 @@ Additional fixtures:
 | 08 | AC3 paging | T02 | D02 |
 | 08 | AC4 detail | T03 | — |
 | 08 | AC5 no discounts | T04 | D03 |
+| 10 | AC1–AC4 KOT list, paging, no status | T01–T04 | D01–D05 |
+| 11 | AC1–AC4 zones, idle tables, turnover | T01–T03 | D01–D03 |
+| 12 | AC1–AC4 cash totals, check, split, one source | T01–T04 | D01–D04 |
 | 09 | AC1 / AC2 file name | T01 | — |
 | 09 | AC3 / AC4 formats | T02 | — |
 | 09 | AC5 / AC7 PDF | T03 | — |
