@@ -34,7 +34,7 @@ The **Day-wise Sales Report** has one row per day of the range, for reconciling 
 ## Alternative flows
 
 - **A rate changed in setup during the range (RATES-2).** Each order keeps its saved rate. The by-rate block shows both rates.
-- **An odd number of paise.** The document says each is half, which doesn't divide ₹0.05 evenly. *Rule (changed 2026-12-10, same as the admin panel — ARP-D13):* the GST of the group (the whole range, a day or a rate) is added up first; then CGST = SGST = round(GST ÷ 2, 2) (₹0.05 → ₹0.03 and ₹0.03). The two are always equal, so together they can be a paisa more than Total GST, which stays the exact sum. *Before (2026-12-08 to 2026-12-10):* SGST = GST − CGST (₹0.03 and ₹0.02).
+- **An odd number of paise.** The document says each is half, which doesn't divide ₹0.05 evenly. *Rule (changed 2026-12-10, same as the admin panel — ARP-D13):* the GST of the group (the whole range, a day or a rate) is added up first; then CGST = SGST = round(GST ÷ 2, 2) (₹0.05 → ₹0.03 and ₹0.03). The two are always equal, so together they can be a paisa more than Total GST, which stays the exact sum. *Since 2026-12-11 new bills save an even-paise GST (BILL-D5), so for them the halves add up exactly; the gap remains only for older orders.* *Before (2026-12-08 to 2026-12-10):* SGST = GST − CGST (₹0.03 and ₹0.02).
 - **Total Revenue = Taxable value + GST ± Rounding for every day,** because Total Revenue is the bill total (LRP-D4). Cash + UPI can be lower for orders paid short, from data stored before 2026-12-04.
 - **Tax by day for days with no orders.** The document doesn't say. *Assumed:* listed with zeros, as in Day-wise.
 - **Empty range.** The empty state.

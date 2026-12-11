@@ -37,6 +37,7 @@ Staff save the bill before payment, for example to print it for the table. The b
 2. Given the same order billed again, then 409 `Bill already generated for this order`.
 3. *(BILL-D1)* Given `grandTotal` 1.00 for ORDER-RUN, then 201 and the bill stores 525.00 (the server's figure).
 4. *(BILL-D1)* Given a 10 % discount on ORDER-RUN, then `discountAmount` 50.00, `taxAmount` 22.50, `roundOff` 0.50, `grandTotal` 473.00.
+   - *(BILL-D5, since 2026-12-11)* The GST is two equal halves (CGST = SGST): ORDER-RUN with a 0.20 amount discount at 5 % → `taxAmount` 25.00 (each half 12.50), `roundOff` 0.20, `grandTotal` 525.00.
 5. Given the app, when `View Bill` is tapped on a Dine In order with KOTs, then Bill Breakdown opens with the order's lines (BILL-D2 fixed).
 
 ## Platform notes

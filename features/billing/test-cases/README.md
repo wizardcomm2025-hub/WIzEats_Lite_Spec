@@ -35,6 +35,7 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | 01 | AC1 bill generated | T02 | D01, D13 |
 | 01 | AC2 billed twice (409) | — | D02 |
 | 01 | AC3–AC4 server totals and discount (BILL-D1) | T04 | D04, D14, D15 |
+| 01 | GST in two equal halves (BILL-D5 fixed) | — | D16 |
 | 01 | AC5 app opens the bill (BILL-D2 fixed) | T01–T03 | — |
 | 01 | Alt: isolation, validation, bad ID, role, concurrency, over-posting, auth, idempotency | — | D03, D05–D12 |
 | 02 | AC1 cash payment | T01 | D01, D02 |

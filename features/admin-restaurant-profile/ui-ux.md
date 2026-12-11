@@ -11,7 +11,7 @@
 
 ## 2. Top bar (every page)
 
-`WizardComm` with the `Super Admin` badge on the left. The language menu (`English` …) and `Logout` are on the right. It uses the gradient of ARP-D12. There is no date dropdown, bell or `Export Report` (ARP-D7).
+`WizardComm` on the left, then the **restaurant dropdown** (a store icon and the restaurant's name; first option `All restaurants`, then every onboarded restaurant A–Z — ARP-D14, since 2026-12-11; it replaced the `Super Admin` badge). The language menu (`English` …) and `Logout` are on the right. It uses the gradient of ARP-D12. There is no date dropdown, bell or `Export Report` (ARP-D7).
 
 ## 3. Restaurant Directory
 
