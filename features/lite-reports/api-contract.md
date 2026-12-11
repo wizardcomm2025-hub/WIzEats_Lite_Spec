@@ -143,6 +143,36 @@ Extra fields: `page`, and `all` as for item-wise.
 - `orders`: [ { `orderId` (hex), `orderNumber`, `created_at` (IST, `Y-m-d H:i:s`), `channel` (channel code), `gross_bill`, `discount_amount`, `discount_percent`, `bill_after_discount` } ], newest first.
 - `page`, `per_page`, `total_discounted`, `has_more`.
 
+## `POST /api/reports/kot`
+
+Extra fields: `page`, `all` (20 a page).
+
+`data`:
+
+- `summary`: { `kots_sent`, `orders_with_kots`, `paid_orders`, `open_orders`, `items_sent` (total quantity), `avg_kots_per_order` }.
+- `kots`: [ { `kotId` (hex), `kot_number`, `orderId` (hex), `order_number`, `sent_at` (IST), `channel`, `zone`, `table`, `for` (`Main Hall · Table 2` or the channel name), `item_count`, `qty`, `status` (`New`, `Preparing`, `Rejected`, `Completed`, `Ready`, `Delivered`), `order_paid`, `note`, `items`: [ { `name`, `qty` } ] } ], newest first.
+- `page`, `per_page`, `total_kots`, `has_more`.
+
+## `POST /api/reports/zone-table`
+
+`data`:
+
+- `summary`: { `dine_in_revenue`, `dine_in_orders`, `avg_order_value`, `avg_time_occupied_minutes` (always `null`) }.
+- `zones`: [ { `zoneId`, `name`, `tables`, `orders`, `revenue`, `revenue_percent`, `avg_order_value`, `table_turnover_rate`, `avg_time_occupied_minutes`, `table_rows`: [ { `tableId`, `name`, `seats`, `orders`, `revenue`, `avg_order_value` (`null` when idle), `table_turnover_rate`, `idle` } ] } ], by revenue.
+- `total`: { `tables`, `orders`, `revenue`, `avg_order_value`, `table_turnover_rate`, `avg_time_occupied_minutes` }.
+
+## `POST /api/reports/cash`
+
+Extra fields: `page`, `all`.
+
+`data`:
+
+- `summary`: { `cash_payments`, `cash_received`, `change_given`, `net_cash` }.
+- `check`: { `matches`, `net_cash`, `payment_mode_cash` }.
+- `by_day`: [ { `date`, `cash_payments`, `cash_received`, `change_given`, `net_cash` } ], newest first.
+- `payments`: [ { `orderId`, `order_number`, `paid_at` (IST), `channel`, `bill_total`, `cash_part`, `cash_received`, `change_given`, `split` } ], newest first.
+- `page`, `per_page`, `total_payments`, `has_more`.
+
 ## Downloads
 
 The app builds the files from the responses above (built 2026-12-09; LRP-Q6 still open).
