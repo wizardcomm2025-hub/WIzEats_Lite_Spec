@@ -1,6 +1,6 @@
 # Super-admin restaurant profile — data model
 
-**Status: designed, not built (2026-12-08).** Sources: `db_script/pos_stage.sql` (checked 2026-12-08), the ADM, RPT, BILL and ORD data models. ARP mostly **reads** existing tables. It adds one table (the download log). The forms under Menu, Tables & Zones, Users and Settings write what their own features specify.
+**Status: designed, not built (2026-12-08).** Sources: `db_script/pos_stage.sql` (checked 2026-12-08), the ADM, RPT, BILL and ORD data models. ARP mostly **reads** existing tables. It adds one table (the download log). The directory's status switch writes `restaurants.status` (ARP-D19). The forms under Menu, Tables & Zones, Users and Settings write what their own features specify.
 
 ## Tables
 
@@ -73,7 +73,7 @@ Index: (`restaurantId`, `created_at`). Migration: `database/migrations/<date>_cr
 | Column | Value | Meaning here |
 |---|---|---|
 | `restaurants.isApproved` | 0 / 1 / 2 | Pending (banner, `Pending approval` count) / Approved / Rejected |
-| `restaurants.status` | 1 / 0 | Active / Inactive |
+| `restaurants.status` | 1 / 0 | Active / Inactive; set by the directory switch (ARP-D19). 0 refuses the restaurant's app users (X-D2) |
 | `orders.orderStatus` | 0 / 1 / 2 | Live (in progress) / Live (bill generated) / Paid (History). No cancelled value exists (ARP-Q11) |
 
 ## Indexes that matter

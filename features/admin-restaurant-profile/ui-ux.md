@@ -20,11 +20,13 @@
 | Heading | `Restaurant Management` / `Manage all registered restaurants and their compliance details` |
 | Counts | `Total Restaurants`, `Active`, `Inactive`, `Pending approval`. Clicking a count filters the table to it, and clicking it again clears the filter. The active count looks selected |
 | Card | `Restaurant Directory`; search placeholder `Search name, owner, phone or ID` |
-| Columns | `#` (`01`, `02`, … continuing across pages), `RESTAURANT` (name; below it `ID 01a1158a…4022` in caption size, a copy icon, and the full ID on hover), `OWNER`, `CONTACT`, `LOCATION` (2 lines at most, full text on hover), `LAST ORDER ↓` (e.g. `Today, 1:10 PM`, `3 Dec, 2:27 PM`, or `No orders yet`), `STATUS` (`Active` / `Inactive` chip), `APPROVAL` (`Approved` chip, `Rejected` chip, or `Accept` and `Reject` buttons) |
-| Row | Clicking anywhere on the row opens the profile, except on `Accept`, `Reject` or the copy icon. The hover fill is page-bg. There is no expand chevron and no details row |
+| Columns | `#` (`01`, `02`, … continuing across pages), `RESTAURANT` (name; below it `ID 01a1158a…4022` in caption size, a copy icon, and the full ID on hover), `OWNER`, `CONTACT`, `LOCATION` (2 lines at most, full text on hover), `LAST ORDER ↓` (e.g. `Today, 1:10 PM`, `3 Dec, 2:27 PM`, or `No orders yet`), `STATUS` (an on / off switch labelled `Active` / `Inactive`: green when on, grey when off; ARP-D19), `APPROVAL` (`Approved` chip, `Rejected` chip, or `Accept` and `Reject` buttons) |
+| Row | Clicking anywhere on the row opens the profile, except on the status cell, `Accept`, `Reject` or the copy icon. The hover fill is page-bg. There is no expand chevron and no details row |
 | Sorting | Default `LAST ORDER`, newest first; `RESTAURANT` (name) and `LAST ORDER` headers sort, and clicking again reverses (ARP-Q9) |
 | Footer | `Showing 1 to 6 of 6 results` and pagination, 25 rows a page |
 | Empty search | `No restaurants found` |
+| Status popup | Turning off: title `Turn off <name>?`, text `The restaurant becomes Inactive. Its owner and staff cannot use the app until you turn it on again.`, buttons `Cancel` and `Turn off` (red). Turning on: title `Turn on <name>?`, text `The restaurant becomes Active and its users can use the app again.`, buttons `Cancel` and `Turn on` (green). `Esc` cancels (ARP-D19) |
+| Status saved | Green message at the top: `<name> is now Inactive.` / `<name> is now Active.` |
 
 The `ID` is shortened to its first 8 and last 4 characters (`01a1158a…4022`). The copy icon copies the full 32-character ID, and the toast says `Copied` (proposed). `Last order` uses `Today, h:mm AM`, `Yesterday, h:mm AM`, or `D Mon, h:mm AM` (IST).
 

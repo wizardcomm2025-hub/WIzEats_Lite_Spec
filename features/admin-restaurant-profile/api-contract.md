@@ -102,6 +102,7 @@ The tabs post to today's panel routes, specified in [RST](../restaurant-settings
 | `POST /admin/restaurant/config/update` | A field that is not sent keeps its value (today an empty tax / service charge is stored `NULL` and a missing switch is a 422), so the Configuration card can send only the four switches (ARP-Q10) |
 | `POST /admin/user/update` | The owner's `status` can't be set to `0`: 422, nothing saved; the message is open (`Blocked: ARP-Q12`) |
 | `POST /admin/update-status/{id}` | Unchanged (ONB-03); also used by the pending banner on the profile |
+| `POST /admin/restaurants/{id}/status` | **New (ARP-D19).** Body `isActive` (required, boolean). Sets `restaurants.status` and `updated_at`; approval is not changed. Success: 302 back to the previous page with the flash message `<name> is now Active.` / `<name> is now Inactive.` (`Restaurant` when the name is empty). A missing or non-boolean `isActive`: 302 back with a validation error, nothing saved. An unknown or malformed `{id}`: 404. Guest or API bearer token: 302 → `/`. No CSRF token: 419 |
 
 ## Downloads
 

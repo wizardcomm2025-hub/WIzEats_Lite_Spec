@@ -40,6 +40,7 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | 01 | AC7 / AC8 / AC9 row click, copy, short ID | T05, T06 | — |
 | 01 | AC10 row numbers; AC11 no details row | T01, T05 | — |
 | 01 | Alt: name sort, unknown query values, injection, guest | T07 | D06, D07, D08, D09 |
+| 01 | AC12 – AC15 status switch and popup (ARP-D19) | T08, T09 | D10, D11, D12, D13 |
 | 02 | AC1 default tab; AC9 / AC10 layout | T01, T08 | D01 |
 | 02 | AC2 / AC3 header facts, `Not added` | T02, T03 | — |
 | 02 | AC4 / AC5 At a glance | T04 | D02 |
@@ -104,6 +105,7 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | `POST /admin/user/update` (owner rule) | STAFF-04 cases | n/a | STAFF-04 cases | n/a | STAFF-04 cases | 07-D02 | 07-D02 | STAFF-04 cases | n/a | n/a | STAFF-04 cases | STAFF-04 cases |
 | `POST /admin/restaurant/update` (changed rules) | RST-03 cases | n/a | RST-03 cases | n/a | RST-03 cases | 08-D03, 08-D04 | n/a | 08-D05 | 08-D02 | n/a | RST-03 cases | RST-03 cases |
 | `POST /admin/restaurant/config/update` (changed rules) | RST-03 cases | n/a | RST-03 cases | n/a | RST-03 cases | 08-D01 | n/a | 08-D05 | 08-D02 | n/a | n/a | RST-03 cases |
+| `POST /admin/restaurants/{id}/status` (ARP-D19) | 01-D12 | n/a (ADM-D1) | 01-D10 (only the URL's restaurant) | n/a: no admin roles (ADM-D1) | 01-D12 | 01-D11 | 01-D13 | n/a: only `isActive` is read | n/a: last write wins | n/a: no limiter | n/a: boolean only | 01-D11 |
 
 ## How to run the developer cases
 
