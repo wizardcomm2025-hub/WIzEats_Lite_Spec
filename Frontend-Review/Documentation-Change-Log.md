@@ -6,7 +6,18 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-10 (latest) — Paying a bill generated earlier (BILL-D4)
+## 2026-12-14 (latest) — App work of 2026-12-14: BILL-D4, BILL-D5, LRP-D19, discount label
+
+**Why.** Frontend work in `POS_APP` branch `dev_spec` on 2026-12-14 (BILL-D4 in commit `e67b138`; the rest not committed yet). The feature specs were updated first (`features/billing/`, `features/lite-reports/`); this entry covers the frontend documents. **Additive**; app only.
+
+**What changed.**
+
+- `Frontend-Specifications/07-Bill-and-Payment/README.md`: BILL-D4 shown as fixed (FR-BILL-03, use-case rows, "Waiting on the server", FE-08 alternative flow); BILL-02 count 8.
+- `Frontend-Test-Cases/07-Bill-and-Payment/Tester-UI-Test-Cases.md`: BILL-02-T05–T07 re-synced (tags removed); new copy BILL-02-T08 (discount label); FE-08-T02 untagged. 19 cases. `Frontend-Test-Cases/README.md` and `Frontend-Specifications/README.md`: row 07 and the totals (453 tester).
+
+**Test cases.** Added: BILL-02-T08. Updated: BILL-02-T05, T06, T07, FE-08-T02. Removed: none.
+
+## 2026-12-10 — Paying a bill generated earlier (BILL-D4)
 
 **Why.** Reported 2026-12-10: after `Print Bill` → `Generate` on Bill Payment, the order can't be paid from Order History → `Live` (or from the cart after leaving the page, or on another device): `Bill already generated for this order`; and the discount is offered again. Cause, checked in `POS_APP` commit `5d7d260` and the local API: for a billed order `POST /api/orders/{id}` returns the bill's fields at the top level, the app looks only for `data.bill`, so it sees no saved bill and calls `generateBill` again before paying. Decided with the product owner: the app reads the saved bill (`POST /api/payments/bill/{orderId}`) and pays it as saved; once generated, the discount is fixed everywhere; cancelling or regenerating a bill is out of scope.
 

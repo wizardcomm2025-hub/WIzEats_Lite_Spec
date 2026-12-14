@@ -7,7 +7,7 @@ Rules: [conventions.md → Test cases](../../../conventions.md#test-cases-test-c
 - BILL-D2 is *fixed in the app*: the app paths into the bill pages and the freeing of the table are asserted as working and pass today.
 - BILL-D1 and BILL-D3 are *fixed in code* (2026-12-04) except their schema parts: their cases are untagged and pass today. Only the storing of the leg `amount` (BILL-D1) is still *To fix*: the `amount` parts of 02-D01 and 02-D19 are tagged `Fails until BILL-D1 is fixed`. The bill-number unique key (BILL-D3) has no case of its own (01-D09 passes through the lock).
 
-- BILL-D4 is *To fix* (2026-12-10, app only): 02-T05, 02-T06 and 02-T07 assert the target and are tagged `Fails until BILL-D4 is fixed`. 03-D07 checks the saved-bill reply the app will use; it passes today.
+- BILL-D4 is *fixed in the app* (2026-12-14): 02-T05, 02-T06, 02-T07 and 03-D07 are untagged and pass.
 
 No case is blocked.
 
@@ -46,6 +46,7 @@ The AUTH and ORD fixtures apply ([AUTH](../../auth/test-cases/README.md#fixtures
 | 02 | Alt: isolation, validation, role, over-posting, auth, legacy, rate, injection, customer display | T03 | D07–D09, D11, D13–D17 |
 | 02 | AC6 pay a bill generated earlier (BILL-D4) | T05, T06 | — (01-D02, 02-D01 cover the server) |
 | 02 | AC7 saved figures, no discount after the bill (BILL-D4) | T07 | 03-D07 |
+| 02 | Alt: discount label for an amount discount | T08 | — |
 | 03 | AC1–AC3 | — | D01–D06 |
 | 03 | AC4 saved figures (BILL-D4) | — | D07 |
 

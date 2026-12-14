@@ -13,7 +13,7 @@ Dine In sales by zone, each zone with its tables, so the owner can see which are
 ## Actors & preconditions
 
 - **Actor:** the owner (the super admin sees the same report in the panel, ARP-D17).
-- **Preconditions:** signed in as the owner. The app screen is not built yet: this use case is the API and the panel today.
+- **Preconditions:** signed in as the owner. App screen built 2026-12-14 (LRP-D19).
 
 ## Main flow
 
@@ -40,8 +40,9 @@ Dine In sales by zone, each zone with its tables, so the owner can see which are
 
 - **POS API:** `ProfileReports::zoneTable`, shared with the panel (ARP-D17).
 - **Data — MySQL:** `orders.tableId` → `tables.zoneId` → `zones`; zone and table names are today's names.
+- **POS app:** CSV `zone_table_report`: one row per table, a `(zone total)` row per zone, and a `Total` row ([ui-ux.md §12a](./ui-ux.md#12a-kot-zonetable-and-cash-reports-lrp-d19)).
 - **Super-admin panel:** `/admin/restaurants/<id>/reports/zone-table`, CSV `zone_table_report` with a subtotal per zone and a Total row.
 
 ## Out of scope
 
-PDF files, the app screen, and any change to an order, a KOT or a payment (view only).
+PDF files, and any change to an order, a KOT or a payment (view only).

@@ -13,7 +13,7 @@ The Cash Report shows how much cash was handed over, how much change went back a
 ## Actors & preconditions
 
 - **Actor:** the owner (the super admin sees the same report in the panel, ARP-D17).
-- **Preconditions:** signed in as the owner. The app screen is not built yet: this use case is the API and the panel today.
+- **Preconditions:** signed in as the owner. App screen built 2026-12-14 (LRP-D19).
 
 ## Main flow
 
@@ -41,8 +41,9 @@ The Cash Report shows how much cash was handed over, how much change went back a
 
 - **POS API:** `ProfileReports::cash`, shared with the panel and the Sales Summary's Cash box card.
 - **Data — MySQL:** `payments` (`paymentType` CASH, `receivedAmount`, `changeAmount`, `COMPLETED`) of paid orders.
+- **POS app:** CSV `cash_report`: one row per payment, with a `Split` column; all pages fetched first ([ui-ux.md §12a](./ui-ux.md#12a-kot-zonetable-and-cash-reports-lrp-d19)).
 - **Super-admin panel:** `/admin/restaurants/<id>/reports/cash`, CSV `cash_report` (one row per payment).
 
 ## Out of scope
 
-PDF files, the app screen, and any change to an order, a KOT or a payment (view only).
+PDF files, and any change to an order, a KOT or a payment (view only).

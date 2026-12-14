@@ -66,7 +66,7 @@
     </ul></div>
     <div class="card"><h3>POS app</h3><ul>
       <li>The bill pages open from the cart (<code>View Bill</code>, <code>Collect Payment</code>) and Order History → Live (BILL-D2 fixed with ORD-D2).</li>
-      <li>It bills first, checks the saved total equals its own, then pays all legs in one request. A bill generated earlier is not seen when the page is opened again (BILL-D4, to fix). <code>useCustomerDisplay</code> mirrors the total and the change on terminals with a customer display; Bill Breakdown plays a <code>Discount Applied!</code> animation.</li>
+      <li>It bills first, checks the saved total equals its own, then pays all legs in one request. A bill generated earlier is read in full and paid as saved (BILL-D4, fixed in the app 2026-12-14). <code>useCustomerDisplay</code> mirrors the total and the change on terminals with a customer display; Bill Breakdown plays a <code>Discount Applied!</code> animation.</li>
     </ul></div>
     <div class="card"><h3>Super-admin panel</h3><p>None.</p></div>
     <div class="card"><h3>Integrations</h3><p>None. UPI is only recorded.</p></div>

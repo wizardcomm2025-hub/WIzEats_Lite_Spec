@@ -201,7 +201,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [KITCH](./features/kitchen/README.md#decisions) | — | D1, D2, D3 (D1 and D3 server and app, 2026-12-04) | — |
 | [WAIT](./features/waiter/README.md#decisions) | — | D1, D2, D3 (D1 and D2 server and app, 2026-12-04) | — |
 | [DLV](./features/delivery/README.md#decisions) | — | D1, D2, D3 (D3 server and app, 2026-12-04) | D4 |
-| [BILL](./features/billing/README.md#decisions) | D1 (`payments.amount` column), D3 (bill-number unique key) — schema; D4 (app, 2026-12-10: paying a bill generated earlier) | D2; D1, D3 except the schema parts (2026-12-04) | — |
+| [BILL](./features/billing/README.md#decisions) | D1 (`payments.amount` column), D3 (bill-number unique key) — schema | D2; D1, D3 except the schema parts (2026-12-04); D5 (server 2026-12-11, app 2026-12-14); D4 (app, 2026-12-14) | — |
 | [HIST](./features/order-history/README.md#decisions) | — | D1; D3, D4 (2026-12-07); D2 (server 2026-12-07, app 2026-12-09); D5 (server and app 2026-12-09; replaced most of D2) | — |
 | [RPT](./features/reports/README.md#decisions) | — | D1, D2 (2026-12-07); D3 (server 2026-12-07, app 2026-12-09). Replaced by LRP in the app 2026-12-09 | — |
 | [PUB](./features/public-order/README.md#decisions) | — | D1, D2 (X-D10), D3 (2026-12-07) | — |
@@ -209,7 +209,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [ADM](./features/admin-panel/README.md#decisions) | — | D2 (2026-12-07; es / de / bn texts to be reviewed) | D1, D3 |
 | [CFG](./features/app-configuration/README.md#decisions) | D3 (2026-12-10; force logout in the app) | — | D1, D2 (open question CFG-Q1, partly answered 2026-12-10) |
 | [ARP](./features/admin-restaurant-profile/README.md#decisions) | D1–D12 — *To build*: a new feature, designed 2026-12-08, not built; 14 open questions ARP-Q1–Q14 | — | — |
-| [LRP](./features/lite-reports/README.md#decisions) | — | D1–D13 (2026-12-09; API 2026-12-08, not committed; app `POS_APP` `25d6a1e`) | D14–D18 (2026-12-09) |
+| [LRP](./features/lite-reports/README.md#decisions) | — | D1–D13 (2026-12-09; API 2026-12-08, not committed; app `POS_APP` `25d6a1e`); D19 (API 2026-12-11, app 2026-12-14) | D14–D18 (2026-12-09) |
 
 Cross-cutting *To fix*: X-D1 (role middleware built; covered for RST, STAFF, TBL, MENU, ROOM, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST and RPT — the rest open), X-D4, X-D5 (done for AUTH, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST, RPT, PUB), X-D7, X-D8 (table above); X-D2 and X-D9 fixed 2026-12-02, X-D10 fixed 2026-12-07. Suggested order: the shared layers first (X-D1 role checks, X-D4 / X-D5 error handling; X-D2 is done), because most feature decisions cite them. When a decision is fixed, update its status here and in the feature README in the same change ([conventions.md → Decision status](./conventions.md#decision-status)).
 

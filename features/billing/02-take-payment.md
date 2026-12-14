@@ -17,7 +17,7 @@ Staff record how the bill was paid — cash, UPI, or a split of both — and the
 ## Main flow
 
 1. On **Bill Payment** the cashier enters one leg per method (CASH with the cash handed over and the change due; UPI with the QR from the restaurant's UPI ID), until the remaining balance is 0, then confirms. The customer display, if any, shows the amount to pay.
-2. The app first saves the bill (01) if it isn't saved, checks the saved total equals the screen's (if the bill was saved earlier, the app pays it as saved and doesn't generate it again — target, BILL-D4), then posts `{ orderId, payments: [ { paymentType, amount, receivedAmount, changeAmount, paymentNote } ] }` with an `Idempotency-Key`.
+2. The app first saves the bill (01) if it isn't saved, checks the saved total equals the screen's (if the bill was saved earlier, the app pays it as saved and doesn't generate it again — BILL-D4, since 2026-12-14), then posts `{ orderId, payments: [ { paymentType, amount, receivedAmount, changeAmount, paymentNote } ] }` with an `Idempotency-Key`.
 3. The server, in one transaction: locks the order (the restaurant's, not status 2); if status 1, reads its bill; if status 0, generates the bill from the discount sent (pay-and-bill); checks each leg and that the legs add up to the grand total; creates one `payments` row per leg; frees the order's table / room; sets the bill's `billStatus` 1, and the order's `orderStatus` 2 and `paymentStatus` 1. A Delivery-channel order's KOTs are set to Completed and the customer gets the completed WhatsApp text (DLV-D3, since 2026-12-04).
 4. It answers 200 `Payment created successfully` with `{ payments, bill }`.
 5. The app shows the payment success dialog (`Done`, or `Next Order` for takeaway); the customer display shows the change, if any.
@@ -32,7 +32,8 @@ Staff record how the bill was paid — cash, UPI, or a split of both — and the
 - **`payments` missing and no old-payload fields.** 422 (first message, e.g. `The amount field is required when payments is not present.`).
 - **Old-payload fields only, on `create2`.** 422 `Payment details are required` (since 2026-12-04; before, 500).
 - **Database failure.** 500 `Failed to create payment`; everything rolled back.
-- **Bill generated earlier** (printed or shared from Bill Payment, then reopened from Order History → `Live`, from the cart, or on another device). *Target (BILL-D4, To fix):* the page reads the saved bill (03), shows its figures and bill number with no discount entry, and posts only `create2`. *Today:* the app calls `generateBill` again, gets 409 `Bill already generated for this order`, and can't take the payment; the discount is offered again.
+- **Bill generated earlier** (printed or shared from Bill Payment, then reopened from Order History → `Live`, from the cart, or on another device). The page reads the saved bill (03), shows its figures and bill number with no discount entry, and posts only `create2` (BILL-D4, fixed in the app 2026-12-14; before, the app called `generateBill` again and got 409 `Bill already generated for this order`).
+- **Discount label.** The bill shows the discount as a percentage, also for an amount discount (its share of the subtotal, e.g. ₹52 off ₹500 → `Discount (10.4%)`) — [ui-ux.md §3](./ui-ux.md#3-bill-payment) (since 2026-12-14).
 - **Fully discounted bill.** The app sends one zero-value leg with the note `Fully discounted — nothing to collect`.
 - **`payments/create`** — one payment from `amount`, `paymentType`, `paymentNote`; `amount` is stored as `receivedAmount`. Same rules otherwise; `amount` must equal the grand total.
 
@@ -78,4 +79,4 @@ None.
 
 ## Open questions
 
-- None open. Related decisions: BILL-D1 (fixed but the leg `amount` column), BILL-D2 (fixed), BILL-D3 (fixed but the unique key), BILL-D4 (to fix, app), DLV-D3 (fixed in code).
+- None open. Related decisions: BILL-D1 (fixed but the leg `amount` column), BILL-D2 (fixed), BILL-D3 (fixed but the unique key), BILL-D4 (fixed in the app 2026-12-14), DLV-D3 (fixed in code).

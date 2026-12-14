@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reads an order's saved bill (for a reprint). The app has a call for it but no screen uses it (target: Bill Payment uses it for every billed order — BILL-D4); the same snapshot also comes back from `POST /api/orders/{id}` once an order is billed (ORD 04).
+Reads an order's saved bill (for a reprint). The app has a call for it but no screen uses it (since 2026-12-14 Bill Payment uses it for every billed order — BILL-D4); the same snapshot also comes back from `POST /api/orders/{id}` once an order is billed (ORD 04).
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ Read only.
 
 ### POS app
 
-`cart.api.getBill` (treats 404 as "no bill"); defined but not called (checked 2026-12-10, `POS_APP` commit `5d7d260`). *Target (BILL-D4):* Bill Payment calls it when the order is billed and shows the saved figures.
+`cart.api.getBill` (treats 404 as "no bill"); called by `getOrders` for every billed order, so Bill Payment shows the saved figures (BILL-D4, fixed in the app 2026-12-14, `POS_APP` commit `e67b138`; until then defined but not called).
 
 ### Super-admin panel
 

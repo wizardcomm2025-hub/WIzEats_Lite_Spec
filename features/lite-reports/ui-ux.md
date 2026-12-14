@@ -21,8 +21,11 @@ Title `Reports`. Each row: the name (body strong), the description (caption, ink
 | | `Day-wise Sales Report` | `Sales, tax and collections for each day` |
 | `PAYMENTS AND CHANNELS` | `Payment Mode Report` | `Cash, UPI and split payments` |
 | | `Order Channel Report` | `Dine In vs Takeaway` *(the document's text; with LRP-D5 the report lists every channel. Proposed: `Orders and revenue by channel`)* |
+| | `Cash Report` | `Cash received, change given and net cash` (LRP-D19) |
+| | `Zone/Table Wise Report` | `Dine In sales by zone and table` (LRP-D19) |
 | `MENU` | `Item-wise Sales Report` | `Every item sold, best sellers first` |
 | | `Category-wise Sales Report` | `Sales by menu category` |
+| `KITCHEN` | `KOT Report` | `Every kitchen ticket, ready to download` (LRP-D19) |
 | `TAX AND DISCOUNTS` | `Tax Report` | `GST collected, split into CGST and SGST` |
 | | `Discount Report` | `Discounts given and on which orders` |
 
@@ -126,15 +129,27 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | No discounts | `No discounts in this period` *(proposed)* |
 | Tap | Opens the order in a bottom sheet: its Order History card, expanded. Not found: `Couldn't load this order. Try again.` Closed with `✕` (LRP-D18) |
 
-## 12a. KOT, Zone/Table and Cash reports (API built 2026-12-11, app screens to follow, LRP-D19)
+## 12a. KOT, Zone/Table and Cash reports (LRP-D19)
 
-The app screens are not built; the panel shows the same figures ([ARP ui-ux §6](../admin-restaurant-profile/ui-ux.md#6-reports-tab)). Proposed for the app, on the page template of §3:
+API built 2026-12-11; app built 2026-12-14 (not committed yet), on the page template of §3. The panel shows the same figures ([ARP ui-ux §6](../admin-restaurant-profile/ui-ux.md#6-reports-tab)). Download: CSV only.
 
 | Report | Content |
 |---|---|
-| KOT Report | Cards `KOTs sent`, `Orders with KOTs`, `Items sent`, `Avg KOTs per order`; list of KOT cards (`KOT number`, order number with an `Open` tag when unpaid, time, `For`, `3 items · 5 qty`), newest first, `Load More`; a tap opens the ticket (items, note). No status |
+| KOT Report | Cards `KOTs sent`, `Orders with KOTs`, `Items sent`, `Avg KOTs per order`; list of KOT cards (`KOT number`, order number with an `Open` tag when unpaid, time, `For`, `3 items · 5 qty`), newest first, `Load More`; a tap opens the ticket sheet (below). No status |
 | Zone/Table Wise Report | Cards `Dine In revenue`, `Dine In orders`, `Avg order value`; expandable zone rows with their tables (idle tables greyed) and a total; no `time occupied` while it is not recorded |
 | Cash Report | Cards `Cash received`, `Change given`, `Net cash`, `Cash payments`; a check line (matches or not); `Cash by day` (not for a one-day range); the list of cash payments with a `Split` tag, `Load More` |
+
+**KOT ticket sheet** (bottom sheet, laid out like the printed KOT slip): the restaurant name, then `<KOT label> <n>`; `Date:` and `Time:` on the left, the channel and `Order No: <n>` on the right; `Zone: <zone>` on the left and the table on the right (Dine In only); `ORDER ITEMS` with `#`, `ITEM NAME`, `QTY` and the numbered items; `TOTAL ITEMS` with the total quantity; the note in a dashed box (`Note:`). `Print` reprints the KOT through the same print path as a fresh KOT (spinner while printing).
+
+**CSV layouts:**
+
+| Report | Rows | Columns |
+|---|---|---|
+| KOT | One row per item | `KOT No.`, `Order No.`, `Sent`, `For`, `Item`, `Qty`, `Note`, `Order paid` |
+| Zone/Table | One row per table, a `(zone total)` row per zone, then `Total` | `Zone`, `Table`, `Seats`, `Tables`, `Orders`, `Revenue`, `% of Dine In revenue`, `Avg order value`, `Table turnover`, `Idle` |
+| Cash | One row per payment | `Bill No.`, `Time`, `Channel`, `Bill total`, `Cash part`, `Cash received`, `Change given`, `Split` |
+
+KOT and Cash are paged on screen, so the CSV fetches every page first.
 
 ## 13. Design tokens
 
