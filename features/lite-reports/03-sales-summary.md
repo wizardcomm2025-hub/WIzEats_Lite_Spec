@@ -46,6 +46,7 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 
 - **Empty range.** The empty state of [02](./02-pick-a-date-range.md), with no cards.
 - **No split orders.** The note is not shown.
+- **The server sends no `cash_box`** (an older server). The Cash box card is left out and nothing breaks; the rest of the page shows. *(Built in the app 2026-12-15.)*
 - **No Dine In orders in the range.** The turnover card is Decided 2026-12-09 (LRP-Q8): `—`.
 - **Fewer than 5 items sold.** Top Selling shows only those items.
 - **Orders paid short** (only in data stored before 2026-12-04). Total Revenue still counts the full bill total, while `Total collected` (Cash + UPI) is lower. This is accepted (LRP-D4, LRP-Q2).
@@ -62,6 +63,8 @@ Fixture DAY-A ([test-cases/README.md](./test-cases/README.md#fixtures)), range `
 6. Each section's link (`View report ›`, or `Tax report ›` / `Discount report ›`) opens the report named in the main flow, with the same range.
 7. Given today only (one day), then the trend cards show a single labelled value each, with no toggle.
 8. Given CH-ALL, then Order Channels lists Dine In, Takeaway, Delivery and Room Service, and their counts add up to Total Orders.
+9. Given DAY-A, then the cards `Items Sold` (9) and `Cash box` show; the Cash box card shows `Cash received`, `Change given`, `Net cash` and the number of cash payments, the same figures as the Cash Report for the same range, and its link opens the Cash Report on the same range. *(Items Sold and Cash box: ARP-D23, built in the app 2026-12-15.)*
+10. Given a reply without `cash_box`, then no Cash box card shows and the page still loads.
 
 ## Platform notes
 
@@ -75,7 +78,7 @@ Read only ([data-model.md](./data-model.md)).
 
 ### POS app
 
-The Dashboard's cards are reused with the fixes of LRP-D9 (number format) and LRP-D13 (two donut colours, tappable bars). Texts are in [ui-ux.md §5](./ui-ux.md#5-sales-summary).
+The Dashboard's cards are reused with the fixes of LRP-D9 (number format) and LRP-D13 (two donut colours, tappable bars). Since 2026-12-15 the page also has an `Items Sold` KPI card (`kpi.items_sold`) and a `Cash box` card (`cash_box`, linking to the Cash Report), as in the panel (ARP-D23); without `cash_box` the card is left out. Texts are in [ui-ux.md §5](./ui-ux.md#5-sales-summary).
 
 ### Super-admin panel
 

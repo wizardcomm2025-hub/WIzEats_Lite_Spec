@@ -6,7 +6,20 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-15 (latest) — Tappable items in reports show a cue (LRP-D22, to fix)
+## 2026-12-15 (latest) — App work of 2026-12-15, part 2: LRP-D21, ARP-D23 app part, LRP-D22 (partly), restored download text
+
+**Why.** The app developer reported on 2026-12-15 that LRP-D21 (shared date range) and the Sales Summary's Items Sold and Cash box cards (ARP-D23) are fixed in the app, that LRP-D22 is partly built with a different look from the spec's proposal, and asked to restore the download text that commit `aaf48ff` removed from `features/lite-reports/api-contract.md`. **Layers:** POS app. **Breaking** for the cue proposed in LRP-D22 (blue dotted-underlined label instead of a chevron and pressed fill); otherwise status changes and additive cards.
+
+**What changed.**
+
+- `features/lite-reports/`: README (LRP-D21 *Fixed in code 2026-12-15* with the built behaviour; LRP-D22 *Partly fixed*; LRP-Q12 still open, LRP-Q13 records the chosen look, the resolved Zone/Table and Cash rows, and the open chart-hint question), `01`, `02`, `03` (Items Sold, Cash box, AC9, AC10, alternative flow), `ui-ux.md` (§3a cues, §5 cards), tester and developer cases, test-cases README. `project-overview.md`: bug-fix index row LRP.
+- `features/lite-reports/api-contract.md`, `09-download-a-report.md`, README, 09 test cases: checked; the "CSV requests (LRP-D20)" section, Sales Summary `PDF, CSV`, the CSV and `Where` rows and the fallback text are in place (restored in commit `5438718`). Nothing to restore.
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-02 and LRP-03 rows, FR-RPT-01, open questions.
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/`: tags removed from LRP-02-T08 … T11 and LRP-01-T08; LRP-02-T12 partly passing; new LRP-03-T08 and LRP-03-D05. 65 tester, 47 developer cases; counts in both README indexes.
+
+**Test cases.** Added: LRP-03-T08, LRP-03-D05. Updated: LRP-01-T08, LRP-02-T08 … T12 (tags removed or changed). Removed: none.
+
+## 2026-12-15 — Tappable items in reports show a cue (LRP-D22, to fix)
 
 **Why.** The product owner asked on 2026-12-15 that the user can see which report items are clickable. **Layers:** POS app only. **Additive** (new decision and cases); no existing behaviour changed.
 

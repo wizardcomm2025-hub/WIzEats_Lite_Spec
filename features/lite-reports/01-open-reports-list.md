@@ -23,7 +23,7 @@ The owner opens **Reports** from the Analytics menu (phone) or the left rail (ta
 3. The Reports page shows four sections, `SALES`, `PAYMENTS AND CHANNELS`, `MENU` and `TAX AND DISCOUNTS`, with the rows of [ui-ux.md §2](./ui-ux.md#2-reports-list) in that order.
 4. Each row shows the report name, its description and a chevron.
 5. **Phone:** tapping a row opens the report full screen, and the back arrow returns to the list.
-6. **Tablet:** tapping a row opens the report on the right. The row gets the `primary-soft` fill and a 3 px `primary` bar on its left. The report loads once: one request, never first on a different range. Today it opens on `Today`; **target (LRP-D21, to fix):** it opens on the range the owner already chose. *Original text: "on `Today`: one request with its own range, never first with the previous report's range."*
+6. **Tablet:** tapping a row opens the report on the right. The row gets the `primary-soft` fill and a 3 px `primary` bar on its left. The report loads once: one request, never first on a different range. Until 2026-12-14 it opened on `Today`; **since 2026-12-15 (LRP-D21, fixed in the app):** it opens on the range the owner already chose. *Original text: "on `Today`: one request with its own range, never first with the previous report's range."*
 
 ## Alternative flows
 
@@ -40,7 +40,7 @@ The owner opens **Reports** from the Analytics menu (phone) or the left rail (ta
 4. Given a phone, when `Tax Report` is tapped, then the Tax Report opens full screen. Back returns to the list.
 5. Given a tablet, when `Tax Report` is tapped, then it opens on the right and its row is highlighted, while the list stays visible.
 6. Given a waiter or chef, then no menu shows Reports.
-7. **(LRP-D21, to fix)** Given a tablet with a report on `30 days`, when another report is tapped, then exactly one request is sent: the new report, on `30 days`. *(Until LRP-D21 the expected range was `Today`.)*
+7. **(LRP-D21, fixed in the app 2026-12-15)** Given a tablet with a report on `30 days`, when another report is tapped, then exactly one request is sent: the new report, on `30 days`. *(Until LRP-D21 the expected range was `Today`.)*
 
 ## Platform notes
 

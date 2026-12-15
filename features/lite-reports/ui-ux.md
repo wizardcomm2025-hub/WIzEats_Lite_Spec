@@ -32,7 +32,7 @@ Title `Reports`. At the top of the list is a button that opens `My Downloads` (L
 The descriptions are as on the phone mock-up. The document's table words Sales Summary as `Your day or period at a glance (End Day Report)`.
 
 - **Phone:** a tap opens the report full screen.
-- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left. Sales Summary is selected first. Each choice loads the report once, on the kept range (LRP-D21; today: on `Today`).
+- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left. Sales Summary is selected first. Each choice loads the report once, on the kept range (LRP-D21, fixed in the app 2026-12-15).
 
 ## 3. Report page template
 
@@ -43,12 +43,12 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | Header | `←` back arrow, the report name (page title), and the download icon at the right; 40 % opacity when there is nothing to download |
 | Chips | `Today` · `7 days` · `15 days` · `30 days` · `Custom`. 36 tall, scroll sideways if needed. Active: primary fill, white text (LRP-Q9, decided 2026-12-09) |
 | Range line | `1 Nov – 4 Nov 2026 · 51 orders`; one day: `4 Nov 2026 · 8 orders`; one order: `1 order` |
-| Opening range | `Today` on the first report; every later report opens on the range already chosen, and a change applies to all reports (LRP-D21, to fix; today every report opens on `Today`). A `View report ›` link keeps the current range |
+| Opening range | `Today` on the first report; every later report opens on the range already chosen, and a change applies to all reports (LRP-D21, fixed in the app 2026-12-15). A `View report ›` link keeps the current range |
 | Custom | The date-range picker of Order History. Half-picked: `Pick both a start and an end date.` |
 
 ## 3a. Tappable items
 
-LRP-D22 (*To fix*, 2026-12-15). Every item below shows a cue and a pressed state; nothing else in a report is tappable. Cue types: **chevron** `›` (opens a page or a sheet), **turning chevron** (expands in place, 200 ms), **hint** (a caption under a chart; proposed texts). The look is LRP-Q13.
+LRP-D22 (*partly fixed in the app 2026-12-15*). Nothing else in a report is tappable. Cue types: **chevron** `›` (opens a page, on rows that already had it), **turning chevron** (expands in place, 200 ms), **blue dotted-underlined label** (`info-600`; chosen by the product owner 2026-12-15 for the Discount order row, the Cash payment row and the KOT title; built), **hint** (a caption under a chart; proposed texts, **not built**). The chevron and the pressed fill proposed for those three rows are not built. See LRP-Q13.
 
 | Report | Tappable item | A tap does | Cue |
 |---|---|---|---|
@@ -57,19 +57,19 @@ LRP-D22 (*To fix*, 2026-12-15). Every item below shows a cue and a pressed state
 | Every report | Chip (`Today` … `Custom`) | Changes the range; `Custom` opens the picker | Chip |
 | Every report | Download icon | Downloads, or opens `Download as` | Icon; faded when empty |
 | Sales Summary | `View report ›`, `Tax report ›`, `Discount report ›` | Opens that report on the same range | Link with `›` |
-| Sales Summary, Sales Trend | Revenue dot, order bar | Tooltip with the period and the figure | Hint *(proposed)*: `Tap a point for details` / `Tap a bar for details` |
-| Sales Summary, Order Channel | Donut slice, legend item | Highlights that channel | Hint *(proposed)*: `Tap a slice to highlight it` |
+| Sales Summary, Sales Trend | Revenue dot, order bar | Tooltip with the period and the figure | Hint *(proposed, **not built**; asked of the product owner)*: `Tap a point for details` / `Tap a bar for details` |
+| Sales Summary, Order Channel | Donut slice, legend item | Highlights that channel | Hint *(proposed, **not built**)*: `Tap a slice to highlight it` |
 | Sales Trend, Sales Summary trends | `Daily` / `Weekly` / `Monthly` | Changes the grouping | Toggle; unavailable at 40 % and not tappable |
 | Day-wise (phone) | Day card | Expands the other columns | Turning chevron |
 | Category-wise | Category row | Expands its items | Turning chevron (built) |
 | Item-wise, Discount, KOT, Cash | `Load More` | Loads the next page | Button |
-| Discount | Order row | Order sheet (Order History card, expanded) | Chevron |
-| KOT | KOT row | KOT slip sheet, with `Print` | Chevron |
-| Cash | Payment row | Order sheet *(seen in the app 2026-12-14; not specified before, LRP-Q13)* | Chevron |
+| Discount | Order row | Order sheet (Order History card, expanded) | Blue dotted-underlined label |
+| KOT | KOT row (its title) | KOT slip sheet, with `Print` | Blue dotted-underlined label |
+| Cash | Payment row | Order sheet *(in the app since 2026-12-14; kept, decided 2026-12-15, LRP-Q13)* | Blue dotted-underlined label |
 | Error / empty | `Retry` | Reloads the report | Button |
 | Sheets | `✕`, `Cancel` | Closes the sheet | Icon / button |
 
-Not tappable: KPI cards, plain table rows (Day-wise on a tablet, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows *until LRP-Q13 is decided*), the range line and the section labels.
+Not tappable: KPI cards, plain table rows (Day-wise on a tablet, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows, decided 2026-12-15), the range line and the section labels.
 
 ## 4. States, download and toasts
 
@@ -105,7 +105,8 @@ Built in the app 2026-12-15 (LRP-D20). Owner only. Opened from the button at the
 
 | Card (eyebrow / title) | Content | Link |
 |---|---|---|
-| KPI cards | `TOTAL REVENUE`, `TOTAL ORDERS`, `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
+| KPI cards | `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD` (from `kpi.items_sold`; ARP-D23, built in the app 2026-12-15), `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
+| `COLLECTIONS` / `Cash box` | `Cash received`, `Change given`, `Net cash`, and the number of cash payments (from `cash_box`; ARP-D23, built in the app 2026-12-15). Left out when the server sends no `cash_box`. The exact title and layout were not reported | Link → Cash Report |
 | `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one) | `View report ›` → Payment Mode |
 | `DISTRIBUTION` / `Order Channels` | Donut, legend with counts and %, `Most popular <channel>` | `View report ›` → Order Channel |
 | `BILL BREAKDOWN` / `Tax and Discount` | `Gross sales`, `Discount` (`−₹…`), `Taxable value`, `CGST`, `SGST`, `Rounding`, `Total Revenue` | `Tax report ›` → Tax; `Discount report ›` → Discount (LRP-D15) |

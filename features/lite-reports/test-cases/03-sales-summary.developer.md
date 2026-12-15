@@ -10,3 +10,4 @@ OWN-A's token and body `{ "from": "<today>", "to": "<today>" }` unless stated. E
 | LRP-03-D02 | Business rule (LRP-D5) | CH-ALL; then CH-OFF | `channels` has DINE_IN, TAKEAWAY, DELIVERY, ROOM_SERVICE, each 1 order, 25.00 %; under CH-OFF DELIVERY is still listed |
 | LRP-03-D03 | Business rule (LRP-D7) | NO-DINEIN | `table_turnover_rate` null |
 | LRP-03-D04 | Business rule (LRP-Q2) | SHORT-PAID only | Bill total (LRP-Q2, decided 2026-12-09): `kpi.total_revenue` and `bill.total_revenue` "500.00"; `revenue_breakdown` { cash "450.00", upi "0.00", total "450.00" } (collected) |
+| LRP-03-D05 | Backward compatibility (AC10) | App with the API stubbed: the `sales-summary` reply for DAY-A without `cash_box` | The page renders; no Cash box card; no error or crash; `Items Sold` still shows from `kpi.items_sold` |

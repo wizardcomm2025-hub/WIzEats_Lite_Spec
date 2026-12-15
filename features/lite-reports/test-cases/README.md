@@ -60,14 +60,15 @@ Additional fixtures:
 | 02 | AC6 empty | T05 | D04 |
 | 02 | AC7 offline / error | T06 | D05 |
 | 02 | AC8 number format | T07 | — |
-| 02 | AC10–AC13 shared range across reports (LRP-D21, fails until fixed) | T08–T11 | — |
-| 02 | AC14 / AC15 tappable items show a cue (LRP-D22, fails until fixed) | T12, T13 | — |
+| 02 | AC10–AC13 shared range across reports (LRP-D21, fixed in the app 2026-12-15) | T08–T11 | — |
+| 02 | AC14 / AC15 tappable items show a cue (LRP-D22: T12 partly passes, T13 fails until the chart hints are decided and built) | T12, T13 | — |
 | 02 | AC9 roles; auth; account state; isolation; input; injection | — | D06, D07, D08, D09, D10 |
 | 02 | Alt: payment time vs created_at; business day | — | D11, D12 |
 | 03 | AC1–AC5 figures | T01, T02, T03 | D01 |
 | 03 | AC6 links; AC7 one day | T04, T05 | — |
 | 03 | AC8 all channels | T06 | D02 |
 | 03 | Alt: no Dine In; short-paid | T07 | D03, D04 |
+| 03 | AC9 / AC10 Items Sold and Cash box; no `cash_box` | T08 | D05 |
 | 04 | AC1 / AC2 toggle availability | T01, T02 | D01 |
 | 04 | AC3 one day | T03 | D02 |
 | 04 | AC4 week edges | T04 | D03 |

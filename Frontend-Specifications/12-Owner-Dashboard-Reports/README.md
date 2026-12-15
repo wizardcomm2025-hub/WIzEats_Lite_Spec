@@ -21,8 +21,8 @@
 | Use Case ID | Use case | App role | Screen | What happens | T | D |
 |---|---|---|---|---|---|---|
 | [LRP-01](../../features/lite-reports/01-open-reports-list.md) | Open the Reports list | O | Reports | 9 reports in 4 sections; one request per report choice on a tablet. | 8 | 1 |
-| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, *To fix* 2026-12-15); tappable items show a cue (LRP-D22, *To fix* 2026-12-15). | 13 | 12 |
-| [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards, collections, channels, tax and discount, top selling, trends. | 7 | 4 |
+| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, fixed in the app 2026-12-15); tappable items show a cue (LRP-D22, partly fixed 2026-12-15). | 13 | 12 |
+| [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards (with `Items Sold`), collections, `Cash box` (ARP-D23, app 2026-12-15), channels, tax and discount, top selling, trends. | 8 | 5 |
 | [LRP-04](../../features/lite-reports/04-sales-trend.md) | View the Sales Trend Report | O | Sales Trend | Revenue and order charts, `Daily` / `Weekly` / `Monthly`. | 6 | 5 |
 | [LRP-05](../../features/lite-reports/05-payments-and-channels.md) | View the Payment Mode and Order Channel reports | O | Payment Mode, Order Channel | Cash, UPI and split; one row per channel. | 5 | 4 |
 | [LRP-06](../../features/lite-reports/06-day-wise-and-tax.md) | View the Day-wise Sales and Tax reports | O | Day-wise, Tax | One row per day; GST split into CGST and SGST. | 5 | 4 |
@@ -34,7 +34,7 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-RPT-01 | Reports: 9 reports in 4 sections; one page template (back, name, download; chips `Today` / `7 days` / `15 days` / `30 days` / `Custom`, no `Yesterday`; range line; skeleton, `Updating…`, empty and error states); the first report opens on `Today`, later reports on the range already chosen (LRP-D21, *To fix* 2026-12-15; today each report opens on `Today`); PDF (A4) and CSV (RFC 4180, formula-safe) downloads to Downloads. | O | In app (LRP-D1 … D13 fixed in code 2026-12-09; accepted differences LRP-D14 … D18). Replaced the Owner Dashboard (RPT) | [LRP](../../features/lite-reports/) |
+| FR-RPT-01 | Reports: 9 reports in 4 sections; one page template (back, name, download; chips `Today` / `7 days` / `15 days` / `30 days` / `Custom`, no `Yesterday`; range line; skeleton, `Updating…`, empty and error states); the first report opens on `Today`, later reports on the range already chosen (LRP-D21, fixed in the app 2026-12-15); PDF (A4) and CSV (RFC 4180, formula-safe) downloads to Downloads. | O | In app (LRP-D1 … D13 fixed in code 2026-12-09; accepted differences LRP-D14 … D18). Replaced the Owner Dashboard (RPT) | [LRP](../../features/lite-reports/) |
 | FR-RPT-02 | Report CSVs through the server: every CSV (Sales Summary, Sales Trend, Day-wise, Payment Mode, Order Channel, Item-wise, Category-wise, Tax, Discount, Cash, Zone/Table, KOT) is requested with `POST /api/reports/downloads/request` and collected in `My Downloads`; PDFs stay on the phone; on 404 / 405 / 422 on `report` the app builds the CSV itself (not Sales Summary). | O | In the app 2026-12-15 (LRP-D20); server part ARP-D21 fixed in code 2026-12-15. Open: LRP-Q10, LRP-Q11 | [LRP-D20](../../features/lite-reports/README.md#decisions) |
 
 ## 4. Workflow
@@ -67,4 +67,4 @@ The LRP API is built but not committed yet (2026-12-08). LRP-Q6 (where files are
 
 ## 8. Open questions
 
-LRP-Q5 (80 mm print) and LRP-Q6 (where PDFs are made), to be addressed later. New 2026-12-15: LRP-Q10 (the `report` values and the fallback status codes; needs backend confirmation) and LRP-Q11 (file name, toasts and permission when saving from My Downloads; needs app confirmation) ([README](../../features/lite-reports/README.md#cross-cutting-open-questions)).
+LRP-Q5 (80 mm print) and LRP-Q6 (where PDFs are made), to be addressed later. Open: LRP-Q12 (how long the shared range is kept; built as the spec proposed, not confirmed by the product owner) and LRP-Q13 (chart hints). New 2026-12-15: LRP-Q10 (the `report` values and the fallback status codes; needs backend confirmation) and LRP-Q11 (file name, toasts and permission when saving from My Downloads; needs app confirmation) ([README](../../features/lite-reports/README.md#cross-cutting-open-questions)).

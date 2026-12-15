@@ -13,3 +13,4 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-03-T05 | AC7 | DAY-A | Look at the trend cards on `Today`. | No toggle; each chart shows one value with today's date. |
 | LRP-03-T06 | AC8 | CH-ALL | Look at Order Channels. | Four channels in four colours; counts add up to Total Orders. |
 | LRP-03-T07 | Alt: no Dine In | NO-DINEIN | Look at the turnover card. | Decided 2026-12-09 (LRP-Q8): `—`. |
+| LRP-03-T08 | AC9 | DAY-A | Open Sales Summary on `Today`. Look at the KPI cards and the Cash box card. Tap the Cash box link. | An `Items Sold` card showing `9`. A Cash box card with `Cash received`, `Change given`, `Net cash` and the number of cash payments, the same figures as the Cash Report for `Today`. The link opens the Cash Report on `Today`. |
