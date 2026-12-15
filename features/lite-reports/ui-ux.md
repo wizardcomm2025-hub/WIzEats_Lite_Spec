@@ -32,7 +32,7 @@ Title `Reports`. At the top of the list is a button that opens `My Downloads` (L
 The descriptions are as on the phone mock-up. The document's table words Sales Summary as `Your day or period at a glance (End Day Report)`.
 
 - **Phone:** a tap opens the report full screen.
-- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left. Sales Summary is selected first. Each choice loads the report once, on `Today`.
+- **Tablet:** the list stays on the left and the report fills the right. The selected row gets the `primary-soft` fill and a 3 px `primary` bar on its left. Sales Summary is selected first. Each choice loads the report once, on the kept range (LRP-D21; today: on `Today`).
 
 ## 3. Report page template
 
@@ -43,7 +43,7 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | Header | `←` back arrow, the report name (page title), and the download icon at the right; 40 % opacity when there is nothing to download |
 | Chips | `Today` · `7 days` · `15 days` · `30 days` · `Custom`. 36 tall, scroll sideways if needed. Active: primary fill, white text (LRP-Q9, decided 2026-12-09) |
 | Range line | `1 Nov – 4 Nov 2026 · 51 orders`; one day: `4 Nov 2026 · 8 orders`; one order: `1 order` |
-| Opening range | `Today` on every report; a `View report ›` link keeps the current range |
+| Opening range | `Today` on the first report; every later report opens on the range already chosen, and a change applies to all reports (LRP-D21, to fix; today every report opens on `Today`). A `View report ›` link keeps the current range |
 | Custom | The date-range picker of Order History. Half-picked: `Pick both a start and an end date.` |
 
 ## 4. States, download and toasts

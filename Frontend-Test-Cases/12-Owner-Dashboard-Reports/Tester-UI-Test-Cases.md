@@ -22,7 +22,7 @@ Use case: [01-open-reports-list.md](../../features/lite-reports/01-open-reports-
 | LRP-01-T05 | LRP-01 | Reports (Lite reports) | AC5 | Tablet | `Tax Report` | Tap `Tax Report`. | It opens on the right; the list stays; the row has the soft orange fill and a bar on its left. | High |
 | LRP-01-T06 | LRP-01 | Reports (Lite reports) | AC6 | Sign in as WTR-A, then as CHEF-A | Fixtures in the shared setup | Look through every menu. | No `Reports` entry. | High |
 | LRP-01-T07 | LRP-01 | Reports (Lite reports) | Alt: first selection | Tablet | `Reports` | Open `Reports`. | Decided 2026-12-09 (LRP-Q8): Sales Summary is selected and shown. | Medium |
-| LRP-01-T08 | LRP-01 | Reports (Lite reports) | AC7 (regression) | Tablet; DAY-A; the app's requests visible (API log or a proxy) | `Order Channel Report`, `30 days`, `Tax Report` | Open `Order Channel Report`, tap `30 days`. Then tap `Tax Report`. | Exactly one request after the tap: `POST /api/reports/tax` with today as `from` and `to`; none for the Tax Report with the 30-day range. The Tax Report shows `Today`. | High |
+| LRP-01-T08 | LRP-01 | Reports (Lite reports) | AC7 (regression); **Fails until LRP-D21 is fixed** | Tablet; DAY-A; the app's requests visible (API log or a proxy)<br>**Fails until LRP-D21 is fixed** — expected result is the target | `Order Channel Report`, `30 days`, `Tax Report` | Open `Order Channel Report`, tap `30 days`. Then tap `Tax Report`. | Exactly one request after the tap: `POST /api/reports/tax` with the 30-day range (today and the 29 days before); none with `Today` first. The Tax Report shows `30 days` active. *(Until LRP-D21 the expected range was `Today`.)* | High |
 
 ## LRP-02 — Pick a date range (common report page)
 
@@ -42,6 +42,10 @@ Use case: [02-pick-a-date-range.md](../../features/lite-reports/02-pick-a-date-r
 | LRP-02-T05 | LRP-02 | Reports (Lite reports) | AC6 | No paid orders today | Fixtures in the shared setup | Open the Tax Report. | `No paid orders in this period` with today's date; the download button is faded and does nothing. | High |
 | LRP-02-T06 | LRP-02 | Reports (Lite reports) | AC7 | DAY-A | `7 days`, `Retry` | Turn on airplane mode, tap `7 days`; turn it off, tap `Retry`. | `Couldn't load this report` with `Retry`; then the report loads. | High |
 | LRP-02-T07 | LRP-02 | Reports (Lite reports) | AC8 | Paid orders totalling ₹1,23,456 today (by SQL) | Fixtures in the shared setup | Open Sales Summary. | `₹1,23,456.00`. | High |
+| LRP-02-T08 | LRP-02 | Reports (Lite reports) | AC10; **Fails until LRP-D21 is fixed** | DAY-A | Fixtures in the shared setup | Phone. Open Tax Report, tap `7 days`, go back, open Discount Report. | `7 days` is active on the Discount Report; the range line is `2 Dec – 8 Dec 2026 · …`, the same as on the Tax Report. | High |
+| LRP-02-T09 | LRP-02 | Reports (Lite reports) | AC11; **Fails until LRP-D21 is fixed** | DAY-A and two paid orders on 7 Dec | Fixtures in the shared setup | Open Day-wise, `Custom` 1–4 Nov, confirm. Go back, open Item-wise. | `Custom` is active; the range line reads `1 Nov – 4 Nov 2026 · …`. | High |
+| LRP-02-T10 | LRP-02 | Reports (Lite reports) | AC12; **Fails until LRP-D21 is fixed** | Tablet; the app's requests visible (API log or a proxy) | Fixtures in the shared setup | Tap `15 days` on one report; tap another report in the list. | One request for the new report with the 15-day `from` and `to`; none with `Today` first. | High |
+| LRP-02-T11 | LRP-02 | Reports (Lite reports) | AC13; **Fails until LRP-D21 is fixed** | DAY-A | Fixtures in the shared setup | Open Tax Report (kept `7 days`), tap `30 days`; open Sales Summary, then Payment Mode. | Both show `30 days` active, with the same range line. The open question LRP-Q12 (how long it is kept) is not tested. | High |
 
 ## LRP-03 — View the Sales Summary (End Day Report)
 

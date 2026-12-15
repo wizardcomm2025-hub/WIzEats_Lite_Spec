@@ -18,7 +18,7 @@ Every report page works the same way. It has a header with the report name and a
 
 ## Main flow
 
-1. The report opens on `Today`. The header shows a back arrow, the report name and the download button.
+1. The first report of a session opens on `Today`; a later report opens on the range already chosen (LRP-D21, *To fix*; today every report opens on `Today`). The header shows a back arrow, the report name and the download button.
 2. Under the chips, the range line reads `<from> – <to> · <n> orders`. For a single day it reads `<d Mon yyyy> · <n> orders` (for example `4 Nov 2026 · 8 orders`). One order reads `1 order`.
 3. The owner taps `7 days`, `15 days` or `30 days`. The range becomes today and the 6, 14 or 29 days before it (IST), and the page reloads with the `Updating…` banner.
 4. The owner taps `Custom`. The date-range picker opens. A single day is picked as the same start and end date. The chosen range applies on confirm.
@@ -33,12 +33,13 @@ Every report page works the same way. It has a header with the report name and a
 - **Only live orders in the range.** These are not counted, so the empty state shows.
 - **A half-picked Custom range.** As in Order History: the toast `Pick both a start and an end date.`
 - **Dates after today, `from` after `to`, a range longer than 366 days.** Decided 2026-12-09 (LRP-Q7): the picker doesn't allow them, and the API returns 422.
-- **Switching reports (tablet).** The document doesn't say whether the chosen range is kept across reports. *Assumed:* each report opens on `Today`, the stated default. *Built (2026-12-09):* each report opens on `Today`, with one request. A `View report ›` link keeps the current range.
+- **Switching reports (phone or tablet).** *Target (LRP-D21, asked 2026-12-15):* the chosen range (chip or `Custom` dates) is shared by all reports. The next report opens on it with one request, and a change on any report applies to all. How long it is kept: LRP-Q12.
+  - *Original text (history):* "The document doesn't say whether the chosen range is kept across reports. *Assumed:* each report opens on `Today`, the stated default. *Built (2026-12-09):* each report opens on `Today`, with one request. A `View report ›` link keeps the current range." This is what the app does today.
 - **Waiter, chef, no token.** The API refuses with 403 or 401 ([api-contract.md](./api-contract.md#common-parameters)).
 
 ## Acceptance criteria
 
-1. Given any report, when it opens, then `Today` is active and the range line shows today's date and the number of counted orders.
+1. Given the first report opened in a session, when it opens, then `Today` is active and the range line shows today's date and the number of counted orders.
 2. Given chips, then they read `Today`, `7 days`, `15 days`, `30 days`, `Custom`, and there is no `Yesterday`.
 3. Given `7 days` on 8 Dec 2026, then the range line starts `2 Dec – 8 Dec 2026`.
 4. Given Custom with 7 Dec as both start and end date, then the range line reads `7 Dec 2026 · <n> orders`, and the report covers 7 Dec only.
@@ -47,6 +48,10 @@ Every report page works the same way. It has a header with the report name and a
 7. Given the network is off, when a chip is tapped, then `Couldn't load this report` with `Retry` shows. With the network back, `Retry` loads the report.
 8. Given ₹123456 of revenue, then it shows `₹1,23,456.00`.
 9. Given a waiter's token, when a report endpoint is called, then 403 `You do not have permission to perform this action`.
+10. **(LRP-D21)** Given the owner picks `7 days` on the Tax Report, when they open the Discount Report, then `7 days` is active there and its range line shows the same dates.
+11. **(LRP-D21)** Given a `Custom` range of 1–4 Nov on one report, when another report is opened, then it shows 1–4 Nov, and the chip `Custom` is active.
+12. **(LRP-D21)** Given a range kept from another report, when a report opens, then exactly one request is sent for it, with the kept `from` and `to`; none with `Today` first.
+13. **(LRP-D21)** Given any report, when the range is changed there and the owner goes back and opens a different report, then the new range shows there too.
 
 ## Platform notes
 
@@ -60,7 +65,7 @@ IST days are converted to UTC bounds on `orders.created_at` (LRP-D3).
 
 ### POS app
 
-One shared page template: the header, chips, range line and states ([ui-ux.md §3–§4](./ui-ux.md#3-report-page-template)), built in `reports/components/ReportView.tsx`. The first load shows skeleton bars. Number formatting in one helper (LRP-D9).
+**LRP-D21 (to fix):** the selected range is held once for all reports, not per report page. One shared page template: the header, chips, range line and states ([ui-ux.md §3–§4](./ui-ux.md#3-report-page-template)), built in `reports/components/ReportView.tsx`. The first load shows skeleton bars. Number formatting in one helper (LRP-D9).
 
 ### Super-admin panel
 
@@ -80,4 +85,4 @@ None.
 
 ## Open questions
 
-- LRP-Q1 (which time counts), LRP-Q4 (business day), LRP-Q7 (range limits) and LRP-Q8 (first load). See the [README](./README.md#cross-cutting-open-questions).
+- LRP-Q1 (which time counts), LRP-Q4 (business day), LRP-Q7 (range limits), LRP-Q8 (first load) and **LRP-Q12** (how long the shared range is kept). See the [README](./README.md#cross-cutting-open-questions).

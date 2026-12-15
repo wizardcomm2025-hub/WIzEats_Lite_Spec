@@ -6,7 +6,19 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-15 (latest) — App work of 2026-12-15: background report downloads (LRP-D20, ARP-D21)
+## 2026-12-15 (latest) — Shared date range across reports (LRP-D21, to fix)
+
+**Why.** The product owner asked on 2026-12-15 that the date filter (`7 days`, `15 days`, `30 days`, `Custom`) is kept when the owner opens another report; today each report returns to `Today`. **Layers:** POS app only. **Breaking** for the old rule "each report opens on `Today`" (LRP-01-T08 and LRP-01 AC7 changed).
+
+**What changed.**
+
+- `features/lite-reports/`: README (LRP-D21 *To fix*, LRP-D2 opening-range note, new open question LRP-Q12), `01` (step 6, AC7), `02` (step 1, alternative flow, AC1, AC10–AC13, POS app note), `ui-ux.md` (tablet note, opening range), tester cases, test-cases README. `project-overview.md`: bug-fix index row LRP.
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: FR-RPT-01 text.
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: LRP-01-T08 re-synced; new LRP-02-T08 … T11 (62 tester cases); counts in both README indexes.
+
+**Test cases.** Added: LRP-02-T08, T09, T10, T11 (all `Fails until LRP-D21 is fixed`). Updated: LRP-01-T08 (now expects the kept range). Removed: none.
+
+## 2026-12-15 — App work of 2026-12-15: background report downloads (LRP-D20, ARP-D21)
 
 **Why.** The app developer reported the `My Downloads` work in `POS_APP` branch `dev_spec` on 2026-12-15 (no commit given). The feature specs were updated first (`features/lite-reports/`, `features/admin-restaurant-profile/README.md`); this entry covers the frontend documents. **Additive** for the new screen and the CSV request; **breaking** for the old Sales Summary rule (PDF only) and for LRP-09-T01, T04, T05, T07, which no longer describe how a CSV is made.
 

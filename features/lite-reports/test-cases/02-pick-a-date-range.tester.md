@@ -13,3 +13,7 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-02-T05 | AC6 | No paid orders today | Open the Tax Report. | `No paid orders in this period` with today's date; the download button is faded and does nothing. |
 | LRP-02-T06 | AC7 | DAY-A | Turn on airplane mode, tap `7 days`; turn it off, tap `Retry`. | `Couldn't load this report` with `Retry`; then the report loads. |
 | LRP-02-T07 | AC8 | Paid orders totalling ₹1,23,456 today (by SQL) | Open Sales Summary. | `₹1,23,456.00`. |
+| LRP-02-T08 | AC10; **Fails until LRP-D21 is fixed** | DAY-A | Phone. Open Tax Report, tap `7 days`, go back, open Discount Report. | `7 days` is active on the Discount Report; the range line is `2 Dec – 8 Dec 2026 · …`, the same as on the Tax Report. |
+| LRP-02-T09 | AC11; **Fails until LRP-D21 is fixed** | DAY-A and two paid orders on 7 Dec | Open Day-wise, `Custom` 1–4 Nov, confirm. Go back, open Item-wise. | `Custom` is active; the range line reads `1 Nov – 4 Nov 2026 · …`. |
+| LRP-02-T10 | AC12; **Fails until LRP-D21 is fixed** | Tablet; the app's requests visible (API log or a proxy) | Tap `15 days` on one report; tap another report in the list. | One request for the new report with the 15-day `from` and `to`; none with `Today` first. |
+| LRP-02-T11 | AC13; **Fails until LRP-D21 is fixed** | DAY-A | Open Tax Report (kept `7 days`), tap `30 days`; open Sales Summary, then Payment Mode. | Both show `30 days` active, with the same range line. The open question LRP-Q12 (how long it is kept) is not tested. |

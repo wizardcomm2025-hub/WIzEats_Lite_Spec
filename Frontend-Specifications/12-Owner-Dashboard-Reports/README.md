@@ -21,7 +21,7 @@
 | Use Case ID | Use case | App role | Screen | What happens | T | D |
 |---|---|---|---|---|---|---|
 | [LRP-01](../../features/lite-reports/01-open-reports-list.md) | Open the Reports list | O | Reports | 9 reports in 4 sections; one request per report choice on a tablet. | 8 | 1 |
-| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. | 7 | 12 |
+| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, *To fix* 2026-12-15). | 11 | 12 |
 | [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards, collections, channels, tax and discount, top selling, trends. | 7 | 4 |
 | [LRP-04](../../features/lite-reports/04-sales-trend.md) | View the Sales Trend Report | O | Sales Trend | Revenue and order charts, `Daily` / `Weekly` / `Monthly`. | 6 | 5 |
 | [LRP-05](../../features/lite-reports/05-payments-and-channels.md) | View the Payment Mode and Order Channel reports | O | Payment Mode, Order Channel | Cash, UPI and split; one row per channel. | 5 | 4 |
@@ -34,7 +34,7 @@
 
 | ID | Requirement | Roles | Status | Spec |
 |---|---|---|---|---|
-| FR-RPT-01 | Reports: 9 reports in 4 sections; one page template (back, name, download; chips `Today` / `7 days` / `15 days` / `30 days` / `Custom`, no `Yesterday`; range line; skeleton, `Updating…`, empty and error states); each report opens on `Today`; PDF (A4) and CSV (RFC 4180, formula-safe) downloads to Downloads. | O | In app (LRP-D1 … D13 fixed in code 2026-12-09; accepted differences LRP-D14 … D18). Replaced the Owner Dashboard (RPT) | [LRP](../../features/lite-reports/) |
+| FR-RPT-01 | Reports: 9 reports in 4 sections; one page template (back, name, download; chips `Today` / `7 days` / `15 days` / `30 days` / `Custom`, no `Yesterday`; range line; skeleton, `Updating…`, empty and error states); the first report opens on `Today`, later reports on the range already chosen (LRP-D21, *To fix* 2026-12-15; today each report opens on `Today`); PDF (A4) and CSV (RFC 4180, formula-safe) downloads to Downloads. | O | In app (LRP-D1 … D13 fixed in code 2026-12-09; accepted differences LRP-D14 … D18). Replaced the Owner Dashboard (RPT) | [LRP](../../features/lite-reports/) |
 | FR-RPT-02 | Report CSVs through the server: every CSV (Sales Summary, Sales Trend, Day-wise, Payment Mode, Order Channel, Item-wise, Category-wise, Tax, Discount, Cash, Zone/Table, KOT) is requested with `POST /api/reports/downloads/request` and collected in `My Downloads`; PDFs stay on the phone; on 404 / 405 / 422 on `report` the app builds the CSV itself (not Sales Summary). | O | In the app 2026-12-15 (LRP-D20); server part ARP-D21 fixed in code 2026-12-15. Open: LRP-Q10, LRP-Q11 | [LRP-D20](../../features/lite-reports/README.md#decisions) |
 
 ## 4. Workflow
