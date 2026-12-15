@@ -6,7 +6,21 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-15 (latest) — Shared date range across reports (LRP-D21, to fix)
+## 2026-12-15 (latest) — Tappable items in reports show a cue (LRP-D22, to fix)
+
+**Why.** The product owner asked on 2026-12-15 that the user can see which report items are clickable. **Layers:** POS app only. **Additive** (new decision and cases); no existing behaviour changed.
+
+**What changed.**
+
+- `features/lite-reports/`: README (LRP-D22 *To fix*, open question LRP-Q13), `ui-ux.md` (new §3a Tappable items, list row note), `02` (AC14, AC15, open questions), tester cases T12 and T13, test-cases README. `project-overview.md`: bug-fix index row LRP.
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-02 row (13 tester cases).
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: new copies LRP-02-T12, T13 (64 tester cases); counts in both README indexes.
+
+**Test cases.** Added: LRP-02-T12, T13 (`Fails until LRP-D22 is fixed`). Updated: none. Removed: none.
+
+**Left as it was.** The Cash report's payment rows open the order sheet in the app; this is now listed but flagged for confirmation (LRP-Q13).
+
+## 2026-12-15 — Shared date range across reports (LRP-D21, to fix)
 
 **Why.** The product owner asked on 2026-12-15 that the date filter (`7 days`, `15 days`, `30 days`, `Custom`) is kept when the owner opens another report; today each report returns to `Today`. **Layers:** POS app only. **Breaking** for the old rule "each report opens on `Today`" (LRP-01-T08 and LRP-01 AC7 changed).
 

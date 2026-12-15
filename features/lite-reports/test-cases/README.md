@@ -61,6 +61,7 @@ Additional fixtures:
 | 02 | AC7 offline / error | T06 | D05 |
 | 02 | AC8 number format | T07 | — |
 | 02 | AC10–AC13 shared range across reports (LRP-D21, fails until fixed) | T08–T11 | — |
+| 02 | AC14 / AC15 tappable items show a cue (LRP-D22, fails until fixed) | T12, T13 | — |
 | 02 | AC9 roles; auth; account state; isolation; input; injection | — | D06, D07, D08, D09, D10 |
 | 02 | Alt: payment time vs created_at; business day | — | D11, D12 |
 | 03 | AC1–AC5 figures | T01, T02, T03 | D01 |

@@ -209,7 +209,7 @@ Every feature decision by status, so a developer can pick the work. The details 
 | [ADM](./features/admin-panel/README.md#decisions) | — | D2 (2026-12-07; es / de / bn texts to be reviewed) | D1, D3 |
 | [CFG](./features/app-configuration/README.md#decisions) | D3 (2026-12-10; force logout in the app) | — | D1, D2 (open question CFG-Q1, partly answered 2026-12-10) |
 | [ARP](./features/admin-restaurant-profile/README.md#decisions) | D1–D12 — *To build*: a new feature, designed 2026-12-08, not built; 14 open questions ARP-Q1–Q14 | — | — |
-| [LRP](./features/lite-reports/README.md#decisions) | D21 (2026-12-15: the range is shared across reports) | D1–D13 (2026-12-09; API 2026-12-08, not committed; app `POS_APP` `25d6a1e`); D19 (API 2026-12-11, app 2026-12-14) | D14–D18 (2026-12-09) |
+| [LRP](./features/lite-reports/README.md#decisions) | D21 (2026-12-15: the range is shared across reports), D22 (2026-12-15: tappable items show they are tappable) | D1–D13 (2026-12-09; API 2026-12-08, not committed; app `POS_APP` `25d6a1e`); D19 (API 2026-12-11, app 2026-12-14) | D14–D18 (2026-12-09) |
 
 Cross-cutting *To fix*: X-D1 (role middleware built; covered for RST, STAFF, TBL, MENU, ROOM, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST and RPT — the rest open), X-D4, X-D5 (done for AUTH, ORD, IMPEX, BILL, DLV, KITCH, WAIT, HIST, RPT, PUB), X-D7, X-D8 (table above); X-D2 and X-D9 fixed 2026-12-02, X-D10 fixed 2026-12-07. Suggested order: the shared layers first (X-D1 role checks, X-D4 / X-D5 error handling; X-D2 is done), because most feature decisions cite them. When a decision is fixed, update its status here and in the feature README in the same change ([conventions.md → Decision status](./conventions.md#decision-status)).
 

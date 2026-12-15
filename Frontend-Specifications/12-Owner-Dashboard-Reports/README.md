@@ -21,7 +21,7 @@
 | Use Case ID | Use case | App role | Screen | What happens | T | D |
 |---|---|---|---|---|---|---|
 | [LRP-01](../../features/lite-reports/01-open-reports-list.md) | Open the Reports list | O | Reports | 9 reports in 4 sections; one request per report choice on a tablet. | 8 | 1 |
-| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, *To fix* 2026-12-15). | 11 | 12 |
+| [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, *To fix* 2026-12-15); tappable items show a cue (LRP-D22, *To fix* 2026-12-15). | 13 | 12 |
 | [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards, collections, channels, tax and discount, top selling, trends. | 7 | 4 |
 | [LRP-04](../../features/lite-reports/04-sales-trend.md) | View the Sales Trend Report | O | Sales Trend | Revenue and order charts, `Daily` / `Weekly` / `Monthly`. | 6 | 5 |
 | [LRP-05](../../features/lite-reports/05-payments-and-channels.md) | View the Payment Mode and Order Channel reports | O | Payment Mode, Order Channel | Cash, UPI and split; one row per channel. | 5 | 4 |

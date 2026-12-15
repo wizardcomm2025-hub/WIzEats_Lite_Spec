@@ -52,6 +52,8 @@ Every report page works the same way. It has a header with the report name and a
 11. **(LRP-D21)** Given a `Custom` range of 1–4 Nov on one report, when another report is opened, then it shows 1–4 Nov, and the chip `Custom` is active.
 12. **(LRP-D21)** Given a range kept from another report, when a report opens, then exactly one request is sent for it, with the kept `from` and `to`; none with `Today` first.
 13. **(LRP-D21)** Given any report, when the range is changed there and the owner goes back and opens a different report, then the new range shows there too.
+14. **(LRP-D22)** Given any report, then every tappable item of it is in [ui-ux.md §3a](./ui-ux.md#3a-tappable-items) and shows its cue and a pressed state; a KPI card, a plain table row and the range line show no cue and do nothing when tapped.
+15. **(LRP-D22)** Given a chart, then a one-line hint under it says what a tap does.
 
 ## Platform notes
 
@@ -85,4 +87,4 @@ None.
 
 ## Open questions
 
-- LRP-Q1 (which time counts), LRP-Q4 (business day), LRP-Q7 (range limits), LRP-Q8 (first load) and **LRP-Q12** (how long the shared range is kept). See the [README](./README.md#cross-cutting-open-questions).
+- LRP-Q1 (which time counts), LRP-Q4 (business day), LRP-Q7 (range limits), LRP-Q8 (first load), **LRP-Q12** (how long the shared range is kept) and **LRP-Q13** (the look of the tappable cue). See the [README](./README.md#cross-cutting-open-questions).

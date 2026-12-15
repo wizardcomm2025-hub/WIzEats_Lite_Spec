@@ -46,6 +46,31 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | Opening range | `Today` on the first report; every later report opens on the range already chosen, and a change applies to all reports (LRP-D21, to fix; today every report opens on `Today`). A `View report ›` link keeps the current range |
 | Custom | The date-range picker of Order History. Half-picked: `Pick both a start and an end date.` |
 
+## 3a. Tappable items
+
+LRP-D22 (*To fix*, 2026-12-15). Every item below shows a cue and a pressed state; nothing else in a report is tappable. Cue types: **chevron** `›` (opens a page or a sheet), **turning chevron** (expands in place, 200 ms), **hint** (a caption under a chart; proposed texts). The look is LRP-Q13.
+
+| Report | Tappable item | A tap does | Cue |
+|---|---|---|---|
+| Reports list | Report row | Opens the report (phone: full screen; tablet: on the right) | Chevron (built) |
+| Reports list | My Downloads button | Opens `My Downloads` (LRP-D20) | Button |
+| Every report | Chip (`Today` … `Custom`) | Changes the range; `Custom` opens the picker | Chip |
+| Every report | Download icon | Downloads, or opens `Download as` | Icon; faded when empty |
+| Sales Summary | `View report ›`, `Tax report ›`, `Discount report ›` | Opens that report on the same range | Link with `›` |
+| Sales Summary, Sales Trend | Revenue dot, order bar | Tooltip with the period and the figure | Hint *(proposed)*: `Tap a point for details` / `Tap a bar for details` |
+| Sales Summary, Order Channel | Donut slice, legend item | Highlights that channel | Hint *(proposed)*: `Tap a slice to highlight it` |
+| Sales Trend, Sales Summary trends | `Daily` / `Weekly` / `Monthly` | Changes the grouping | Toggle; unavailable at 40 % and not tappable |
+| Day-wise (phone) | Day card | Expands the other columns | Turning chevron |
+| Category-wise | Category row | Expands its items | Turning chevron (built) |
+| Item-wise, Discount, KOT, Cash | `Load More` | Loads the next page | Button |
+| Discount | Order row | Order sheet (Order History card, expanded) | Chevron |
+| KOT | KOT row | KOT slip sheet, with `Print` | Chevron |
+| Cash | Payment row | Order sheet *(seen in the app 2026-12-14; not specified before, LRP-Q13)* | Chevron |
+| Error / empty | `Retry` | Reloads the report | Button |
+| Sheets | `✕`, `Cancel` | Closes the sheet | Icon / button |
+
+Not tappable: KPI cards, plain table rows (Day-wise on a tablet, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows *until LRP-Q13 is decided*), the range line and the section labels.
+
 ## 4. States, download and toasts
 
 | State | Content |
@@ -215,7 +240,7 @@ The colours were sampled from the User Guide screenshots. The document marks thr
 
 | Component | Anatomy | States | Used in |
 |---|---|---|---|
-| Report list row | 64 tall, 16 side padding; name over description, chevron; divider | Pressed: page-bg. Tablet selected: primary-soft + 3 px primary bar | Reports list |
+| Report list row | 64 tall, 16 side padding; name over description, chevron; divider (the pattern LRP-D22 reuses for every tappable row) | Pressed: page-bg. Tablet selected: primary-soft + 3 px primary bar | Reports list |
 | Section label | Eyebrow, 24 above the first row of each group | — | Reports list |
 | Report header | Back arrow, report name, download icon | Download disabled (40 %) when empty | Every report |
 | Date chips | Today, 7 days, 15 days, 30 days, Custom; 36 tall | Active: primary fill, white text (LRP-Q9) | Every report |
