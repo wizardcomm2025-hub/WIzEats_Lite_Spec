@@ -33,11 +33,11 @@ Search is server-side over **all** onboarded restaurants. It matches name, owner
 | `GET /admin/restaurants/{id}` | 302 → `/admin/restaurants/{id}/reports/sales-summary`, query kept |
 | `GET /admin/restaurants/{id}/reports` | same as above |
 | `GET /admin/restaurants/{id}/reports/{report}` | 200 HTML: header, tabs, report list, the report ([03](./03-view-a-report.md)) |
-| `GET /admin/restaurants/{id}/reports/{report}/download` | the file ([04](./04-download-a-report.md)); see [Downloads](#downloads) |
+| `POST /admin/restaurants/{id}/reports/{report}/download` | **Changed (ARP-D20; was GET).** Saves a download request ([04](./04-download-a-report.md)); see [Downloads](#downloads) |
 | `GET /admin/restaurants/{id}/orders` | 302 → `…/orders/live`, query kept |
 | `GET /admin/restaurants/{id}/orders/live` | 200 HTML ([05](./05-watch-live-orders.md)). `channel` *(proposed)* = a channel code (`DINE_IN`, `TAKEAWAY`, `DELIVERY`, `ROOM_SERVICE`) or none (All). With `Accept: application/json`: 200 `{ "updatedAt", "summary": { … }, "orders": [ … ] }` for the 30-second refresh (fields in [05 → Platform notes](./05-watch-live-orders.md#pos-api)) |
 | `GET /admin/restaurants/{id}/orders/history` | 200 HTML ([06](./06-browse-order-history.md)). `range` / `from` / `to`; `status` *(proposed)* = `paid` (default) / `cancelled` / `all`; `q` *(proposed)*: order number or order ID; `page` (25 a page) |
-| `GET /admin/restaurants/{id}/orders/history/download` | CSV of the filtered list ([06](./06-browse-order-history.md)); see [Downloads](#downloads) |
+| `POST /admin/restaurants/{id}/orders/history/download` | **Changed (ARP-D20; was GET).** Saves a request for the filtered list ([06](./06-browse-order-history.md)); see [Downloads](#downloads) |
 | `GET /admin/restaurants/{id}/orders/{orderId}` | 200 HTML fragment: the order detail panel (live or closed, chosen by the order's state). `orderId` is hex |
 | `GET /admin/restaurants/{id}/menu` | 302 → `…/menu/categories` |
 | `GET /admin/restaurants/{id}/menu/categories` | 200 HTML ([07](./07-use-setup-tabs.md)) |
@@ -110,10 +110,16 @@ The tabs post to today's panel routes, specified in [RST](../restaurant-settings
 |---|---|
 | Query | `format` = `pdf` / `csv`, plus the range parameters (and `q` / `status` for History). A single-format report needs no `format` |
 | Unsupported `format` for the report | 404 (proposed, ARP-Q12) |
-| Response | 200, `Content-Disposition: attachment; filename="<name>"`; `Content-Type: application/pdf` or `text/csv; charset=UTF-8` |
+| Response to the `POST` (ARP-D20) | With `Accept: application/json`: `200 {status:true, id, message:"Report requested. Find it in Downloads.", url}`; otherwise 302 → `/admin/downloads` with the same flash message. No file is returned. An unknown restaurant, report or format: 404; guest or API token: 302 → `/`; no CSRF token: 419 |
+| Owner app (ARP-D21) | `POST /api/reports/downloads/request` `{report, from, to, group?}` → `{status:true, message:"Report requested. Find it in My Downloads.", data:{id}}`; `POST /api/reports/downloads` → `{status, message, data:{rows:[{id, restaurant, report, range, requested, status, label, progress, ready, again, expiresAt}], pending, currentPage, lastPage}}`; `GET /api/reports/downloads/{id}/file` → the CSV or 404 `{status:false, message:"File not found"}`. Owner role only (waiter / chef 403, no token 401); validation errors 422 `{status:false, message, errors}`; range at most 366 days. Files live in `reports/<restaurantId hex>/` |
+| `GET /admin/downloads` | 200 HTML: the signed-in admin's own requests, newest first, 25 to a page. With `Accept: application/json`: `{rows:[{id, restaurant, report, range, requested, status, label, progress, ready, again}], pending}` for the live progress (polled every 3 seconds while `pending`) |
+| `GET /admin/downloads/{id}/file` | 200 `text/csv; charset=UTF-8`, `Content-Disposition: attachment; filename="<name>"`, only for the admin's own `ready`, unexpired file that exists; otherwise 404 |
+| `POST /admin/downloads/{id}/retry` | Own `failed` or `expired` row goes back to `queued`; 302 back with `Report requested again.`; otherwise 404 |
+| Cleanup (ARP-D22) | `php artisan reports:cleanup`, daily 02:00 UTC: for each `ready` row with `expiresAt` in the past, deletes the file, sets `status` `expired` and `filePath` NULL; deletes `.part` files older than a day |
+| Building | `php artisan reports:process [--seconds=50]` takes `queued` rows one at a time (`processing`, attempts + 1), writes `admin/<id>_<file name>.part`, then moves it to its name and sets `ready`, `progress` 100, `readyAt`, `expiresAt` (+7 days). Scheduled every 5 seconds (needs the server's `schedule:run` cron). A `processing` row idle for 10 minutes is requeued, or `failed` after 3 attempts |
 | File name | `<restaurant>_<file key>_<from>_<to>.<pdf/csv>`, for example `the-wooddy-pizza_tax_report_2026-11-04_2026-12-03.csv`. `<restaurant>`: the name in lower case, with every run of characters that are not letters or digits replaced by one hyphen and leading and trailing hyphens trimmed. Letters of other scripts (e.g. Devanagari) are kept (proposed, ARP-Q12). `<from>` / `<to>` are the IST dates of the range (both today for `Today`) |
 | CSV | UTF-8, one header row, then the rows; numbers plain (`1050.00`, no `₹`, no grouping commas); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe (the same rule as RPT-D3's app part) |
 | PDF | A4. Header: restaurant name, GST number (`Not added` when empty), report name, date range, `Generated by Super Admin` with the date and time (IST) |
 | Empty range | The UI disables Download. A direct request returns the file with headers only (CSV) / the "No paid orders in this period" body (PDF) (proposed, ARP-Q12) |
-| Log | One `admin_report_downloads` row per successful download (ARP-D10, ARP-Q13) |
-| Failure | 500, standard page, no row logged; the UI shows `Couldn't create the file. Try again.` |
+| Log | One `admin_report_downloads` row per request (ARP-D10, ARP-D20) |
+| Failure | A failed build leaves the row `failed` with `error`; the page shows `Failed` and `Try again` |

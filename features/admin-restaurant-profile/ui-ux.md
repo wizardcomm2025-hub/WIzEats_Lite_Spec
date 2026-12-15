@@ -174,8 +174,10 @@ A successful save shows a green toast, and the profile header updates straight a
 | Empty | `No paid orders in this period`, with the range repeated (e.g. `Tue 8 Dec 2026. Wooddy Pizza's last paid order was on 3 Dec.`); Download disabled at 40 % opacity |
 | Error | `Couldn't load this report` / `Check the connection and try again.` / `Retry` |
 | Pending restaurant (Reports tab) | `No reports yet` / `Reports will appear once this restaurant is approved and takes its first order.` |
-| Download done | Green toast `Report downloaded` with the file name; bottom-centre; hides after 3 seconds |
-| Download failed | Red toast `Couldn't create the file. Try again.` |
+| Download requested | Green toast `Report requested. Find it in Downloads.` with an `Open Downloads` link; bottom-centre (ARP-D20) |
+| Download request failed | Red toast `Couldn't request the report. Try again.` |
+
+**Downloads page (`/admin/downloads`, ARP-D20).** Opened from `Downloads` in the top bar (before the language menu). A table of the signed-in admin's own requests, newest first: `Restaurant`, `Report`, `Date range`, `Requested` (IST), `Status` chip (`Waiting`, `Preparing`, `Ready`, `Failed`, `Expired`), `Progress` (a bar with the percentage) and an action: a download icon when `Ready`, `Try again` when `Failed` or `Expired`, a disabled icon while waiting. While a row is `Waiting` or `Preparing` the bars update every 3 seconds, and the page reloads when a status changes. Empty: a short text that downloads appear here. 25 to a page.
 
 ## 13. Design tokens and layout
 

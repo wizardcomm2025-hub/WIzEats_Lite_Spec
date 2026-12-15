@@ -48,20 +48,28 @@ These are the rules the shared report endpoints follow. The figures of each repo
 
 ## New table `admin_report_downloads`
 
-Proposed (ARP-D10, ARP-Q13). One row per successful download; never updated or deleted by the panel.
+ARP-D10 and ARP-D20. One row per download **request**; it is also the queue the background builder reads. The admin's rows have `superAdminId` set; the later owner / app rows will have `userId` set and `superAdminId` NULL. Rows are not deleted by the panel; an expired file's row stays (a later cleanup removes the file).
 
 | Column | Type | Null | Default | Rule |
 |---|---|---|---|---|
 | `id` | bigint unsigned, auto-increment | no | — | primary key |
-| `superAdminId` | bigint unsigned | no | — | `super_admins.id` of the signed-in admin |
+| `superAdminId` | bigint unsigned | yes | `NULL` | `super_admins.id` of the signed-in admin (NULL for owner requests) |
+| `userId` | binary(16) | yes | `NULL` | the owner who asked (later step; NULL for admin requests) |
 | `restaurantId` | binary(16) | no | — | the profile's restaurant |
 | `report` | varchar(50) | no | — | the file key (`tax_report`, `order_history`, …) |
 | `format` | varchar(10) | no | — | `pdf` / `csv` |
 | `rangeFrom`, `rangeTo` | date | no | — | the IST dates of the range |
-| `filters` | varchar(255) | yes | `NULL` | History only: `status` and `q`, as sent |
-| `created_at` | timestamp | yes | — | when the file was made |
+| `filters` | text | yes | `NULL` | JSON of the extra filters, sorted by key: History `status` and `q`, Sales Trend `group` |
+| `status` | varchar(20) | yes | `NULL` | `queued` → `processing` → `ready` / `failed`; `expired` is shown when `expiresAt` is past. NULL = a row from before ARP-D20 (no file; not listed) |
+| `attempts` | tinyint unsigned | no | 0 | builds started; at most 3 |
+| `progress` | tinyint unsigned | no | 0 | 0–100, the server's file-creation progress |
+| `fileName` | varchar(255) | yes | `NULL` | the download name, e.g. `the-wooddy-pizza_tax_report_2026-11-04_2026-12-03.csv` |
+| `filePath` | varchar(500) | yes | `NULL` | on the private `reports` disk: `admin/<id>_<fileName>` for an admin, `<restaurantId hex>/<id>_<fileName>` for an owner (ARP-D21) |
+| `error` | varchar(500) | yes | `NULL` | why a build failed |
+| `readyAt`, `expiresAt` | timestamp | yes | `NULL` | when the file was ready, and `readyAt` + 7 days |
+| `created_at`, `updated_at` | timestamp | yes | — | request time; last change (a `processing` row idle for 10 minutes is stuck) |
 
-Index: (`restaurantId`, `created_at`). Migration: `database/migrations/<date>_create_admin_report_downloads_table.php`. The matching `CREATE TABLE IF NOT EXISTS` goes in `db_script/`.
+Indexes: `id` primary key with auto-increment, (`restaurantId`, `created_at`) and (`status`, `expiresAt`). Added by hand to existing databases: `ALTER TABLE admin_report_downloads ADD COLUMN progress TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER attempts, MODIFY filters TEXT NULL;` (and the key / index statements when the table lacks them). Migration: `database/migrations/<date>_create_admin_report_downloads_table.php`. The matching `CREATE TABLE IF NOT EXISTS` goes in `db_script/`.
 
 ## Row lifecycle
 

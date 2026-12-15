@@ -61,8 +61,9 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | 04 | AC3 / AC4 formats | T03 | D02, D03 |
 | 04 | AC5 / AC10 CSV content | — | D04, D05 |
 | 04 | AC6 PDF header | T04 | — |
-| 04 | AC7 toast and log | T05 | D06 |
-| 04 | AC8 / AC9 empty, failure | T06 | D07, D08 |
+| 04 | AC7 request row and background file (ARP-D20) | T05 | D06, D10, D11, D12 |
+| 04 | AC11 / AC12 own rows only, live progress (ARP-D20) | — | D13, D14, D18 |
+| 04 | AC8 / AC9 empty, failure, retry | T06 | D07, D08, D15, D16, D17 |
 | 04 | Alt: guest | — | D09 |
 | 05 | AC1 / AC2 order, stale | T01, T02 | D01 |
 | 05 | AC3 paid excluded | T03 | D02 |
@@ -97,7 +98,8 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | `GET /admin` | 01-D08 | n/a: super admins have no restaurant state (ADM-D1) | n/a: sees all restaurants | n/a: no admin roles (ADM-D1) | 01-D09 | 01-D06 | n/a: read only | n/a: GET | n/a: read only | n/a: no limiter | 01-D07 | 01-D07 |
 | `GET …/restaurants/{id}` and tabs | 02-D05 | n/a (ADM-D1) | 02-D04 (unknown ID) | n/a | 02-D06 | 02-D04 | n/a | n/a | n/a | n/a | n/a: no text input | 02-D04 |
 | `GET …/reports/{report}` | 03-D01 (via 02-D05) | n/a | 03-D03 (figures of the URL's restaurant only) | n/a | 02-D06 | 03-D05, 03-D06 | n/a | n/a | n/a | n/a | 03-D04 | 03-D05 |
-| `GET …/reports/{report}/download` | 04-D09 | n/a | 04-D01 | n/a | 04-D09 | 04-D03 | 04-D07 | n/a | 04-D06 (two sessions) | n/a | 04-D05 | 04-D08 |
+| `POST …/reports/{report}/download` (ARP-D20) | 04-D09 | n/a | 04-D01 | n/a | 04-D09 | 04-D03 | 04-D07 | n/a | 04-D06 (two sessions) | n/a | 04-D05 | 04-D08 |
+| `GET /admin/downloads`, `GET /admin/downloads/{id}/file`, `POST /admin/downloads/{id}/retry` (ARP-D20) | 04-D18 | n/a | 04-D13 (own rows only) | n/a | 04-D18 | 04-D14 | 04-D14, 04-D15 | n/a | 04-D12 | n/a | n/a: no text input | 04-D15 |
 | `GET …/orders/live` (HTML / JSON) | 05-D05 | n/a | 05-D02 | n/a | 05-D05 | n/a: `channel` only | n/a | n/a | n/a | n/a | n/a | 05-D05 |
 | `GET …/orders/history` and `/download` | 06-D04 | n/a | 06-D06 | n/a | 06-D04 | 06-D05 | n/a | n/a | n/a | n/a | 06-D07 | 06-D07 |
 | `GET …/orders/{orderId}` | 05-D04 | n/a | 05-D06, 06-D06 | n/a | 05-D04 | 05-D06 | n/a | n/a | n/a | n/a | n/a | 05-D06 |
