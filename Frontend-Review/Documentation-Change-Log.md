@@ -6,7 +6,20 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-14 (latest) — App work of 2026-12-14: BILL-D4, BILL-D5, LRP-D19, discount label
+## 2026-12-15 (latest) — App work of 2026-12-15: background report downloads (LRP-D20, ARP-D21)
+
+**Why.** The app developer reported the `My Downloads` work in `POS_APP` branch `dev_spec` on 2026-12-15 (no commit given). The feature specs were updated first (`features/lite-reports/`, `features/admin-restaurant-profile/README.md`); this entry covers the frontend documents. **Additive** for the new screen and the CSV request; **breaking** for the old Sales Summary rule (PDF only) and for LRP-09-T01, T04, T05, T07, which no longer describe how a CSV is made.
+
+**What changed.**
+
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: new `My Downloads` row, LRP-09 row (12 tester, 8 developer), FR-RPT-02, workflow W11, three API calls, "Waiting on the server" (LRP-Q10 needs backend confirmation) and open questions (LRP-Q10, LRP-Q11).
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/`: LRP-09-T01, T02, T04, T05, T07 and D01, D02 re-synced; new copies LRP-09-T08 … T12 and D03 … D08. Counts: 58 tester, 46 developer. `Frontend-Test-Cases/README.md` and `Frontend-Specifications/README.md`: row 12 and totals.
+
+**Test cases.** Added: LRP-09-T08, T09, T10, T11, T12; LRP-09-D03, D04, D05, D06, D07, D08. Updated: LRP-09-T01, T02, T04, T05, T07; LRP-09-D01, D02 (the phone CSV is now the fallback). Removed: none.
+
+**Left as it was.** The LRP-09 cases for the three newest reports (KOT, Zone/Table, Cash) have no Frontend copies, as before (LRP-10 … 12).
+
+## 2026-12-14 — App work of 2026-12-14: BILL-D4, BILL-D5, LRP-D19, discount label
 
 **Why.** Frontend work in `POS_APP` branch `dev_spec` on 2026-12-14 (BILL-D4 in commit `e67b138`; the rest not committed yet). The feature specs were updated first (`features/billing/`, `features/lite-reports/`); this entry covers the frontend documents. **Additive**; app only.
 

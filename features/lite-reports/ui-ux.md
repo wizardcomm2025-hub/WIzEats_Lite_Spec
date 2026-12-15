@@ -12,7 +12,7 @@ Texts are copied from the design document of 4 Nov 2026 ([assets/reports-spec-20
 
 ## 2. Reports list
 
-Title `Reports`. Each row: the name (body strong), the description (caption, ink-muted) and a chevron.
+Title `Reports`. At the top of the list is a button that opens `My Downloads` (LRP-D20; its label and icon were not reported, LRP-Q11). Each row: the name (body strong), the description (caption, ink-muted) and a chevron.
 
 | Section label | Report | Description |
 |---|---|---|
@@ -54,10 +54,27 @@ The order from top to bottom: header, date chips, range line, summary cards, the
 | Refresh | Pull down. When a report already on screen reloads (another chip), the `Updating…` banner shows |
 | Empty | Icon (48), `No paid orders in this period`, then the range, centred in the space below the chips (phone and tablet). Download disabled (40 % opacity) |
 | Error / offline | Icon, `Couldn't load this report`, `Retry` (primary, outlined), centred below the chips like Empty. Pull to refresh still works |
-| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Payment Mode, Order Channel, Tax only) |
+| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Sales Summary, Payment Mode, Order Channel, Tax; Sales Summary since 2026-12-15) |
+| CSV requested | Success toast with the server's message: `Report requested. Find it in My Downloads.` No file is saved at that moment (LRP-D20) |
+| CSV not available | Toast `The CSV isn't available yet. Try again later.` Sales Summary only, when the server does not support the report (LRP-D20, LRP-Q10) |
 | Saved | Green toast at the top (LRP-D14; the design has the bottom): `File saved to Downloads folder` (3 s) |
 | Save failed | Red toast: `Couldn't save the file. Try again.` (3 s) |
 | Permission refused | `Storage permission denied` *(proposed: today's text, LRP-Q8)* |
+
+## 4a. My Downloads
+
+Built in the app 2026-12-15 (LRP-D20). Owner only. Opened from the button at the top of the Reports list.
+
+| Part | Content |
+|---|---|
+| Row | One per requested file: the report, its range and when it was requested (`report`, `range`, `requested`), and a status chip |
+| Status chip | `Ready`, `Failed`, `Expired`, or `Waiting` / `Preparing` with a progress bar (`progress`) |
+| Download icon | Only when `ready` is true. A tap fetches the file and saves the CSV to the phone's Downloads folder |
+| `Failed` / `Expired` | `Request it again from the report.` There is no retry button |
+| Polling | Every 3 s while `pending` is greater than 0; stops when it is 0 |
+| Empty | `No downloads yet…` |
+| Paging | `POST /api/reports/downloads` takes `{page}` and returns `currentPage` and `lastPage`; how the app asks for the next page was not reported |
+| Not reported | The screen's title and the button's label; the toast texts for saved and failed; the error state when the list does not load (LRP-Q11) |
 
 ## 5. Sales Summary
 
@@ -131,7 +148,7 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 
 ## 12a. KOT, Zone/Table and Cash reports (LRP-D19)
 
-API built 2026-12-11; app built 2026-12-14 (not committed yet), on the page template of §3. The panel shows the same figures ([ARP ui-ux §6](../admin-restaurant-profile/ui-ux.md#6-reports-tab)). Download: CSV only.
+API built 2026-12-11; app built 2026-12-14 (not committed yet), on the page template of §3. The panel shows the same figures ([ARP ui-ux §6](../admin-restaurant-profile/ui-ux.md#6-reports-tab)). Download: CSV only (requested from the server, LRP-D20).
 
 | Report | Content |
 |---|---|
@@ -209,7 +226,7 @@ The colours were sampled from the User Guide screenshots. The document marks thr
 | Segmented toggle | `Daily` \| `Weekly` \| `Monthly`, full width, 36 tall | Active: primary. Unavailable: 40 %, not tappable. Hidden for one day | Sales Trend, Sales Summary trends |
 | Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | The first column stays fixed while the others scroll sideways; on a wide tablet pane the columns stretch to fill the card | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
 | Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise (phone and tablet, LRP-D16), Day-wise phone cards |
-| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel` | Two-format reports only | Payment Mode, Order Channel, Tax |
+| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel` | Two-format reports only | Sales Summary, Payment Mode, Order Channel, Tax |
 | Toast | Top (LRP-D14); green / red | Hides after 3 s | Every report |
 | Empty and error states | Icon 48, title (body strong), one line (body, ink-muted); error adds `Retry` | Pull to refresh works | Every report |
 

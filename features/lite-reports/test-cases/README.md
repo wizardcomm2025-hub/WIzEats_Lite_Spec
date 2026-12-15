@@ -96,6 +96,8 @@ Additional fixtures:
 | 09 | AC5 / AC7 PDF | T03 | — |
 | 09 | AC6 CSV | T04 | D01 |
 | 09 | AC8 toasts; AC9 empty | T05, T06 | — |
+| 09 | AC11 Sales Summary sheet; AC12 request; AC13 PDF | T02, T08, T12 | D03 |
+| 09 | AC14 fallback; AC15–AC17 My Downloads | T09–T12 | D04–D08 |
 | 09 | AC10 formula-safe; alt comma | T07 | D02 |
 
 ## Developer endpoint checklist

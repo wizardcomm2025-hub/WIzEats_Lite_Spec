@@ -4,7 +4,7 @@ In the owner's app, the **Dashboard** is replaced by a **Reports** page with 12 
 
 Every report page has the same layout: a header with a download button, the date chips taken from Order History, a range line, and the same loading, empty and error states. Only the body differs. Today's Dashboard becomes the **Sales Summary**, which is also the restaurant's End Day Report. Tax, Discount and Category-wise Sales are new reports.
 
-**Status: API built 2026-12-08 (not committed yet); app built 2026-12-09 (`POS_APP` commit `25d6a1e`, branch `dev_spec`).** The spec was written first (2026-12-08), and the API was then built from it: `POST /api/reports/{report}` for all nine reports, with the developer cases passing ([api-contract.md](./api-contract.md); results in `laravel-pos-api/api/specs/lite-reports/test-results.md`). The app was built on 2026-12-09: the Reports list, the nine report pages, and the PDF and CSV files, made on the device. The tester cases can now be run. Where the app differs from the design, the difference is accepted (LRP-D14 to LRP-D18).
+**Status: API built 2026-12-08 (not committed yet); app built 2026-12-09 (`POS_APP` commit `25d6a1e`, branch `dev_spec`).** The spec was written first (2026-12-08), and the API was then built from it: `POST /api/reports/{report}` for all nine reports, with the developer cases passing ([api-contract.md](./api-contract.md); results in `laravel-pos-api/api/specs/lite-reports/test-results.md`). The app was built on 2026-12-09: the Reports list, the nine report pages, and the PDF and CSV files, made on the device. The tester cases can now be run. Where the app differs from the design, the difference is accepted (LRP-D14 to LRP-D18). **Updated 2026-12-15:** report CSVs are now requested from the server and collected in a `My Downloads` screen (LRP-D20, built in the app 2026-12-15; the server part is ARP-D21).
 
 - Cases whose expected result depends on an open question are marked `Blocked: LRP-Qn`.
 - Since 2026-12-09 the app has no Dashboard. [RPT](../reports/README.md), which LRP replaces, is marked replaced (see [Replaces](#replaces)).
@@ -111,6 +111,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D17 | Accepted (2026-12-09) | PDF charts are inline SVG |
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
 | LRP-D19 | **Fixed in code 2026-12-11** (API); **fixed in the app 2026-12-14** | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
+| LRP-D20 | **Fixed in the app 2026-12-15** (server part: ARP-D21) | Report CSVs are requested from the server and collected in `My Downloads`; Sales Summary offers PDF and CSV |
 
 - **LRP-D1: Fixed in code 2026-12-09 (app).** The Reports page lists the 9 reports in four sections, with the names and one-line descriptions of [ui-ux.md §2](./ui-ux.md#2-reports-list).
   - **Phone:** drawer `Analytics` → `Reports` | `Order History`. Tapping a row opens the report full screen.
@@ -155,7 +156,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Chart axis labels:** rounded (`₹8k`).
 - **LRP-D10: Fixed in code 2026-12-09 (app).** Each report downloads exactly what is on screen for the selected range.
   - **Formats:**
-    - PDF only: Sales Summary.
+    - PDF only: Sales Summary. *Changed 2026-12-15 (LRP-D20): Sales Summary now offers PDF and CSV.*
     - CSV only: Sales Trend, Day-wise, Item-wise, Category-wise and Discount.
     - Both, chosen in a `Download as` sheet: Payment Mode, Order Channel and Tax.
   - **Where the file goes:** the device's Downloads folder.
@@ -167,6 +168,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
     - a cell that starts with `=`, `+`, `-` or `@` gets an apostrophe in front, the rule from RPT-D3's app part.
   - **Toasts:** green `File saved to Downloads folder`; red `Couldn't save the file. Try again.` Both hide after 3 s. They show at the top (LRP-D14).
   - **Empty range:** download is disabled at 40 % opacity.
+  - **Changed 2026-12-15 (LRP-D20):** the CSV rules above now describe the file the server makes. The app builds a CSV itself only as a fallback. PDFs are still built on the phone.
   - *Built:* `reports/reports.download.ts` (file name, Downloads), `reports/reports.pdfHtml.ts` (A4 PDF; charts as inline SVG, LRP-D17) and `reports/reports.csv.ts` (RFC 4180, formula-safe cells).
 - **LRP-D11: Fixed in code 2026-12-09 (API 2026-12-08, app 2026-12-09).** The Sales Trend Report and the Sales Summary's trend cards group the **selected range** `Daily`, `Weekly` or `Monthly`. Today's trends use fixed windows: this week, this month in weeks 1–5, and this year.
   - Weeks run Monday to Sunday.
@@ -178,6 +180,14 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - CGST = SGST = `taxAmount` ÷ 2, each rounded to 2 places and **equal** (since 2026-12-10, as the admin panel — ARP-D13; before, SGST was the remainder, so an odd paise gave 0.03 and 0.02).
   - The `By tax rate` block shows only when the range has more than one rate.
   - Orders billed at 0 % count in Orders and Taxable value, with zero tax.
+- **LRP-D20: Fixed in the app 2026-12-15 (`POS_APP` branch `dev_spec`, as reported by the app developer; the server part is ARP-D21, fixed in code 2026-12-15, not committed yet).** Report CSVs are made by the server in the background, and the owner collects them in a new `My Downloads` screen. Owner only.
+  - **Request:** choosing `CSV` sends `POST /api/reports/downloads/request` with `{report, from, to, group?}` and shows the server's `message` as a success toast: `Report requested. Find it in My Downloads.` The file is **not** saved to the phone at that moment.
+  - **Reports:** every report CSV goes through the server: Sales Summary, Sales Trend, Day-wise, Payment Mode, Order Channel, Item-wise, Category-wise, Tax, Discount, Cash, Zone/Table and KOT.
+  - **PDFs** are still built on the phone (LRP-D10).
+  - **Sales Summary** now offers PDF and CSV (before: PDF only). The panel already had the CSV (ARP-D18).
+  - **Fallback:** if the request answers 404, 405 or 422 on `report` (report not supported), the app builds the CSV on the phone as in LRP-D10. **Exception:** Sales Summary has no phone CSV builder, so it shows `The CSV isn't available yet. Try again later.`
+  - **My Downloads:** opened from a button at the top of the Reports list. It calls `POST /api/reports/downloads` with `{page}` and lists the owner's requests. Each row has a status chip: `Ready`, `Failed`, `Expired`, or `Waiting` / `Preparing` with a progress bar. The download icon shows only when `ready` is true; tapping it fetches `GET /api/reports/downloads/{id}/file` and saves the CSV to the phone's Downloads folder. `Failed` and `Expired` rows say `Request it again from the report.` (the app has no owner retry endpoint). The list polls every 3 seconds while `pending` is greater than 0, then stops. Empty state: `No downloads yet…`. If the file is gone the server answers 404 `File not found`.
+  - **Texts and layout:** [ui-ux.md §4a](./ui-ux.md#4a-my-downloads). **Contract:** [api-contract.md → Downloads](./api-contract.md#downloads). **Open:** LRP-Q10, LRP-Q11.
 - **LRP-D13: Fixed in code 2026-12-09 (app).** The reports reuse the Dashboard's look ([ui-ux.md §13–§15](./ui-ux.md#13-design-tokens)): the colour tokens, the type scale, spacing, the 14 shared components and three chart types. There are two chart fixes: the channel donut gets distinct colours, and order bars become tappable like revenue dots. On a tablet, KPI cards sit four in a row and section cards pair up two per row.
 - **LRP-D14: Accepted (2026-12-09).** The toasts `File saved to Downloads folder` and `Couldn't save the file. Try again.` show at the top of the screen, where the app's shared `Toast` sits. The design puts them at the bottom.
 - **LRP-D15: Accepted (2026-12-09).** On the Sales Summary's Tax and Discount card, the two links read `Tax report ›` and `Discount report ›`. The design has two `View report ›` links. Every other card keeps `View report ›`.
@@ -249,6 +259,8 @@ LRP-Q3 to Q5 come from the document's *Open items*. The others were found while 
 - **LRP-Q9: White text on `primary`.** The document fills the active chip and toggle with `primary` `#F8A94C` and white text, which is only about 2:1 contrast. ARP-D12 says the panel uses `primary-strong` `#C2410C` for white-text fills, and that the same change applies to the Lite Reports Spec. Adopt `#C2410C` for white-text fills in the app, or keep `#F8A94C` with dark text? **Open — needs answer.**
 
   **Resolved 2026-12-09:** kept as it is: `primary` `#F8A94C` with white text, as in the document. The app is built that way (2026-12-09).
+- **LRP-Q10: The `report` values the app sends, and the 404 / 405 / 422 fallback (new 2026-12-15; needs backend confirmation).** The app's fallback to a phone-built CSV (LRP-D20) assumes the server answers 404, 405 or 422 on `report` when it does not support a report. ARP-D21 says only "a panel report slug such as `tax`", and the slug table in [ARP api-contract](../admin-restaurant-profile/api-contract.md) lists nine slugs (no KOT, Zone/Table or Cash, and Sales Summary as PDF only). To confirm with the backend developer: (a) the exact `report` value the app sends for each of the 12 reports; (b) that the server accepts all 12 for an owner; (c) that an unsupported `report` returns 404, 405 or 422 and nothing else. **Open.**
+- **LRP-Q11: Saving from My Downloads (new 2026-12-15; needs app confirmation).** The app saves a ready CSV to the phone's Downloads folder, but the report did not give the file name, the toast texts for saved and failed, or what happens when the storage permission is refused (Android 9 and earlier). Until confirmed, nothing is assumed beyond LRP-D20. **Open.**
 ## Feature-wide out of scope
 
 From the document:
