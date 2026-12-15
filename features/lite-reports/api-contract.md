@@ -46,8 +46,9 @@ The OK messages are `Sales summary`, `Sales trend`, `Payment mode report`, `Orde
 
 `data`:
 
-- `kpi`: `total_revenue`, `total_orders`, `avg_order_value`, `table_turnover_rate` (`null` when there are no tables, or none of the counted orders is Dine In; LRP-Q8).
+- `kpi`: `total_revenue`, `total_orders`, `items_sold` (integer, the sum of the quantities sold in the range; the panel's `ITEMS SOLD` card, ARP-D23), `avg_order_value`, `table_turnover_rate` (`null` when there are no tables, or none of the counted orders is Dine In; LRP-Q8).
 - `revenue_breakdown`: `cash`, `upi`, `total` (Total collected = cash + UPI, the money collected), `split_orders`.
+- `cash_box` (ARP-D23, the panel's Cash box card): `cash_received`, `change_given`, `net_cash`, `cash_payments` (a count). The same figures as `summary` of the `cash` report; `net_cash` equals `revenue_breakdown.cash`.
 - `kpi.total_revenue` and `bill.total_revenue` are the bill total, Σ `grandTotal` (LRP-D4, decided 2026-12-09).
 - `channels`: [ { `code`, `name`, `orders`, `orders_percent` } ], plus `most_popular` (code).
 - `bill`: `gross_sales`, `discount`, `taxable_value`, `cgst`, `sgst`, `rounding`, `total_revenue`.
@@ -175,28 +176,11 @@ Extra fields: `page`, `all`.
 
 ## Downloads
 
-**PDFs** are built by the app from the responses above (built 2026-12-09; LRP-Q6 still open). **CSVs** are made by the server since 2026-12-15 (LRP-D20, server part ARP-D21), through the three endpoints below. The phone builds a CSV only as a fallback.
-
-### CSV requests (LRP-D20)
-
-Owner only. Token as usual; `restaurantId` comes from the token. The behaviour of the server (queue, file, expiry) is in ARP-D21 and [ARP api-contract](../admin-restaurant-profile/api-contract.md).
-
-| Call | Request | Response |
-|---|---|---|
-| `POST /api/reports/downloads/request` | `{report, from, to, group?}` | `{status, message, data:{id}}`. The app shows `message` as a success toast (`Report requested. Find it in My Downloads.`) |
-| `POST /api/reports/downloads` | `{page}` | `{status, message, data:{rows:[{id, restaurant, report, range, requested, status, label, progress, ready, again, expiresAt}], pending, currentPage, lastPage}}` |
-| `GET /api/reports/downloads/{id}/file` | — | the CSV; or 404 `{status:false, message:"File not found"}` |
-
-How the app uses them:
-
-- **Request:** sent for every report CSV: Sales Summary, Sales Trend, Day-wise, Payment Mode, Order Channel, Item-wise, Category-wise, Tax, Discount, Cash, Zone/Table and KOT. If it answers **404, 405 or 422 on `report`** (report not supported), the app builds the CSV on the phone; Sales Summary has no phone builder, so it shows `The CSV isn't available yet. Try again later.` (LRP-Q10: the slugs the app sends and these status codes need backend confirmation.)
-- **List:** the row's `status` and `label` give the chip (`Ready`, `Failed`, `Expired`, `Waiting` / `Preparing`), `progress` the bar. The download icon shows only when `ready` is true. `again` and `expiresAt` are returned; how the app uses them is not reported. The app polls every 3 s while `pending` is greater than 0, then stops.
-- **File:** fetched when the download icon is tapped, then saved to the phone's Downloads folder (LRP-Q11).
-- **No owner retry endpoint.** A `Failed` or `Expired` row says `Request it again from the report.`
+The app builds the files from the responses above (built 2026-12-09; LRP-Q6 still open).
 
 | Report | Formats | File key |
 |---|---|---|
-| Sales Summary | PDF, CSV (CSV since 2026-12-15, LRP-D20) | `sales_summary` |
+| Sales Summary | PDF | `sales_summary` |
 | Sales Trend Report | CSV | `sales_trend_report` |
 | Day-wise Sales Report | CSV | `day_wise_sales_report` |
 | Payment Mode Report | PDF, CSV | `payment_mode_report` |
@@ -209,10 +193,10 @@ How the app uses them:
 | Rule | Detail |
 |---|---|
 | File name | `<file key>_<from>_<to>.<pdf/csv>`, the IST dates of the range |
-| CSV | *Since 2026-12-15 made by the server (ARP-D20 / ARP-D21); the phone-built fallback follows the same rules.* UTF-8; one header row; plain numbers (`1928.00`); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe |
+| CSV | UTF-8; one header row; plain numbers (`1928.00`); every field quoted per RFC 4180 (inner quotes doubled); a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe |
 | CSV contents | Sales Trend: the table rows of the selected grouping. Day-wise: all columns, one row per day, then Total. Item-wise: all items, all columns. Category-wise: one row per category, then Total. Payment Mode: the collected block, then the by-type table. Order Channel: the table. Tax: the summary, the by-rate block (if shown) and by day. Discount: the summary rows, then one row per discounted order |
 | PDF | A4. Header: restaurant name, report name, date range, generated date and time (IST). Charts as inline SVG with the period total above (LRP-D17). Sales Summary: all six sections |
-| Where | The device's Downloads folder. A CSV is first in `My Downloads` on the server, then saved from there |
+| Where | The device's Downloads folder |
 | Empty range | Not offered (button disabled) |
 
 The panel's file names differ (restaurant prefix, ARP-04).

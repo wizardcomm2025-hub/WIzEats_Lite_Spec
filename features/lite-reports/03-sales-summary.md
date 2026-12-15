@@ -21,12 +21,14 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 1. **KPI cards:**
    - `Total Revenue`: the bill total, Taxable value + GST ± Rounding (LRP-D4).
    - `Total Orders`.
+   - `Items Sold`: the number of items (quantities) sold in the range, as in the panel (ARP-D23).
    - `Avg Order Value`: Total Revenue ÷ Total Orders.
    - `Table Turnover Rate`, labelled `Dine In only` (LRP-D7).
 2. **Revenue Breakdown** (`COLLECTIONS`):
    - `Cash`, `UPI`, and `Total collected` under a divider.
    - Split parts add to their own method. When the range has split orders, a note reads `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one).
    - Link → Payment Mode Report.
+   - **Cash box** (ARP-D23, as in the panel): `Cash received`, `Change given`, `Net cash` and the number of cash payments. Net cash equals `Cash` in the breakdown. Link → Cash Report.
 3. **Order Channels** (`DISTRIBUTION`):
    - A donut of orders by channel, one row per channel shown (LRP-D5), with orders and %, and `Most popular <channel>`.
    - Link → Order Channel Report.
@@ -52,7 +54,7 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 
 Fixture DAY-A ([test-cases/README.md](./test-cases/README.md#fixtures)), range `Today`:
 
-1. KPI cards: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Avg Order Value ₹642.67`, `Table Turnover Rate 0.5x` labelled `Dine In only`.
+1. KPI cards: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Items Sold 9`, `Avg Order Value ₹642.67`, `Table Turnover Rate 0.5x` labelled `Dine In only`.
 2. Revenue Breakdown: `Cash ₹1,350.00`, `UPI ₹578.00`, `Total collected ₹1,928.00`, and the note `Includes 1 split-payment order`.
 3. Order Channels: Dine In 2 (66.67 %), Takeaway 1 (33.33 %), `Most popular Dine In`. The slices are `#F8A94C` and `#0F172A`.
 4. Tax and Discount: `Gross sales ₹1,880.00`, `Discount −₹40.00`, `Taxable value ₹1,840.00`, `CGST ₹46.00`, `SGST ₹46.00`, `Rounding −₹4.00`, `Total Revenue ₹1,928.00`.
