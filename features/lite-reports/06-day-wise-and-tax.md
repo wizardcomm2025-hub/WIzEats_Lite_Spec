@@ -22,7 +22,7 @@ The **Day-wise Sales Report** has one row per day of the range, for reconciling 
 
 1. **Columns:** `Date | Orders | Gross sales | Discount | Taxable value | CGST | SGST | Rounding | Total Revenue | Cash | UPI`, one row per IST day of the range, oldest first, then a `Total` row.
 2. **Days with no orders** are listed with zeros, so the number of rows equals the number of days.
-3. **Phone:** one card per day shows Date, Orders and Total Revenue. Tapping it expands the rest. *To fix (LRP-D23, asked 2026-12-16):* in the expanded card, the date is tappable, and a tap opens the [Item-wise Sales Report](./07-items-and-categories.md) for that day. **Tablet:** the full table, with the first column sticky when it scrolls sideways.
+3. **Phone:** one card per day shows Date, Orders and Total Revenue. Tapping it expands the rest. *To fix (LRP-D23, asked 2026-12-16):* in the expanded card, the date is tappable, and a tap opens the [Item-wise Sales Report](./07-items-and-categories.md) for that day. **Tablet:** the full table, with the first column sticky when it scrolls sideways. *To fix (LRP-D23, added 2026-12-16):* each day's `Date` cell is tappable and opens Item-wise on that day, as on the phone. The `Total` row is not.
 
 **Tax Report:**
 
@@ -38,7 +38,7 @@ The **Day-wise Sales Report** has one row per day of the range, for reconciling 
 - **Total Revenue = Taxable value + GST ± Rounding for every day,** because Total Revenue is the bill total (LRP-D4). Cash + UPI can be lower for orders paid short, from data stored before 2026-12-04.
 - **Tax by day for days with no orders.** The document doesn't say. *Assumed:* listed with zeros, as in Day-wise.
 - **Empty range.** The empty state.
-- **A day's date in an expanded card (LRP-D23, to fix).** Opens the Item-wise report on that one day. Whether it replaces the shared range, the tablet, and days with no orders are open (LRP-Q14).
+- **A day's date, in an expanded card (phone) or in the table (tablet) (LRP-D23, to fix).** Opens the Item-wise report on that one day. Whether it replaces the shared range, what the tablet's panes show, and days with no orders are open (LRP-Q14).
 
 ## Acceptance criteria
 
@@ -53,6 +53,7 @@ Fixture DAY-A, range `Today`:
 7. Given any range, then the By day Total row equals the summary cards.
 8. Given any day, then CGST + SGST = Total GST to the paisa.
 9. **(LRP-D23, to fix)** Given DAY-A on a phone with the range `7 days`, when the owner expands today's card and taps the date, then the Item-wise Sales Report opens for today only (range line `<today> · 3 orders`), listing Paneer Tikka 5, Masala Dosa 3 and Lassi 1 as in [07](./07-items-and-categories.md) AC1; and the back arrow returns to Day-wise.
+10. **(LRP-D23, to fix)** Given DAY-A on a tablet, when the owner taps the `Date` cell of today's row, then Item-wise opens for today only, as in AC9. The `Total` row's cell is not tappable.
 
 ## Platform notes
 
@@ -88,4 +89,4 @@ The tax rate in restaurant settings affects new orders only (LRP-D12).
 ## Open questions
 
 - LRP-Q2 and LRP-Q4. See the [README](./README.md#cross-cutting-open-questions).
-- LRP-Q14: what the tapped date does to the shared range, the tablet, and days with no orders.
+- LRP-Q14: what the tapped date does to the shared range, what the tablet's panes show, and days with no orders.

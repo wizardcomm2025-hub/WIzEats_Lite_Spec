@@ -13,7 +13,7 @@ The **Item-wise Sales Report** lists every item sold in the period, best sellers
 ## Actors & preconditions
 
 - **Actor:** the owner.
-- **Trigger:** the report's row, or `View report ›` on Top Selling. *To fix (LRP-D23, asked 2026-12-16):* or a tap on a day's date in an expanded Day-wise card on a phone ([06](./06-day-wise-and-tax.md)).
+- **Trigger:** the report's row, or `View report ›` on Top Selling. *To fix (LRP-D23, asked 2026-12-16):* or a tap on a day's date in the Day-wise report (an expanded card on a phone, the `Date` cell on a tablet) ([06](./06-day-wise-and-tax.md)).
 - **Preconditions:** signed in as the owner.
 
 ## Main flow
@@ -56,7 +56,7 @@ Fixture DAY-A, range `Today`:
 5. Category-wise: Starters (1 item, 5, ₹1,250.00), Mains (1, 3, ₹600.00), Drinks (1, 1, ₹30.00), Total (3, 9, ₹1,880.00).
 6. Given a tap on Starters, then its item list shows Paneer Tikka 5, ₹1,250.00.
 7. Given ITEM-MOVED, then the item counts under its current category, Mains (LRP-Q3, decided 2026-12-09).
-8. **(LRP-D23, to fix)** Given the owner opens Item-wise by tapping a day's date in Day-wise, then the report shows only that day's items and the range line reads that day; see [06](./06-day-wise-and-tax.md) AC9.
+8. **(LRP-D23, to fix)** Given the owner opens Item-wise by tapping a day's date in Day-wise, then the report shows only that day's items and the range line reads that day; see [06](./06-day-wise-and-tax.md) AC9 and AC10.
 
 ## Platform notes
 

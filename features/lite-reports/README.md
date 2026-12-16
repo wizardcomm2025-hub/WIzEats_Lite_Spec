@@ -111,7 +111,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D17 | Accepted (2026-12-09) | PDF charts are inline SVG |
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
 | LRP-D19 | **Fixed in code 2026-12-11** (API); **fixed in the app 2026-12-14** | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
-| LRP-D23 | **To fix** (new 2026-12-16, asked by the product owner; app only) | On a phone, the date in an expanded Day-wise card is tappable and opens the Item-wise Sales Report for that day |
+| LRP-D23 | **To fix** (new 2026-12-16, asked by the product owner; app only) | A day's date in the Day-wise report (phone: in the expanded card; tablet: in the table) is tappable and opens the Item-wise Sales Report for that day |
 | LRP-D22 | **Partly fixed in the app 2026-12-15** (new 2026-12-15, asked by the product owner; chart hints not built) | Every tappable item in a report shows that it can be tapped, and each report's tappable items are listed |
 | LRP-D21 | **Fixed in code 2026-12-15** (app; new 2026-12-15, asked by the product owner) | The chosen date range is kept when the owner opens another report; it no longer returns to `Today` |
 | LRP-D20 | **Fixed in the app 2026-12-15** (server part: ARP-D21) | Report CSVs are requested from the server and collected in `My Downloads`; Sales Summary offers PDF and CSV |
@@ -207,14 +207,14 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Not built:** the chevron `›` and the pressed fill on the three rows above (replaced by the blue label), and the one-line hints under charts (`Tap a bar for details` and the others). Whether charts should get the hints is a question for the product owner (LRP-Q13).
   - **Not tappable:** KPI cards, plain table rows (Zone/Table rows included, decided 2026-12-15), and the range line. The Cash report's payment rows stay tappable.
   - **Tests:** LRP-02-T12 (the three labelled rows) partly passes; LRP-02-T13 (chart hints) still fails, and keeps `Fails until LRP-D22 is fixed`.
-- **LRP-D23: To fix (new 2026-12-16, asked by the product owner). App only; no API change.** *Today:* on a phone, a Day-wise card expands to show the other columns, and the date is plain text. *Target:* **inside the expanded card, the day's date is tappable, and a tap opens the Item-wise Sales Report for that day.**
-  - **Where:** the Day-wise Sales Report on a phone, in the expanded day card. Tapping the card itself still expands and collapses it.
+- **LRP-D23: To fix (new 2026-12-16, asked by the product owner). App only; no API change.** *Today:* on a phone, a Day-wise card expands to show the other columns, and the date is plain text; on a tablet the `Date` cell of the table is plain text. *Target:* **the day's date is tappable (phone: inside the expanded card; tablet: the `Date` cell), and a tap opens the Item-wise Sales Report for that day.** *The tablet was added 2026-12-16, at the product owner's request.*
+  - **Where:** the Day-wise Sales Report. **Phone:** in the expanded day card; tapping the card itself still expands and collapses it. **Tablet:** the `Date` cell of each day row of the table (the `Total` row is not tappable).
   - **A tap** opens the Item-wise Sales Report for that one day (start date = end date = the tapped day, IST). The range line reads `<d Mon yyyy> · <n> orders`, and the report lists only that day's items, with the rules of [07](./07-items-and-categories.md) (ranking, `% of revenue`, `Load More`). The API already takes `from` and `to` ([api-contract.md](./api-contract.md#common-parameters)); no new field.
   - **Cue:** the date shows as a tappable item. *Proposed:* the blue (`info-600`) dotted-underlined label chosen for LRP-D22. Added to [ui-ux.md §3a](./ui-ux.md#3a-tappable-items).
   - **Back:** the back arrow returns to the Day-wise report.
-  - **Not asked, so not changed:** the `Total` row, the Tax Report's `Tax by day` dates, and the tablet table stay as they are (see LRP-Q14).
-  - **Not confirmed:** see LRP-Q14 (does the day replace the shared range of LRP-D21; the tablet; days with no orders).
-  - **Tests:** LRP-06-T06 asserts it and carries `Fails until LRP-D23 is fixed`.
+  - **Not asked, so not changed:** the `Total` row and the Tax Report's `Tax by day` dates stay as they are.
+  - **Not confirmed:** see LRP-Q14 (does the day replace the shared range of LRP-D21; what the tablet's report pane and list selection show after the tap; days with no orders).
+  - **Tests:** LRP-06-T06 (phone) and LRP-06-T07 (tablet) assert it and carry `Fails until LRP-D23 is fixed`.
 - **LRP-D13: Fixed in code 2026-12-09 (app).** The reports reuse the Dashboard's look ([ui-ux.md §13–§15](./ui-ux.md#13-design-tokens)): the colour tokens, the type scale, spacing, the 14 shared components and three chart types. There are two chart fixes: the channel donut gets distinct colours, and order bars become tappable like revenue dots. On a tablet, KPI cards sit four in a row and section cards pair up two per row.
 - **LRP-D14: Accepted (2026-12-09).** The toasts `File saved to Downloads folder` and `Couldn't save the file. Try again.` show at the top of the screen, where the app's shared `Toast` sits. The design puts them at the bottom.
 - **LRP-D15: Accepted (2026-12-09).** On the Sales Summary's Tax and Discount card, the two links read `Tax report ›` and `Discount report ›`. The design has two `View report ›` links. Every other card keeps `View report ›`.
@@ -289,7 +289,7 @@ LRP-Q3 to Q5 come from the document's *Open items*. The others were found while 
 - **LRP-Q14: What the tapped Day-wise date does to the shared range, and where it applies (new 2026-12-16, LRP-D23; needs the product owner).** The request: in an expanded Day-wise card, tapping the date opens the Item-wise report on that day. Not said:
   - **(a) The shared range (LRP-D21).** All reports share one range. Does the one-day view replace it (so the back arrow returns to Day-wise on that one day), or only Item-wise shows the day and the shared range stays as it was? *Proposal:* the shared range stays, and the day applies to Item-wise only until the owner taps a chip there. To confirm.
   - **(b) The chips on Item-wise.** What it shows as active when it opened on one day. *Proposal:* `Custom`, as for a single day picked in the picker (LRP-02 AC4).
-  - **(c) The tablet.** The request mentions the expanding card, which is the phone. Whether the Date cell of the tablet table is tappable too. *Proposal:* not tappable until the product owner says so.
+  - **(c) The tablet.** *Resolved 2026-12-16:* the `Date` cell of the tablet table is tappable too (asked by the product owner). *Still open:* on a tablet the reports list is on the left and the report on the right, so after the tap does the right pane switch to Item-wise on that day, and does the list highlight `Item-wise Sales`? *Proposal:* yes to both, as when the owner taps that row in the list.
   - **(d) Days with no orders.** Whether their date is tappable (Item-wise would show its empty state). *Proposal:* tappable, with the empty state.
   - **(e) The collapsed card.** Whether the date in the card's top line is also tappable. *Assumed:* no; the request says "when it expands".
   

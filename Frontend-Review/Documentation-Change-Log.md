@@ -6,7 +6,11 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-16 (latest) — Day-wise date opens Item-wise on that day (LRP-D23, to fix)
+## 2026-12-16 (latest) — Day-wise date also tappable on a tablet (LRP-D23, to fix)
+
+**Why.** The product owner asked on 2026-12-16 that the same tappable date works in the tablet view. **Layers:** POS app only. **Additive.** In `features/lite-reports/`: README (LRP-D23 now covers the tablet; LRP-Q14 (c) resolved, new open point on the tablet's panes), `06` (main flow, alternative flow, AC10), `07`, `ui-ux.md` (§3a, §9), tester case LRP-06-T07, test-cases README. `Frontend-*`: LRP-06 row (7 tester cases), copy of LRP-06-T07 (67 tester cases), counts in both README indexes. **Test cases.** Added: LRP-06-T07 (`Fails until LRP-D23 is fixed`).
+
+## 2026-12-16 — Day-wise date opens Item-wise on that day (LRP-D23, to fix)
 
 **Why.** The product owner asked on 2026-12-16 that, on the Day-wise Sales Report, the date inside an expanded day card is tappable and opens the Item-wise Sales Report for the tapped day. **Layers:** POS app only; the API already takes `from` and `to`. **Additive** (new decision, one new case); no existing behaviour changed.
 

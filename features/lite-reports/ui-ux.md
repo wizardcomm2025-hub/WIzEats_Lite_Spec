@@ -62,6 +62,7 @@ LRP-D22 (*partly fixed in the app 2026-12-15*). Nothing else in a report is tapp
 | Sales Trend, Sales Summary trends | `Daily` / `Weekly` / `Monthly` | Changes the grouping | Toggle; unavailable at 40 % and not tappable |
 | Day-wise (phone) | Day card | Expands the other columns | Turning chevron |
 | Day-wise (phone) | The date inside an expanded day card | Opens Item-wise for that day *(LRP-D23, to fix)* | Blue dotted-underlined label *(proposed, as LRP-D22; not built)* |
+| Day-wise (tablet) | The `Date` cell of a day row (not the `Total` row) | Opens Item-wise for that day *(LRP-D23, to fix; added 2026-12-16)* | Blue dotted-underlined label *(proposed; not built)* |
 | Category-wise | Category row | Expands its items | Turning chevron (built) |
 | Item-wise, Discount, KOT, Cash | `Load More` | Loads the next page | Button |
 | Discount | Order row | Order sheet (Order History card, expanded) | Blue dotted-underlined label |
@@ -70,7 +71,7 @@ LRP-D22 (*partly fixed in the app 2026-12-15*). Nothing else in a report is tapp
 | Error / empty | `Retry` | Reloads the report | Button |
 | Sheets | `✕`, `Cancel` | Closes the sheet | Icon / button |
 
-Not tappable: KPI cards, plain table rows (Day-wise on a tablet until LRP-Q14 is answered, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows, decided 2026-12-15), the range line and the section labels.
+Not tappable: KPI cards, plain table rows (Day-wise's other cells and `Total` row, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows, decided 2026-12-15), the range line and the section labels.
 
 ## 4. States, download and toasts
 
@@ -147,7 +148,7 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | Tablet | Table `Date` \| `Orders` \| `Gross sales` \| `Discount` \| `Taxable value` \| `CGST` \| `SGST` \| `Rounding` \| `Total Revenue` \| `Cash` \| `UPI`, then `Total` |
 | Phone | One card per day: Date, Orders, Total Revenue; tap to expand the rest |
 | Date format | `Wed 29` (as in the Tax mock-up) |
-| Date in an expanded card *(LRP-D23, to fix)* | Phone only. A tappable date (blue dotted-underlined label, proposed) that opens the Item-wise Sales Report for that day. See LRP-Q14 |
+| Date in an expanded card *(LRP-D23, to fix)* | A tappable date (blue dotted-underlined label, proposed) that opens the Item-wise Sales Report for that day. Phone: in the expanded card. Tablet: the `Date` cell of each day row; `Total` is not tappable. See LRP-Q14 |
 
 ## 10. Tax Report
 
