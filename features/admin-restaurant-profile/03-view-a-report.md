@@ -41,7 +41,7 @@ On the Reports tab, a super admin picks one of the 12 WhizEats Lite reports (the
 - **Bad range in the URL.** Blocked: ARP-Q12 (proposed: treated as Today).
 - **Unknown report slug.** Blocked: ARP-Q12 (proposed: 404).
 - **Order number in the Discount Report or the Cash Report.** Opens the order detail panel ([06](./06-browse-order-history.md)).
-- **KOT Report.** Counts KOTs, not paid orders: the line reads `<n> KOTs`, unpaid orders' KOTs show with an `Open` tag, and an empty range reads `No KOTs in this period`. A click on a row opens the ticket (no Status, no Print).
+- **KOT Report.** Counts KOTs, not paid orders: the line reads `<n> KOTs`, unpaid orders' KOTs show with an `Open` tag, and an empty range reads `No KOTs in this period`. A click on a row opens the ticket (no Status, no Print). Chips above the list (`All`, then each channel that has a KOT in the period, each with its KOT count) filter the cards, the list and the CSV by the order's channel (ARP-D25); the counts stay those of the whole period.
 - **Cash Report.** One-day range: no `Cash by day`. A mismatch with the Payment Mode Report turns the check line red with a link to it.
 - **Zone/Table Wise Report.** Click a zone to show or hide its tables; the first zone is open; idle tables are greyed and tagged `idle`.
 - **Sales Summary.** Shows a `Cash box` card after Revenue Breakdown (Cash received, Change given, Net cash, `Cash Report ›`).

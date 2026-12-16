@@ -87,7 +87,7 @@ The selected row has a primary-soft fill and a 3 px primary bar on the left.
 | Payment Mode Report | `Collected by method` (`Cash (split parts included)`, `UPI (split parts included)`, `Total Collected`). `Orders by payment mode` rows `Cash only`, `UPI only`, `Split · cash ₹438.00 + UPI ₹660.00`, `Total`, then the check line `Total orders = 62 and total amount = ₹39,887.00, matching Sales Summary.` |
 | Order Channel Report | A donut with the total in the centre (`62` / `orders`) and the legend to the **right**, never over the chart (dot, channel, orders, %). Table `Channel comparison`: `Channel`, `Orders`, `% of orders`, `Revenue`, `% of revenue`, `Avg Order Value`, `Table Turnover` (Dine In row only), `Total`. Note: `Table Turnover = Dine In orders ÷ tables (20 ÷ 7). Shown on Dine In only.` |
 | Item-wise Sales Report | Search `Search items`. Columns `Rank`, `Item`, `Category`, `Qty sold`, `Revenue`, `% of revenue`. 50 rows a page with page numbers (`Showing <a> to <b> of <n> items`) instead of Load More |
-| Category-wise Sales Report | `Category`, `Items sold`, `Qty sold`, `Revenue`, `% of revenue`, `Total`. Clicking a category expands its items under it (chevron) |
+| Category-wise Sales Report | `Category`, `Qty sold`, `Revenue`, `% of revenue`, `Total`. Clicking a category expands its items under it (chevron) |
 | Tax Report | Cards `TAXABLE VALUE`, `CGST`, `SGST`, `TOTAL GST`. `By tax rate` (only when the range has more than one rate: `Shown because the range has two rates.`), and `Tax by day` (days without orders left out: `Days with no orders are left out of this table.`). The PDF header has the GST number |
 | KOT Report | The range line counts KOTs (`3 KOTs`; empty: `No KOTs in this period`). Cards `KOTS SENT`, `ORDERS WITH KOTS` (`2 paid · 1 open`), `ITEMS SENT` (`8 qty`), `AVG KOTS PER ORDER`. Table `KOTs sent`: `KOT No.`, `Order No.` (with the order date and an amber `Open` tag when unpaid), `Sent`, `For` (`Main Hall · Table 2` or the channel), `Items` (`3 items · 5 qty`); no status column. 50 rows a page with page numbers. A row opens the 420 px ticket dialog (restaurant, KOT, order, time, for, items, note; closed with ×, Esc or a click outside; no Print button) |
 | Zone/Table Wise Report | Cards `DINE IN REVENUE`, `DINE IN ORDERS`, `AVG ORDER VALUE`, `AVG TIME OCCUPIED` (`—`, `Not recorded yet`). Table `Sales by zone and table`: `Zone / Table`, `Tables`, `Orders`, `Revenue`, `% of Dine In revenue`, `Avg order value`, `Table turnover`, and a `Total` row. A zone row opens and closes its tables (indented, `4 seats`); the first zone is open; idle tables are greyed with `idle` |
@@ -151,15 +151,16 @@ The edit dialog is STAFF-04's.
 
 ## 11. Settings tab
 
-Three cards, each with its own button:
+Four cards in one form (ARP-D24). There is **one `Save` button**, in a bar fixed to the bottom of the screen, with the state text `No changes` / `Unsaved changes` beside it; `Save` is disabled (40 % opacity) until a field changes. A server error for a field shows under it; an error with no field shows at the left of the bar. The browser warns before leaving with unsaved changes.
 
-| Card | Fields | Button |
-|---|---|---|
-| `DETAILS` / `Restaurant details` | `Restaurant name`, `Contact number`, `Owner name`, `Address` | `Save details` |
-| `COMPLIANCE` / `Compliance` | `GST number` (hint `15 characters`), `FSSAI number` (hint `14 digits`) | `Save compliance` |
-| `CONFIGURATION` / `Configuration` | `Enable Restaurant` / `Takes orders. Turning this off asks for confirmation.`; `Enable Delivery` / `Shows Delivery as an order channel`; `Enable KOT` / `Prints kitchen order tickets`; `Enable Room Service` / `Shows Room Service as an order channel`; `Product` / `Read-only. Set when the restaurant is onboarded.` with the `WhizEats Lite` label | `Save configuration` |
+| Card | Fields |
+|---|---|
+| `DETAILS` / `Restaurant details` | `Restaurant name`, `Contact number`, `Email` (hint `The owner's PIN reset and approval mails go here`), `Owner name`, `Address` |
+| `COMPLIANCE` / `Compliance` | `GST number` (hint `15 characters`), `FSSAI number` (hint `14 digits`) |
+| `CONFIGURATION` / `Configuration` | switches: `Enable Restaurant` / `Takes orders. Turning this off asks for confirmation.`; `Enable Take Away` / `Shows Takeaway as an order channel`; `Enable Delivery` / `Shows Delivery as an order channel`; `Enable Room Service` / `Shows Room Service as an order channel`; `Enable KOT` / `Prints kitchen order tickets`; `Group items in a KOT` / `Puts the items of one order in one kitchen ticket`; `Show KOT in bill` / `Prints the KOT number on the bill`; `Enable Discount` / `Lets staff give a discount on a bill`; read-only lines `Product` (`WhizEats Lite`), `Restaurant code`, `QR` (`Set` / `Not set`) |
+| `BILLING AND KOT` / `Billing and KOT` | `Tax %` and `Service charge %` (hint `0 to 100. Leave empty for none.`), `Invoice prefix`, `KOT display name` (hint `Up to 100 characters`) |
 
-Turning `Enable Restaurant` off opens a confirmation:
+Turning `Enable Restaurant` off opens a confirmation at once (`Turn off` keeps it off until `Save`; `Cancel` puts it back on):
 - Title: `Turn off The Wooddy Pizza?`
 - Text: `The Wooddy Pizza will stop taking orders until it is turned back on. Past orders and reports stay.`
 - Buttons: `Cancel` and `Turn off` (red).

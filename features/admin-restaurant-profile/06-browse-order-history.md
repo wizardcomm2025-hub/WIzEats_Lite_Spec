@@ -2,7 +2,7 @@
 
 ## Summary
 
-On Order History → History, a super admin lists the restaurant's closed orders in the selected range: paid by default, with cancelled orders on their own filter. They can search by order number or order ID, open any order's full bill in a side panel, and download the filtered list as a CSV. The list counts the same orders as the reports, so it no longer disagrees with them, and the date beside each number tells repeated numbers apart.
+On Order History → History, a super admin lists the restaurant's closed orders in the selected range: paid by default, with cancelled orders on their own filter. They can search by order number or order ID, narrow the list by order channel and by payment mode, open any order's full bill in a side panel, and download the filtered list as a CSV. The list counts the same orders as the reports, so it no longer disagrees with them, and the date beside each number tells repeated numbers apart.
 
 ## Prerequisites
 
@@ -23,6 +23,7 @@ On Order History → History, a super admin lists the restaurant's closed orders
 3. Each row shows `<number> · <D Mon>`, the channel, the item count, the payment mode, the total, the status chip, and the date and time.
 4. A paid order with a total of `₹0.00` also shows the grey `₹0 bill` tag.
 5. The search filters by order number or by order ID (hex, in any letter case, with or without dashes) within the range and status.
+5a. Two dropdowns beside the search narrow the list (ARP-D25). `Channel`: All channels, Dine In, Takeaway, Delivery, Room Service. `Payment`: All payments, Cash, UPI, Split (the Payment column's own rule). There is no "No payment" choice; a ₹0 bill shows under All only. They work together with the status control and the search, an unknown value means All, and the paging and the download keep them.
 6. Clicking an order opens the 440 px detail panel: the number and ID, channel, table, waiter, date and time, the item lines, then Gross sales, Discount, Taxable value, CGST, SGST, Rounding and Total, then the payment (mode, and the cash and UPI parts for Split). `×` or Esc closes it.
 7. `Download CSV` downloads the filtered list, one row per order with all the detail-panel totals, under the [download rules](./api-contract.md#downloads) (file key `order_history`).
 8. The sub-tab count `History <n>` is the number of counted orders in the range.
@@ -47,7 +48,8 @@ On Order History → History, a super admin lists the restaurant's closed orders
 5. Given an order's full hex ID typed in lower case, then that order is the only result.
 6. Given ORDER-DISC (paid, with a discount), when it is clicked, then the panel shows its lines and the totals in the order Gross sales, Discount, Taxable value, CGST, SGST, Rounding, Total, and the totals match the order's saved values.
 7. Given ORDER-SPLIT, then the list shows `Split`, and the panel shows the cash and UPI parts (Blocked: ARP-Q2 until the leg amounts are stored).
-8. Given `Download CSV` with a search active, then the CSV has only the matching orders, one row each, with plain numbers.
+8. Given `Download CSV` with a search, channel or payment filter active, then the CSV has only the matching orders, one row each, with plain numbers.
+8a. Given Dine In and Cash picked, then only Dine In orders paid fully in cash are listed, and the CSV has the same rows.
 9. Given `?range=7d` from the Reports tab, then History opens on `7 days`.
 10. Given the open panel, when Esc is pressed, then it closes.
 

@@ -105,6 +105,7 @@ The ADM fixtures apply ([admin-panel/test-cases/README.md](../../admin-panel/tes
 | `GET …/orders/{orderId}` | 05-D04 | n/a | 05-D06, 06-D06 | n/a | 05-D04 | 05-D06 | n/a | n/a | n/a | n/a | n/a | 05-D06 |
 | Old URLs (redirects) | 02-D05 | n/a | n/a | n/a | 02-D06 | 02-D03 | n/a | n/a | n/a | n/a | n/a | n/a |
 | `POST /admin/user/update` (owner rule) | STAFF-04 cases | n/a | STAFF-04 cases | n/a | STAFF-04 cases | 07-D02 | 07-D02 | STAFF-04 cases | n/a | n/a | STAFF-04 cases | STAFF-04 cases |
+| `POST /admin/restaurant/settings` (ARP-D24) | 08-D11 | n/a | 08-D09 | n/a | 08-D11 | 08-D08 | 08-D10 | 08-D09 | 08-D07 | n/a | 08-D08 | 08-D08 |
 | `POST /admin/restaurant/update` (changed rules) | RST-03 cases | n/a | RST-03 cases | n/a | RST-03 cases | 08-D03, 08-D04 | n/a | 08-D05 | 08-D02 | n/a | RST-03 cases | RST-03 cases |
 | `POST /admin/restaurant/config/update` (changed rules) | RST-03 cases | n/a | RST-03 cases | n/a | RST-03 cases | 08-D01 | n/a | 08-D05 | 08-D02 | n/a | n/a | RST-03 cases |
 | `POST /admin/restaurants/{id}/status` (ARP-D19) | 01-D12 | n/a (ADM-D1) | 01-D10 (only the URL's restaurant) | n/a: no admin roles (ADM-D1) | 01-D12 | 01-D11 | 01-D13 | n/a: only `isActive` is read | n/a: last write wins | n/a: no limiter | n/a: boolean only | 01-D11 |
