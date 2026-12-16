@@ -41,6 +41,7 @@ The AUTH, ORD and BILL fixtures apply ([AUTH](../../auth/test-cases/README.md#fi
 | 02 | AC2 paging | T04 | D02 |
 | 02 | AC3 only paid / empty | T01 | D03, D04 |
 | 02 | AC4 app-paid order listed (BILL-D2 fixed) | T05 | — |
+| 02 | AC5 / AC6 tax and discount show the percentage (HIST-D6, to fix) | T06 | — |
 | 02 | Alt: IST day, payments as stored (HIST-D3), Partial, role, auth, validation, rate | — | D05–D12 |
 | 02 | Table / zone names; room and floor (HIST-D4) | — | D13 |
 | 03 | AC1 History search | T01 | D01, D02 |

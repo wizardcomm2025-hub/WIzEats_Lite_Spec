@@ -24,7 +24,7 @@ Screen text exactly as in the code on 2026-11-11; re-checked in `POS_APP-kot` 20
 | Title | `Order No. <number>` · `Pending` (amber) · `Bill generated` for a billed order | `Order No. <number>` · `Paid` (green) (or the server's `Partial` / `Unpaid`) |
 | Subtitle | `<channel> · <n> item(s) · <dd/Mon/yyyy hh:mm AM/PM>`, from `orderDateTime` (e.g. `Dine In · 1 item · 02/Dec/2026 11:23 AM`; HIST-D2) | `<channel> · <n> item(s) · <dd/Mon/yyyy hh:mm AM/PM>` |
 | Total | `₹<subTotal>` `Sub Total` (accepted, also for a billed order) | `₹<grandTotal>` `Grand Total` |
-| Expanded | lines (`ITEM` / `AMOUNT`, price × quantity), `Discount`, `Tax and round-off are added when the bill is generated.` | payment chips (`CASH`, `UPI`; amounts when split), lines, `Sub Total`, `Discount (<n>%)`, `Tax`, `Round Off` (signed), `Change Returned`, `Grand Total`, `Print Bill No. <n>` (PRN) |
+| Expanded | lines (`ITEM` / `AMOUNT`, price × quantity), `Discount`, `Tax and round-off are added when the bill is generated.` | payment chips (`CASH`, `UPI`; amounts when split), lines, `Sub Total`, `Discount (<n>%)`, `Tax (<n>%)` *(HIST-D6, to fix)*, `Round Off` (signed), `Change Returned`, `Grand Total`, `Print Bill No. <n>` (PRN) |
 | Button | `Bill Payment` → `Loading Bill…`, then Bill Payment (BILL-D2 fixed) | — |
 
 ## 3. Filter sheet

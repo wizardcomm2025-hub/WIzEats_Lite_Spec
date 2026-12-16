@@ -19,7 +19,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | 08 | [Kitchen Orders & Chef Dashboard](./08-Kitchen/README.md) | KOT screen, Chef Dashboard | KITCH-01 … 03 | 36 | 16 |
 | 09 | [Waiter Dashboard & Ready Orders](./09-Waiter-Dashboard-and-Ready-Orders/README.md) | Ready Orders, Waiter Dashboard | WAIT-01 … 03 | 33 | 13 |
 | 10 | [Delivery board](./10-Delivery-Board/README.md) | Delivery Orders | DLV-01, 02 | 24 | 9 |
-| 11 | [Order History](./11-Order-History/README.md) | Live, History, filters | HIST-01 … 03 | 31 | 18 |
+| 11 | [Order History](./11-Order-History/README.md) | Live, History, filters | HIST-01 … 03 | 31 | 19 |
 | 12 | [Reports (Lite reports)](./12-Owner-Dashboard-Reports/README.md) | Reports list, 9 report pages (replaced the Owner Dashboard 2026-12-09) | LRP-01 … 09 | 47 | 67 |
 | 13 | [Profile (restaurant settings)](./13-Profile-Restaurant-Settings/README.md) | Profile | RST-01, 02 | 40 | 32 |
 | 14 | [User Management](./14-User-Management/README.md) | User Management, Add Staff | STAFF-01 … 03 | 45 | 26 |
@@ -28,7 +28,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/README.md) | Category / Item Management | MENU-01, 02 | 38 | 20 |
 | 18 | [Printer settings & printing](./18-Printer-and-Printing/README.md) | Printer, every Print button | PRN-01 … 03 | 0 | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/README.md) | How to Setup | FE-04 | 0 | 5 |
-| | **Total** | | 49 use cases | **586** | **410** |
+| | **Total** | | 49 use cases | **586** | **411** |
 
 Shared across features: [End-to-end flows](../Frontend-Test-Cases/End-to-End-Test-Cases.md) · [Security & negative index](../Frontend-Test-Cases/Security-and-Negative-Test-Cases.md) · [Review: gaps, open questions, change log](../Frontend-Review/Frontend-Gap-Analysis.md).
 

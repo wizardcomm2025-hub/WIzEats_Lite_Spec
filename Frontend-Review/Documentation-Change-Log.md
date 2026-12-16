@@ -6,7 +6,21 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-16 (latest) — Day-wise date also tappable on a tablet (LRP-D23, to fix)
+## 2026-12-16 (latest) — Order History: tax and discount show the percentage (HIST-D6, to fix)
+
+**Why.** The product owner asked on 2026-12-16 that, in the History tab's expanded card, `Tax` and `Discount` show their percentage. **Layers:** POS app; the API too if the history row does not carry the tax rate (HIST-Q1). **Additive:** one new decision and one new case; no existing behaviour changed.
+
+**What changed.**
+
+- `features/order-history/`: README (HIST-D6 *To fix*; open question HIST-Q1, which replaces "None open"), `02` (step 3, AC5, AC6), `ui-ux.md` (§2 card table), tester case HIST-02-T06, test-cases README. `project-overview.md`: bug-fix index row HIST.
+- `Frontend-Specifications/11-Order-History/README.md`: HIST-02 row (6 tester cases).
+- `Frontend-Test-Cases/11-Order-History/Tester-UI-Test-Cases.md`: new copy HIST-02-T06 (19 tester cases); counts in both README indexes.
+
+**Not decided (HIST-Q1).** Where the tax rate comes from, whether the card already shows the discount percentage for an amount discount, and whether the `Live` tab should do the same.
+
+**Test cases.** Added: HIST-02-T06 (`Fails until HIST-D6 is fixed`). Updated: none. Removed: none.
+
+## 2026-12-16 — Day-wise date also tappable on a tablet (LRP-D23, to fix)
 
 **Why.** The product owner asked on 2026-12-16 that the same tappable date works in the tablet view. **Layers:** POS app only. **Additive.** In `features/lite-reports/`: README (LRP-D23 now covers the tablet; LRP-Q14 (c) resolved, new open point on the tablet's panes), `06` (main flow, alternative flow, AC10), `07`, `ui-ux.md` (§3a, §9), tester case LRP-06-T07, test-cases README. `Frontend-*`: LRP-06 row (7 tester cases), copy of LRP-06-T07 (67 tester cases), counts in both README indexes. **Test cases.** Added: LRP-06-T07 (`Fails until LRP-D23 is fixed`).
 
