@@ -92,7 +92,7 @@ For each counted order, take its completed legs. A leg's amount is `receivedAmou
 ## Tax rates
 
 - **By rate:** grouped by `orders.taxPercent`. Shown when the range has two or more distinct values (LRP-D12).
-- **Heading:** the CGST and SGST headings show half the rate (`2.5%`).
+- **Heading:** the CGST and SGST headings show no percentage (LRP-D24, to fix). *Before: they showed half the rate (`2.5%`).*
 
 ## Discount
 

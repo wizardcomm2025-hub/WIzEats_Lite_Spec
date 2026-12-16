@@ -6,7 +6,15 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-16 (latest) — Order History: tax and discount show the percentage (HIST-D6, to fix)
+## 2026-12-16 (latest) — Tax Report: no percentage in the CGST / SGST headings (LRP-D24, to fix)
+
+**Why.** The product owner asked on 2026-12-16 to remove the percentage in brackets from the CGST and SGST headings of the Tax Report. **Layers:** POS app only. **Breaking** for the one case that asserted `2.5%` (LRP-06-T05, now asserts no percentage); no API change.
+
+**What changed.** `features/lite-reports/`: README (LRP-D24 *To fix*, LRP-Q15), `06` (By tax rate columns, AC5, open questions), `data-model.md` (Tax rates, heading), `ui-ux.md` (§10), tester case LRP-06-T05, `project-overview.md` (bug-fix index). `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: copy of LRP-06-T05. **Not changed:** the Bill Payment receipt's `SGST 2.5%` and `CGST 2.5%` (not asked); the Tax Report's PDF and CSV headings (not reported, LRP-Q15).
+
+**Test cases.** Updated: LRP-06-T05 (`Fails until LRP-D24 is fixed`). Added: none. Removed: none.
+
+## 2026-12-16 — Order History: tax and discount show the percentage (HIST-D6, to fix)
 
 **Why.** The product owner asked on 2026-12-16 that, in the History tab's expanded card, `Tax` and `Discount` show their percentage. **Layers:** POS app; the API too if the history row does not carry the tax rate (HIST-Q1). **Additive:** one new decision and one new case; no existing behaviour changed.
 

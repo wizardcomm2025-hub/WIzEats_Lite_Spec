@@ -27,7 +27,7 @@ The **Day-wise Sales Report** has one row per day of the range, for reconciling 
 **Tax Report:**
 
 4. **Summary cards:** `Taxable value`, `CGST`, `SGST` and `Total GST`.
-5. **By tax rate:** shown only when the range has more than one `taxPercent`. Columns: `Rate | Orders | Taxable value | CGST (half the rate) | SGST (half the rate) | Total GST`.
+5. **By tax rate:** shown only when the range has more than one `taxPercent`. Columns: `Rate | Orders | Taxable value | CGST | SGST | Total GST`. *To fix (LRP-D24, asked 2026-12-16): the headings carry no percentage. Original text: `CGST (half the rate) | SGST (half the rate)`; built as `CGST (2.5%)`.*
 6. **By day** (`Tax by day`): `Date | Orders | Taxable value | CGST | SGST | Total GST`, plus a `Total` row.
 7. **0 % orders** count in Orders and Taxable value, with zero tax.
 
@@ -48,7 +48,7 @@ Fixture DAY-A, range `Today`:
 2. Given `7 days` with orders on today only, then Day-wise has 7 rows, 6 of them with zeros.
 3. Given a phone, then each day is a card showing Date, Orders and Total Revenue, and a tap expands the other columns.
 4. Tax summary: `Taxable value ₹1,840.00`, `CGST ₹46.00`, `SGST ₹46.00`, `Total GST ₹92.00`. No `By tax rate` block (one rate, 5 %).
-5. Given RATES-2 (one order at 0 % and others at 5 % in the range), then `By tax rate` shows a `0%` row (CGST and SGST ₹0.00) and a `5%` row, with the CGST and SGST headings `2.5%`.
+5. Given RATES-2 (one order at 0 % and others at 5 % in the range), then `By tax rate` shows a `0%` row (CGST and SGST ₹0.00) and a `5%` row, with the headings `CGST` and `SGST` and no percentage in brackets (LRP-D24, to fix; until then the headings read `CGST (2.5%)`).
 6. Given RATES-2, then the 0 % order counts in Orders and Taxable value.
 7. Given any range, then the By day Total row equals the summary cards.
 8. Given any day, then CGST + SGST = Total GST to the paisa.
@@ -89,4 +89,5 @@ The tax rate in restaurant settings affects new orders only (LRP-D12).
 ## Open questions
 
 - LRP-Q2 and LRP-Q4. See the [README](./README.md#cross-cutting-open-questions).
+- LRP-Q15: whether the Tax Report's PDF and CSV headings also drop the percentage.
 - LRP-Q14: what the tapped date does to the shared range, what the tablet's panes show, and days with no orders.

@@ -155,7 +155,7 @@ The mock-up's tablet summary shows `CGST + SGST` as one line. The document's tex
 | Part | Content |
 |---|---|
 | Cards | `TAXABLE VALUE`, `CGST`, `SGST`, `TOTAL GST` (the mock-up highlights Total GST with the accent-blue-soft tint) |
-| `BY RATE` *(proposed eyebrow)* | Shown only with more than one rate. `Rate` \| `Orders` \| `Taxable value` \| `CGST (<half>%)` \| `SGST (<half>%)` \| `Total GST` |
+| `BY RATE` *(proposed eyebrow)* | Shown only with more than one rate. `Rate` \| `Orders` \| `Taxable value` \| `CGST` \| `SGST` \| `Total GST` *(LRP-D24, to fix: no percentage in the headings; built as `CGST (<half>%)` and `SGST (<half>%)`)* |
 | `BY DAY` / `Tax by day` | `Date` \| `Orders` \| `Taxable` \| `CGST` \| `SGST` \| `GST` (the phone mock-up's short headings), `Total` |
 
 ## 11. Item-wise and Category-wise Sales reports
