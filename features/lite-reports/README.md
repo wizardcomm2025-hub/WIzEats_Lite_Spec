@@ -111,6 +111,8 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D17 | Accepted (2026-12-09) | PDF charts are inline SVG |
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
 | LRP-D19 | **Fixed in code 2026-12-11** (API); **fixed in the app 2026-12-14** | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
+| LRP-D26 | **To fix** (new 2026-12-16, asked by the product owner; app only) | `My Downloads` is grouped by day: today's requests under `Today`, the other days each under their own date |
+| LRP-D25 | **To fix** (new 2026-12-16, asked by the product owner; API and app) | The KOT Report has a channel filter (`All channels` and each channel) |
 | LRP-D24 | **To fix** (new 2026-12-16, asked by the product owner; app only) | The Tax Report's `By tax rate` headings read `CGST` and `SGST`, with no percentage in brackets |
 | LRP-D23 | **To fix** (new 2026-12-16, asked by the product owner; app only) | A day's date in the Day-wise report (phone: in the expanded card; tablet: in the table) is tappable and opens the Item-wise Sales Report for that day |
 | LRP-D22 | **Partly fixed in the app 2026-12-15** (new 2026-12-15, asked by the product owner; chart hints not built) | Every tappable item in a report shows that it can be tapped, and each report's tappable items are listed |
@@ -208,6 +210,20 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Not built:** the chevron `›` and the pressed fill on the three rows above (replaced by the blue label), and the one-line hints under charts (`Tap a bar for details` and the others). Whether charts should get the hints is a question for the product owner (LRP-Q13).
   - **Not tappable:** KPI cards, plain table rows (Zone/Table rows included, decided 2026-12-15), and the range line. The Cash report's payment rows stay tappable.
   - **Tests:** LRP-02-T12 (the three labelled rows) partly passes; LRP-02-T13 (chart hints) still fails, and keeps `Fails until LRP-D22 is fixed`.
+- **LRP-D26: To fix (new 2026-12-16, asked by the product owner). App only; no API change.** *Today:* `My Downloads` is one flat list of requested files, each row showing the report, its range and when it was requested. *Target:* **the list is broken down by the day of the request.**
+  - **`Today`:** every request made today (IST) is shown under a `Today` heading.
+  - **Other days:** the older requests are shown in one group per day, each under its own date heading. *Proposed heading:* `<d Mon yyyy>`, as in the range line (`14 Dec 2026`); whether the previous day reads `Yesterday` was not said (LRP-Q17).
+  - **Order:** `Today` first, then the older days, newest first; inside a group the newest request first. *Proposed.*
+  - **Unchanged:** the row, its chip, the download icon, the `Failed` / `Expired` text, the 3 s refresh while anything is pending, the empty state and paging (LRP-D20). A request that is still `Waiting` or `Preparing` stays in the group of the day it was requested.
+  - **Day of a request:** taken from the row's `requested` value. Its format and time zone were not reported (LRP-Q17), so the app's grouping rule cannot be stated more exactly.
+  - **Tests:** LRP-09-T13 asserts it and carries `Fails until LRP-D26 is fixed`.
+- **LRP-D25: To fix (new 2026-12-16, asked by the product owner). API and app.** *Today:* the KOT Report lists every KOT of the range, for all channels. *Target:* **the owner can filter the KOT Report by order channel.**
+  - **Options:** `All channels` (the default) and each channel, the same list as the Order History filter sheet (`All Channels` plus each active channel; [HIST 03](../order-history/03-filter-and-search.md)). *Proposed.*
+  - **Request:** one optional field on `POST /api/reports/kot`, `channelCode` (nullable string, must exist in `order_channels.channelCode`), as in Order History (HIST-D1); an unknown code gives 422 `The selected channel code is invalid.` *Proposed name and rule; additive: without it the report is as today.*
+  - **Effect:** only the KOTs of orders of that channel are listed, and the four summary cards count only those. *Proposed (LRP-Q16).*
+  - **Not asked, so not changed:** the other reports, the date chips, paging (20 a page) and the ticket sheet. The panel's KOT report shares the service (ARP-D17); whether it gets the same filter was not asked (LRP-Q16).
+  - **Not decided:** where the filter sits and what it looks like, whether it is kept when the owner changes report, and whether the CSV follows it (LRP-Q16).
+  - **Tests:** LRP-10-T06 (app) and LRP-10-D06, LRP-10-D07 (API) assert it and carry `Fails until LRP-D25 is fixed`.
 - **LRP-D24: To fix (new 2026-12-16, asked by the product owner). App only; no API change.** *Before (history):* the `By tax rate` block of the Tax Report headed its columns `CGST (2.5%)` and `SGST (2.5%)`, half of the row's rate (LRP-D12; original text: "`CGST (half the rate)` | `SGST (half the rate)`"). *Target:* **the headings read `CGST` and `SGST`, with no percentage.** The owner does not want the percentage shown.
   - **Still shown:** the `Rate` column (`0%`, `5%`), which is the order's tax rate, and the amounts.
   - **Not changed:** the Tax summary cards and the `Tax by day` table already read `CGST` and `SGST`. CGST = SGST = half of the GST (LRP-D12) is unchanged; only the label changes.
@@ -292,6 +308,21 @@ LRP-Q3 to Q5 come from the document's *Open items*. The others were found while 
 - **LRP-Q9: White text on `primary`.** The document fills the active chip and toggle with `primary` `#F8A94C` and white text, which is only about 2:1 contrast. ARP-D12 says the panel uses `primary-strong` `#C2410C` for white-text fills, and that the same change applies to the Lite Reports Spec. Adopt `#C2410C` for white-text fills in the app, or keep `#F8A94C` with dark text? **Open — needs answer.**
 
   **Resolved 2026-12-09:** kept as it is: `primary` `#F8A94C` with white text, as in the document. The app is built that way (2026-12-09).
+- **LRP-Q17: `My Downloads` day groups (new 2026-12-16, LRP-D26; needs the product owner and the app).** Not said in the request:
+  - **(a) The heading of other days.** `<d Mon yyyy>`, or `Yesterday` for the day before and dates after that? *Proposal:* the date only, as in the range line.
+  - **(b) The day.** The `requested` value's format and time zone were not reported; the day must be an IST day, as in the rest of Reports. To confirm with the app and backend.
+  - **(c) Paging.** The list is loaded a page at a time (`currentPage`, `lastPage`). A day can continue on the next page. *Proposal:* the group continues; no second heading for the same day.
+  - **(d) A group's state.** Whether a day's group can be collapsed, and whether the groups show a count. *Proposal:* neither; plain headings.
+  - **(e) Empty days.** No heading for a day without requests. *Proposal.* **Open.**
+- **LRP-Q16: KOT Report channel filter (new 2026-12-16, LRP-D25; needs the product owner, app and backend).** Not said in the request:
+  - **(a) Look and place.** A dropdown or chips, and where on the page (under the date chips?). *Proposal:* a single-choice control under the date chips, with `All channels` first.
+  - **(b) Summary cards.** Do `KOTs sent`, `Orders with KOTs`, `Items sent` and `Avg KOTs per order` follow the filter? *Proposal:* yes, the whole report follows it.
+  - **(c) Range line.** Whether the line shows the channel (for example `· Takeaway`). *Proposal:* yes.
+  - **(d) How long it is kept.** Whether the choice survives a change of date chip, of report, or leaving Reports. *Proposal:* kept across date chips on this report; back to `All channels` when the report is reopened. LRP-D21's shared range does not cover it.
+  - **(e) CSV.** Whether the download follows the filter. *Proposal:* yes, and its file name is not changed.
+  - **(f) Which channels are listed.** Enabled channels only, or also a switched-off channel that has KOTs in the range (as in the Order Channel Report, CH-OFF). *Proposal:* both.
+  - **(g) The panel.** Whether the super-admin panel's KOT report gets the same filter (ARP). *Not asked; not changed.*
+  - **(h) Request field.** `channelCode` is proposed from Order History; the backend has not confirmed it. **Open.**
 - **LRP-Q15: Tax Report downloads (new 2026-12-16, LRP-D24; needs the app and backend).** Whether the Tax Report's PDF and CSV also show a percentage in the CGST and SGST headings was not reported. *Proposal:* the same as the screen, no percentage. **Open.**
 - **LRP-Q14: What the tapped Day-wise date does to the shared range, and where it applies (new 2026-12-16, LRP-D23; needs the product owner).** The request: in an expanded Day-wise card, tapping the date opens the Item-wise report on that day. Not said:
   - **(a) The shared range (LRP-D21).** All reports share one range. Does the one-day view replace it (so the back arrow returns to Day-wise on that one day), or only Item-wise shows the day and the shared range stays as it was? *Proposal:* the shared range stays, and the day applies to Item-wise only until the owner taps a chip there. To confirm.

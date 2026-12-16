@@ -28,7 +28,7 @@
 | [LRP-06](../../features/lite-reports/06-day-wise-and-tax.md) | View the Day-wise Sales and Tax reports | O | Day-wise, Tax | One row per day; GST split into CGST and SGST. A day's date (phone: expanded card; tablet: table cell) opens Item-wise on that day (LRP-D23, to fix). | 7 | 4 |
 | [LRP-07](../../features/lite-reports/07-items-and-categories.md) | View the Item-wise and Category-wise reports | O | Item-wise, Category-wise | Items ranked by quantity; categories as expandable rows (LRP-D16). | 4 | 5 |
 | [LRP-08](../../features/lite-reports/08-discount-report.md) | View the Discount Report | O | Discount | Discounted orders; a row opens the order in a sheet. | 4 | 3 |
-| [LRP-09](../../features/lite-reports/09-download-a-report.md) | Download a report | O | Any report, My Downloads | PDF built on the phone, saved to Downloads as `<report>_<from>_<to>`. A CSV is requested from the server (toast `Report requested. Find it in My Downloads.`), then saved from `My Downloads` when `Ready` (LRP-D20). Sales Summary offers PDF and CSV. | 12 | 8 |
+| [LRP-09](../../features/lite-reports/09-download-a-report.md) | Download a report | O | Any report, My Downloads | PDF built on the phone, saved to Downloads as `<report>_<from>_<to>`. A CSV is requested from the server (toast `Report requested. Find it in My Downloads.`), then saved from `My Downloads` when `Ready` (LRP-D20). Sales Summary offers PDF and CSV. | 13 | 8 |
 
 ## 3. Functional requirements
 

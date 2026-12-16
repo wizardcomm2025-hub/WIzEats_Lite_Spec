@@ -94,6 +94,7 @@ Built in the app 2026-12-15 (LRP-D20). Owner only. Opened from the button at the
 
 | Part | Content |
 |---|---|
+| Day groups *(LRP-D26, to fix)* | The rows are grouped by the day they were requested. A `Today` heading holds today's requests; each older day has its own heading with its date (`<d Mon yyyy>`, proposed, LRP-Q17), newest day first. No heading for a day without requests |
 | Row | One per requested file: the report, its range and when it was requested (`report`, `range`, `requested`), and a status chip |
 | Status chip | `Ready`, `Failed`, `Expired`, or `Waiting` / `Preparing` with a progress bar (`progress`) |
 | Download icon | Only when `ready` is true. A tap fetches the file and saves the CSV to the phone's Downloads folder |
@@ -181,7 +182,7 @@ API built 2026-12-11; app built 2026-12-14 (not committed yet), on the page temp
 
 | Report | Content |
 |---|---|
-| KOT Report | Cards `KOTs sent`, `Orders with KOTs`, `Items sent`, `Avg KOTs per order`; list of KOT cards (`KOT number`, order number with an `Open` tag when unpaid, time, `For`, `3 items · 5 qty`), newest first, `Load More`; a tap opens the ticket sheet (below). No status |
+| KOT Report *(LRP-D25, to fix: a channel filter, `All channels` plus each channel; look and place not decided, LRP-Q16)* | Cards `KOTs sent`, `Orders with KOTs`, `Items sent`, `Avg KOTs per order`; list of KOT cards (`KOT number`, order number with an `Open` tag when unpaid, time, `For`, `3 items · 5 qty`), newest first, `Load More`; a tap opens the ticket sheet (below). No status |
 | Zone/Table Wise Report | Cards `Dine In revenue`, `Dine In orders`, `Avg order value`; expandable zone rows with their tables (idle tables greyed) and a total; no `time occupied` while it is not recorded |
 | Cash Report | Cards `Cash received`, `Change given`, `Net cash`, `Cash payments`; a check line (matches or not); `Cash by day` (not for a one-day range); the list of cash payments with a `Split` tag, `Load More` |
 

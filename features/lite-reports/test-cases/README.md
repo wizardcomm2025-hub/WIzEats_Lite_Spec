@@ -93,6 +93,7 @@ Additional fixtures:
 | 08 | AC4 detail | T03 | — |
 | 08 | AC5 no discounts | T04 | D03 |
 | 10 | AC1–AC4 KOT list, paging, no status | T01–T04 | D01–D05 |
+| 10 | AC6 / AC7 channel filter (LRP-D25, to fix) | T06 | D06, D07 |
 | 11 | AC1–AC4 zones, idle tables, turnover | T01–T03 | D01–D03 |
 | 12 | AC1–AC4 cash totals, check, split, one source | T01–T04 | D01–D04 |
 | 09 | AC1 / AC2 file name | T01 | — |
@@ -102,6 +103,7 @@ Additional fixtures:
 | 09 | AC8 toasts; AC9 empty | T05, T06 | — |
 | 09 | AC11 Sales Summary sheet; AC12 request; AC13 PDF | T02, T08, T12 | D03 |
 | 09 | AC14 fallback; AC15–AC17 My Downloads | T09–T12 | D04–D08 |
+| 09 | AC18 `My Downloads` grouped by day (LRP-D26, to fix) | T13 | — |
 | 09 | AC10 formula-safe; alt comma | T07 | D02 |
 
 ## Developer endpoint checklist

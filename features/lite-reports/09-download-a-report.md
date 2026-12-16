@@ -30,7 +30,7 @@ The owner downloads exactly what the report shows for the selected range. Single
    - formula-safe cells (LRP-D10).
 6. The green toast `File saved to Downloads folder` shows at the top (LRP-D14) and hides after 3 s.
 7. **A CSV (since 2026-12-15, LRP-D20)** is requested from the server: the app sends `POST /api/reports/downloads/request` and shows the server's `message` as a success toast, `Report requested. Find it in My Downloads.` Nothing is saved to the phone yet. This applies to every report CSV: Sales Summary, Sales Trend, Day-wise, Payment Mode, Order Channel, Item-wise, Category-wise, Tax, Discount, Cash, Zone/Table and KOT.
-8. The owner opens `My Downloads` (the button at the top of the Reports list). The row goes `Waiting` / `Preparing` (with a progress bar), then `Ready`. The list refreshes every 3 s while anything is pending.
+8. The owner opens `My Downloads` (the button at the top of the Reports list). The row goes `Waiting` / `Preparing` (with a progress bar), then `Ready`. The list refreshes every 3 s while anything is pending. *To fix (LRP-D26, asked 2026-12-16):* the list is broken down by the day of the request: `Today` first, then one group per older day, each under its date.
 9. On a `Ready` row the owner taps the download icon. The app fetches `GET /api/reports/downloads/{id}/file` and saves the CSV to the phone's Downloads folder.
 
 ## Alternative flows
@@ -66,6 +66,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 15. Given `My Downloads` is open, then each row shows a chip (`Ready`, `Failed`, `Expired`, or `Waiting` / `Preparing` with a progress bar); the download icon shows only when `ready` is true; `Failed` and `Expired` rows say `Request it again from the report.`
 16. Given `pending` is greater than 0, then the list reloads every 3 s, and stops when `pending` is 0. Given no rows, then `No downloads yet…` shows.
 17. Given a `Ready` row, when the download icon is tapped, then the CSV is saved to the phone's Downloads folder.
+18. **(LRP-D26, to fix)** Given requests made today and on two earlier days, when `My Downloads` opens, then the rows are in three groups: `Today` first, then the two earlier days newest first, each under its date heading; a request made today never shows under an earlier day, and an empty day has no heading.
 
 ## Platform notes
 

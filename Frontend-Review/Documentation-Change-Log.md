@@ -6,7 +6,23 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-16 (latest) — Tax Report: no percentage in the CGST / SGST headings (LRP-D24, to fix)
+## 2026-12-16 (latest) — My Downloads grouped by day (LRP-D26, to fix)
+
+**Why.** The product owner asked on 2026-12-16 that `My Downloads` is broken down by date: today's requests under `Today`, the other days each in their own group. **Layers:** POS app only. **Additive.**
+
+**What changed.** `features/lite-reports/`: README (LRP-D26 *To fix*, LRP-Q17), `09-download-a-report.md` (step 8, AC18), `ui-ux.md` (§4a), tester case LRP-09-T13, test-cases README. `project-overview.md`: bug-fix index row LRP. `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-09 row (13 tester cases). `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: copy of LRP-09-T13 (68 tester cases); counts in both README indexes.
+
+**Test cases.** Added: LRP-09-T13 (`Fails until LRP-D26 is fixed`). Updated: none. Removed: none.
+
+## 2026-12-16 — KOT Report: channel filter (LRP-D25, to fix)
+
+**Why.** The product owner asked on 2026-12-16 for a channel filter on the KOT Report. **Layers:** API (one optional request field, proposed) and POS app. **Additive:** without the field the report is as today.
+
+**What changed.** `features/lite-reports/`: README (LRP-D25 *To fix*, LRP-Q16), `10-kot-report.md` (flow, alternative flows, AC6, AC7, open questions), `api-contract.md` (KOT extra field), `ui-ux.md` (§12a), tester case LRP-10-T06, developer cases LRP-10-D06 and D07, test-cases README. `project-overview.md`: bug-fix index row LRP. **Not changed:** the panel's KOT report (ARP, not asked). There are no `Frontend-` copies of the LRP-10 cases, so none were updated.
+
+**Test cases.** Added: LRP-10-T06, LRP-10-D06, LRP-10-D07 (`Fails until LRP-D25 is fixed`). Updated: none. Removed: none.
+
+## 2026-12-16 — Tax Report: no percentage in the CGST / SGST headings (LRP-D24, to fix)
 
 **Why.** The product owner asked on 2026-12-16 to remove the percentage in brackets from the CGST and SGST headings of the Tax Report. **Layers:** POS app only. **Breaking** for the one case that asserted `2.5%` (LRP-06-T05, now asserts no percentage); no API change.
 

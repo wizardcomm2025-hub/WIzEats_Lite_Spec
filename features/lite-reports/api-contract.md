@@ -146,7 +146,7 @@ Extra fields: `page`, and `all` as for item-wise.
 
 ## `POST /api/reports/kot`
 
-Extra fields: `page`, `all` (20 a page).
+Extra fields: `page`, `all` (20 a page). *To fix (LRP-D25, asked 2026-12-16; proposed, additive):* `channelCode` (optional; nullable string, must exist in `order_channels.channelCode`; otherwise 422 `The selected channel code is invalid.`). With it, `summary` and `kots` cover only KOTs of orders of that channel; without it, all channels as today. Whether the CSV request carries it is open (LRP-Q16).
 
 `data`:
 
