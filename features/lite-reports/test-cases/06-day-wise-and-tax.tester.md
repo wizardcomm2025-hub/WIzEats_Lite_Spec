@@ -11,3 +11,4 @@ Signed in as OWN-A on REST-A unless stated.
 | LRP-06-T03 | AC3 | DAY-A, phone | Open Day-wise; tap today's card. | Each card shows Date, Orders, Total Revenue; the tap expands the other columns. |
 | LRP-06-T04 | AC4, AC7 | DAY-A | Open the Tax Report on `Today`. | Cards `₹1,840.00`, `₹46.00`, `₹46.00`, `₹92.00`; no By tax rate block; `Tax by day` Total equals the cards. |
 | LRP-06-T05 | AC5, AC6 | RATES-2 | Tax Report, `7 days`. | By tax rate rows `0%` (1 order, CGST / SGST ₹0.00) and `5%` (headings `2.5%`); the 0 % order counts in Orders and Taxable value. |
+| LRP-06-T06 | AC9; 07 AC8; **Fails until LRP-D23 is fixed** | DAY-A, phone | On Day-wise, choose `7 days`; tap today's card to expand it; tap the date inside. Then tap the back arrow. | Item-wise opens for today only: range line `<today> · 3 orders`; Paneer Tikka 5, Masala Dosa 3, Lassi 1. The back arrow returns to Day-wise. |

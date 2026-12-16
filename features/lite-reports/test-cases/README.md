@@ -81,6 +81,7 @@ Additional fixtures:
 | 05 | AC7 donut colours | T05 | — |
 | 06 | AC1 / AC2 day-wise, zero days | T01, T02 | D01 |
 | 06 | AC3 phone cards | T03 | — |
+| 06 | AC9 tappable date opens Item-wise on that day (LRP-D23, to fix); also 07 AC8 | T06 | — |
 | 06 | AC4–AC7 tax | T04, T05 | D02, D03 |
 | 06 | AC8 odd paise | — | D04 |
 | 07 | AC1–AC3 item-wise | T01 | D01 |

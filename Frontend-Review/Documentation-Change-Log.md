@@ -6,7 +6,21 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-15 (latest) — App work of 2026-12-15, part 2: LRP-D21, ARP-D23 app part, LRP-D22 (partly), restored download text
+## 2026-12-16 (latest) — Day-wise date opens Item-wise on that day (LRP-D23, to fix)
+
+**Why.** The product owner asked on 2026-12-16 that, on the Day-wise Sales Report, the date inside an expanded day card is tappable and opens the Item-wise Sales Report for the tapped day. **Layers:** POS app only; the API already takes `from` and `to`. **Additive** (new decision, one new case); no existing behaviour changed.
+
+**What changed.**
+
+- `features/lite-reports/`: README (LRP-D23 *To fix*; open question LRP-Q14; status line), `06` (main flow, alternative flow, AC9, open questions), `07` (trigger, alternative flow, AC8), `ui-ux.md` (§3a row, §9 row), tester case LRP-06-T06, test-cases README. `project-overview.md`: bug-fix index row LRP.
+- `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-06 row (6 tester cases), open questions.
+- `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: new copy LRP-06-T06 (66 tester cases); counts in both README indexes.
+
+**Not decided (LRP-Q14).** Whether the one-day view replaces the shared range of LRP-D21, the chips shown on Item-wise, the tablet, days with no orders, and the collapsed card's date.
+
+**Test cases.** Added: LRP-06-T06 (`Fails until LRP-D23 is fixed`). Updated: none. Removed: none.
+
+## 2026-12-15 — App work of 2026-12-15, part 2: LRP-D21, ARP-D23 app part, LRP-D22 (partly), restored download text
 
 **Why.** The app developer reported on 2026-12-15 that LRP-D21 (shared date range) and the Sales Summary's Items Sold and Cash box cards (ARP-D23) are fixed in the app, that LRP-D22 is partly built with a different look from the spec's proposal, and asked to restore the download text that commit `aaf48ff` removed from `features/lite-reports/api-contract.md`. **Layers:** POS app. **Breaking** for the cue proposed in LRP-D22 (blue dotted-underlined label instead of a chevron and pressed fill); otherwise status changes and additive cards.
 
