@@ -104,6 +104,7 @@ Additional fixtures:
 | 09 | AC11 Sales Summary sheet; AC12 request; AC13 PDF | T02, T08, T12 | D03 |
 | 09 | AC14 fallback; AC15–AC17 My Downloads | T09–T12 | D04–D08 |
 | 09 | AC18 `My Downloads` grouped by day (LRP-D26, to fix) | T13 | — |
+| 09 | AC19 `Download as` sheet: `✕`, no `Cancel`, side by side (LRP-D27, to fix) | T14 | — |
 | 09 | AC10 formula-safe; alt comma | T07 | D02 |
 
 ## Developer endpoint checklist

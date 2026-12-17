@@ -6,7 +6,15 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-16 (latest) — My Downloads grouped by day (LRP-D26, to fix)
+## 2026-12-17 (latest) — `Download as` sheet like the other sheets (LRP-D27, to fix)
+
+**Why.** The product owner asked on 2026-12-17 that every `Download as` sheet (Sales Summary, Payment Mode, Order Channel, Tax) looks like the other bottom sheets: a `✕` at the top, no `Cancel` button, and `PDF` and `CSV` side by side. **Layers:** POS app only. **Additive** (a look change; what the buttons do is unchanged).
+
+**What changed.** `features/lite-reports/`: README (LRP-D27 *To fix*, LRP-Q18; LRP-D18 note), `09-download-a-report.md` (step 2, alternative flow, AC19), `ui-ux.md` (§4, §3a, §14), tester case LRP-09-T14, LRP-09-T02 (the sheet without `Cancel`), test-cases README. `project-overview.md`: bug-fix index row LRP. `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-09 row (14 tester cases). `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: copy of LRP-09-T14, T02 text (69 tester cases); counts in both README indexes.
+
+**Test cases.** Added: LRP-09-T14 (`Fails until LRP-D27 is fixed`). Updated: LRP-09-T02. Removed: none.
+
+## 2026-12-16 — My Downloads grouped by day (LRP-D26, to fix)
 
 **Why.** The product owner asked on 2026-12-16 that `My Downloads` is broken down by date: today's requests under `Today`, the other days each in their own group. **Layers:** POS app only. **Additive.**
 

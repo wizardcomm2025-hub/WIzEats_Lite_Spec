@@ -21,7 +21,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 ## Main flow
 
 1. **Single-format reports** (Sales Trend, Day-wise, Item-wise, Category-wise, Discount → CSV) start the download straight away. *(Before 2026-12-15 Sales Summary was PDF only.)*
-2. **Two-format reports** (Sales Summary, Payment Mode, Order Channel, Tax) open the bottom sheet `Download as`, with `PDF`, `CSV` and `Cancel`. *(Sales Summary joined on 2026-12-15, LRP-D20.)*
+2. **Two-format reports** (Sales Summary, Payment Mode, Order Channel, Tax) open the bottom sheet `Download as`, with `PDF`, `CSV` and `Cancel`. *(Sales Summary joined on 2026-12-15, LRP-D20.)* *To fix (LRP-D27, asked 2026-12-17): the sheet has a `✕` at the top and no `Cancel`, and `PDF` and `CSV` sit side by side. The text above is how it is built today.*
 3. **A PDF** is written to the Downloads folder as `<file key>_<from>_<to>.<pdf|csv>`, for example `tax_report_2026-11-01_2026-11-04.pdf`. *(The name of a CSV saved from `My Downloads` is not reported, LRP-Q11.)*
 4. **A PDF** is A4. Its header has the restaurant name, report name, date range and the generated date and time. Charts are inline SVG with the period total above (LRP-D17). The Sales Summary PDF holds all six sections.
 5. **A CSV** is UTF-8:
@@ -38,7 +38,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 - **Empty range.** The download button is disabled at 40 % opacity.
 - **Writing fails.** The red toast `Couldn't save the file. Try again.`
 - **Storage permission refused** (Android 9 and earlier). Decided 2026-12-09 (LRP-Q8): today's `Storage permission denied`.
-- **Cancel** in the sheet. Nothing is downloaded.
+- **Cancel** in the sheet. Nothing is downloaded. *(LRP-D27, to fix: the `Cancel` button is removed; the `✕` at the top, or a tap outside, closes the sheet and nothing is downloaded.)*
 - **The server does not support the report** (the request answers 404, 405 or 422 on `report`). The app builds the CSV on the phone as before. **Sales Summary** has no phone CSV builder: the toast `The CSV isn't available yet. Try again later.` (LRP-Q10).
 - **A `Failed` or `Expired` row.** The row says `Request it again from the report.` There is no retry button; the owner requests the CSV again from the report.
 - **No requests yet.** `My Downloads` shows `No downloads yet…`.
@@ -67,6 +67,7 @@ The owner downloads exactly what the report shows for the selected range. Single
 16. Given `pending` is greater than 0, then the list reloads every 3 s, and stops when `pending` is 0. Given no rows, then `No downloads yet…` shows.
 17. Given a `Ready` row, when the download icon is tapped, then the CSV is saved to the phone's Downloads folder.
 18. **(LRP-D26, to fix)** Given requests made today and on two earlier days, when `My Downloads` opens, then the rows are in three groups: `Today` first, then the two earlier days newest first, each under its date heading; a request made today never shows under an earlier day, and an empty day has no heading.
+19. **(LRP-D27, to fix)** Given Sales Summary, Payment Mode, Order Channel or Tax, when the download icon is tapped, then the sheet `Download as` shows a `✕` at the top and no `Cancel` button, with `PDF` and `CSV` side by side in one row. Tapping `✕` (or outside the sheet) closes it and downloads nothing; `PDF` and `CSV` do what they did before.
 
 ## Platform notes
 

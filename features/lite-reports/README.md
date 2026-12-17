@@ -111,6 +111,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D17 | Accepted (2026-12-09) | PDF charts are inline SVG |
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
 | LRP-D19 | **Fixed in code 2026-12-11** (API); **fixed in the app 2026-12-14** | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
+| LRP-D27 | **To fix** (new 2026-12-17, asked by the product owner; app only) | The `Download as` sheet matches the other sheets: a `✕` at the top, no `Cancel` button, and `PDF` and `CSV` side by side |
 | LRP-D26 | **To fix** (new 2026-12-16, asked by the product owner; app only) | `My Downloads` is grouped by day: today's requests under `Today`, the other days each under their own date |
 | LRP-D25 | **Fixed in code 2026-12-17** (new 2026-12-16, asked by the product owner; API and app) | The KOT Report has a channel filter (`All channels` and each channel) |
 | LRP-D24 | **To fix** (new 2026-12-16, asked by the product owner; app only) | The Tax Report's `By tax rate` headings read `CGST` and `SGST`, with no percentage in brackets |
@@ -210,6 +211,13 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Not built:** the chevron `›` and the pressed fill on the three rows above (replaced by the blue label), and the one-line hints under charts (`Tap a bar for details` and the others). Whether charts should get the hints is a question for the product owner (LRP-Q13).
   - **Not tappable:** KPI cards, plain table rows (Zone/Table rows included, decided 2026-12-15), and the range line. The Cash report's payment rows stay tappable.
   - **Tests:** LRP-02-T12 (the three labelled rows) partly passes; LRP-02-T13 (chart hints) still fails, and keeps `Fails until LRP-D22 is fixed`.
+- **LRP-D27: To fix (new 2026-12-17, asked by the product owner). App only; no API change.** *Today:* the `Download as` bottom sheet (Sales Summary, Payment Mode, Order Channel, Tax) lists `PDF` and `CSV` one under the other, with a `Cancel` button at the bottom and no `✕`. *Target:* **it looks like the app's other bottom sheets** (the Custom range, the order detail, the KOT ticket).
+  - **Close icon:** a `✕` at the top of the sheet, as in the other sheets. A tap on it closes the sheet and downloads nothing.
+  - **No `Cancel` button.** It is removed. A tap outside the sheet still closes it (LRP-D18).
+  - **`PDF` and `CSV` side by side** in one row, with the same size, not one under the other. *Proposed:* each keeps its file icon and its label; the title `Download as` stays.
+  - **Unchanged:** which reports show the sheet, what each choice does (PDF is built on the phone; CSV is requested from the server, LRP-D20) and the toasts.
+  - **Not decided:** which side the `✕` is on, and the exact look of the two buttons (LRP-Q18).
+  - **Tests:** LRP-09-T14 asserts it and carries `Fails until LRP-D27 is fixed`; LRP-09-T02 now describes the sheet without `Cancel`.
 - **LRP-D26: To fix (new 2026-12-16, asked by the product owner). App only; no API change.** *Today:* `My Downloads` is one flat list of requested files, each row showing the report, its range and when it was requested. *Target:* **the list is broken down by the day of the request.**
   - **`Today`:** every request made today (IST) is shown under a `Today` heading.
   - **Other days:** the older requests are shown in one group per day, each under its own date heading. *Proposed heading:* `<d Mon yyyy>`, as in the range line (`14 Dec 2026`); whether the previous day reads `Yesterday` was not said (LRP-Q17).
@@ -242,7 +250,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 - **LRP-D15: Accepted (2026-12-09).** On the Sales Summary's Tax and Discount card, the two links read `Tax report ›` and `Discount report ›`. The design has two `View report ›` links. Every other card keeps `View report ›`.
 - **LRP-D16: Accepted (2026-12-09).** Category-wise is a list of expandable two-line rows, not the 5-column table. Each row shows the category and its revenue, then `<n> items sold · <n> qty sold · <x>% of revenue`. A `Total` row closes the list. A tap expands `Item | Qty sold | Revenue`. Accepted for the phone. As built, the tablet shows the same list.
 - **LRP-D17: Accepted (2026-12-09).** PDF charts are inline SVG in the PDF's page, not static images. The period total is still printed above each chart.
-- **LRP-D18: Accepted (2026-12-09).** On a phone, the Android back button doesn't close a bottom sheet (the Custom range, `Download as`, the order detail). This is the existing behaviour of the shared `BottomSheetModal`. The `✕` button (or `Cancel` in `Download as`) or a tap outside closes the sheet. On a tablet, back closes the dialog.
+- **LRP-D18: Accepted (2026-12-09).** On a phone, the Android back button doesn't close a bottom sheet (the Custom range, `Download as`, the order detail). This is the existing behaviour of the shared `BottomSheetModal`. The `✕` button (or `Cancel` in `Download as`, until LRP-D27 is built) or a tap outside closes the sheet. On a tablet, back closes the dialog.
 - *Status history:* LRP-D1 to D13 were *To build (2026-12-08)*. The table showed *API built 2026-12-08; app to build* for D3 to D8, D11 and D12 (D4: API built 2026-12-09). The app was built on 2026-12-09.
 
 **Inherited:**
@@ -308,6 +316,7 @@ LRP-Q3 to Q5 come from the document's *Open items*. The others were found while 
 - **LRP-Q9: White text on `primary`.** The document fills the active chip and toggle with `primary` `#F8A94C` and white text, which is only about 2:1 contrast. ARP-D12 says the panel uses `primary-strong` `#C2410C` for white-text fills, and that the same change applies to the Lite Reports Spec. Adopt `#C2410C` for white-text fills in the app, or keep `#F8A94C` with dark text? **Open — needs answer.**
 
   **Resolved 2026-12-09:** kept as it is: `primary` `#F8A94C` with white text, as in the document. The app is built that way (2026-12-09).
+- **LRP-Q18: The look of the `Download as` sheet (new 2026-12-17, LRP-D27; needs the product owner or designer).** The request says "like the other sheets" but gave no more. *Proposal:* the `✕` on the same side and in the same style as the other bottom sheets (the app's shared sheet header); `PDF` and `CSV` as two equal buttons in one row, each with its file icon above or beside its label; the title `Download as` kept. Not said: whether the sheet can still be closed by a tap outside (kept, LRP-D18) and whether the buttons show a loading state while the CSV is requested. **Open.**
 - **LRP-Q17: `My Downloads` day groups (new 2026-12-16, LRP-D26; needs the product owner and the app).** Not said in the request:
   - **(a) The heading of other days.** `<d Mon yyyy>`, or `Yesterday` for the day before and dates after that? *Proposal:* the date only, as in the range line.
   - **(b) The day.** The `requested` value's format and time zone were not reported; the day must be an IST day, as in the rest of Reports. To confirm with the app and backend.

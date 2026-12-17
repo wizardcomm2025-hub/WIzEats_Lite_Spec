@@ -69,7 +69,7 @@ LRP-D22 (*partly fixed in the app 2026-12-15*). Nothing else in a report is tapp
 | KOT | KOT row (its title) | KOT slip sheet, with `Print` | Blue dotted-underlined label |
 | Cash | Payment row | Order sheet *(in the app since 2026-12-14; kept, decided 2026-12-15, LRP-Q13)* | Blue dotted-underlined label |
 | Error / empty | `Retry` | Reloads the report | Button |
-| Sheets | `✕`, `Cancel` | Closes the sheet | Icon / button |
+| Sheets | `✕`, `Cancel` *(`Cancel` is removed from `Download as` by LRP-D27, to fix)* | Closes the sheet | Icon / button |
 
 Not tappable: KPI cards, plain table rows (Day-wise's other cells and `Total` row, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows, decided 2026-12-15), the range line and the section labels.
 
@@ -81,7 +81,7 @@ Not tappable: KPI cards, plain table rows (Day-wise's other cells and `Total` ro
 | Refresh | Pull down. When a report already on screen reloads (another chip), the `Updating…` banner shows |
 | Empty | Icon (48), `No paid orders in this period`, then the range, centred in the space below the chips (phone and tablet). Download disabled (40 % opacity) |
 | Error / offline | Icon, `Couldn't load this report`, `Retry` (primary, outlined), centred below the chips like Empty. Pull to refresh still works |
-| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Sales Summary, Payment Mode, Order Channel, Tax; Sales Summary since 2026-12-15) |
+| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Sales Summary, Payment Mode, Order Channel, Tax; Sales Summary since 2026-12-15). *To fix (LRP-D27, asked 2026-12-17):* `✕` at the top, no `Cancel`, `PDF` and `CSV` side by side; the line above is how it is built today |
 | CSV requested | Success toast with the server's message: `Report requested. Find it in My Downloads.` No file is saved at that moment (LRP-D20) |
 | CSV not available | Toast `The CSV isn't available yet. Try again later.` Sales Summary only, when the server does not support the report (LRP-D20, LRP-Q10) |
 | Saved | Green toast at the top (LRP-D14; the design has the bottom): `File saved to Downloads folder` (3 s) |
@@ -256,7 +256,7 @@ The colours were sampled from the User Guide screenshots. The document marks thr
 | Segmented toggle | `Daily` \| `Weekly` \| `Monthly`, full width, 36 tall | Active: primary. Unavailable: 40 %, not tappable. Hidden for one day | Sales Trend, Sales Summary trends |
 | Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | The first column stays fixed while the others scroll sideways; on a wide tablet pane the columns stretch to fill the card | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
 | Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise (phone and tablet, LRP-D16), Day-wise phone cards |
-| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel` | Two-format reports only | Sales Summary, Payment Mode, Order Channel, Tax |
+| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel`. *To fix (LRP-D27): a `✕` at the top, no `Cancel`, the two buttons in one row* | Two-format reports only | Sales Summary, Payment Mode, Order Channel, Tax |
 | Toast | Top (LRP-D14); green / red | Hides after 3 s | Every report |
 | Empty and error states | Icon 48, title (body strong), one line (body, ink-muted); error adds `Retry` | Pull to refresh works | Every report |
 
