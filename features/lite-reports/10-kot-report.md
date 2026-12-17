@@ -21,15 +21,15 @@ The KOT Report lists every kitchen ticket sent in the range, paid order or not, 
 2. **List:** KOT number, order number, sent time (IST), `For` (`Main Hall · Table 2` or the channel), items and quantity, an `order_paid` flag (the panel shows an `Open` tag when false), newest first, 20 a page (`page`, `all`).
 3. The ticket (restaurant, KOT, order, time, for, items, note) is shown from the row's `items` and `note`; the panel opens it in a dialog without a Print button.
 4. **App:** tapping a KOT opens a bottom sheet laid out like the printed KOT slip ([ui-ux.md §12a](./ui-ux.md#12a-kot-zonetable-and-cash-reports-lrp-d19)); `Print` reprints the KOT through the same print path as a fresh KOT. No new KOT is created.
-5. **Channel filter (LRP-D25, to fix).** A filter with `All channels` (default) and each channel narrows the list, and the summary cards, to the KOTs of orders of that channel. The request carries `channelCode` (proposed; [api-contract.md](./api-contract.md#post-apireportskot)). Look, place and the open points are in LRP-Q16.
+5. **Channel filter (LRP-D25, fixed in code 2026-12-17).** A filter with `All channels` (default) and each channel narrows the list, and the summary cards, to the KOTs of orders of that channel. The request carries `channelCode` (proposed; [api-contract.md](./api-contract.md#post-apireportskot)). Look, place and the open points are in LRP-Q16.
 
 ## Alternative flows
 
 - **No KOTs in the range:** zeros, `kots` empty.
 - **Unpaid order:** its KOTs are listed (`order_paid` false); the other reports never count unpaid orders.
 - **KOT number:** `<order number>/KO-<n>`, sorted by time, then length, then number.
-- **A channel with no KOTs in the range (LRP-D25, to fix).** Zeros in the cards, an empty list, and the empty state `No KOTs in this period`.
-- **An unknown `channelCode` (LRP-D25, to fix).** 422 `The selected channel code is invalid.`
+- **A channel with no KOTs in the range (LRP-D25, fixed in code 2026-12-17).** Zeros in the cards, an empty list, and the empty state `No KOTs in this period`.
+- **An unknown `channelCode` (LRP-D25, fixed in code 2026-12-17).** 422 `The selected channel code is invalid.`
 
 ## Acceptance criteria
 
@@ -38,8 +38,8 @@ The KOT Report lists every kitchen ticket sent in the range, paid order or not, 
 3. Given 24 KOTs, then page 1 has 20 rows with `has_more` true and page 2 has 4.
 4. Then no row has a `status`, and the panel's list has no Status column and no Print button.
 5. Given the app and a saved printer, when the owner taps a KOT and then `Print`, then the KOT prints like a fresh KOT slip, and no new KOT is sent.
-6. **(LRP-D25, to fix)** Given KZC-DAY and the channel `Takeaway`, then `kots_sent` 2 (A/3 and A/4), `paid_orders` 1, `open_orders` 1, and only those two KOTs are listed; given `Dine In`, then `kots_sent` 2 (A/1 and A/2). Given `All channels`, then the result is as in AC1.
-7. **(LRP-D25, to fix)** Given a `channelCode` that does not exist, then 422 `The selected channel code is invalid.`
+6. **(LRP-D25, fixed in code 2026-12-17)** Given KZC-DAY and the channel `Takeaway`, then `kots_sent` 2 (A/3 and A/4), `paid_orders` 1, `open_orders` 1, and only those two KOTs are listed; given `Dine In`, then `kots_sent` 2 (A/1 and A/2). Given `All channels`, then the result is as in AC1.
+7. **(LRP-D25, fixed in code 2026-12-17)** Given a `channelCode` that does not exist, then 422 `The selected channel code is invalid.`
 
 ## Platform notes
 

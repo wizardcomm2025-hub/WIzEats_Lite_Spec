@@ -146,13 +146,14 @@ Extra fields: `page`, and `all` as for item-wise.
 
 ## `POST /api/reports/kot`
 
-Extra fields: `page`, `all` (20 a page). *To fix (LRP-D25, asked 2026-12-16; proposed, additive):* `channelCode` (optional; nullable string, must exist in `order_channels.channelCode`; otherwise 422 `The selected channel code is invalid.`). With it, `summary` and `kots` cover only KOTs of orders of that channel; without it, all channels as today. Whether the CSV request carries it is open (LRP-Q16).
+Extra fields: `page`, `all` (20 a page). **Fixed in code 2026-12-17 (LRP-D25, asked 2026-12-16; additive):** `channelCode` (optional; nullable string, must exist in `order_channels.channelCode`; otherwise 422 `The selected channel code is invalid.`). With it, `summary` and `kots` cover only KOTs of orders of that channel; without it (or null), all channels as today. A real channel with no KOTs in the range gives zeros and an empty list. Whether the CSV request carries it is open (LRP-Q16).
 
 `data`:
 
 - `summary`: { `kots_sent`, `orders_with_kots`, `paid_orders`, `open_orders`, `items_sent` (total quantity), `avg_kots_per_order` }.
 - `kots`: [ { `kotId` (hex), `kot_number`, `orderId` (hex), `order_number`, `sent_at` (IST), `channel`, `zone`, `table`, `for` (`Main Hall · Table 2` or the channel name), `item_count`, `qty`, `order_paid`, `note`, `items`: [ { `name`, `qty` } ] } ], newest first.
 - `page`, `per_page`, `total_kots`, `has_more`.
+- *LRP-D25, fixed in code 2026-12-17:* `channel_code` (the chosen code or null), `all_kots` (KOTs of all channels in the range) and `channels`: [ { `code`, `name`, `kots` } ], the channels that have KOTs in the range, counted over the whole range so the app can draw its filter.
 
 ## `POST /api/reports/zone-table`
 

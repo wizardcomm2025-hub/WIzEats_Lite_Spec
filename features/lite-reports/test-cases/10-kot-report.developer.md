@@ -11,5 +11,5 @@ Fixture KZC-DAY (today, one restaurant): zones Main Hall (2 tables) and Balcony 
 | LRP-10-D03 | Paging | 20 more KOTs; `page` 1, then 2 | 20 rows and `has_more` true; then 4 rows; `total_kots` 24 |
 | LRP-10-D04 | Empty | another restaurant | `kots_sent` 0 |
 | LRP-10-D05 | Auth | no token | 401 |
-| LRP-10-D06 | Business rule; **Fails until LRP-D25 is fixed** (proposed field, LRP-Q16) | `kot` with `channelCode` of Takeaway; then of Dine In; then without it | Takeaway: `kots_sent` 2, `paid_orders` 1, `open_orders` 1, rows A/4 and A/3; Dine In: `kots_sent` 2 (A/2, A/1); without: 4, as D01 |
-| LRP-10-D07 | Input; **Fails until LRP-D25 is fixed** | `kot` with `channelCode` "NOPE" | 422 `The selected channel code is invalid.` |
+| LRP-10-D06 | Business rule; Fixed in code 2026-12-17 (LRP-D25) (proposed field, LRP-Q16) | `kot` with `channelCode` of Takeaway; then of Dine In; then without it | Takeaway: `kots_sent` 2, `paid_orders` 1, `open_orders` 1, rows A/4 and A/3; Dine In: `kots_sent` 2 (A/2, A/1); without: 4, as D01 |
+| LRP-10-D07 | Input; Fixed in code 2026-12-17 (LRP-D25) | `kot` with `channelCode` "NOPE" | 422 `The selected channel code is invalid.` |

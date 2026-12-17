@@ -112,7 +112,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
 | LRP-D18 | Accepted (2026-12-09) | On a phone, the Android back button doesn't close a bottom sheet |
 | LRP-D19 | **Fixed in code 2026-12-11** (API); **fixed in the app 2026-12-14** | Three more reports on the same endpoint: KOT, Zone/Table wise, Cash |
 | LRP-D26 | **To fix** (new 2026-12-16, asked by the product owner; app only) | `My Downloads` is grouped by day: today's requests under `Today`, the other days each under their own date |
-| LRP-D25 | **To fix** (new 2026-12-16, asked by the product owner; API and app) | The KOT Report has a channel filter (`All channels` and each channel) |
+| LRP-D25 | **Fixed in code 2026-12-17** (new 2026-12-16, asked by the product owner; API and app) | The KOT Report has a channel filter (`All channels` and each channel) |
 | LRP-D24 | **To fix** (new 2026-12-16, asked by the product owner; app only) | The Tax Report's `By tax rate` headings read `CGST` and `SGST`, with no percentage in brackets |
 | LRP-D23 | **To fix** (new 2026-12-16, asked by the product owner; app only) | A day's date in the Day-wise report (phone: in the expanded card; tablet: in the table) is tappable and opens the Item-wise Sales Report for that day |
 | LRP-D22 | **Partly fixed in the app 2026-12-15** (new 2026-12-15, asked by the product owner; chart hints not built) | Every tappable item in a report shows that it can be tapped, and each report's tappable items are listed |
@@ -217,7 +217,7 @@ Design decisions come from the document of 4 Nov 2026 and from the answers of 20
   - **Unchanged:** the row, its chip, the download icon, the `Failed` / `Expired` text, the 3 s refresh while anything is pending, the empty state and paging (LRP-D20). A request that is still `Waiting` or `Preparing` stays in the group of the day it was requested.
   - **Day of a request:** taken from the row's `requested` value. Its format and time zone were not reported (LRP-Q17), so the app's grouping rule cannot be stated more exactly.
   - **Tests:** LRP-09-T13 asserts it and carries `Fails until LRP-D26 is fixed`.
-- **LRP-D25: To fix (new 2026-12-16, asked by the product owner). API and app.** *Today:* the KOT Report lists every KOT of the range, for all channels. *Target:* **the owner can filter the KOT Report by order channel.**
+- **LRP-D25: Fixed in code 2026-12-17, not committed yet (new 2026-12-16, asked by the product owner). API and app.** *Today:* the KOT Report lists every KOT of the range, for all channels. *Target:* **the owner can filter the KOT Report by order channel.**
   - **Options:** `All channels` (the default) and each channel, the same list as the Order History filter sheet (`All Channels` plus each active channel; [HIST 03](../order-history/03-filter-and-search.md)). *Proposed.*
   - **Request:** one optional field on `POST /api/reports/kot`, `channelCode` (nullable string, must exist in `order_channels.channelCode`), as in Order History (HIST-D1); an unknown code gives 422 `The selected channel code is invalid.` *Proposed name and rule; additive: without it the report is as today.*
   - **Effect:** only the KOTs of orders of that channel are listed, and the four summary cards count only those. *Proposed (LRP-Q16).*
