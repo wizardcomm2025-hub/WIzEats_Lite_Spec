@@ -67,7 +67,7 @@ Additional fixtures:
 | 03 | AC1–AC5 figures | T01, T02, T03 | D01 |
 | 03 | AC6 links; AC7 one day | T04, T05 | — |
 | 03 | AC8 all channels | T06 | D02 |
-| 03 | AC11 four KPI cards, five figures (LRP-D28, to fix) | T09 | — |
+| 03 | AC11 four KPI cards, five figures (LRP-D28, fixed in the app 2026-12-17) | T09 | — |
 | 03 | Alt: no Dine In; short-paid | T07 | D03, D04 |
 | 03 | AC9 / AC10 Items Sold and Cash box; no `cash_box` | T08 | D05 |
 | 04 | AC1 / AC2 toggle availability | T01, T02 | D01 |
@@ -105,7 +105,7 @@ Additional fixtures:
 | 09 | AC11 Sales Summary sheet; AC12 request; AC13 PDF | T02, T08, T12 | D03 |
 | 09 | AC14 fallback; AC15–AC17 My Downloads | T09–T12 | D04–D08 |
 | 09 | AC18 `My Downloads` grouped by day (LRP-D26, to fix) | T13 | — |
-| 09 | AC19 `Download as` sheet: `✕`, no `Cancel`, side by side (LRP-D27, to fix) | T14 | — |
+| 09 | AC19 `Download as` sheet: `✕`, no `Cancel`, side by side (LRP-D27, fixed in the app 2026-12-17) | T14 | — |
 | 09 | AC10 formula-safe; alt comma | T07 | D02 |
 
 ## Developer endpoint checklist

@@ -69,7 +69,7 @@ LRP-D22 (*partly fixed in the app 2026-12-15*). Nothing else in a report is tapp
 | KOT | KOT row (its title) | KOT slip sheet, with `Print` | Blue dotted-underlined label |
 | Cash | Payment row | Order sheet *(in the app since 2026-12-14; kept, decided 2026-12-15, LRP-Q13)* | Blue dotted-underlined label |
 | Error / empty | `Retry` | Reloads the report | Button |
-| Sheets | `✕`, `Cancel` *(`Cancel` is removed from `Download as` by LRP-D27, to fix)* | Closes the sheet | Icon / button |
+| Sheets | `✕`, `Cancel` *(`Cancel` is removed from `Download as` by LRP-D27, fixed in the app 2026-12-17)* | Closes the sheet | Icon / button |
 
 Not tappable: KPI cards, plain table rows (Day-wise's other cells and `Total` row, Tax, Payment Mode, Order Channel, Item-wise rows, Zone/Table rows, decided 2026-12-15), the range line and the section labels.
 
@@ -81,7 +81,7 @@ Not tappable: KPI cards, plain table rows (Day-wise's other cells and `Total` ro
 | Refresh | Pull down. When a report already on screen reloads (another chip), the `Updating…` banner shows |
 | Empty | Icon (48), `No paid orders in this period`, then the range, centred in the space below the chips (phone and tablet). Download disabled (40 % opacity) |
 | Error / offline | Icon, `Couldn't load this report`, `Retry` (primary, outlined), centred below the chips like Empty. Pull to refresh still works |
-| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Sales Summary, Payment Mode, Order Channel, Tax; Sales Summary since 2026-12-15). *To fix (LRP-D27, asked 2026-12-17):* `✕` at the top, no `Cancel`, `PDF` and `CSV` side by side; the line above is how it is built today |
+| Download sheet | `Download as` · `PDF` · `CSV` · `Cancel` (Sales Summary, Payment Mode, Order Channel, Tax; Sales Summary since 2026-12-15). *Fixed in the app 2026-12-17 (LRP-D27):* the shared sheet's `✕` at the top, no `Cancel`, `PDF` and `CSV` side by side in one row, equal width, each with its file icon, no loading state on the buttons; the line above is how it was built before (history) |
 | CSV requested | Success toast with the server's message: `Report requested. Find it in My Downloads.` No file is saved at that moment (LRP-D20) |
 | CSV not available | Toast `The CSV isn't available yet. Try again later.` Sales Summary only, when the server does not support the report (LRP-D20, LRP-Q10) |
 | Saved | Green toast at the top (LRP-D14; the design has the bottom): `File saved to Downloads folder` (3 s) |
@@ -108,7 +108,7 @@ Built in the app 2026-12-15 (LRP-D20). Owner only. Opened from the button at the
 
 | Card (eyebrow / title) | Content | Link |
 |---|---|---|
-| KPI cards *(LRP-D28, to fix: four cards, not five, with the same five figures; proposed: `ITEMS SOLD` as the second line of the `TOTAL ORDERS` card, LRP-Q19. The row below is how it is built today)* | `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD` (from `kpi.items_sold`; ARP-D23, built in the app 2026-12-15), `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
+| KPI cards *(LRP-D28, fixed in the app 2026-12-17: four cards, not five, with the same five figures; `ITEMS SOLD` is the second line of the `TOTAL ORDERS` card, for example `3` with `9 items sold` under it; the pairing is not confirmed by the product owner, LRP-Q19. The row below is how it was built before, with five cards)* | `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD` (from `kpi.items_sold`; ARP-D23, built in the app 2026-12-15), `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Now four cards: four in one row on a tablet, two rows of two on a phone. The second line of `TOTAL ORDERS` is left out when the server sends no `kpi.items_sold` | — |
 | `COLLECTIONS` / `Cash box` | `Cash received`, `Change given`, `Net cash`, and the number of cash payments (from `cash_box`; ARP-D23, built in the app 2026-12-15). Left out when the server sends no `cash_box`. The exact title and layout were not reported | Link → Cash Report |
 | `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one) | `View report ›` → Payment Mode |
 | `DISTRIBUTION` / `Order Channels` | Donut, legend with counts and %, `Most popular <channel>` | `View report ›` → Order Channel |
@@ -256,7 +256,7 @@ The colours were sampled from the User Guide screenshots. The document marks thr
 | Segmented toggle | `Daily` \| `Weekly` \| `Monthly`, full width, 36 tall | Active: primary. Unavailable: 40 %, not tappable. Hidden for one day | Sales Trend, Sales Summary trends |
 | Data table | Header row (caption, ink-muted, page-bg), rows 44 tall, Total row body strong on page-bg | The first column stays fixed while the others scroll sideways; on a wide tablet pane the columns stretch to fill the card | Day-wise, Item-wise, Category-wise, Tax, Discount, Payment Mode, Order Channel |
 | Expandable row | Chevron; sub-rows indented 16 | Chevron rotates 90°, 200 ms | Category-wise (phone and tablet, LRP-D16), Day-wise phone cards |
-| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel`. *To fix (LRP-D27): a `✕` at the top, no `Cancel`, the two buttons in one row* | Two-format reports only | Sales Summary, Payment Mode, Order Channel, Tax |
+| Download sheet | `Download as`, `PDF` and `CSV` with file icons, `Cancel`. *Fixed in the app 2026-12-17 (LRP-D27): the shared sheet's `✕` at the top, no `Cancel`, the two buttons in one row, equal width* | Two-format reports only | Sales Summary, Payment Mode, Order Channel, Tax |
 | Toast | Top (LRP-D14); green / red | Hides after 3 s | Every report |
 | Empty and error states | Icon 48, title (body strong), one line (body, ink-muted); error adds `Retry` | Pull to refresh works | Every report |
 

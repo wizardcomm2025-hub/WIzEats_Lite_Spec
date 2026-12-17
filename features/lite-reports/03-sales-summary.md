@@ -18,7 +18,7 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
 
 ## Main flow
 
-1. **KPI cards:** *To fix (LRP-D28, asked 2026-12-17): four cards, not five. All five figures stay; the cards that share are open (LRP-Q19). Proposed: `Items Sold` inside the `Total Orders` card. The list below is the five figures and how they are built today.*
+1. **KPI cards:** *Fixed in the app 2026-12-17 (LRP-D28, asked 2026-12-17): four cards, not five. All five figures stay. `Items Sold` is the second line of the `Total Orders` card (for example `3` with `9 items sold` under it); this pairing is not confirmed by the product owner (LRP-Q19, open). The second line is left out when the server sends no `kpi.items_sold`. The list below is the five figures.*
    - `Total Revenue`: the bill total, Taxable value + GST ± Rounding (LRP-D4).
    - `Total Orders`.
    - `Items Sold`: the number of items (quantities) sold in the range, as in the panel (ARP-D23).
@@ -40,7 +40,7 @@ The Sales Summary is today's Dashboard, kept as the owner's one-screen view of t
    - Ranked by quantity, ties broken by revenue (LRP-D8).
    - Link → Item-wise Sales Report.
 6. **Revenue Trend and Order Trend:** the same charts and grouping rules as the Sales Trend Report ([04](./04-sales-trend.md)). Link → Sales Trend Report.
-7. **Layout:** on a phone the cards stack. *(LRP-D28, to fix: the KPI cards are four, two rows of two on a phone and four in a row on a tablet.)* On a tablet, the KPI cards sit four in a row and the section cards pair up two per row.
+7. **Layout:** on a phone the cards stack. *(LRP-D28, fixed in the app 2026-12-17: the KPI cards are four, two rows of two on a phone and four in a row on a tablet.)* On a tablet, the KPI cards sit four in a row and the section cards pair up two per row.
 
 ## Alternative flows
 
@@ -65,7 +65,7 @@ Fixture DAY-A ([test-cases/README.md](./test-cases/README.md#fixtures)), range `
 8. Given CH-ALL, then Order Channels lists Dine In, Takeaway, Delivery and Room Service, and their counts add up to Total Orders.
 9. Given DAY-A, then the cards `Items Sold` (9) and `Cash box` show; the Cash box card shows `Cash received`, `Change given`, `Net cash` and the number of cash payments, the same figures as the Cash Report for the same range, and its link opens the Cash Report on the same range. *(Items Sold and Cash box: ARP-D23, built in the app 2026-12-15.)*
 10. Given a reply without `cash_box`, then no Cash box card shows and the page still loads.
-11. **(LRP-D28, to fix)** Given DAY-A on `Today`, then the Sales Summary shows four KPI cards, not five, and the five figures are all on screen: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Items Sold 9`, `Avg Order Value ₹642.67` and `Table Turnover Rate 0.5x` (`Dine In only`). On a tablet the four cards fit one row; on a phone they fill two rows of two. Which two figures share a card is LRP-Q19 (proposed: `Items Sold` under `Total Orders`).
+11. **(LRP-D28, fixed in the app 2026-12-17)** Given DAY-A on `Today`, then the Sales Summary shows four KPI cards, not five, and the five figures are all on screen: `Total Revenue ₹1,928.00`, `Total Orders 3`, `Items Sold 9`, `Avg Order Value ₹642.67` and `Table Turnover Rate 0.5x` (`Dine In only`). On a tablet the four cards fit one row; on a phone they fill two rows of two. `Items Sold` is the second line of the `Total Orders` card (`3` with `9 items sold` under it); the product owner has not confirmed this pairing (LRP-Q19, open). When the server sends no `kpi.items_sold`, the second line is left out.
 
 ## Platform notes
 

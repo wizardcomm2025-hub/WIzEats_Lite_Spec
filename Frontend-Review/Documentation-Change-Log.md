@@ -6,7 +6,23 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-17 (latest) — FE-Q1 resolved: the app does not open offline (option a)
+## 2026-12-17 (latest) — Fixed in the app: `Download as` sheet (LRP-D27), four KPI cards (LRP-D28), version check (FE-Q2, FE-Q22)
+
+**Why.** The POS app (branch `dev_spec`) now builds three items that the spec marked "To fix". Documents only; no app code is changed here. **Additive** (status changes; no new behaviour is added beyond what was already specified). Nothing else from the earlier entries is rewritten.
+
+**1. LRP-D27 — `Download as` sheet: fixed in the app 2026-12-17.** The sheet uses the shared bottom sheet's own `✕` at the top; `Cancel` is removed; `PDF` and `CSV` sit side by side in one row, equal width, each with its file icon; the title `Download as` stays. A tap outside still closes it and nothing is downloaded; the buttons do what they did before. **LRP-Q18 resolved:** the shared sheet's `✕`, the existing button style, no loading state on the buttons. LRP-D18 no longer mentions `Cancel` as current. `features/lite-reports/`: README (decision row and body, LRP-D18, LRP-Q18), `09-download-a-report.md` (step 2, alternative flow, AC19), `ui-ux.md` (§3a sheets row, §4 Download sheet row, §14 Download sheet row), test-cases README.
+
+**2. LRP-D28 — Sales Summary shows four KPI cards: fixed in the app 2026-12-17.** The cards are `TOTAL REVENUE`, `TOTAL ORDERS`, `AVG ORDER VALUE` and `TABLE TURNOVER`. `Items Sold` is the second line of the `TOTAL ORDERS` card (for example `3` with `9 items sold` under it). This is the pairing the spec proposed in LRP-Q19; it is built, and **still not confirmed by the product owner** (LRP-Q19 stays open). The second line is left out when the server sends no `kpi.items_sold`. Four cards fit one row on a tablet and make two rows of two on a phone. `features/lite-reports/`: README (decision row and body, LRP-Q19 note), `03-sales-summary.md` (step 1, step 7, AC11), `ui-ux.md` (§5 KPI-card row), test-cases README.
+
+**3. FE-Q2 and FE-Q22 — version check (FE-01): built in the app 2026-12-17.** The app is outdated only when the installed version is older than `android_p1`; a same or newer build opens normally. Parts are compared as numbers (`1.0.10` is newer than `1.0.9`; `1.0` equals `1.0.0`). The `Update Required` screen reads `Installed v<installed> · Required v<server>` (the wording proposed on 2026-12-17). **FE-Q22 resolved as proposed:** a leading `v` is ignored; only the leading numbers are read (`1.0.0-beta` is read as `1.0.0`); an unreadable or empty `android_p1` opens the app. `Frontend-Specifications/01-App-Start-and-Version-Check/README.md` (steps 2 and 4, alternative flows, AC8, AC9), `Frontend-Review/Open-Questions.md` (FE-Q2 note, FE-Q22 resolved). FE-Q1, FE-Q3 and FE-Q4 are not changed.
+
+**Also changed.** `project-overview.md`: bug-fix index row LRP (D27 and D28 move to the "fixed" column, app 2026-12-17). `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: copies of LRP-03-T08, T09 and LRP-09-T02, T14.
+
+**Open points (recorded, not decided).** HIST-Q1: the History list row has no `taxPercent`; without it the app shows plain `Tax` and no percentage, so HIST-D6 needs a backend field. LRP-Q17: the format of the `requested` text in My Downloads is still unconfirmed. LRP-Q19: the pairing in LRP-D28 is not confirmed.
+
+**Test cases.** Fixed in the app (the `Fails until …` tag removed): LRP-09-T14 (AC19), LRP-03-T09 (AC11), FE-01-D03, FE-01-D14, FE-01-T09 (AC8, AC9). Updated text: LRP-09-T02 (the sheet has `PDF` and `CSV` side by side and a `✕`, no `Cancel`), LRP-03-T08 (where `Items Sold` shows), FE-01-D14 (adds the FE-Q22 cases). Added or removed: none. The counts in the README indexes do not change.
+
+## 2026-12-17 — FE-Q1 resolved: the app does not open offline (option a)
 
 **Why.** The product owner chose on 2026-12-17: keep blocking until the first version check succeeds, also for a signed-in user. **Layers:** documents only; the app already does this. **Breaking** for AUTH-06 AC1 ("even offline" removed). **What changed.** `Frontend-Review/Open-Questions.md` (FE-Q1 resolved), `Frontend-Specifications/01-App-Start-and-Version-Check/README.md` (first-check alternative flow), `Frontend-Specifications/02-Login-and-Session/README.md` (FR-AUTH-06), `features/auth/06-resume-or-end-session.md` (summary, AC1; the old text kept as history), `Frontend-Test-Cases/01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md` (T04 note), `Frontend-Test-Cases/End-to-End-Test-Cases.md` (step 6), `Frontend-Review/Frontend-Gap-Analysis.md` (D2). **Test cases.** Updated (text only): FE-01-T04, E2E step 6. Added or removed: none. The AUTH-06 copies in `Frontend-Test-Cases/02-Login-and-Session` were not searched for the old wording beyond the "even offline" phrase.
 
