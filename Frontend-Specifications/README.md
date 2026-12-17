@@ -9,7 +9,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | # | Feature | Screens | Use cases | Dev | Tester |
 |---|---|---|---|---|---|
 | 00 | [Frontend architecture](./00-Frontend-Architecture/README.md) (all screens) | — | — | — | — |
-| 01 | [App start & version check](./01-App-Start-and-Version-Check/README.md) | Splash, Update Required / Unable to connect | CFG-01, FE-01, FE-09 | 20 | 13 |
+| 01 | [App start & version check](./01-App-Start-and-Version-Check/README.md) | Splash, Update Required / Unable to connect | CFG-01, FE-01, FE-09 | 21 | 13 |
 | 02 | [Login, PIN & session](./02-Login-and-Session/README.md) | Login, Forgot PIN, Change PIN, Logout | AUTH-01 … 06 | 84 | 66 |
 | 03 | [Restaurant registration & approval](./03-Registration-and-Approval/README.md) | Restaurant Profile (onboarding), Pending approval | ONB-01, 02 | 23 | 30 |
 | 04 | [App shell: role menus, connection banner & errors](./04-App-Shell-Navigation-and-Errors/README.md) | Drawer, nav rail, order panel, banner, toasts | FE-02, FE-03, FE-05 | 14 | 25 |
@@ -28,7 +28,7 @@ These files **collect and link**: each `features/<feature>/` folder remains the 
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/README.md) | Category / Item Management | MENU-01, 02 | 38 | 20 |
 | 18 | [Printer settings & printing](./18-Printer-and-Printing/README.md) | Printer, every Print button | PRN-01 … 03 | 0 | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/README.md) | How to Setup | FE-04 | 0 | 5 |
-| | **Total** | | 49 use cases | **586** | **414** |
+| | **Total** | | 49 use cases | **587** | **414** |
 
 Shared across features: [End-to-end flows](../Frontend-Test-Cases/End-to-End-Test-Cases.md) · [Security & negative index](../Frontend-Test-Cases/Security-and-Negative-Test-Cases.md) · [Review: gaps, open questions, change log](../Frontend-Review/Frontend-Gap-Analysis.md).
 

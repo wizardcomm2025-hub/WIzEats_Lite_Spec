@@ -6,7 +6,29 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-17 (latest) — Sales Summary: four KPI cards (LRP-D28, to fix)
+## 2026-12-17 (latest) — FE-Q1 resolved: the app does not open offline (option a)
+
+**Why.** The product owner chose on 2026-12-17: keep blocking until the first version check succeeds, also for a signed-in user. **Layers:** documents only; the app already does this. **Breaking** for AUTH-06 AC1 ("even offline" removed). **What changed.** `Frontend-Review/Open-Questions.md` (FE-Q1 resolved), `Frontend-Specifications/01-App-Start-and-Version-Check/README.md` (first-check alternative flow), `Frontend-Specifications/02-Login-and-Session/README.md` (FR-AUTH-06), `features/auth/06-resume-or-end-session.md` (summary, AC1; the old text kept as history), `Frontend-Test-Cases/01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md` (T04 note), `Frontend-Test-Cases/End-to-End-Test-Cases.md` (step 6), `Frontend-Review/Frontend-Gap-Analysis.md` (D2). **Test cases.** Updated (text only): FE-01-T04, E2E step 6. Added or removed: none. The AUTH-06 copies in `Frontend-Test-Cases/02-Login-and-Session` were not searched for the old wording beyond the "even offline" phrase.
+
+## 2026-12-17 — `android_p1` means "minimum required version" (CFG-Q1 for p1)
+
+**Why.** The product owner confirmed on 2026-12-17: most apps stay usable without updating, and only a mandatory ("p1") release forces an update. So `android_p1` is the **minimum required version**, not the latest one. `p2` / `p3` are deferred. The value is changed by hand in the database (no admin-panel field). **Layers:** documents; POS app (screen text). **Additive**; the rule of the entry below (block only when older) is unchanged.
+
+**What changed.** `Frontend-Specifications/01-App-Start-and-Version-Check/README.md` (FE-01 step 2, the screen line `Required v<server>` instead of `Latest v<server>`, configuration note). `features/app-configuration/README.md` (CFG-Q1: p1 resolved, p2/p3 deferred), `data-model.md`. `Frontend-Test-Cases/01-App-Start-and-Version-Check/`: FE-01-D02, D14, T02 (the screen text now `Required v…`). **Not decided:** FE-Q1 (open the app when the first check fails) was asked of the product owner on 2026-12-17 and is still open.
+
+**Test cases.** Updated: FE-01-D02, D14, T02 (text only). Added: none. Removed: none.
+
+## 2026-12-17 — Version check: block only when the installed version is older (FE-Q2 resolved, to build)
+
+**Why.** A screenshot showed `Update Required` with `Installed v1.0.8 · Latest v1.0.7`: a production APK newer than the Play Store version was told to update, as if the user had to downgrade. The product owner decided the rule: the app is outdated only when the installed version is **older** than `android_p1`. **Layers:** POS app only; no API change. **Breaking** for FE-01-D03 and FE-01-T09, which asserted the old exact-match behaviour (they now assert the new rule); additive otherwise.
+
+**What changed.** `Frontend-Specifications/01-App-Start-and-Version-Check/README.md` (FE-01 steps 2–4 with the original text kept as history, alternative flows, AC2, AC8, AC9). `Frontend-Review/Open-Questions.md`: FE-Q2 marked resolved with the answer and date; new FE-Q22 (versions that are not plain numbers). `Frontend-Test-Cases/01-App-Start-and-Version-Check/`: FE-01-D02 (title), D03, T09 (target; `Fails until FE-Q2 is built`), new D14 (numeric comparison; 21 developer cases in row 01). Counts in both README indexes.
+
+**Not changed.** The 426 / `APP_UPDATE_REQUIRED` handling (FE-Q3), iOS (FE-Q4), the first-check failure (FE-Q1). The app code is not in this repository, so the app is not fixed here.
+
+**Test cases.** Added: FE-01-D14. Updated: FE-01-D02, D03, T09. Removed: none.
+
+## 2026-12-17 — Sales Summary: four KPI cards (LRP-D28, to fix)
 
 **Why.** The product owner asked on 2026-12-17 for four KPI cards instead of five on the Sales Summary, because five look poor, with all five figures still shown. **Layers:** POS app only. **Additive** (a layout change; no figure or rule changes). Which two figures share a card was not said; the spec proposes `Items Sold` inside `Total Orders` (LRP-Q19, open).
 

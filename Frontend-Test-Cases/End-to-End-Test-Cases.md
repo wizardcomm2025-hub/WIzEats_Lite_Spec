@@ -222,7 +222,7 @@ Record results as for the tester cases (see [README.md](./README.md#recording-re
 | 3 | Turn the network on. | `Back Online`, then the banner hides. | FE-02-T02 |
 | 4 | Send the same KOT again, unchanged. | One KOT in the kitchen. *Fails until ORD-D4 is fixed* (today two may arrive). | FE-05-T04 |
 | 5 | Take payment; *developer* drops the reply. | `No reply from the server. The payment may already be recorded — the bill is being re-checked.`; the bill is re-read. | FE-05-T05 |
-| 6 | Close the app fully. Turn the network off. Reopen. | Today: `Unable to connect` blocks the app (FE-Q1). AUTH-06 expects the signed-in screen. | FE-01-T04 |
+| 6 | Close the app fully. Turn the network off. Reopen. | `Unable to connect` blocks the app (decided 2026-12-17, FE-Q1 option a: the version check must succeed first). After `Retry` with the network on, the signed-in screen opens without the PIN. | FE-01-T04 |
 
 ## E2E-12 — App update during service
 

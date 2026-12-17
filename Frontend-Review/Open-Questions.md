@@ -9,10 +9,12 @@ Owner: the product owner (decision) and the app lead (code facts). Priority: **H
 ### FE-Q1 — Should the app open offline? (H)
 Since the force-update commit (2026-12-01), a failed **first** version check shows `Unable to connect` and blocks the app, including for a signed-in user with no network. [AUTH-06](../features/auth/06-resume-or-end-session.md) AC1 says the app reopens signed in "even offline". Which rule wins? Options: (a) block until the check succeeds (today); (b) let a signed-in user in and re-check later; (c) let them in if the last successful check was recent.
 *Affects:* FE-01 AC4, FE-01-T04, E2E-11 step 6, AUTH-06 AC1, AUTH-06 tester cases.
+_Resolved 2026-12-17: option (a). The app keeps blocking until the first version check succeeds, also for a signed-in user with no network (`Unable to connect` with `Retry`). The version check wins over "even offline" in AUTH-06 AC1, which is changed to match. Reason given: the app must be able to confirm the minimum required version before it opens._
 
 ### FE-Q2 — "Different" or "older"? (M)
 The app treats any version other than the server's `android_p1` as outdated, so a **newer** build (e.g. a test build or staged roll-out) is told to update. Should the rule be "installed < latest"?
 *Affects:* FE-01-D03, FE-01-T09.
+_Resolved 2026-12-17: yes. The app is outdated only when the installed version is **older** than `android_p1`; the same or a newer installed version opens normally. Reported with a screenshot: installed v1.0.8, Play Store v1.0.7, and the app showed `Update Required` and asked for a downgrade. The rule is in [FE-01](../Frontend-Specifications/01-App-Start-and-Version-Check/README.md) (steps 2–4, AC8, AC9); the app change is still to build; FE-01-D03, FE-01-T09 and the new FE-01-D14 assert it._
 
 ### FE-Q3 — Will the API reject old builds itself? (H)
 The app sends `X-App-Version` / `X-App-Platform` and handles HTTP 426 / `APP_UPDATE_REQUIRED` and 401 `SESSION_OUTDATED` (comment in `axiosInstance.ts`: "The server rejects old versions and sessions from them"). The API in this checkout sends none of them. Is a server change planned? If so: which endpoints, which minimum version, and the exact body?
@@ -62,6 +64,10 @@ Requests made while logging out are cancelled. Home ignores them; other screens 
 *Affects:* FE-05-D09.
 
 ## Bill (FE-06)
+
+### FE-Q22 — Versions that are not plain numbers (L)
+With the new rule (FE-Q2, installed older than latest), the app must read both versions as numbers. Not said: what happens when `android_p1` or the installed `versionName` has letters or a suffix (`1.0.0-beta`, `1.0.7 (build 3)`), or a leading `v`. *Proposal:* the numbers before the first non-numeric part are used; if nothing can be read, the app opens (fails open, as for an empty `android_p1`). The version check must never lock out a working app because of a text it cannot read.
+*Affects:* FE-01 alternative flows, FE-01-D14.
 
 ### FE-Q21 — SGST + CGST can be 1 paisa more than the tax (M)
 Since 2026-12-09 (`POS_APP` branch `dev_spec`, commit `fb3e6d2`) the bill shows SGST and CGST as the same amount, half the tax rounded up, so a tax of 24.51 prints 12.26 + 12.26 = 24.52. The grand total still uses 24.51. Two points to confirm: (a) is a 1-paisa excess acceptable on a GST bill, or should the rows be split differently (e.g. 12.26 + 12.25, as before)? (b) The Tax Report ([LRP data-model](../features/lite-reports/data-model.md)) takes SGST = total GST − CGST, so for the same order it can show 12.25 where the bill shows 12.26. Should the report follow the bill? Also, [project-overview.md](../project-overview.md#ordering-and-billing-rules-from-the-code-and-the-feature-specs-2026-11-13) says "there is no … CGST / SGST split"; the bill has printed the two rows since 2026-10-05. May that line be corrected?

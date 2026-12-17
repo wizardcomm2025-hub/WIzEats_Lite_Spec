@@ -59,7 +59,8 @@ No input fields on these screens.
 ## 8. Open questions
 
 - [FE-Q1](../../Frontend-Review/Open-Questions.md#fe-q1--should-the-app-open-offline-h)
-- [FE-Q2](../../Frontend-Review/Open-Questions.md#fe-q2--different-or-older-m)
+- [FE-Q2](../../Frontend-Review/Open-Questions.md#fe-q2--different-or-older-m) (resolved 2026-12-17)
+- [FE-Q22](../../Frontend-Review/Open-Questions.md#fe-q22--versions-that-are-not-plain-numbers-l)
 - [FE-Q3](../../Frontend-Review/Open-Questions.md#fe-q3--will-the-api-reject-old-builds-itself-h)
 - [FE-Q4](../../Frontend-Review/Open-Questions.md#fe-q4--ios-l)
 - [FE-Q5](../../Frontend-Review/Open-Questions.md#fe-q5--update-the-cfg-feature-spec-m)
@@ -71,7 +72,7 @@ No input fields on these screens.
 
 ### Summary
 
-Every time the app starts or comes back to the foreground, it asks the server for the latest app version. If the installed version isn't the latest, the whole app is replaced by an `Update Required` screen with a link to the store, so outdated builds can't take orders. If the very first check fails, the app shows `Unable to connect` with `Retry` instead of opening. Added to the app on 2026-12-01; the [CFG](../../features/app-configuration/) spec, which still says the app doesn't call the endpoint, predates it.
+Every time the app starts or comes back to the foreground, it asks the server for the minimum app version it must have (`android_p1`, decided 2026-12-17; before, it was treated as the latest version). If the installed version is older than that, the whole app is replaced by an `Update Required` screen with a link to the store, so outdated builds can't take orders. If the very first check fails, the app shows `Unable to connect` with `Retry` instead of opening. Added to the app on 2026-12-01; the [CFG](../../features/app-configuration/) spec, which still says the app doesn't call the endpoint, predates it.
 
 ### Prerequisites
 
@@ -88,17 +89,19 @@ Every time the app starts or comes back to the foreground, it asks the server fo
 ### Main flow
 
 1. On start, the app shows the splash screen and requests the app configuration.
-2. The app compares the server's `android_p1` with the installed `versionName`, after trimming spaces.
-3. If they're equal, or `android_p1` is empty or missing, the app carries on to Login or the signed-in screen.
-4. If they differ, the app shows `Update Required` instead of everything else, with `Installed v<installed>  ·  Latest v<server>`.
+2. **`android_p1` is the minimum version the app must have (decided 2026-12-17, CFG-Q1 for p1).** It is not "the latest version": publishing a newer build on the store forces nobody to update; the owner of the server raises `android_p1` only for a release that must be installed (a "p1 release"). Until then, an installed app of any older version that is still the same as or newer than `android_p1` runs as it is, with no extra screen. The app compares the server's `android_p1` with the installed `versionName`, after trimming spaces. *Rule decided 2026-12-17 (FE-Q2, to build):* the app is outdated **only when the installed version is older than `android_p1`.** The two are compared as numbers, part by part from the left (`1.0.10` is newer than `1.0.9`; a missing part counts as 0, so `1.0` equals `1.0.0`).
+3. If the installed version is **the same as or newer than** `android_p1`, or `android_p1` is empty or missing, the app carries on to Login or the signed-in screen. A build newer than the store's (a test or prod APK ahead of the Play Store) therefore opens normally.
+4. If the installed version is **older**, the app shows `Update Required` instead of everything else, with `Installed v<installed>  ·  Required v<server>` *(wording proposed 2026-12-17; before: `Latest v<server>`, because the value was treated as the latest version)*.
+   - *Original text (history, until 2026-12-17):* "2. The app compares the server's `android_p1` with the installed `versionName`, after trimming spaces. 3. If they're equal, or `android_p1` is empty or missing, the app carries on … 4. If they differ, the app shows `Update Required` …". Built as an exact-match check: any difference blocked the app, also a newer installed build (seen on a phone with installed v1.0.8 and latest v1.0.7).
 5. `Update Now` opens the server's `android_play_store` link, else the Play Store app, else the Play Store web page.
 6. Each time the app returns to the foreground, steps 1–4 run again without the splash screen.
 
 ### Alternative flows
 
-- **First check fails (no network, 404, 500, timeout).** `Unable to connect`: `We could not check for updates. Check your internet connection and try again.`, button `Retry` (spinner while checking). **Conflicts with AUTH-06 AC1** (open offline): FE-Q1.
+- **First check fails (no network, 404, 500, timeout).** `Unable to connect`: `We could not check for updates. Check your internet connection and try again.`, button `Retry` (spinner while checking). *Decided 2026-12-17 (FE-Q1, option a):* this stays, also for a signed-in user, so with no network the app cannot be opened; AUTH-06 AC1 is changed to say so. *Before (history): "Conflicts with AUTH-06 AC1 (open offline): FE-Q1."*
 - **A later check fails.** The app stays usable; only a failed first check blocks.
-- **Installed version newer than the server's.** Treated as outdated, because the check is "equal", not "older than": FE-Q2.
+- **Installed version newer than the server's (for example installed v1.0.8, Play Store v1.0.7).** *Decided 2026-12-17 (FE-Q2, to build):* the app opens normally; `Update Required` does not show. *Until it is built (history):* treated as outdated, because the check is "equal", not "older than", and the user is asked to downgrade.
+- **A version that is not made of numbers** (for example `1.0.0-beta`, or a store value that cannot be read). *Proposed:* the app opens, as for an empty or missing `android_p1` (fails open): FE-Q22.
 - **Server answers 426 / `APP_UPDATE_REQUIRED` on any call.** `Update Required` at once. The API never sends this today: FE-Q3.
 - **401 with `SESSION_OUTDATED` on any call** (including `/auth/`). The session ends as in AUTH-06. Never sent today: FE-Q3.
 - **Non-JSON reply.** Counts as "no version", so the app opens (fails open).
@@ -107,12 +110,14 @@ Every time the app starts or comes back to the foreground, it asks the server fo
 ### Acceptance criteria
 
 1. Given the server's version equals the installed one, when the app starts, then it opens normally (Login or the signed-in screen).
-2. Given the server's version differs, when the app starts (any role, signed in or not), then only `Update Required` shows, with `A new version of WhizEats Lite is available. Please update the app to continue.`, `Update Now` and `Installed v<installed>  ·  Latest v<server>`.
+2. Given the server's version is **newer** than the installed one (installed `1.0.7`, server `1.0.8`), when the app starts (any role, signed in or not), then only `Update Required` shows, with `A new version of WhizEats Lite is available. Please update the app to continue.`, `Update Now` and `Installed v<installed>  ·  Required v<server>`.
 3. Given (2), when the user taps `Update Now`, then the store opens on WhizEats Lite.
 4. Given no network (or any failure) on the first check, then `Unable to connect`, the text above, `Retry` and `Installed v<installed>` show, and nothing else can be reached.
 5. Given (4), when the network returns and the user taps `Retry`, then the button shows a spinner and the app opens (or shows `Update Required`).
 6. Given a signed-in user and a new server version, when the app returns to the foreground, then `Update Required` replaces the app, and the session stays stored.
 7. Given a successful first check, when a later check fails, then the app stays usable.
+8. **(FE-Q2, to build)** Given the installed version is **newer** than the server's (installed `1.0.8`, server `1.0.7`), when the app starts or returns to the foreground, then it opens normally and `Update Required` does not show.
+9. **(FE-Q2, to build)** Given the installed version `1.0.9` and the server's `1.0.10`, then `Update Required` shows; given installed `1.0.10` and server `1.0.9`, then the app opens. The parts are compared as numbers, not as text.
 
 ### Platform notes
 
@@ -132,13 +137,13 @@ Not touched. The row is maintained by SQL (CFG).
 Google Play Store (`market://details?id=com.whizeats.lite`, then `https://play.google.com/store/apps/details?id=com.whizeats.lite`).
 
 ### Configuration
-Data-driven: the latest version and store link (`app_configuration`). Hard-coded: the package name, the comparison rule, the texts.
+Data-driven: the minimum required version (`android_p1`) and the store link (`app_configuration`). Both are changed by hand in the database; there is no admin-panel field for them (decided 2026-12-17). Hard-coded: the package name, the comparison rule, the texts.
 
 ### Out of scope
 Optional ("soft") updates and the `p2` / `p3` tiers, `p2_frequency`, `last_updated_secrets_timestamp`: the app doesn't use them (CFG-Q1). `force_logout_timestamp`: see [FE-09](#fe-09--sign-out-when-the-server-forces-a-logout).
 
 ### Open questions
-- FE-Q1, FE-Q2, FE-Q3, FE-Q4 in [Open-Questions.md](../../Frontend-Review/Open-Questions.md).
+- FE-Q1, FE-Q2 (resolved 2026-12-17), FE-Q3, FE-Q4, FE-Q22 in [Open-Questions.md](../../Frontend-Review/Open-Questions.md).
 
 ---
 

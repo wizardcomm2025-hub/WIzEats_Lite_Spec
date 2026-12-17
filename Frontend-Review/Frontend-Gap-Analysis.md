@@ -20,7 +20,7 @@ The frontend was already well covered. The gaps are:
 | # | App change (date) | Spec before this change | Now |
 |---|---|---|---|
 | D1 | Force-update / version check on start and on return; `X-App-Version` headers; 426 and `SESSION_OUTDATED` handling (2026-12-01) | CFG says the app doesn't call the endpoint; no screen specified | **FE-01** with 10 tester and 13 developer cases. CFG text not changed (FE-Q5) |
-| D2 | A failed first check blocks the app, even signed in and offline (2026-12-01) | AUTH-06 AC1: opens "even offline" | **Conflict** raised as FE-Q1. Neither spec changed |
+| D2 | A failed first check blocks the app, even signed in and offline (2026-12-01) | AUTH-06 AC1: opens "even offline" | **Conflict** raised as FE-Q1; **resolved 2026-12-17 (option a): the block stays; AUTH-06 AC1 changed to match** |
 | D3 | Connection banner on every screen (`NetworkSnackbar`) | Mentioned in AUTH and PRN only | **FE-02** |
 | D4 | Role menus: owner drawer with collapsible `Setup` and `Analytics`, tablet rail per role, deny-by-default for unknown roles | Role table in `project-overview.md`; drawer paths scattered across features | **FE-03** with the exact menus |
 | D5 | How to Setup screen | Not specified | **FE-04** |

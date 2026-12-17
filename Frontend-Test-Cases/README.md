@@ -9,7 +9,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 
 | # | Screen feature | Developer cases | Tester cases |
 |---|---|---|---|
-| 01 | [App start & version check](./01-App-Start-and-Version-Check/) — [dev](./01-App-Start-and-Version-Check/Developer-Test-Cases.md) · [tester](./01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md) | 20 | 13 |
+| 01 | [App start & version check](./01-App-Start-and-Version-Check/) — [dev](./01-App-Start-and-Version-Check/Developer-Test-Cases.md) · [tester](./01-App-Start-and-Version-Check/Tester-UI-Test-Cases.md) | 21 | 13 |
 | 02 | [Login, PIN & session](./02-Login-and-Session/) — [dev](./02-Login-and-Session/Developer-Test-Cases.md) · [tester](./02-Login-and-Session/Tester-UI-Test-Cases.md) | 84 | 66 |
 | 03 | [Registration & approval](./03-Registration-and-Approval/) — [dev](./03-Registration-and-Approval/Developer-Test-Cases.md) · [tester](./03-Registration-and-Approval/Tester-UI-Test-Cases.md) | 23 | 30 |
 | 04 | [App shell, banner & errors](./04-App-Shell-Navigation-and-Errors/) — [dev](./04-App-Shell-Navigation-and-Errors/Developer-Test-Cases.md) · [tester](./04-App-Shell-Navigation-and-Errors/Tester-UI-Test-Cases.md) | 14 | 25 |
@@ -28,7 +28,7 @@ Each feature's spec has the same number in [../Frontend-Specifications/](../Fron
 | 17 | [Category & Item Management](./17-Category-and-Item-Management/) — [dev](./17-Category-and-Item-Management/Developer-Test-Cases.md) · [tester](./17-Category-and-Item-Management/Tester-UI-Test-Cases.md) | 38 | 20 |
 | 18 | [Printer & printing](./18-Printer-and-Printing/) — [dev](./18-Printer-and-Printing/Developer-Test-Cases.md) · [tester](./18-Printer-and-Printing/Tester-UI-Test-Cases.md) | 0 (device only) | 45 |
 | 19 | [How to Setup](./19-How-to-Setup/) — [dev](./19-How-to-Setup/Developer-Test-Cases.md) · [tester](./19-How-to-Setup/Tester-UI-Test-Cases.md) | 0 (no API) | 5 |
-| | **Total** (570 + 27 FE developer, 421 + 50 FE tester) | **597** | **471** |
+| | **Total** (570 + 28 FE developer, 421 + 50 FE tester) | **598** | **471** |
 
 Shared across features:
 

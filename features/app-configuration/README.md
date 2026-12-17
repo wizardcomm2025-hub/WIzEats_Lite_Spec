@@ -15,7 +15,7 @@ The spec records today's behaviour (added 2026-12-02). CFG-D1 and CFG-D2 are acc
 ## Key concepts
 
 - **App configuration:** one row in `app_configuration`, maintained by SQL (no panel page, no migration). See [data-model.md](./data-model.md).
-- **Version tiers:** `ios_p1` / `p2` / `p3` and `android_p1` / `p2` / `p3` hold version strings (default `0.0`), and `p2_frequency` an integer (default 1). What each tier makes the app do is open (CFG-Q1).
+- **Version tiers:** `ios_p1` / `p2` / `p3` and `android_p1` / `p2` / `p3` hold version strings (default `0.0`), and `p2_frequency` an integer (default 1). `p1` is the minimum required version, changed by hand (decided 2026-12-17). What `p2` and `p3` make the app do is open and deferred (CFG-Q1).
 - **Force-logout time:** `force_logout_timestamp` is epoch **milliseconds** (default 0 = never). A signed-in app whose last sign-in is earlier than it signs out (CFG-D3, decided 2026-12-10).
 - **Secrets time:** `last_updated_secrets_timestamp` is an integer (default 0); its unit and effect are open (CFG-Q1).
 
@@ -44,7 +44,7 @@ Statuses per [conventions.md → Decision status](../../conventions.md#decision-
 
 ## Cross-cutting open questions
 
-- **CFG-Q1 (open, 2026-12-02):** what the fields mean and what the app must do with them — the p1 / p2 / p3 tiers and `p2_frequency` (e.g. forced vs. suggested update), the unit and effect of `force_logout_timestamp` and `last_updated_secrets_timestamp`, and when the app calls the endpoint (start-up, resume). Needed before the app work is specified; tester cases follow then.
+- **CFG-Q1 (open for everything except p1, 2026-12-02):** *Resolved 2026-12-17 for `android_p1` / `ios_p1`:* the value is the **minimum required version**. An app older than it is blocked with `Update Required`; an app at or above it is not told anything. It is changed by hand in the database (no admin-panel field). *Deferred ("later", 2026-12-17):* `p2` / `p3` and `p2_frequency` (for example a dismissible "update available" prompt), `last_updated_secrets_timestamp`. Original question: what the fields mean and what the app must do with them — the p1 / p2 / p3 tiers and `p2_frequency` (e.g. forced vs. suggested update), the unit and effect of `force_logout_timestamp` and `last_updated_secrets_timestamp`, and when the app calls the endpoint (start-up, resume). Needed before the app work is specified; tester cases follow then.
   - _Partly resolved 2026-12-10:_ `force_logout_timestamp` is epoch milliseconds; the app signs out when it is later than the device's last sign-in time, and does nothing otherwise (CFG-D3). Still open: the p1 / p2 / p3 tiers, `p2_frequency` and `last_updated_secrets_timestamp`.
 - **CFG-Q2 (open, 2026-12-10):** details of the force logout (CFG-D3). (a) A user signed in before the app stores a sign-in time has none: treat it as 0 (signed out once at the next check, if the value is above 0) or store the current time on the first check (never signed out by an earlier value)? (b) Which message shows on the Login phone step: none, `Your session has ended. Please log in again.` (as AUTH-06), or a new one? (c) Should the app also call `POST /api/auth/logout` so the server deletes the token, or only sign out on the device? (d) The sign-in time comes from the device clock; a device clock set ahead could keep a user signed in. Is that acceptable, or should the sign-in reply carry the server time?
 

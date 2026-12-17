@@ -2,7 +2,7 @@
 
 ## Summary
 
-When the app starts, it resumes the stored session without asking for the PIN again, even offline. Sessions never expire on the server (AUTH-D3). If the server refuses the session on a normal call — 401 because the token was logged out or removed, or 403 because the user or restaurant was switched off or the restaurant is no longer approved (since 2026-12-02, AUTH-D2) — the app reacts: it signs out on the device and tells the user why, or shows the Pending-approval screen. This keeps a POS tablet ready all day while still recovering cleanly from a dead or blocked session.
+When the app starts, it resumes the stored session without asking for the PIN again. *Since 2026-12-01, decided 2026-12-17 (FE-Q1):* the app first checks the minimum version ([FE-01](../../Frontend-Specifications/01-App-Start-and-Version-Check/README.md)); with no network that check fails and the app shows `Unable to connect` with `Retry` instead, so it does not open offline. *Before (history): "… even offline."* Sessions never expire on the server (AUTH-D3). If the server refuses the session on a normal call — 401 because the token was logged out or removed, or 403 because the user or restaurant was switched off or the restaurant is no longer approved (since 2026-12-02, AUTH-D2) — the app reacts: it signs out on the device and tells the user why, or shows the Pending-approval screen. This keeps a POS tablet ready all day while still recovering cleanly from a dead or blocked session.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ When the app starts, it resumes the stored session without asking for the PIN ag
 
 ## Acceptance criteria
 
-1. Given a signed-in user, when the app is closed and reopened (even offline), then the same screen family opens without asking for the PIN.
+1. Given a signed-in user, when the app is closed and reopened (with a network: the first version check must succeed, FE-01 AC4; offline it shows `Unable to connect`, FE-Q1 decided 2026-12-17), then the same screen family opens without asking for the PIN.
 2. Given the session was logged out on the server (for example the token was deleted), when the user does anything that loads data, then the Login phone step shows `Your session has ended. Please log in again.`
 3. Given (2), then no data of the previous session remains on the device.
 4. Given a wrong PIN on Change PIN (401 from `/auth/changePin`), then the user is **not** signed out and sees `Current PIN is incorrect`.
