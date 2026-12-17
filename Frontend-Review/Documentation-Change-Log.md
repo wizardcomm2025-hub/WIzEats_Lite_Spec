@@ -6,7 +6,15 @@ When a feature's test cases change, the copies in `Frontend-Test-Cases/` must be
 
 ---
 
-## 2026-12-17 (latest) — `Download as` sheet like the other sheets (LRP-D27, to fix)
+## 2026-12-17 (latest) — Sales Summary: four KPI cards (LRP-D28, to fix)
+
+**Why.** The product owner asked on 2026-12-17 for four KPI cards instead of five on the Sales Summary, because five look poor, with all five figures still shown. **Layers:** POS app only. **Additive** (a layout change; no figure or rule changes). Which two figures share a card was not said; the spec proposes `Items Sold` inside `Total Orders` (LRP-Q19, open).
+
+**What changed.** `features/lite-reports/`: README (LRP-D28 *To fix*, LRP-Q19), `03-sales-summary.md` (step 1, step 7, AC11), `ui-ux.md` (§5), tester case LRP-03-T09, LRP-03-T08 (where `Items Sold` shows), test-cases README. `project-overview.md`: bug-fix index row LRP. `Frontend-Specifications/12-Owner-Dashboard-Reports/README.md`: LRP-03 row (9 tester cases). `Frontend-Test-Cases/12-Owner-Dashboard-Reports/Tester-UI-Test-Cases.md`: copy of LRP-03-T09, T08 text (70 tester cases); counts in both README indexes.
+
+**Test cases.** Added: LRP-03-T09 (`Fails until LRP-D28 is fixed`). Updated: LRP-03-T08. Removed: none.
+
+## 2026-12-17 — `Download as` sheet like the other sheets (LRP-D27, to fix)
 
 **Why.** The product owner asked on 2026-12-17 that every `Download as` sheet (Sales Summary, Payment Mode, Order Channel, Tax) looks like the other bottom sheets: a `✕` at the top, no `Cancel` button, and `PDF` and `CSV` side by side. **Layers:** POS app only. **Additive** (a look change; what the buttons do is unchanged).
 

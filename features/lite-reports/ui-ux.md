@@ -108,7 +108,7 @@ Built in the app 2026-12-15 (LRP-D20). Owner only. Opened from the button at the
 
 | Card (eyebrow / title) | Content | Link |
 |---|---|---|
-| KPI cards | `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD` (from `kpi.items_sold`; ARP-D23, built in the app 2026-12-15), `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
+| KPI cards *(LRP-D28, to fix: four cards, not five, with the same five figures; proposed: `ITEMS SOLD` as the second line of the `TOTAL ORDERS` card, LRP-Q19. The row below is how it is built today)* | `TOTAL REVENUE`, `TOTAL ORDERS`, `ITEMS SOLD` (from `kpi.items_sold`; ARP-D23, built in the app 2026-12-15), `AVG ORDER VALUE`, `TABLE TURNOVER` with `Dine In only`. Two per row on a phone, four on a tablet | — |
 | `COLLECTIONS` / `Cash box` | `Cash received`, `Change given`, `Net cash`, and the number of cash payments (from `cash_box`; ARP-D23, built in the app 2026-12-15). Left out when the server sends no `cash_box`. The exact title and layout were not reported | Link → Cash Report |
 | `COLLECTIONS` / `Revenue Breakdown` | `Cash` tile, `UPI` tile, `Total collected`; `Includes <n> split-payment orders` (`Includes 1 split-payment order` for one) | `View report ›` → Payment Mode |
 | `DISTRIBUTION` / `Order Channels` | Donut, legend with counts and %, `Most popular <channel>` | `View report ›` → Order Channel |

@@ -67,6 +67,7 @@ Additional fixtures:
 | 03 | AC1–AC5 figures | T01, T02, T03 | D01 |
 | 03 | AC6 links; AC7 one day | T04, T05 | — |
 | 03 | AC8 all channels | T06 | D02 |
+| 03 | AC11 four KPI cards, five figures (LRP-D28, to fix) | T09 | — |
 | 03 | Alt: no Dine In; short-paid | T07 | D03, D04 |
 | 03 | AC9 / AC10 Items Sold and Cash box; no `cash_box` | T08 | D05 |
 | 04 | AC1 / AC2 toggle availability | T01, T02 | D01 |

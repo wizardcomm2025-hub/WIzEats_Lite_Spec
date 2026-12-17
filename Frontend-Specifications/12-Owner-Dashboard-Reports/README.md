@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|---|
 | [LRP-01](../../features/lite-reports/01-open-reports-list.md) | Open the Reports list | O | Reports | 9 reports in 4 sections; one request per report choice on a tablet. | 8 | 1 |
 | [LRP-02](../../features/lite-reports/02-pick-a-date-range.md) | Pick a date range | O | Any report | `Today` / `7 days` / `15 days` / `30 days` / `Custom`; range line; loading, empty and error states. The range is shared by all reports (LRP-D21, fixed in the app 2026-12-15); tappable items show a cue (LRP-D22, partly fixed 2026-12-15). | 13 | 12 |
-| [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards (with `Items Sold`), collections, `Cash box` (ARP-D23, app 2026-12-15), channels, tax and discount, top selling, trends. | 8 | 5 |
+| [LRP-03](../../features/lite-reports/03-sales-summary.md) | View the Sales Summary | O | Sales Summary | KPI cards (with `Items Sold`), collections, `Cash box` (ARP-D23, app 2026-12-15), channels, tax and discount, top selling, trends. | 9 | 5 |
 | [LRP-04](../../features/lite-reports/04-sales-trend.md) | View the Sales Trend Report | O | Sales Trend | Revenue and order charts, `Daily` / `Weekly` / `Monthly`. | 6 | 5 |
 | [LRP-05](../../features/lite-reports/05-payments-and-channels.md) | View the Payment Mode and Order Channel reports | O | Payment Mode, Order Channel | Cash, UPI and split; one row per channel. | 5 | 4 |
 | [LRP-06](../../features/lite-reports/06-day-wise-and-tax.md) | View the Day-wise Sales and Tax reports | O | Day-wise, Tax | One row per day; GST split into CGST and SGST. A day's date (phone: expanded card; tablet: table cell) opens Item-wise on that day (LRP-D23, to fix). | 7 | 4 |
